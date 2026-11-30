@@ -224,6 +224,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("confirmationCode", value); }
         }
 #endif
+        /// <summary>When Repull first stored this reservation.</summary>
+        public DateTimeOffset? CreatedAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("createdAt"); }
+            set { BackingStore?.Set("createdAt", value); }
+        }
         /// <summary>The currency property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -588,6 +594,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("unitName", value); }
         }
 #endif
+        /// <summary>When Repull last changed this reservation.</summary>
+        public DateTimeOffset? UpdatedAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("updatedAt"); }
+            set { BackingStore?.Set("updatedAt", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.AirbnbReservationDetail"/> and sets the default values.
         /// </summary>
@@ -629,6 +641,7 @@ namespace Repull.SDK.Models
                 { "checkOut", n => { CheckOut = n.GetDateValue(); } },
                 { "checkOutTime", n => { CheckOutTime = n.GetStringValue(); } },
                 { "confirmationCode", n => { ConfirmationCode = n.GetStringValue(); } },
+                { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "customFields", n => { CustomFields = n.GetObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_customFields>(global::Repull.SDK.Models.AirbnbReservationDetail_customFields.CreateFromDiscriminatorValue); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
@@ -653,6 +666,7 @@ namespace Repull.SDK.Models
                 { "totalPrice", n => { TotalPrice = n.GetStringValue(); } },
                 { "unitExternalId", n => { UnitExternalId = n.GetStringValue(); } },
                 { "unitName", n => { UnitName = n.GetStringValue(); } },
+                { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -677,6 +691,7 @@ namespace Repull.SDK.Models
             writer.WriteDateValue("checkOut", CheckOut);
             writer.WriteStringValue("checkOutTime", CheckOutTime);
             writer.WriteStringValue("confirmationCode", ConfirmationCode);
+            writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_customFields>("customFields", CustomFields);
@@ -701,6 +716,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("totalPrice", TotalPrice);
             writer.WriteStringValue("unitExternalId", UnitExternalId);
             writer.WriteStringValue("unitName", UnitName);
+            writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

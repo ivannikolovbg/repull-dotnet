@@ -29,7 +29,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Children prices. **Children rates are paused.** tiket.com has asked every channel manager not to send children rates until it fixes an issue on its side, so a write that includes `childPrices` is refused with `422 invalid_params` and nothing is sent. Children rates set in the tiket.com extranet still apply. Send `price` or `occupancyPrices` without `childPrices`.</summary>
+        /// <summary>Children prices for `rates`, one entry per age band. The bands must match the age groups set for the property in the tiket.com extranet. Can be sent with `price` or `occupancyPrices`, or on its own. Each room type and rate plan keeps its own children prices, and they are read back after the write.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.Models.TiketChildPrice>? ChildPrices

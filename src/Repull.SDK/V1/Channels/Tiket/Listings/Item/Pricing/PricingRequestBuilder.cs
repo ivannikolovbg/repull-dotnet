@@ -69,7 +69,7 @@ namespace Repull.SDK.V1.Channels.Tiket.Listings.Item.Pricing
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.TiketListingPricingResponse>(requestInfo, global::Repull.SDK.Models.TiketListingPricingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Same contract as `PUT /v1/channels/tiket/availability`, addressed by listing. `roomTypeCode` is always the listing&apos;s room; `ratePlanCode` defaults to every rate plan of the room selected for pushes (`pushTarget`), so one update row is sent to each. `type` defaults to `rates`.**Children rates are paused.** tiket.com has asked every channel manager not to send children rates until it fixes an issue on its side, so a write that includes `childPrices` is refused with `422 invalid_params` and nothing is sent. Children rates set in the tiket.com extranet still apply. Send `price` or `occupancyPrices` without `childPrices`.
+        /// Same contract as `PUT /v1/channels/tiket/availability`, addressed by listing. `roomTypeCode` is always the listing&apos;s room; `ratePlanCode` defaults to every rate plan of the room selected for pushes (`pushTarget`), so one update row is sent to each. `type` defaults to `rates`.**Children rates:** `childPrices` sets a price per age band (`minAge`, `maxAge`, `amount`) with a `rates` write, next to `price` or `occupancyPrices` or on its own. The bands must match the age groups set for the property in the tiket.com extranet. Each room type and rate plan keeps its own children rates, and they are read back like every other field.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.TiketAriWriteResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -127,7 +127,7 @@ namespace Repull.SDK.V1.Channels.Tiket.Listings.Item.Pricing
             return requestInfo;
         }
         /// <summary>
-        /// Same contract as `PUT /v1/channels/tiket/availability`, addressed by listing. `roomTypeCode` is always the listing&apos;s room; `ratePlanCode` defaults to every rate plan of the room selected for pushes (`pushTarget`), so one update row is sent to each. `type` defaults to `rates`.**Children rates are paused.** tiket.com has asked every channel manager not to send children rates until it fixes an issue on its side, so a write that includes `childPrices` is refused with `422 invalid_params` and nothing is sent. Children rates set in the tiket.com extranet still apply. Send `price` or `occupancyPrices` without `childPrices`.
+        /// Same contract as `PUT /v1/channels/tiket/availability`, addressed by listing. `roomTypeCode` is always the listing&apos;s room; `ratePlanCode` defaults to every rate plan of the room selected for pushes (`pushTarget`), so one update row is sent to each. `type` defaults to `rates`.**Children rates:** `childPrices` sets a price per age band (`minAge`, `maxAge`, `amount`) with a `rates` write, next to `price` or `occupancyPrices` or on its own. The bands must match the age groups set for the property in the tiket.com extranet. Each room type and rate plan keeps its own children rates, and they are read back like every other field.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
