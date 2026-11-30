@@ -20,6 +20,7 @@ using Repull.SDK.V1.Properties;
 using Repull.SDK.V1.Quotes;
 using Repull.SDK.V1.Reservations;
 using Repull.SDK.V1.Reviews;
+using Repull.SDK.V1.Sandbox;
 using Repull.SDK.V1.Schema;
 using Repull.SDK.V1.Transactions;
 using Repull.SDK.V1.Usage;
@@ -126,6 +127,11 @@ namespace Repull.SDK.V1
         public global::Repull.SDK.V1.Reviews.ReviewsRequestBuilder Reviews
         {
             get => new global::Repull.SDK.V1.Reviews.ReviewsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sandbox property</summary>
+        public global::Repull.SDK.V1.Sandbox.SandboxRequestBuilder Sandbox
+        {
+            get => new global::Repull.SDK.V1.Sandbox.SandboxRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The schema property</summary>
         public global::Repull.SDK.V1.Schema.SchemaRequestBuilder Schema
