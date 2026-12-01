@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Booking.com: `{ required, reason: &quot;needs_mapping&quot;, message }` while a room of this hotel is matched to no listing (nothing syncs for that room). Null when nothing is needed.
+    /// Booking.com: `{ required, reason: &quot;needs_mapping&quot;, message }` while a room of this hotel is matched to no listing (nothing syncs for that room). Vrbo: set whenever the sign-in is not active — `reconnecting` (`required: false`: Vrbo signed it out and Repull is signing it back in automatically), `reconnect_required` (the host has to sign in again: Vrbo wants a code or a new password, the automatic sign-in kept failing for 30 minutes, or the account was disconnected) or `sign_in_required` (a sign-in that was never finished). Null when nothing is needed.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ConnectStatus_accounts_action : IAdditionalDataHolder, IBackedModel, IParsable

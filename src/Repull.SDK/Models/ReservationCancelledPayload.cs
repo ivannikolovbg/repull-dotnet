@@ -34,6 +34,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationCancelledPayload_cancelledBy?>("cancelledBy"); }
             set { BackingStore?.Set("cancelledBy", value); }
         }
+        /// <summary>Where it was cancelled. `repull`: in Repull (API or dashboard). For a channel booking cancelled with `scope: &quot;repull&quot;` the channel still holds the booking until it processes the cancellation. `channel`: the channel (or PMS) cancelled it and the sync brought it in, including, once, the channel catching up with an earlier `repull` cancellation. Absent on events from before this field existed.</summary>
+        public global::Repull.SDK.Models.ReservationCancelledPayload_cancelledIn? CancelledIn
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationCancelledPayload_cancelledIn?>("cancelledIn"); }
+            set { BackingStore?.Set("cancelledIn", value); }
+        }
         /// <summary>Lightweight reservation snapshot delivered as `data.object` on every reservation webhook event. Stable across `reservation.created`, `reservation.updated`, and `reservation.cancelled`. Fetch the full reservation via `GET /v1/reservations/{id}` if you need pricing, guest contact info, or audit history — those are deliberately omitted to keep deliveries small.**Stay terms are the one exception to that rule.** `cancellationPolicy`, `checkInTime` and `checkOutTime` ride on every delivery, because the decisions they drive — is a refund owed, when can housekeeping turn the unit over — are made at the moment the webhook lands, not on a follow-up fetch. They are operational parameters of the booking, not contact or payment data. Guest email, payment method and payment reference stay off the snapshot; see `GET /v1/reservations/{id}`.All three are `null` when the source channel did not supply them. They are never defaulted: a fabricated policy is worse than a missing one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,6 +100,7 @@ namespace Repull.SDK.Models
             {
                 { "cancelledAt", n => { CancelledAt = n.GetDateTimeOffsetValue(); } },
                 { "cancelledBy", n => { CancelledBy = n.GetEnumValue<global::Repull.SDK.Models.ReservationCancelledPayload_cancelledBy>(); } },
+                { "cancelledIn", n => { CancelledIn = n.GetEnumValue<global::Repull.SDK.Models.ReservationCancelledPayload_cancelledIn>(); } },
                 { "object", n => { Object = n.GetObjectValue<global::Repull.SDK.Models.ReservationWebhookObject>(global::Repull.SDK.Models.ReservationWebhookObject.CreateFromDiscriminatorValue); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
             };
@@ -107,6 +114,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("cancelledAt", CancelledAt);
             writer.WriteEnumValue<global::Repull.SDK.Models.ReservationCancelledPayload_cancelledBy>("cancelledBy", CancelledBy);
+            writer.WriteEnumValue<global::Repull.SDK.Models.ReservationCancelledPayload_cancelledIn>("cancelledIn", CancelledIn);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationWebhookObject>("object", Object);
             writer.WriteStringValue("reason", Reason);
             writer.WriteAdditionalData(AdditionalData);

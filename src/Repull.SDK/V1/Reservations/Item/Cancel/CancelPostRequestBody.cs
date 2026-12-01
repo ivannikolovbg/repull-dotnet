@@ -37,6 +37,12 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             set { BackingStore?.Set("reason", value); }
         }
 #endif
+        /// <summary>`repull`: cancel a channel booking (Airbnb, Booking.com, Vrbo, tiket.com) in Repull only, while the channel processes the guest&apos;s cancellation. Its nights reopen on your other channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`).</summary>
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope? Scope
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope?>("scope"); }
+            set { BackingStore?.Set("scope", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -64,6 +70,7 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "reason", n => { Reason = n.GetStringValue(); } },
+                { "scope", n => { Scope = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope>(); } },
             };
         }
         /// <summary>
@@ -74,6 +81,7 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("reason", Reason);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope>("scope", Scope);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

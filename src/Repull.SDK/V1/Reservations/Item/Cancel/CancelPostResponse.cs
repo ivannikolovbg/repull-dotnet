@@ -29,6 +29,28 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Present when the booking was cancelled in Repull (a direct, website or owner booking, or a channel booking with `scope: &quot;repull&quot;`). Absent when it was cancelled in a PMS (`pms`).</summary>
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_cancelledIn? CancelledIn
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_cancelledIn?>("cancelledIn"); }
+            set { BackingStore?.Set("cancelledIn", value); }
+        }
+        /// <summary>Only with `scope: &quot;repull&quot;` on a channel booking: what happened on the channels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking? ChannelBooking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking?>("channelBooking"); }
+            set { BackingStore?.Set("channelBooking", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking ChannelBooking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking>("channelBooking"); }
+            set { BackingStore?.Set("channelBooking", value); }
+        }
+#endif
         /// <summary>The checkIn property</summary>
         public Date? CheckIn
         {
@@ -154,6 +176,8 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "alreadyCancelled", n => { AlreadyCancelled = n.GetBoolValue(); } },
+                { "cancelledIn", n => { CancelledIn = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_cancelledIn>(); } },
+                { "channelBooking", n => { ChannelBooking = n.GetObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking>(global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking.CreateFromDiscriminatorValue); } },
                 { "checkIn", n => { CheckIn = n.GetDateValue(); } },
                 { "checkOut", n => { CheckOut = n.GetDateValue(); } },
                 { "confirmationCode", n => { ConfirmationCode = n.GetStringValue(); } },
@@ -172,6 +196,8 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("alreadyCancelled", AlreadyCancelled);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_cancelledIn>("cancelledIn", CancelledIn);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking>("channelBooking", ChannelBooking);
             writer.WriteDateValue("checkIn", CheckIn);
             writer.WriteDateValue("checkOut", CheckOut);
             writer.WriteStringValue("confirmationCode", ConfirmationCode);
