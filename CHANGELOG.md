@@ -5,6 +5,11 @@ All notable changes to `Repull.SDK` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.69 — 2026-12-01
+
+- New: `Country` (ISO 3166-1 alpha-2) and `Address` (`PostalAddress`) on the reservation's `PrimaryGuest` (`ReservationPrimaryGuest`). Both nullable; Booking.com reports them for the booker.
+- Regenerated from the live spec.
+
 ## 0.2.68 — 2026-12-01
 
 - New: `POST /v1/reservations/{id}/confirm` — confirm (reinstate) a reservation cancelled in Repull; `confirmedIn` on `reservation.updated`.
