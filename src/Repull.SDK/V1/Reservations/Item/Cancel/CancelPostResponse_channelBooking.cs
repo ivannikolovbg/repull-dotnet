@@ -22,7 +22,7 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The booking&apos;s own channel, which still holds it: `airbnb`, `booking`, `vrbo` or `tiket`.</summary>
+        /// <summary>The booking&apos;s own channel, which still holds it: `airbnb`, `booking`, `vrbo`, `tiket`, ….</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Channel

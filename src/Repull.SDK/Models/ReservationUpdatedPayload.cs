@@ -22,6 +22,12 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Present when a reservation cancelled in Repull was confirmed again in Repull (`POST /v1/reservations/{id}/confirm`, or Confirm in the dashboard): `previousAttributes.status` is `cancelled` and the nights are closed again.</summary>
+        public global::Repull.SDK.Models.ReservationUpdatedPayload_confirmedIn? ConfirmedIn
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationUpdatedPayload_confirmedIn?>("confirmedIn"); }
+            set { BackingStore?.Set("confirmedIn", value); }
+        }
         /// <summary>Lightweight reservation snapshot delivered as `data.object` on every reservation webhook event. Stable across `reservation.created`, `reservation.updated`, and `reservation.cancelled`. Fetch the full reservation via `GET /v1/reservations/{id}` if you need pricing, guest contact info, or audit history — those are deliberately omitted to keep deliveries small.**Stay terms are the one exception to that rule.** `cancellationPolicy`, `checkInTime` and `checkOutTime` ride on every delivery, because the decisions they drive — is a refund owed, when can housekeeping turn the unit over — are made at the moment the webhook lands, not on a follow-up fetch. They are operational parameters of the booking, not contact or payment data. Guest email, payment method and payment reference stay off the snapshot; see `GET /v1/reservations/{id}`.All three are `null` when the source channel did not supply them. They are never defaulted: a fabricated policy is worse than a missing one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,6 +86,7 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "confirmedIn", n => { ConfirmedIn = n.GetEnumValue<global::Repull.SDK.Models.ReservationUpdatedPayload_confirmedIn>(); } },
                 { "object", n => { Object = n.GetObjectValue<global::Repull.SDK.Models.ReservationWebhookObject>(global::Repull.SDK.Models.ReservationWebhookObject.CreateFromDiscriminatorValue); } },
                 { "previousAttributes", n => { PreviousAttributes = n.GetObjectValue<global::Repull.SDK.Models.ReservationUpdatedPayload_previousAttributes>(global::Repull.SDK.Models.ReservationUpdatedPayload_previousAttributes.CreateFromDiscriminatorValue); } },
             };
@@ -91,6 +98,7 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Repull.SDK.Models.ReservationUpdatedPayload_confirmedIn>("confirmedIn", ConfirmedIn);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationWebhookObject>("object", Object);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationUpdatedPayload_previousAttributes>("previousAttributes", PreviousAttributes);
             writer.WriteAdditionalData(AdditionalData);

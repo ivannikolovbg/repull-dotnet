@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using Repull.SDK.V1.Reservations.Item.Accept;
 using Repull.SDK.V1.Reservations.Item.Cancel;
+using Repull.SDK.V1.Reservations.Item.Confirm;
 using Repull.SDK.V1.Reservations.Item.Decline;
 using System.Collections.Generic;
 using System.IO;
@@ -29,6 +30,11 @@ namespace Repull.SDK.V1.Reservations.Item
         public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelRequestBuilder Cancel
         {
             get => new global::Repull.SDK.V1.Reservations.Item.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The confirm property</summary>
+        public global::Repull.SDK.V1.Reservations.Item.Confirm.ConfirmRequestBuilder Confirm
+        {
+            get => new global::Repull.SDK.V1.Reservations.Item.Confirm.ConfirmRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The decline property</summary>
         public global::Repull.SDK.V1.Reservations.Item.Decline.DeclineRequestBuilder Decline

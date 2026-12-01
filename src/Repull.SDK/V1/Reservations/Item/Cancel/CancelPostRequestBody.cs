@@ -37,7 +37,7 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             set { BackingStore?.Set("reason", value); }
         }
 #endif
-        /// <summary>`repull`: cancel a channel booking (Airbnb, Booking.com, Vrbo, tiket.com) in Repull only, while the channel processes the guest&apos;s cancellation. Its nights reopen on your other channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`).</summary>
+        /// <summary>`repull`: cancel a channel booking (any channel connected directly: Airbnb, Booking.com, Vrbo, tiket.com and every other channel) in Repull only, while the channel processes the guest&apos;s cancellation. Its nights reopen on your other channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`).</summary>
         public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope? Scope
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope?>("scope"); }
