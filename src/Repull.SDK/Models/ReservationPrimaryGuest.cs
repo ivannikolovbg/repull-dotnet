@@ -20,8 +20,40 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>The guest&apos;s postal address, in the same shape listings use. Booking.com often sends the booker&apos;s street, city and postal code with the country; a part it left out is `null`. `null` when nothing beyond the country is known (Airbnb, Vrbo, or a Booking.com booker who gave only a country). Always present.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.PostalAddress? Address
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PostalAddress?>("address"); }
+            set { BackingStore?.Set("address", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.PostalAddress Address
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PostalAddress>("address"); }
+            set { BackingStore?.Set("address", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The guest&apos;s country of residence, ISO 3166-1 alpha-2. Booking.com reports it for the booker on its reservations; Airbnb and Vrbo do not send it, so it is `null` there unless the guest gave an address another way. Always present: `null` means no country is known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Country
+        {
+            get { return BackingStore?.Get<string?>("country"); }
+            set { BackingStore?.Set("country", value); }
+        }
+#nullable restore
+#else
+        public string Country
+        {
+            get { return BackingStore?.Get<string>("country"); }
+            set { BackingStore?.Set("country", value); }
+        }
+#endif
         /// <summary>Primary email contact (or first non-primary if no primary set).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -156,6 +188,8 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "address", n => { Address = n.GetObjectValue<global::Repull.SDK.Models.PostalAddress>(global::Repull.SDK.Models.PostalAddress.CreateFromDiscriminatorValue); } },
+                { "country", n => { Country = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -173,6 +207,8 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.Models.PostalAddress>("address", Address);
+            writer.WriteStringValue("country", Country);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteStringValue("id", Id);
