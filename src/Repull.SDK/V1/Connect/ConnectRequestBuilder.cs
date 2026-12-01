@@ -25,6 +25,7 @@ using Repull.SDK.V1.Connect.Resume;
 using Repull.SDK.V1.Connect.Sessions;
 using Repull.SDK.V1.Connect.Smoobu;
 using Repull.SDK.V1.Connect.Tiket;
+using Repull.SDK.V1.Connect.Tokeet;
 using Repull.SDK.V1.Connect.Track;
 using Repull.SDK.V1.Connect.Vrbo;
 using Repull.SDK.V1.Connect.VrboLogin;
@@ -141,6 +142,11 @@ namespace Repull.SDK.V1.Connect
         public global::Repull.SDK.V1.Connect.Tiket.TiketRequestBuilder Tiket
         {
             get => new global::Repull.SDK.V1.Connect.Tiket.TiketRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The tokeet property</summary>
+        public global::Repull.SDK.V1.Connect.Tokeet.TokeetRequestBuilder Tokeet
+        {
+            get => new global::Repull.SDK.V1.Connect.Tokeet.TokeetRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The track property</summary>
         public global::Repull.SDK.V1.Connect.Track.TrackRequestBuilder Track

@@ -146,6 +146,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("migrationCapabilities", value); }
         }
 #endif
+        /// <summary>PMS providers Repull has no app of its own for (Tokeet): hosts connect only through your own partner app on that PMS, added under Partner apps on your repull.dev Connect page (https://repull.dev/dashboard/connect#partner-apps). Without one, the hosted picker shows the card as &quot;Partner app needed&quot; and `select-provider` refuses it. Omitted when false. See https://repull.dev/docs/connect/partner-apps.</summary>
+        public bool? RequiresPartnerApp
+        {
+            get { return BackingStore?.Get<bool?>("requiresPartnerApp"); }
+            set { BackingStore?.Set("requiresPartnerApp", value); }
+        }
         /// <summary>Pickers should hide / disable `coming-soon` cards. `beta` cards are clickable but show a Beta pill. `request-only` is a PMS Repull doesn&apos;t connect yet, listed only with `includeRequestOnly`: picking it collects the host&apos;s access details for the Repull team, and the session ends as `requested` instead of connecting.</summary>
         public global::Repull.SDK.Models.ConnectProvider_status? Status
         {
@@ -187,6 +193,7 @@ namespace Repull.SDK.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "logoUrl", n => { LogoUrl = n.GetStringValue(); } },
                 { "migrationCapabilities", n => { MigrationCapabilities = n.GetObjectValue<global::Repull.SDK.Models.ConnectProvider_migrationCapabilities>(global::Repull.SDK.Models.ConnectProvider_migrationCapabilities.CreateFromDiscriminatorValue); } },
+                { "requiresPartnerApp", n => { RequiresPartnerApp = n.GetBoolValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.Models.ConnectProvider_status>(); } },
             };
         }
@@ -206,6 +213,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("logoUrl", LogoUrl);
             writer.WriteObjectValue<global::Repull.SDK.Models.ConnectProvider_migrationCapabilities>("migrationCapabilities", MigrationCapabilities);
+            writer.WriteBoolValue("requiresPartnerApp", RequiresPartnerApp);
             writer.WriteEnumValue<global::Repull.SDK.Models.ConnectProvider_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
