@@ -70,7 +70,7 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>`GET /v1/listings/{id}` only. What the API can do with this listing. `pms` is present when a connected PMS manages it.</summary>
+        /// <summary>`GET /v1/listings/{id}` only. What the API can do with this listing: `reservations` (bookings, incl. several units in one booking), `inventory` (unit blocks and group holds). `pms` is present when a connected PMS manages it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.Listing_capabilities? Capabilities

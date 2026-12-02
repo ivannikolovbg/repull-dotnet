@@ -8,6 +8,7 @@ using Repull.SDK.V1.Channels;
 using Repull.SDK.V1.Connect;
 using Repull.SDK.V1.Connections;
 using Repull.SDK.V1.Conversations;
+using Repull.SDK.V1.GroupHolds;
 using Repull.SDK.V1.Guests;
 using Repull.SDK.V1.Health;
 using Repull.SDK.V1.Hotels;
@@ -23,6 +24,7 @@ using Repull.SDK.V1.Reviews;
 using Repull.SDK.V1.Sandbox;
 using Repull.SDK.V1.Schema;
 using Repull.SDK.V1.Transactions;
+using Repull.SDK.V1.UnitBlocks;
 using Repull.SDK.V1.Usage;
 using Repull.SDK.V1.Webhooks;
 using Repull.SDK.V1.Workspaces;
@@ -67,6 +69,11 @@ namespace Repull.SDK.V1
         public global::Repull.SDK.V1.Conversations.ConversationsRequestBuilder Conversations
         {
             get => new global::Repull.SDK.V1.Conversations.ConversationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The groupHolds property</summary>
+        public global::Repull.SDK.V1.GroupHolds.GroupHoldsRequestBuilder GroupHolds
+        {
+            get => new global::Repull.SDK.V1.GroupHolds.GroupHoldsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The guests property</summary>
         public global::Repull.SDK.V1.Guests.GuestsRequestBuilder Guests
@@ -142,6 +149,11 @@ namespace Repull.SDK.V1
         public global::Repull.SDK.V1.Transactions.TransactionsRequestBuilder Transactions
         {
             get => new global::Repull.SDK.V1.Transactions.TransactionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The unitBlocks property</summary>
+        public global::Repull.SDK.V1.UnitBlocks.UnitBlocksRequestBuilder UnitBlocks
+        {
+            get => new global::Repull.SDK.V1.UnitBlocks.UnitBlocksRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The usage property</summary>
         public global::Repull.SDK.V1.Usage.UsageRequestBuilder Usage

@@ -5,6 +5,14 @@ All notable changes to `Repull.SDK` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.71 — 2026-12-02
+
+- New: several units in one booking — `Units` (`List<ReservationUnitLine>`: `ListingId`, optional `UnitId`, `Quantity`, per-line guests) and `GroupHoldId` on `ReservationCreateRequest` (`V1.Reservations.PostAsync`); `Reservations` on `ReservationCreateResponse` lists every reservation created.
+- New: unit blocks — `V1.UnitBlocks.GetAsync` / `PostAsync`, `V1.UnitBlocks[id].GetAsync` / `DeleteAsync` (`/v1/unit-blocks`, `/v1/unit-blocks/{id}`); models `UnitBlock`, `UnitBlockCreateRequest`.
+- New: group holds — `V1.GroupHolds.GetAsync` / `PostAsync`, `V1.GroupHolds[id].GetAsync` / `DeleteAsync` (`/v1/group-holds`, `/v1/group-holds/{id}`); models `GroupHold`, `GroupHoldCreateRequest`, `InventoryDeleted`.
+- New: `Inventory` (`InventoryCapabilities`) on listing, reservation and connect-status capabilities.
+- Regenerated from the live spec.
+
 ## 0.2.70 — 2026-12-02
 
 - New: `PricingSource` (`Quote_pricingSource`: `Website` | `Listing`) on `Quote` from `V1.Quotes.GetAsync`. A workspace with no booking website now gets a quote priced from the listing's own rates, fees and taxes (`pricingSource: listing`, `WebsiteId` null) instead of `422 quote_unavailable`.

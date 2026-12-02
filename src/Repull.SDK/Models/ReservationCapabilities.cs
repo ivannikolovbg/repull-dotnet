@@ -40,6 +40,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("customPrice"); }
             set { BackingStore?.Set("customPrice", value); }
         }
+        /// <summary>`groupHoldId` on `POST /v1/reservations`: book against a group hold (`/v1/group-holds`).</summary>
+        public bool? GroupHoldBooking
+        {
+            get { return BackingStore?.Get<bool?>("groupHoldBooking"); }
+            set { BackingStore?.Set("groupHoldBooking", value); }
+        }
         /// <summary>`pms` — booked in the connected PMS; `repull` — a direct booking made in Repull.</summary>
         public global::Repull.SDK.Models.ReservationCapabilities_managedBy? ManagedBy
         {
@@ -51,6 +57,12 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<bool?>("modify"); }
             set { BackingStore?.Set("modify", value); }
+        }
+        /// <summary>`units` on `POST /v1/reservations`: several units (rooms) in one booking. Otherwise `422 pms_write_unsupported`.</summary>
+        public bool? MultiUnit
+        {
+            get { return BackingStore?.Get<bool?>("multiUnit"); }
+            set { BackingStore?.Set("multiUnit", value); }
         }
         /// <summary>What the flags do not say: limits, required access, and why something is off.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -125,8 +137,10 @@ namespace Repull.SDK.Models
                 { "cancel", n => { Cancel = n.GetBoolValue(); } },
                 { "create", n => { Create = n.GetBoolValue(); } },
                 { "customPrice", n => { CustomPrice = n.GetBoolValue(); } },
+                { "groupHoldBooking", n => { GroupHoldBooking = n.GetBoolValue(); } },
                 { "managedBy", n => { ManagedBy = n.GetEnumValue<global::Repull.SDK.Models.ReservationCapabilities_managedBy>(); } },
                 { "modify", n => { Modify = n.GetBoolValue(); } },
+                { "multiUnit", n => { MultiUnit = n.GetBoolValue(); } },
                 { "notes", n => { Notes = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "quote", n => { Quote = n.GetBoolValue(); } },
@@ -143,8 +157,10 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("cancel", Cancel);
             writer.WriteBoolValue("create", Create);
             writer.WriteBoolValue("customPrice", CustomPrice);
+            writer.WriteBoolValue("groupHoldBooking", GroupHoldBooking);
             writer.WriteEnumValue<global::Repull.SDK.Models.ReservationCapabilities_managedBy>("managedBy", ManagedBy);
             writer.WriteBoolValue("modify", Modify);
+            writer.WriteBoolValue("multiUnit", MultiUnit);
             writer.WriteStringValue("notes", Notes);
             writer.WriteStringValue("provider", Provider);
             writer.WriteBoolValue("quote", Quote);

@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Which fields a listing takes depends on whether it is managed in a PMS — see the operation description and `GET /v1/listings/{id}` → `capabilities.reservations`. A field the listing cannot take is refused by name (`422 unsupported_field`), never dropped.
+    /// Which fields a listing takes depends on whether it is managed in a PMS — see the operation description and `GET /v1/listings/{id}` → `capabilities.reservations`. A field the listing cannot take is refused by name (`422 unsupported_field`), never dropped. Send `listingId` for one unit, or `units` for several units in one booking.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReservationCreateRequest : IBackedModel, IParsable
@@ -89,6 +89,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("currency", value); }
         }
 #endif
+        /// <summary>Book against a group hold (`GET /v1/group-holds` → `id`), where `capabilities.reservations.groupHoldBooking` is true.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GroupHoldId
+        {
+            get { return BackingStore?.Get<string?>("groupHoldId"); }
+            set { BackingStore?.Set("groupHoldId", value); }
+        }
+#nullable restore
+#else
+        public string GroupHoldId
+        {
+            get { return BackingStore?.Get<string>("groupHoldId"); }
+            set { BackingStore?.Set("groupHoldId", value); }
+        }
+#endif
         /// <summary>The guest on a new reservation. Matched against existing guests on email (then phone) plus name, so repeat guests are not duplicated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -117,7 +133,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("guestId"); }
             set { BackingStore?.Set("guestId", value); }
         }
-        /// <summary>Internal Repull property id — see `GET /v1/properties`.</summary>
+        /// <summary>Internal Repull property id — see `GET /v1/properties`. Required unless `units` is sent (then optional, and one of its lines).</summary>
         public int? ListingId
         {
             get { return BackingStore?.Get<int?>("listingId"); }
@@ -179,6 +195,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("unitId", value); }
         }
 #endif
+        /// <summary>Several units (rooms) in ONE booking, all in one property — where `capabilities.reservations.multiUnit` is true. Each line is a listing (room type), how many units of it, and the guests in EACH of those units; a line with `unitId` books that one unit. Every unit becomes its own reservation (`reservations` in the response). Changing or cancelling one unit of such a booking is done in the PMS (`409 pms_group_booking`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ReservationUnitLine>? Units
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationUnitLine>?>("units"); }
+            set { BackingStore?.Set("units", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ReservationUnitLine> Units
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationUnitLine>>("units"); }
+            set { BackingStore?.Set("units", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ReservationCreateRequest"/> and sets the default values.
         /// </summary>
@@ -213,6 +245,7 @@ namespace Repull.SDK.Models
                 { "checkOutTime", n => { CheckOutTime = n.GetStringValue(); } },
                 { "children", n => { Children = n.GetIntValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
+                { "groupHoldId", n => { GroupHoldId = n.GetStringValue(); } },
                 { "guest", n => { Guest = n.GetObjectValue<global::Repull.SDK.Models.ReservationGuestInput>(global::Repull.SDK.Models.ReservationGuestInput.CreateFromDiscriminatorValue); } },
                 { "guestCount", n => { GuestCount = n.GetIntValue(); } },
                 { "guestId", n => { GuestId = n.GetIntValue(); } },
@@ -223,6 +256,7 @@ namespace Repull.SDK.Models
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.Models.ReservationCreateRequest_status>(); } },
                 { "totalPrice", n => { TotalPrice = n.GetDoubleValue(); } },
                 { "unitId", n => { UnitId = n.GetStringValue(); } },
+                { "units", n => { Units = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationUnitLine>(global::Repull.SDK.Models.ReservationUnitLine.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -239,6 +273,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("checkOutTime", CheckOutTime);
             writer.WriteIntValue("children", Children);
             writer.WriteStringValue("currency", Currency);
+            writer.WriteStringValue("groupHoldId", GroupHoldId);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationGuestInput>("guest", Guest);
             writer.WriteIntValue("guestCount", GuestCount);
             writer.WriteIntValue("guestId", GuestId);
@@ -249,6 +284,7 @@ namespace Repull.SDK.Models
             writer.WriteEnumValue<global::Repull.SDK.Models.ReservationCreateRequest_status>("status", Status);
             writer.WriteDoubleValue("totalPrice", TotalPrice);
             writer.WriteStringValue("unitId", UnitId);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationUnitLine>("units", Units);
         }
     }
 }
