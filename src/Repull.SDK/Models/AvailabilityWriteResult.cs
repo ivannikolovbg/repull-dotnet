@@ -27,6 +27,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("dates"); }
             set { BackingStore?.Set("dates", value); }
         }
+        /// <summary>Nights this write asked to open but did not apply, because a reservation holds them. Nothing in the write changed those nights; every night not listed was applied as asked. Empty when every night was applied.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.KeptClosedNight>? KeptClosed
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.KeptClosedNight>?>("keptClosed"); }
+            set { BackingStore?.Set("keptClosed", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.KeptClosedNight> KeptClosed
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.KeptClosedNight>>("keptClosed"); }
+            set { BackingStore?.Set("keptClosed", value); }
+        }
+#endif
         /// <summary>The listingIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,7 +75,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("synced", value); }
         }
 #endif
-        /// <summary>Present only when one or more channel pushes failed.</summary>
+        /// <summary>Present only when something did not go as asked: a night was not applied (see `keptClosed`) or a channel push failed (see `synced.channels`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Warning
@@ -102,6 +118,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "dates", n => { Dates = n.GetIntValue(); } },
+                { "keptClosed", n => { KeptClosed = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.KeptClosedNight>(global::Repull.SDK.Models.KeptClosedNight.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "synced", n => { Synced = n.GetObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced>(global::Repull.SDK.Models.AvailabilityWriteResult_synced.CreateFromDiscriminatorValue); } },
                 { "warning", n => { Warning = n.GetStringValue(); } },
@@ -115,6 +132,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("dates", Dates);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.KeptClosedNight>("keptClosed", KeptClosed);
             writer.WriteCollectionOfPrimitiveValues<string>("listingIds", ListingIds);
             writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced>("synced", Synced);
             writer.WriteStringValue("warning", Warning);
