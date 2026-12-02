@@ -98,10 +98,10 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.AccountDisconnectedPayload_reason?>("reason"); }
             set { BackingStore?.Set("reason", value); }
         }
-        /// <summary>The workspaceId property</summary>
-        public Guid? WorkspaceId
+        /// <summary>PriceLabs only: the workspace the revoked key belonged to, as a JSON number. Other providers do not send it — read the sub-workspace from the event&apos;s top-level `workspaceId`.</summary>
+        public int? WorkspaceId
         {
-            get { return BackingStore?.Get<Guid?>("workspaceId"); }
+            get { return BackingStore?.Get<int?>("workspaceId"); }
             set { BackingStore?.Set("workspaceId", value); }
         }
         /// <summary>
@@ -136,7 +136,7 @@ namespace Repull.SDK.Models
                 { "listings", n => { Listings = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AccountDisconnectedPayload_listings>(global::Repull.SDK.Models.AccountDisconnectedPayload_listings.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetEnumValue<global::Repull.SDK.Models.AccountDisconnectedPayload_reason>(); } },
-                { "workspaceId", n => { WorkspaceId = n.GetGuidValue(); } },
+                { "workspaceId", n => { WorkspaceId = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -152,7 +152,7 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AccountDisconnectedPayload_listings>("listings", Listings);
             writer.WriteStringValue("provider", Provider);
             writer.WriteEnumValue<global::Repull.SDK.Models.AccountDisconnectedPayload_reason>("reason", Reason);
-            writer.WriteGuidValue("workspaceId", WorkspaceId);
+            writer.WriteIntValue("workspaceId", WorkspaceId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

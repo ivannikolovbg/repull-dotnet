@@ -76,12 +76,6 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("provider", value); }
         }
 #endif
-        /// <summary>The workspaceId property</summary>
-        public Guid? WorkspaceId
-        {
-            get { return BackingStore?.Get<Guid?>("workspaceId"); }
-            set { BackingStore?.Set("workspaceId", value); }
-        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.AccountCreatedPayload"/> and sets the default values.
         /// </summary>
@@ -112,7 +106,6 @@ namespace Repull.SDK.Models
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
-                { "workspaceId", n => { WorkspaceId = n.GetGuidValue(); } },
             };
         }
         /// <summary>
@@ -126,7 +119,6 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("accountId", AccountId);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("provider", Provider);
-            writer.WriteGuidValue("workspaceId", WorkspaceId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
