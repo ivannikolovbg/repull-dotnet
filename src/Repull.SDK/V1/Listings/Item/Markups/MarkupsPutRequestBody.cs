@@ -66,6 +66,22 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             get { return BackingStore?.Get<double?>("markupPercent"); }
             set { BackingStore?.Set("markupPercent", value); }
         }
+        /// <summary>The Expedia property whose markup to set (or the property on another channel whose markup belongs to a property, other than Booking.com) — required when the listing is on more than one (refused otherwise with `409` listing the candidates).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PropertyId
+        {
+            get { return BackingStore?.Get<string?>("propertyId"); }
+            set { BackingStore?.Set("propertyId", value); }
+        }
+#nullable restore
+#else
+        public string PropertyId
+        {
+            get { return BackingStore?.Get<string>("propertyId"); }
+            set { BackingStore?.Set("propertyId", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody"/> and sets the default values.
         /// </summary>
@@ -96,6 +112,7 @@ namespace Repull.SDK.V1.Listings.Item.Markups
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_channel>(); } },
                 { "hotelId", n => { HotelId = n.GetStringValue(); } },
                 { "markupPercent", n => { MarkupPercent = n.GetDoubleValue(); } },
+                { "propertyId", n => { PropertyId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -109,6 +126,7 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             writer.WriteEnumValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_channel>("channel", Channel);
             writer.WriteStringValue("hotelId", HotelId);
             writer.WriteDoubleValue("markupPercent", MarkupPercent);
+            writer.WriteStringValue("propertyId", PropertyId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -12,5 +12,9 @@ namespace Repull.SDK.Models
         #pragma warning disable CS1591
         Vrbo,
         #pragma warning restore CS1591
+        [EnumMember(Value = "expedia")]
+        #pragma warning disable CS1591
+        Expedia,
+        #pragma warning restore CS1591
     }
 }

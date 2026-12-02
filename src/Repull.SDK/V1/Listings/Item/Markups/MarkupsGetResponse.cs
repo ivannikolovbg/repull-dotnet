@@ -53,6 +53,22 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             set { BackingStore?.Set("booking", value); }
         }
 #endif
+        /// <summary>Expedia markups (Beta) — one per Expedia property, shared by every listing priced through it (like Booking.com).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_expedia>? Expedia
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_expedia>?>("expedia"); }
+            set { BackingStore?.Set("expedia", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_expedia> Expedia
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_expedia>>("expedia"); }
+            set { BackingStore?.Set("expedia", value); }
+        }
+#endif
         /// <summary>Repull listing id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -113,6 +129,7 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             {
                 { "airbnb", n => { Airbnb = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb>(global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "booking", n => { Booking = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking>(global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "expedia", n => { Expedia = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_expedia>(global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_expedia.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "vrbo", n => { Vrbo = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_vrbo>(global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_vrbo.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -126,6 +143,7 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb>("airbnb", Airbnb);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking>("booking", Booking);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_expedia>("expedia", Expedia);
             writer.WriteStringValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_vrbo>("vrbo", Vrbo);
             writer.WriteAdditionalData(AdditionalData);
