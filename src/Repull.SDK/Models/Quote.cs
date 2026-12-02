@@ -106,6 +106,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("pricing", value); }
         }
 #endif
+        /// <summary>What the price is based on. `website`: the workspace&apos;s booking website, with its markup, custom fees and tax overrides. `listing`: the host&apos;s own rates, fees and taxes for the listing (the workspace has no booking website). A listing price does not include the guest fees a channel such as Airbnb or Booking.com adds on its side.</summary>
+        public global::Repull.SDK.Models.Quote_pricingSource? PricingSource
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Quote_pricingSource?>("pricingSource"); }
+            set { BackingStore?.Set("pricingSource", value); }
+        }
         /// <summary>Why it is unavailable. Present only when `available` is false.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -122,7 +128,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("reason", value); }
         }
 #endif
-        /// <summary>The websiteId property</summary>
+        /// <summary>The booking website the stay was priced against. Null when `pricingSource` is `listing`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WebsiteId
@@ -173,6 +179,7 @@ namespace Repull.SDK.Models
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "nights", n => { Nights = n.GetIntValue(); } },
                 { "pricing", n => { Pricing = n.GetObjectValue<global::Repull.SDK.Models.Quote_pricing>(global::Repull.SDK.Models.Quote_pricing.CreateFromDiscriminatorValue); } },
+                { "pricingSource", n => { PricingSource = n.GetEnumValue<global::Repull.SDK.Models.Quote_pricingSource>(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "websiteId", n => { WebsiteId = n.GetStringValue(); } },
             };
@@ -193,6 +200,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteIntValue("nights", Nights);
             writer.WriteObjectValue<global::Repull.SDK.Models.Quote_pricing>("pricing", Pricing);
+            writer.WriteEnumValue<global::Repull.SDK.Models.Quote_pricingSource>("pricingSource", PricingSource);
             writer.WriteStringValue("reason", Reason);
             writer.WriteStringValue("websiteId", WebsiteId);
             writer.WriteAdditionalData(AdditionalData);

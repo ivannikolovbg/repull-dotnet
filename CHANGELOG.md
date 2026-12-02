@@ -5,6 +5,12 @@ All notable changes to `Repull.SDK` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.70 — 2026-12-02
+
+- New: `PricingSource` (`Quote_pricingSource`: `Website` | `Listing`) on `Quote` from `V1.Quotes.GetAsync`. A workspace with no booking website now gets a quote priced from the listing's own rates, fees and taxes (`pricingSource: listing`, `WebsiteId` null) instead of `422 quote_unavailable`.
+- `guests` query parameter documented; omit it to price the stay without a capacity check.
+- Regenerated from the live spec.
+
 ## 0.2.69 — 2026-12-01
 
 - New: `Country` (ISO 3166-1 alpha-2) and `Address` (`PostalAddress`) on the reservation's `PrimaryGuest` (`ReservationPrimaryGuest`). Both nullable; Booking.com reports them for the booker.
