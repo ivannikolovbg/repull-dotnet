@@ -146,6 +146,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("pms", value); }
         }
 #endif
+        /// <summary>Multi-unit bookings (`units`): every unit of the booking, each its own reservation — the first is the one described above. `pms.reservationId` is the one booking in the PMS.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ReservationCreateResponse_reservations>? Reservations
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationCreateResponse_reservations>?>("reservations"); }
+            set { BackingStore?.Set("reservations", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ReservationCreateResponse_reservations> Reservations
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationCreateResponse_reservations>>("reservations"); }
+            set { BackingStore?.Set("reservations", value); }
+        }
+#endif
         /// <summary>Same vocabulary as `GET /v1/reservations/{id}`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -219,6 +235,7 @@ namespace Repull.SDK.Models
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "pms", n => { Pms = n.GetObjectValue<global::Repull.SDK.Models.ReservationPmsOutcome>(global::Repull.SDK.Models.ReservationPmsOutcome.CreateFromDiscriminatorValue); } },
+                { "reservations", n => { Reservations = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationCreateResponse_reservations>(global::Repull.SDK.Models.ReservationCreateResponse_reservations.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "totalPrice", n => { TotalPrice = n.GetDoubleValue(); } },
                 { "unit", n => { Unit = n.GetObjectValue<global::Repull.SDK.Models.ReservationCreateResponse_unit>(global::Repull.SDK.Models.ReservationCreateResponse_unit.CreateFromDiscriminatorValue); } },
@@ -240,6 +257,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteStringValue("platform", Platform);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationPmsOutcome>("pms", Pms);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationCreateResponse_reservations>("reservations", Reservations);
             writer.WriteStringValue("status", Status);
             writer.WriteDoubleValue("totalPrice", TotalPrice);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationCreateResponse_unit>("unit", Unit);
