@@ -39,7 +39,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<double?>("lengthOfStayDiscountPercent"); }
             set { BackingStore?.Set("lengthOfStayDiscountPercent", value); }
         }
-        /// <summary>The nightlyTotal property</summary>
+        /// <summary>The nights, after the length-of-stay discount.</summary>
         public double? NightlyTotal
         {
             get { return BackingStore?.Get<double?>("nightlyTotal"); }
