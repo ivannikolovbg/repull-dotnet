@@ -5,6 +5,11 @@ All notable changes to `Repull.SDK` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.73 — 2026-12-03
+
+- Fixed: Expedia listing ids are strings, matching the API (`ListingId`, `UnitListingIds`, `RateSourceListingId` on the Expedia listing responses; `ListingIds`, `RateSourceListingId` on Expedia property room types).
+- Regenerated from the live spec.
+
 ## 0.2.72 — 2026-12-02
 
 - New: **Expedia (beta)** — `client.V1.Channels.Expedia`: the Partner Central connection, properties and room types, listing sections (photos, amenities, policies, fees, rate plans), rates and availability, reservations, guest messages, reviews and payments; Connect sign-in under `client.V1.Connect.ExpediaLogin`, and publishing a listing to Expedia.

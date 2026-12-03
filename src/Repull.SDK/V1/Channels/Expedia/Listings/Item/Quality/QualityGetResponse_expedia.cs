@@ -39,11 +39,21 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Quality
         }
 #endif
         /// <summary>The listingId property</summary>
-        public int? ListingId
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ListingId
         {
-            get { return BackingStore?.Get<int?>("listingId"); }
+            get { return BackingStore?.Get<string?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
+#nullable restore
+#else
+        public string ListingId
+        {
+            get { return BackingStore?.Get<string>("listingId"); }
+            set { BackingStore?.Set("listingId", value); }
+        }
+#endif
         /// <summary>The propertyId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,7 +113,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Quality
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "connectionId", n => { ConnectionId = n.GetStringValue(); } },
-                { "listingId", n => { ListingId = n.GetIntValue(); } },
+                { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
                 { "roomTypeId", n => { RoomTypeId = n.GetStringValue(); } },
             };
@@ -116,7 +126,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Quality
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("connectionId", ConnectionId);
-            writer.WriteIntValue("listingId", ListingId);
+            writer.WriteStringValue("listingId", ListingId);
             writer.WriteStringValue("propertyId", PropertyId);
             writer.WriteStringValue("roomTypeId", RoomTypeId);
             writer.WriteAdditionalData(AdditionalData);
