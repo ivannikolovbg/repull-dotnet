@@ -102,11 +102,21 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
         }
 #endif
         /// <summary>The listingId property</summary>
-        public int? ListingId
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ListingId
         {
-            get { return BackingStore?.Get<int?>("listingId"); }
+            get { return BackingStore?.Get<string?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
+#nullable restore
+#else
+        public string ListingId
+        {
+            get { return BackingStore?.Get<string>("listingId"); }
+            set { BackingStore?.Set("listingId", value); }
+        }
+#endif
         /// <summary>The range property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -170,7 +180,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "days", n => { Days = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_days>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_days.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "expedia", n => { Expedia = n.GetObjectValue<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_expedia>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_expedia.CreateFromDiscriminatorValue); } },
-                { "listingId", n => { ListingId = n.GetIntValue(); } },
+                { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "range", n => { Range = n.GetObjectValue<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_range>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_range.CreateFromDiscriminatorValue); } },
                 { "warning", n => { Warning = n.GetStringValue(); } },
             };
@@ -187,7 +197,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
             writer.WriteStringValue("currency", Currency);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_days>("days", Days);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_expedia>("expedia", Expedia);
-            writer.WriteIntValue("listingId", ListingId);
+            writer.WriteStringValue("listingId", ListingId);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse_range>("range", Range);
             writer.WriteStringValue("warning", Warning);
             writer.WriteAdditionalData(AdditionalData);

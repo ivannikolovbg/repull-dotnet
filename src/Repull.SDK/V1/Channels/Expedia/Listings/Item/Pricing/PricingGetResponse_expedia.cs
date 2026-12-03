@@ -55,11 +55,21 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
         }
 #endif
         /// <summary>The listingId property</summary>
-        public int? ListingId
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ListingId
         {
-            get { return BackingStore?.Get<int?>("listingId"); }
+            get { return BackingStore?.Get<string?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
+#nullable restore
+#else
+        public string ListingId
+        {
+            get { return BackingStore?.Get<string>("listingId"); }
+            set { BackingStore?.Set("listingId", value); }
+        }
+#endif
         /// <summary>The propertyId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -77,11 +87,21 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
         }
 #endif
         /// <summary>The unit whose price and stay rules the room type uses; null = the lowest price among the free units.</summary>
-        public int? RateSourceListingId
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RateSourceListingId
         {
-            get { return BackingStore?.Get<int?>("rateSourceListingId"); }
+            get { return BackingStore?.Get<string?>("rateSourceListingId"); }
             set { BackingStore?.Set("rateSourceListingId", value); }
         }
+#nullable restore
+#else
+        public string RateSourceListingId
+        {
+            get { return BackingStore?.Get<string>("rateSourceListingId"); }
+            set { BackingStore?.Set("rateSourceListingId", value); }
+        }
+#endif
         /// <summary>The roomTypeId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -123,16 +143,16 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
         /// <summary>The unitListingIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<int?>? UnitListingIds
+        public List<string>? UnitListingIds
         {
-            get { return BackingStore?.Get<List<int?>?>("unitListingIds"); }
+            get { return BackingStore?.Get<List<string>?>("unitListingIds"); }
             set { BackingStore?.Set("unitListingIds", value); }
         }
 #nullable restore
 #else
-        public List<int?> UnitListingIds
+        public List<string> UnitListingIds
         {
-            get { return BackingStore?.Get<List<int?>>("unitListingIds"); }
+            get { return BackingStore?.Get<List<string>>("unitListingIds"); }
             set { BackingStore?.Set("unitListingIds", value); }
         }
 #endif
@@ -164,13 +184,13 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
             {
                 { "connectionId", n => { ConnectionId = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "listingId", n => { ListingId = n.GetIntValue(); } },
+                { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
-                { "rateSourceListingId", n => { RateSourceListingId = n.GetIntValue(); } },
+                { "rateSourceListingId", n => { RateSourceListingId = n.GetStringValue(); } },
                 { "roomTypeId", n => { RoomTypeId = n.GetStringValue(); } },
                 { "roomTypeName", n => { RoomTypeName = n.GetStringValue(); } },
                 { "syncEnabled", n => { SyncEnabled = n.GetBoolValue(); } },
-                { "unitListingIds", n => { UnitListingIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "unitListingIds", n => { UnitListingIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -182,13 +202,13 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("connectionId", ConnectionId);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteIntValue("listingId", ListingId);
+            writer.WriteStringValue("listingId", ListingId);
             writer.WriteStringValue("propertyId", PropertyId);
-            writer.WriteIntValue("rateSourceListingId", RateSourceListingId);
+            writer.WriteStringValue("rateSourceListingId", RateSourceListingId);
             writer.WriteStringValue("roomTypeId", RoomTypeId);
             writer.WriteStringValue("roomTypeName", RoomTypeName);
             writer.WriteBoolValue("syncEnabled", SyncEnabled);
-            writer.WriteCollectionOfPrimitiveValues<int?>("unitListingIds", UnitListingIds);
+            writer.WriteCollectionOfPrimitiveValues<string>("unitListingIds", UnitListingIds);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

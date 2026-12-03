@@ -24,16 +24,16 @@ namespace Repull.SDK.Models
         /// <summary>Listings mapped as this room type&apos;s units.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<int?>? ListingIds
+        public List<string>? ListingIds
         {
-            get { return BackingStore?.Get<List<int?>?>("listingIds"); }
+            get { return BackingStore?.Get<List<string>?>("listingIds"); }
             set { BackingStore?.Set("listingIds", value); }
         }
 #nullable restore
 #else
-        public List<int?> ListingIds
+        public List<string> ListingIds
         {
-            get { return BackingStore?.Get<List<int?>>("listingIds"); }
+            get { return BackingStore?.Get<List<string>>("listingIds"); }
             set { BackingStore?.Set("listingIds", value); }
         }
 #endif
@@ -92,11 +92,21 @@ namespace Repull.SDK.Models
         }
 #endif
         /// <summary>The listing whose price the room type sells at; null = the lowest-priced free unit each night.</summary>
-        public int? RateSourceListingId
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RateSourceListingId
         {
-            get { return BackingStore?.Get<int?>("rateSourceListingId"); }
+            get { return BackingStore?.Get<string?>("rateSourceListingId"); }
             set { BackingStore?.Set("rateSourceListingId", value); }
         }
+#nullable restore
+#else
+        public string RateSourceListingId
+        {
+            get { return BackingStore?.Get<string>("rateSourceListingId"); }
+            set { BackingStore?.Set("rateSourceListingId", value); }
+        }
+#endif
         /// <summary>The roomTypeId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -145,12 +155,12 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "maxOccupancy", n => { MaxOccupancy = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "packageRatePlanId", n => { PackageRatePlanId = n.GetStringValue(); } },
                 { "ratePlanId", n => { RatePlanId = n.GetStringValue(); } },
-                { "rateSourceListingId", n => { RateSourceListingId = n.GetIntValue(); } },
+                { "rateSourceListingId", n => { RateSourceListingId = n.GetStringValue(); } },
                 { "roomTypeId", n => { RoomTypeId = n.GetStringValue(); } },
                 { "units", n => { Units = n.GetIntValue(); } },
             };
@@ -162,12 +172,12 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<int?>("listingIds", ListingIds);
+            writer.WriteCollectionOfPrimitiveValues<string>("listingIds", ListingIds);
             writer.WriteIntValue("maxOccupancy", MaxOccupancy);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("packageRatePlanId", PackageRatePlanId);
             writer.WriteStringValue("ratePlanId", RatePlanId);
-            writer.WriteIntValue("rateSourceListingId", RateSourceListingId);
+            writer.WriteStringValue("rateSourceListingId", RateSourceListingId);
             writer.WriteStringValue("roomTypeId", RoomTypeId);
             writer.WriteIntValue("units", Units);
             writer.WriteAdditionalData(AdditionalData);
