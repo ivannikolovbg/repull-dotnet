@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.V1.Reviews.Item.GuestReview
 {
     /// <summary>
-    /// Vrbo: the rating as sent to Vrbo.
+    /// Vrbo and Expedia: the rating as sent to the channel.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GuestReviewPostResponse_rating : IAdditionalDataHolder, IBackedModel, IParsable

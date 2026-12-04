@@ -37,6 +37,22 @@ namespace Repull.SDK.V1.Reviews.Item.Reply
             set { BackingStore?.Set("id", value); }
         }
 #endif
+        /// <summary>Expedia: the Partner Central job posting the reply.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobId
+        {
+            get { return BackingStore?.Get<string?>("jobId"); }
+            set { BackingStore?.Set("jobId", value); }
+        }
+#nullable restore
+#else
+        public string JobId
+        {
+            get { return BackingStore?.Get<string>("jobId"); }
+            set { BackingStore?.Set("jobId", value); }
+        }
+#endif
         /// <summary>The platform property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,6 +101,22 @@ namespace Repull.SDK.V1.Reviews.Item.Reply
             set { BackingStore?.Set("response", value); }
         }
 #endif
+        /// <summary>Expedia: `queued` — the reply is being posted through Partner Central.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Status
+        {
+            get { return BackingStore?.Get<string?>("status"); }
+            set { BackingStore?.Set("status", value); }
+        }
+#nullable restore
+#else
+        public string Status
+        {
+            get { return BackingStore?.Get<string>("status"); }
+            set { BackingStore?.Set("status", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Reviews.Item.Reply.ReplyPostResponse"/> and sets the default values.
         /// </summary>
@@ -112,9 +144,11 @@ namespace Repull.SDK.V1.Reviews.Item.Reply
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "jobId", n => { JobId = n.GetStringValue(); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "pms", n => { Pms = n.GetStringValue(); } },
                 { "response", n => { Response = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -125,9 +159,11 @@ namespace Repull.SDK.V1.Reviews.Item.Reply
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("jobId", JobId);
             writer.WriteStringValue("platform", Platform);
             writer.WriteStringValue("pms", Pms);
             writer.WriteStringValue("response", Response);
+            writer.WriteStringValue("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

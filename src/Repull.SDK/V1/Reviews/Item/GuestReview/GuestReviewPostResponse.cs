@@ -53,7 +53,7 @@ namespace Repull.SDK.V1.Reviews.Item.GuestReview
             set { BackingStore?.Set("id", value); }
         }
 #endif
-        /// <summary>`vrbo` for a Vrbo rating.</summary>
+        /// <summary>`vrbo` for a Vrbo rating, `expedia` for an Expedia one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Platform
@@ -69,7 +69,7 @@ namespace Repull.SDK.V1.Reviews.Item.GuestReview
             set { BackingStore?.Set("platform", value); }
         }
 #endif
-        /// <summary>Vrbo: the rating as sent to Vrbo.</summary>
+        /// <summary>Vrbo and Expedia: the rating as sent to the channel.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.V1.Reviews.Item.GuestReview.GuestReviewPostResponse_rating? Rating
