@@ -81,6 +81,22 @@ namespace Repull.SDK.V1.Connect.VrboLogin.Session
             set { BackingStore?.Set("notificationEmail", value); }
         }
 #endif
+        /// <summary>`phone_choice_required` — the masked phone numbers Vrbo offers for the code.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_phoneOptions>? PhoneOptions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_phoneOptions>?>("phoneOptions"); }
+            set { BackingStore?.Set("phoneOptions", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_phoneOptions> PhoneOptions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_phoneOptions>>("phoneOptions"); }
+            set { BackingStore?.Set("phoneOptions", value); }
+        }
+#endif
         /// <summary>The reason property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,6 +150,7 @@ namespace Repull.SDK.V1.Connect.VrboLogin.Session
                 { "destination", n => { Destination = n.GetStringValue(); } },
                 { "error", n => { Error = n.GetStringValue(); } },
                 { "notificationEmail", n => { NotificationEmail = n.GetStringValue(); } },
+                { "phoneOptions", n => { PhoneOptions = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_phoneOptions>(global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_phoneOptions.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_status>(); } },
             };
@@ -150,6 +167,7 @@ namespace Repull.SDK.V1.Connect.VrboLogin.Session
             writer.WriteStringValue("destination", Destination);
             writer.WriteStringValue("error", Error);
             writer.WriteStringValue("notificationEmail", NotificationEmail);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_phoneOptions>("phoneOptions", PhoneOptions);
             writer.WriteStringValue("reason", Reason);
             writer.WriteEnumValue<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostResponse_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);

@@ -71,6 +71,12 @@ namespace Repull.SDK.V1.Connect.VrboLogin.Session
             set { BackingStore?.Set("email", value); }
         }
 #endif
+        /// <summary>`action: phone_choice` — the `index` of the phone number the host picked from `phoneOptions`.</summary>
+        public int? Option
+        {
+            get { return BackingStore?.Get<int?>("option"); }
+            set { BackingStore?.Set("option", value); }
+        }
         /// <summary>The password property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -150,6 +156,7 @@ namespace Repull.SDK.V1.Connect.VrboLogin.Session
                 { "action", n => { Action = n.GetEnumValue<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostRequestBody_action>(); } },
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
+                { "option", n => { Option = n.GetIntValue(); } },
                 { "password", n => { Password = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "sessionId", n => { SessionId = n.GetStringValue(); } },
@@ -167,6 +174,7 @@ namespace Repull.SDK.V1.Connect.VrboLogin.Session
             writer.WriteEnumValue<global::Repull.SDK.V1.Connect.VrboLogin.Session.SessionPostRequestBody_action>("action", Action);
             writer.WriteStringValue("code", Code);
             writer.WriteStringValue("email", Email);
+            writer.WriteIntValue("option", Option);
             writer.WriteStringValue("password", Password);
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("sessionId", SessionId);
