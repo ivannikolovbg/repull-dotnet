@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.V1.Usage.Logs;
+using Repull.SDK.V1.Usage.SpendCap;
 using Repull.SDK.V1.Usage.Summary;
 using Repull.SDK.V1.Usage.Tier;
 using System.Collections.Generic;
@@ -21,6 +22,11 @@ namespace Repull.SDK.V1.Usage
         public global::Repull.SDK.V1.Usage.Logs.LogsRequestBuilder Logs
         {
             get => new global::Repull.SDK.V1.Usage.Logs.LogsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The spendCap property</summary>
+        public global::Repull.SDK.V1.Usage.SpendCap.SpendCapRequestBuilder SpendCap
+        {
+            get => new global::Repull.SDK.V1.Usage.SpendCap.SpendCapRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The summary property</summary>
         public global::Repull.SDK.V1.Usage.Summary.SummaryRequestBuilder Summary

@@ -286,6 +286,18 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("scope", value); }
         }
 #endif
+        /// <summary>Your monthly spend cap in USD. Present on `spend_cap_reached`.</summary>
+        public double? SpendCapUsd
+        {
+            get { return BackingStore?.Get<double?>("spend_cap_usd"); }
+            set { BackingStore?.Set("spend_cap_usd", value); }
+        }
+        /// <summary>Spent this month on requests beyond your plan&apos;s quota, in USD. Present on `spend_cap_reached`.</summary>
+        public double? SpentUsd
+        {
+            get { return BackingStore?.Get<double?>("spent_usd"); }
+            set { BackingStore?.Set("spent_usd", value); }
+        }
         /// <summary>LAST-RESORT contact handle. Only set on errors that genuinely cannot be self-fixed (billing dispute, account-state corruption, OAuth partner intervention). Never fall back to support before trying `fix` and `docs_url`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -449,6 +461,8 @@ namespace Repull.SDK.Models
                 { "resets_at", n => { ResetsAt = n.GetDateTimeOffsetValue(); } },
                 { "retry_after", n => { RetryAfter = n.GetIntValue(); } },
                 { "scope", n => { Scope = n.GetStringValue(); } },
+                { "spend_cap_usd", n => { SpendCapUsd = n.GetDoubleValue(); } },
+                { "spent_usd", n => { SpentUsd = n.GetDoubleValue(); } },
                 { "support", n => { Support = n.GetObjectValue<global::Repull.SDK.Models.Error_error_support>(global::Repull.SDK.Models.Error_error_support.CreateFromDiscriminatorValue); } },
                 { "sync_category", n => { SyncCategory = n.GetStringValue(); } },
                 { "tier", n => { Tier = n.GetStringValue(); } },
@@ -485,6 +499,8 @@ namespace Repull.SDK.Models
             writer.WriteDateTimeOffsetValue("resets_at", ResetsAt);
             writer.WriteIntValue("retry_after", RetryAfter);
             writer.WriteStringValue("scope", Scope);
+            writer.WriteDoubleValue("spend_cap_usd", SpendCapUsd);
+            writer.WriteDoubleValue("spent_usd", SpentUsd);
             writer.WriteObjectValue<global::Repull.SDK.Models.Error_error_support>("support", Support);
             writer.WriteStringValue("sync_category", SyncCategory);
             writer.WriteStringValue("tier", Tier);

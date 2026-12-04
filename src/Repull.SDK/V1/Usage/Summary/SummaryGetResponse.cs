@@ -146,6 +146,22 @@ namespace Repull.SDK.V1.Usage.Summary
             get { return BackingStore?.Get<DateTimeOffset?>("resetsAt"); }
             set { BackingStore?.Set("resetsAt", value); }
         }
+        /// <summary>Your monthly cap on API spend beyond the plan&apos;s included requests (billed from credits at $1 per 1,000). Once `spentUsd` reaches `monthlyCapUsd`, requests past the quota get `402 spend_cap_reached` until the cap is raised or removed, or the month resets at `resetsAt`. Usage, billing, Connect and webhook deliveries are never blocked. Set it with `PUT /v1/usage/spend-cap` or in Dashboard → Billing. The account owner is emailed at 80% and 100% of the cap. The cap covers the account and all its sub-workspaces.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.SpendCap? SpendCap
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.SpendCap?>("spendCap"); }
+            set { BackingStore?.Set("spendCap", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.SpendCap SpendCap
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.SpendCap>("spendCap"); }
+            set { BackingStore?.Set("spendCap", value); }
+        }
+#endif
         /// <summary>The statusDistribution property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -261,6 +277,7 @@ namespace Repull.SDK.V1.Usage.Summary
                 { "range", n => { Range = n.GetStringValue(); } },
                 { "remaining", n => { Remaining = n.GetObjectValue<global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_remaining>(global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_remaining.CreateFromDiscriminatorValue); } },
                 { "resetsAt", n => { ResetsAt = n.GetDateTimeOffsetValue(); } },
+                { "spendCap", n => { SpendCap = n.GetObjectValue<global::Repull.SDK.Models.SpendCap>(global::Repull.SDK.Models.SpendCap.CreateFromDiscriminatorValue); } },
                 { "statusDistribution", n => { StatusDistribution = n.GetObjectValue<global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_statusDistribution>(global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_statusDistribution.CreateFromDiscriminatorValue); } },
                 { "tier", n => { Tier = n.GetStringValue(); } },
                 { "timeline", n => { Timeline = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_timeline>(global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_timeline.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -284,6 +301,7 @@ namespace Repull.SDK.V1.Usage.Summary
             writer.WriteStringValue("range", Range);
             writer.WriteObjectValue<global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_remaining>("remaining", Remaining);
             writer.WriteDateTimeOffsetValue("resetsAt", ResetsAt);
+            writer.WriteObjectValue<global::Repull.SDK.Models.SpendCap>("spendCap", SpendCap);
             writer.WriteObjectValue<global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_statusDistribution>("statusDistribution", StatusDistribution);
             writer.WriteStringValue("tier", Tier);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Usage.Summary.SummaryGetResponse_timeline>("timeline", Timeline);
