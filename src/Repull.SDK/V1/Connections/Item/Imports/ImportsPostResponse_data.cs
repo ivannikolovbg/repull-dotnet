@@ -53,13 +53,13 @@ namespace Repull.SDK.V1.Connections.Item.Imports
             set { BackingStore?.Set("importId", value); }
         }
 #endif
-        /// <summary>The queuedAt property</summary>
+        /// <summary>When the import was queued (`running`: when the running import started). `null` for `up_to_date`.</summary>
         public DateTimeOffset? QueuedAt
         {
             get { return BackingStore?.Get<DateTimeOffset?>("queuedAt"); }
             set { BackingStore?.Set("queuedAt", value); }
         }
-        /// <summary>`full` only: an earlier import of this account that no worker had picked up, closed as `failed` (`did_not_start`) and replaced by this one.</summary>
+        /// <summary>Airbnb `full`: an earlier import of this account that no worker had picked up, closed as `failed` (`did_not_start`) and replaced by this one. Booking.com Extranet and Vrbo: the earlier import that stopped (partial, failed or stalled) and that this one takes over from.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ReplacedImportId
@@ -81,7 +81,7 @@ namespace Repull.SDK.V1.Connections.Item.Imports
             get { return BackingStore?.Get<global::Repull.SDK.V1.Connections.Item.Imports.ImportsPostResponse_data_scope?>("scope"); }
             set { BackingStore?.Set("scope", value); }
         }
-        /// <summary>The status property</summary>
+        /// <summary>`queued`: the import was started or resumed (`202`). Booking.com Extranet, Vrbo and Expedia only (`200`): `running` when an import is already running and progressing, `up_to_date` when the latest import finished in full.</summary>
         public global::Repull.SDK.V1.Connections.Item.Imports.ImportsPostResponse_data_status? Status
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Connections.Item.Imports.ImportsPostResponse_data_status?>("status"); }

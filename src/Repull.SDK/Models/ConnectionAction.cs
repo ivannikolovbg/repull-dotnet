@@ -38,7 +38,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("message", value); }
         }
 #endif
-        /// <summary>Machine-readable reason, stable for programmatic handling.</summary>
+        /// <summary>Machine-readable reason, stable for programmatic handling: `needs_permissions`, `needs_mapping`, `reauth_required`, `reconnecting`, `reconnect_required`, `sign_in_required`, `import_incomplete`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason

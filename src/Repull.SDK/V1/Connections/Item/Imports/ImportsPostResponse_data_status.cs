@@ -3,14 +3,21 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Connections.Item.Imports
 {
+    /// <summary>`queued`: the import was started or resumed (`202`). Booking.com Extranet, Vrbo and Expedia only (`200`): `running` when an import is already running and progressing, `up_to_date` when the latest import finished in full.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum ImportsPostResponse_data_status
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "queued")]
         #pragma warning disable CS1591
         Queued,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "running")]
+        #pragma warning disable CS1591
+        Running,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "up_to_date")]
+        #pragma warning disable CS1591
+        Up_to_date,
         #pragma warning restore CS1591
     }
 }
