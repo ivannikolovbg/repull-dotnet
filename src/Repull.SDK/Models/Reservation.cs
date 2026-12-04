@@ -31,7 +31,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("accessCodes", value); }
         }
 #endif
-        /// <summary>The connected account this reservation belongs to. List endpoint.</summary>
+        /// <summary>The connected account this reservation belongs to. On the list and on `GET /v1/reservations/{id}`, resolved the same way for every platform. Null when it cannot be resolved.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.RecordAccount? Account
