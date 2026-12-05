@@ -91,6 +91,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("statementId", value); }
         }
 #endif
+        /// <summary>Why `statementUrl` is null although a statement is stored: `covers_inactive_listings` — the statement lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET /v1/transactions/{id}/statement` answers `403 listing_inactive`). Activate those listings to download it. Null otherwise.</summary>
+        public global::Repull.SDK.Models.Transaction_payout_statementUnavailableReason? StatementUnavailableReason
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Transaction_payout_statementUnavailableReason?>("statementUnavailableReason"); }
+            set { BackingStore?.Set("statementUnavailableReason", value); }
+        }
         /// <summary>Repull-hosted download link for the original payout statement PDF (the authoritative settlement record). Add `?format=csv` for the CSV. Served by `GET /v1/transactions/{id}/statement` — no channel session needed. Null when none is stored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -138,6 +144,7 @@ namespace Repull.SDK.Models
                 { "payoutDate", n => { PayoutDate = n.GetStringValue(); } },
                 { "payoutId", n => { PayoutId = n.GetStringValue(); } },
                 { "statementId", n => { StatementId = n.GetStringValue(); } },
+                { "statementUnavailableReason", n => { StatementUnavailableReason = n.GetEnumValue<global::Repull.SDK.Models.Transaction_payout_statementUnavailableReason>(); } },
                 { "statementUrl", n => { StatementUrl = n.GetStringValue(); } },
             };
         }
@@ -153,6 +160,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("payoutDate", PayoutDate);
             writer.WriteStringValue("payoutId", PayoutId);
             writer.WriteStringValue("statementId", StatementId);
+            writer.WriteEnumValue<global::Repull.SDK.Models.Transaction_payout_statementUnavailableReason>("statementUnavailableReason", StatementUnavailableReason);
             writer.WriteStringValue("statementUrl", StatementUrl);
             writer.WriteAdditionalData(AdditionalData);
         }

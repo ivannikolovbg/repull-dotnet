@@ -61,6 +61,12 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>On a `type: &quot;inactive_listings&quot;` line: how many lines on inactive listings it stands for. `null` on every other line.</summary>
+        public int? CollapsedLineCount
+        {
+            get { return BackingStore?.Get<int?>("collapsedLineCount"); }
+            set { BackingStore?.Set("collapsedLineCount", value); }
+        }
         /// <summary>The confirmationCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -197,7 +203,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("nights"); }
             set { BackingStore?.Set("nights", value); }
         }
-        /// <summary>`true` when the line is on a listing that is inactive in Repull. Still returned, so the payout reconciles.</summary>
+        /// <summary>`true` only on a `type: &quot;inactive_listings&quot;` line. Lines on listings that are inactive in Repull (not billed) are not served: each payout&apos;s lines on them collapse into ONE `inactive_listings` line carrying their count (`collapsedLineCount`) and summed `amount`, with no confirmation code, reservation, guest or listing. The payout keeps its `paidOutAmount` and its lines still sum to it. Unpaid lines on inactive listings are left out. Activate the listings to see each line. `false` on every other line.</summary>
         public bool? OnInactiveListing
         {
             get { return BackingStore?.Get<bool?>("onInactiveListing"); }
@@ -285,7 +291,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("transactionId", value); }
         }
 #endif
-        /// <summary>Airbnb&apos;s line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, …</summary>
+        /// <summary>Airbnb&apos;s line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, … — or `inactive_listings`: the one line that stands for a payout&apos;s lines on listings inactive in Repull (see `onInactiveListing`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type
@@ -346,6 +352,7 @@ namespace Repull.SDK.Models
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "accountName", n => { AccountName = n.GetStringValue(); } },
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
+                { "collapsedLineCount", n => { CollapsedLineCount = n.GetIntValue(); } },
                 { "confirmationCode", n => { ConfirmationCode = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
@@ -379,6 +386,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("accountId", AccountId);
             writer.WriteStringValue("accountName", AccountName);
             writer.WriteDoubleValue("amount", Amount);
+            writer.WriteIntValue("collapsedLineCount", CollapsedLineCount);
             writer.WriteStringValue("confirmationCode", ConfirmationCode);
             writer.WriteStringValue("currency", Currency);
             writer.WriteDateValue("date", Date);

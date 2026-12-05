@@ -47,7 +47,7 @@ namespace Repull.SDK.V1.GroupHolds
         {
         }
         /// <summary>
-        /// Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many units are held and how many are already booked against the hold. Holds made in the PMS appear too, refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the Multi-unit bookings, blocks &amp; holds guide.
+        /// Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many units are held and how many are already booked against the hold. Holds made in the PMS appear too, refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the Multi-unit bookings, blocks &amp; holds guide. Units on listings that are inactive in Repull are left out, and a hold only on inactive listings is not listed.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.GroupHolds.GroupHoldsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +74,7 @@ namespace Repull.SDK.V1.GroupHolds
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.GroupHolds.GroupHoldsGetResponse>(requestInfo, global::Repull.SDK.V1.GroupHolds.GroupHoldsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many units are held and how many are already booked against the hold. Holds made in the PMS appear too, refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the Multi-unit bookings, blocks &amp; holds guide.
+        /// Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many units are held and how many are already booked against the hold. Holds made in the PMS appear too, refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the Multi-unit bookings, blocks &amp; holds guide. Units on listings that are inactive in Repull are left out, and a hold only on inactive listings is not listed.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.GroupHolds.GroupHoldsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -135,7 +135,7 @@ namespace Repull.SDK.V1.GroupHolds
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.GroupHold>(requestInfo, global::Repull.SDK.Models.GroupHold.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many units are held and how many are already booked against the hold. Holds made in the PMS appear too, refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the Multi-unit bookings, blocks &amp; holds guide.
+        /// Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many units are held and how many are already booked against the hold. Holds made in the PMS appear too, refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the Multi-unit bookings, blocks &amp; holds guide. Units on listings that are inactive in Repull are left out, and a hold only on inactive listings is not listed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -185,7 +185,7 @@ namespace Repull.SDK.V1.GroupHolds
             return new global::Repull.SDK.V1.GroupHolds.GroupHoldsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many units are held and how many are already booked against the hold. Holds made in the PMS appear too, refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the Multi-unit bookings, blocks &amp; holds guide.
+        /// Inventory held for groups (weddings, tours, events): per listing (room type) and night, how many units are held and how many are already booked against the hold. Holds made in the PMS appear too, refreshed on every sync. Book against a hold with `POST /v1/reservations` → `groupHoldId`. See the Multi-unit bookings, blocks &amp; holds guide. Units on listings that are inactive in Repull are left out, and a hold only on inactive listings is not listed.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class GroupHoldsRequestBuilderGetQueryParameters 

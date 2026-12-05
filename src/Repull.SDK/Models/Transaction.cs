@@ -44,6 +44,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("bookingPaymentsApi", value); }
         }
 #endif
+        /// <summary>On a `type: &quot;inactive_listings&quot;` row: how many rows on inactive listings it stands for. `null` on every other row.</summary>
+        public int? CollapsedLineCount
+        {
+            get { return BackingStore?.Get<int?>("collapsedLineCount"); }
+            set { BackingStore?.Set("collapsedLineCount", value); }
+        }
         /// <summary>The confirmationCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -126,6 +132,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
+        /// <summary>`true` only on a `type: &quot;inactive_listings&quot;` row. Rows on listings inactive in Repull (not billed) are not served: a payout&apos;s rows on them collapse into ONE `inactive_listings` row with their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation, listing or Booking.com breakdown, so a payout&apos;s rows still sum to it. Rows on inactive listings that belong to no payout are left out. Activate the listings to see each row.</summary>
+        public bool? OnInactiveListing
+        {
+            get { return BackingStore?.Get<bool?>("onInactiveListing"); }
+            set { BackingStore?.Set("onInactiveListing", value); }
+        }
         /// <summary>The payout property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -202,7 +214,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("transactionId", value); }
         }
 #endif
-        /// <summary>Transaction type: `Payout`, `Reservation`, `Refund`, …</summary>
+        /// <summary>Transaction type: `Payout`, `Reservation`, `Refund`, … — or `inactive_listings`: the one row that stands for a payout&apos;s rows on listings inactive in Repull (see `onInactiveListing`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type
@@ -246,6 +258,7 @@ namespace Repull.SDK.Models
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "bookingPaymentsApi", n => { BookingPaymentsApi = n.GetObjectValue<global::Repull.SDK.Models.Transaction_bookingPaymentsApi>(global::Repull.SDK.Models.Transaction_bookingPaymentsApi.CreateFromDiscriminatorValue); } },
+                { "collapsedLineCount", n => { CollapsedLineCount = n.GetIntValue(); } },
                 { "confirmationCode", n => { ConfirmationCode = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "date", n => { Date = n.GetStringValue(); } },
@@ -253,6 +266,7 @@ namespace Repull.SDK.Models
                 { "grossAmount", n => { GrossAmount = n.GetDoubleValue(); } },
                 { "isPayout", n => { IsPayout = n.GetBoolValue(); } },
                 { "listingId", n => { ListingId = n.GetIntValue(); } },
+                { "onInactiveListing", n => { OnInactiveListing = n.GetBoolValue(); } },
                 { "payout", n => { Payout = n.GetObjectValue<global::Repull.SDK.Models.Transaction_payout>(global::Repull.SDK.Models.Transaction_payout.CreateFromDiscriminatorValue); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "reservationId", n => { ReservationId = n.GetIntValue(); } },
@@ -271,6 +285,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteObjectValue<global::Repull.SDK.Models.Transaction_bookingPaymentsApi>("bookingPaymentsApi", BookingPaymentsApi);
+            writer.WriteIntValue("collapsedLineCount", CollapsedLineCount);
             writer.WriteStringValue("confirmationCode", ConfirmationCode);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("date", Date);
@@ -278,6 +293,7 @@ namespace Repull.SDK.Models
             writer.WriteDoubleValue("grossAmount", GrossAmount);
             writer.WriteBoolValue("isPayout", IsPayout);
             writer.WriteIntValue("listingId", ListingId);
+            writer.WriteBoolValue("onInactiveListing", OnInactiveListing);
             writer.WriteObjectValue<global::Repull.SDK.Models.Transaction_payout>("payout", Payout);
             writer.WriteStringValue("platform", Platform);
             writer.WriteIntValue("reservationId", ReservationId);

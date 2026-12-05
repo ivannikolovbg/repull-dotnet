@@ -60,6 +60,12 @@ namespace Repull.SDK.V1.Channels.Vrbo.Transactions
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>On a `type: &quot;inactive_listings&quot;` line: how many lines it stands for. `null` on every other line.</summary>
+        public int? CollapsedLineCount
+        {
+            get { return BackingStore?.Get<int?>("collapsedLineCount"); }
+            set { BackingStore?.Set("collapsedLineCount", value); }
+        }
         /// <summary>The confirmationCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -126,7 +132,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Transactions
             get { return BackingStore?.Get<int?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
-        /// <summary>The onInactiveListing property</summary>
+        /// <summary>`true` only on a `type: &quot;inactive_listings&quot;` line: the one line that stands for a deposit&apos;s bookings on listings inactive in Repull (count in `collapsedLineCount`, amounts summed, no booking, guest or listing). `false` on every other line.</summary>
         public bool? OnInactiveListing
         {
             get { return BackingStore?.Get<bool?>("onInactiveListing"); }
@@ -192,7 +198,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Transactions
             set { BackingStore?.Set("transactionId", value); }
         }
 #endif
-        /// <summary>`Payout` (the bank deposit), `Reservation` (a booking it paid), `Adjustment` (money taken back from it).</summary>
+        /// <summary>`Payout` (the bank deposit), `Reservation` (a booking it paid), `Adjustment` (money taken back from it), or `inactive_listings` (its bookings on inactive listings, summed — see `onInactiveListing`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type
@@ -285,6 +291,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Transactions
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "accountName", n => { AccountName = n.GetStringValue(); } },
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
+                { "collapsedLineCount", n => { CollapsedLineCount = n.GetIntValue(); } },
                 { "confirmationCode", n => { ConfirmationCode = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
@@ -313,6 +320,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Transactions
             writer.WriteStringValue("accountId", AccountId);
             writer.WriteStringValue("accountName", AccountName);
             writer.WriteDoubleValue("amount", Amount);
+            writer.WriteIntValue("collapsedLineCount", CollapsedLineCount);
             writer.WriteStringValue("confirmationCode", ConfirmationCode);
             writer.WriteStringValue("currency", Currency);
             writer.WriteDateValue("date", Date);

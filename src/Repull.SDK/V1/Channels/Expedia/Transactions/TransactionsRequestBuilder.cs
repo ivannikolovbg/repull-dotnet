@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Transactions
         {
         }
         /// <summary>
-        /// Payments, invoices and statements from Partner Central&apos;s accounting pages (default: the last 12 months), read live. Pass `propertyId` when the workspace has several Expedia properties.
+        /// Payments, invoices and statements from Partner Central&apos;s accounting pages (default: the last 12 months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are Expedia&apos;s own documents and cannot be redacted, so the call answers `403 listing_inactive` while the property sells a listing that is inactive in Repull — activate it to read them.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Transactions.TransactionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Transactions
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Transactions.TransactionsGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Transactions.TransactionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Payments, invoices and statements from Partner Central&apos;s accounting pages (default: the last 12 months), read live. Pass `propertyId` when the workspace has several Expedia properties.
+        /// Payments, invoices and statements from Partner Central&apos;s accounting pages (default: the last 12 months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are Expedia&apos;s own documents and cannot be redacted, so the call answers `403 listing_inactive` while the property sells a listing that is inactive in Repull — activate it to read them.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Transactions.TransactionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -97,7 +97,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Transactions
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Transactions.TransactionsResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Payments, invoices and statements from Partner Central&apos;s accounting pages (default: the last 12 months), read live. Pass `propertyId` when the workspace has several Expedia properties.
+        /// Payments, invoices and statements from Partner Central&apos;s accounting pages (default: the last 12 months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are Expedia&apos;s own documents and cannot be redacted, so the call answers `403 listing_inactive` while the property sells a listing that is inactive in Repull — activate it to read them.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -125,7 +125,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Transactions
             return new global::Repull.SDK.V1.Channels.Expedia.Transactions.TransactionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Payments, invoices and statements from Partner Central&apos;s accounting pages (default: the last 12 months), read live. Pass `propertyId` when the workspace has several Expedia properties.
+        /// Payments, invoices and statements from Partner Central&apos;s accounting pages (default: the last 12 months), read live. Pass `propertyId` when the workspace has several Expedia properties. They are Expedia&apos;s own documents and cannot be redacted, so the call answers `403 listing_inactive` while the property sells a listing that is inactive in Repull — activate it to read them.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TransactionsRequestBuilderGetQueryParameters 
