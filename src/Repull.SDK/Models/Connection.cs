@@ -227,7 +227,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.Connection_scope?>("scope"); }
             set { BackingStore?.Set("scope", value); }
         }
-        /// <summary>`active` — connected and working. `pending` — still settling. `needs_permissions` — connected but the host must grant more access before it works (see `action`/`fixUrl`). An `active` connection can also carry an `action` (e.g. a Smoobu legacy API key that must be replaced with a key + secret before October 31, 2026). `error` — the last operation failed. `disconnected` — revoked or superseded.</summary>
+        /// <summary>`active` — connected and working. `pending` — still settling. `needs_permissions` — connected but the host must grant more access before it works (see `action`/`fixUrl`). An `active` connection can also carry an `action` (e.g. a Smoobu legacy API key that must be replaced with a key + secret before October 31, 2026). `error` — the last operation failed. `disconnected` — revoked or superseded, or a Booking.com connection Booking.com stopped for every hotel (it syncs nothing until the hotel is reconnected).</summary>
         public global::Repull.SDK.Models.Connection_status? Status
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Connection_status?>("status"); }

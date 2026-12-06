@@ -37,6 +37,22 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Where to pay for the plan: the payment link set for your account, or the dashboard billing page. Present on `billing_required` (HTTP 402).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BillingUrl
+        {
+            get { return BackingStore?.Get<string?>("billing_url"); }
+            set { BackingStore?.Set("billing_url", value); }
+        }
+#nullable restore
+#else
+        public string BillingUrl
+        {
+            get { return BackingStore?.Get<string>("billing_url"); }
+            set { BackingStore?.Set("billing_url", value); }
+        }
+#endif
         /// <summary>Stable machine-parseable error identifier. Match on this for retry logic. Codes are namespaced and never change meaning.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -330,7 +346,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("sync_category", value); }
         }
 #endif
-        /// <summary>The plan the request was counted against. Present on quota refusals (`rate_limit_exceeded`, `daily_limit_exceeded`, `credits_exhausted`).</summary>
+        /// <summary>The plan the request was counted against. Present on quota refusals (`rate_limit_exceeded`, `daily_limit_exceeded`, `credits_exhausted`) and on `billing_required`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Tier
@@ -443,6 +459,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "airbnb_listing_id", n => { AirbnbListingId = n.GetStringValue(); } },
+                { "billing_url", n => { BillingUrl = n.GetStringValue(); } },
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "credits", n => { Credits = n.GetObjectValue<global::Repull.SDK.Models.Error_error_credits>(global::Repull.SDK.Models.Error_error_credits.CreateFromDiscriminatorValue); } },
                 { "did_you_mean", n => { DidYouMean = n.GetStringValue(); } },
@@ -481,6 +498,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("airbnb_listing_id", AirbnbListingId);
+            writer.WriteStringValue("billing_url", BillingUrl);
             writer.WriteStringValue("code", Code);
             writer.WriteObjectValue<global::Repull.SDK.Models.Error_error_credits>("credits", Credits);
             writer.WriteStringValue("did_you_mean", DidYouMean);
