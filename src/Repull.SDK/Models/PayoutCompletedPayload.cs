@@ -76,7 +76,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("lines", value); }
         }
 #endif
-        /// <summary>One line of the Airbnb settlement ledger: a Payout row (`isPayout: true`) or a line it paid. Money is in the payout currency; `amount` is signed (negative = taken back, e.g. an adjustment offset against this payout). A payout&apos;s lines sum to its `payout.paidOutAmount`.</summary>
+        /// <summary>One line of the Airbnb settlement ledger: a Payout row (`isPayout: true`) or a line it paid. Money is in the payout currency; `amount` is signed (negative = taken back, e.g. an adjustment offset against this payout). A payout&apos;s lines sum to its `payout.paidOutAmount`. Nothing about a listing inactive in Repull is served: its lines are left out, a payout that paid only such lines is left out, and a payout that also paid active listings carries the sum of its active lines as its `amount` / `paidOutAmount`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.AirbnbTransaction? Payout

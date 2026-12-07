@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// One line of the Airbnb settlement ledger: a Payout row (`isPayout: true`) or a line it paid. Money is in the payout currency; `amount` is signed (negative = taken back, e.g. an adjustment offset against this payout). A payout&apos;s lines sum to its `payout.paidOutAmount`.
+    /// One line of the Airbnb settlement ledger: a Payout row (`isPayout: true`) or a line it paid. Money is in the payout currency; `amount` is signed (negative = taken back, e.g. an adjustment offset against this payout). A payout&apos;s lines sum to its `payout.paidOutAmount`. Nothing about a listing inactive in Repull is served: its lines are left out, a payout that paid only such lines is left out, and a payout that also paid active listings carries the sum of its active lines as its `amount` / `paidOutAmount`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AirbnbTransaction : IAdditionalDataHolder, IBackedModel, IParsable
@@ -61,7 +61,8 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>On a `type: &quot;inactive_listings&quot;` line: how many lines on inactive listings it stands for. `null` on every other line.</summary>
+        /// <summary>Deprecated: always `null`. Lines on inactive listings are no longer summed into one line.</summary>
+        [Obsolete("")]
         public int? CollapsedLineCount
         {
             get { return BackingStore?.Get<int?>("collapsedLineCount"); }
@@ -203,7 +204,8 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("nights"); }
             set { BackingStore?.Set("nights", value); }
         }
-        /// <summary>`true` only on a `type: &quot;inactive_listings&quot;` line. Lines on listings that are inactive in Repull (not billed) are not served: each payout&apos;s lines on them collapse into ONE `inactive_listings` line carrying their count (`collapsedLineCount`) and summed `amount`, with no confirmation code, reservation, guest or listing. The payout keeps its `paidOutAmount` and its lines still sum to it. Unpaid lines on inactive listings are left out. Activate the listings to see each line. `false` on every other line.</summary>
+        /// <summary>Deprecated: always `false`. Lines on listings inactive in Repull (not billed) are never served, so no line is on one. Activate the listings to see their lines.</summary>
+        [Obsolete("")]
         public bool? OnInactiveListing
         {
             get { return BackingStore?.Get<bool?>("onInactiveListing"); }
@@ -291,7 +293,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("transactionId", value); }
         }
 #endif
-        /// <summary>Airbnb&apos;s line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, … — or `inactive_listings`: the one line that stands for a payout&apos;s lines on listings inactive in Repull (see `onInactiveListing`).</summary>
+        /// <summary>Airbnb&apos;s line type, verbatim: `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Resolution Adjustment`, `Cancellation Fee`, `Pass Through Tot`, ….</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type

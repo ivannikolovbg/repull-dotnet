@@ -37,7 +37,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("bankDestination", value); }
         }
 #endif
-        /// <summary>On a payout row: the net paid out to the host.</summary>
+        /// <summary>On a payout row: the net paid out to the host. When an Airbnb payout also paid lines on listings inactive in Repull (not served), the sum of the lines served, not the bank transfer.</summary>
         public double? PaidOutAmount
         {
             get { return BackingStore?.Get<double?>("paidOutAmount"); }
@@ -91,7 +91,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("statementId", value); }
         }
 #endif
-        /// <summary>Why `statementUrl` is null although a statement is stored: `covers_inactive_listings` — the statement lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET /v1/transactions/{id}/statement` answers `403 listing_inactive`). Activate those listings to download it. Null otherwise.</summary>
+        /// <summary>Why `statementUrl` is null although a statement is stored: `covers_inactive_listings` — the statement also lists bookings on listings inactive in Repull, and a statement cannot be redacted (`GET /v1/transactions/{id}/statement` answers `403 listing_inactive`). Activate those listings to download it. Null otherwise.</summary>
         public global::Repull.SDK.Models.Transaction_payout_statementUnavailableReason? StatementUnavailableReason
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Transaction_payout_statementUnavailableReason?>("statementUnavailableReason"); }

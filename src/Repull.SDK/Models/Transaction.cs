@@ -44,7 +44,8 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("bookingPaymentsApi", value); }
         }
 #endif
-        /// <summary>On a `type: &quot;inactive_listings&quot;` row: how many rows on inactive listings it stands for. `null` on every other row.</summary>
+        /// <summary>Deprecated: always `null`. Rows on inactive listings are no longer summed into one row.</summary>
+        [Obsolete("")]
         public int? CollapsedLineCount
         {
             get { return BackingStore?.Get<int?>("collapsedLineCount"); }
@@ -132,7 +133,8 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
-        /// <summary>`true` only on a `type: &quot;inactive_listings&quot;` row. Rows on listings inactive in Repull (not billed) are not served: a payout&apos;s rows on them collapse into ONE `inactive_listings` row with their count (`collapsedLineCount`) and summed `amount`, and no confirmation code, reservation, listing or Booking.com breakdown, so a payout&apos;s rows still sum to it. Rows on inactive listings that belong to no payout are left out. Activate the listings to see each row.</summary>
+        /// <summary>Deprecated: always `false`. Rows on listings inactive in Repull (not billed) are never served, so no row is on one. Activate the listings to see their rows.</summary>
+        [Obsolete("")]
         public bool? OnInactiveListing
         {
             get { return BackingStore?.Get<bool?>("onInactiveListing"); }
@@ -214,7 +216,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("transactionId", value); }
         }
 #endif
-        /// <summary>Transaction type: `Payout`, `Reservation`, `Refund`, … — or `inactive_listings`: the one row that stands for a payout&apos;s rows on listings inactive in Repull (see `onInactiveListing`).</summary>
+        /// <summary>Transaction type: `Payout`, `Reservation`, `Refund`, ….</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type

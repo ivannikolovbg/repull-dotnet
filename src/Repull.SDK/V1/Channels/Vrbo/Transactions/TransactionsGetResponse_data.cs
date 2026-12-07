@@ -60,7 +60,8 @@ namespace Repull.SDK.V1.Channels.Vrbo.Transactions
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>On a `type: &quot;inactive_listings&quot;` line: how many lines it stands for. `null` on every other line.</summary>
+        /// <summary>Deprecated: always `null`. Lines on inactive listings are no longer summed into one line.</summary>
+        [Obsolete("")]
         public int? CollapsedLineCount
         {
             get { return BackingStore?.Get<int?>("collapsedLineCount"); }
@@ -132,7 +133,8 @@ namespace Repull.SDK.V1.Channels.Vrbo.Transactions
             get { return BackingStore?.Get<int?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
-        /// <summary>`true` only on a `type: &quot;inactive_listings&quot;` line: the one line that stands for a deposit&apos;s bookings on listings inactive in Repull (count in `collapsedLineCount`, amounts summed, no booking, guest or listing). `false` on every other line.</summary>
+        /// <summary>Deprecated: always `false`. Lines on listings inactive in Repull are never served, so no line is on one.</summary>
+        [Obsolete("")]
         public bool? OnInactiveListing
         {
             get { return BackingStore?.Get<bool?>("onInactiveListing"); }

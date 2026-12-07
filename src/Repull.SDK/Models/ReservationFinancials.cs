@@ -22,7 +22,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Channel cancellation policy code, verbatim from the reservation. Airbnb codes look like `strict_14_with_grace_period`, `moderate`, `flexible`, `tiered_pricing_non_refundable`; Booking.com reports a numeric policy id. Omitted when the channel did not supply one.</summary>
+        /// <summary>The cancellation policy the booking was made under, verbatim from the channel. Airbnb codes look like `strict_14_with_grace_period`, `moderate`, `flexible`, `tiered_pricing_non_refundable`. Booking.com reports a numeric policy id on an official connection, and on an Extranet connection the policy exactly as Booking.com shows it on the reservation (e.g. `The guest can cancel free of charge until 7 days before arrival. The guest will be charged 50% of the total price if they cancel in the 7 days before arrival.`). Omitted when the channel did not supply one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CancellationPolicy
@@ -54,6 +54,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("currency", value); }
         }
 #endif
+        /// <summary>The last moment the guest can cancel free of charge (ISO 8601, UTC), worked out from the policy against the check-in date in the property&apos;s own time zone. `null` when cancelling is never free (non-refundable, or charged from the moment of booking) or the channel did not state the policy. Filled for Booking.com Extranet reservations.</summary>
+        public DateTimeOffset? FreeCancellationUntil
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("freeCancellationUntil"); }
+            set { BackingStore?.Set("freeCancellationUntil", value); }
+        }
         /// <summary>GUEST-side view of the stay — what the guest was actually charged. Same non-fabrication rule as `ReservationHostFinancials`: absent components are omitted, never zero-filled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,6 +108,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("paymentStatus", value); }
         }
 #endif
+        /// <summary>The channel rate plan the booking was sold on. `null` when the channel did not state it. Filled for Booking.com Extranet reservations; `id` is the Booking.com rate id, or `null` when the rate plan no longer exists on the property.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationFinancials_ratePlan? RatePlan
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationFinancials_ratePlan?>("ratePlan"); }
+            set { BackingStore?.Set("ratePlan", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationFinancials_ratePlan RatePlan
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationFinancials_ratePlan>("ratePlan"); }
+            set { BackingStore?.Set("ratePlan", value); }
+        }
+#endif
         /// <summary>GUEST-side stay total in `currency` — what the guest paid, not the host payout. Number, not string. For the host payout see `financials.host.revenue`.</summary>
         public double? TotalPrice
         {
@@ -136,9 +158,11 @@ namespace Repull.SDK.Models
             {
                 { "cancellationPolicy", n => { CancellationPolicy = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
+                { "freeCancellationUntil", n => { FreeCancellationUntil = n.GetDateTimeOffsetValue(); } },
                 { "guest", n => { Guest = n.GetObjectValue<global::Repull.SDK.Models.ReservationGuestFinancials>(global::Repull.SDK.Models.ReservationGuestFinancials.CreateFromDiscriminatorValue); } },
                 { "host", n => { Host = n.GetObjectValue<global::Repull.SDK.Models.ReservationHostFinancials>(global::Repull.SDK.Models.ReservationHostFinancials.CreateFromDiscriminatorValue); } },
                 { "paymentStatus", n => { PaymentStatus = n.GetStringValue(); } },
+                { "ratePlan", n => { RatePlan = n.GetObjectValue<global::Repull.SDK.Models.ReservationFinancials_ratePlan>(global::Repull.SDK.Models.ReservationFinancials_ratePlan.CreateFromDiscriminatorValue); } },
                 { "totalPrice", n => { TotalPrice = n.GetDoubleValue(); } },
             };
         }
@@ -151,9 +175,11 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("cancellationPolicy", CancellationPolicy);
             writer.WriteStringValue("currency", Currency);
+            writer.WriteDateTimeOffsetValue("freeCancellationUntil", FreeCancellationUntil);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationGuestFinancials>("guest", Guest);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationHostFinancials>("host", Host);
             writer.WriteStringValue("paymentStatus", PaymentStatus);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationFinancials_ratePlan>("ratePlan", RatePlan);
             writer.WriteDoubleValue("totalPrice", TotalPrice);
             writer.WriteAdditionalData(AdditionalData);
         }

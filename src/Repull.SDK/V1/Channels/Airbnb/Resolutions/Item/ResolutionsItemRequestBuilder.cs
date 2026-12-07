@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Resolutions.Item
         {
         }
         /// <summary>
-        /// One Airbnb Resolution Center case. `{id}` is the Airbnb resolution id (the `resolutionId` from the list, also a transaction&apos;s `reference`). Read-only (see the list endpoint). The amounts moved are in the transactions ledger — join `resolutionId` to a transaction&apos;s `reference`. 404 when it isn&apos;t in this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the case&apos;s stay is on a listing that is inactive in Repull.
+        /// One Airbnb Resolution Center case. `{id}` is the Airbnb resolution id (the `resolutionId` from the list, also a transaction&apos;s `reference`). Read-only (see the list endpoint). The amounts moved are in the transactions ledger — join `resolutionId` to a transaction&apos;s `reference`. 404 when it isn&apos;t in this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the case&apos;s stay is on a listing that is inactive in Repull, and `404` for a case tied to no listing in the workspace when its Airbnb account has no active listing.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.Resolution"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Resolutions.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.Resolution>(requestInfo, global::Repull.SDK.Models.Resolution.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// One Airbnb Resolution Center case. `{id}` is the Airbnb resolution id (the `resolutionId` from the list, also a transaction&apos;s `reference`). Read-only (see the list endpoint). The amounts moved are in the transactions ledger — join `resolutionId` to a transaction&apos;s `reference`. 404 when it isn&apos;t in this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the case&apos;s stay is on a listing that is inactive in Repull.
+        /// One Airbnb Resolution Center case. `{id}` is the Airbnb resolution id (the `resolutionId` from the list, also a transaction&apos;s `reference`). Read-only (see the list endpoint). The amounts moved are in the transactions ledger — join `resolutionId` to a transaction&apos;s `reference`. 404 when it isn&apos;t in this workspace (POST the list endpoint to refresh first). Returns `403 listing_inactive` when the case&apos;s stay is on a listing that is inactive in Repull, and `404` for a case tied to no listing in the workspace when its Airbnb account has no active listing.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
