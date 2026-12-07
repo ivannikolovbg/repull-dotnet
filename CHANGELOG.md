@@ -5,6 +5,10 @@ All notable changes to `Repull.SDK` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.77 — 2026-12-07
+
+- Regenerated from the live spec: `V1.Connections[id].Imports.PostAsync` (`POST /v1/connections/{id}/imports`) now documents PMS connections (Hostaway, Guesty, Smoobu and the rest): the `full` and `listings` scopes and PMS connection handles for `id`. Doc comments only; no signature changes.
+
 ## 0.2.76 — 2026-12-06
 
 - Regenerated from the live spec (automated spec refresh).
