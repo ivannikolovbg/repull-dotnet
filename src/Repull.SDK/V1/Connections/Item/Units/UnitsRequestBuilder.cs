@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Repull.SDK.Models;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -38,6 +39,9 @@ namespace Repull.SDK.V1.Connections.Item.Units
         /// <returns>A <see cref="global::Repull.SDK.V1.Connections.Item.Units.UnitsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Connections.Item.Units.UnitsGetResponse?> GetAsUnitsGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Connections.Item.Units.UnitsRequestBuilder.UnitsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,7 +52,13 @@ namespace Repull.SDK.V1.Connections.Item.Units
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Connections.Item.Units.UnitsGetResponse>(requestInfo, global::Repull.SDK.V1.Connections.Item.Units.UnitsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "503", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Connections.Item.Units.UnitsGetResponse>(requestInfo, global::Repull.SDK.V1.Connections.Item.Units.UnitsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// The units of a connected account with their current listing, a safe suggestion, and the workspace&apos;s listing options. `status: ready` with no units means the account has no properties.Auth: a Repull API key, or a Connect session token (`sessionId`) while the hosted flow is mapping.`listing_options` carries only the listings the units already point at (mapped or suggested); `listing_options_total` says how many the workspace has. Search the rest with `GET /v1/connections/{id}/listing-options?q=`.
@@ -56,6 +66,9 @@ namespace Repull.SDK.V1.Connections.Item.Units
         /// <returns>A <see cref="global::Repull.SDK.V1.Connections.Item.Units.UnitsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 503 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsUnitsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +80,13 @@ namespace Repull.SDK.V1.Connections.Item.Units
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Connections.Item.Units.UnitsResponse>(requestInfo, global::Repull.SDK.V1.Connections.Item.Units.UnitsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "503", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Connections.Item.Units.UnitsResponse>(requestInfo, global::Repull.SDK.V1.Connections.Item.Units.UnitsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// The units of a connected account with their current listing, a safe suggestion, and the workspace&apos;s listing options. `status: ready` with no units means the account has no properties.Auth: a Repull API key, or a Connect session token (`sessionId`) while the hosted flow is mapping.`listing_options` carries only the listings the units already point at (mapped or suggested); `listing_options_total` says how many the workspace has. Search the rest with `GET /v1/connections/{id}/listing-options?q=`.
