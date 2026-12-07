@@ -21,7 +21,7 @@ namespace Repull.SDK.V1.Connections.Item.Imports
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>What to import. `full` = the first-connect import again (listings, calendars, reservations, payouts, reviews, conversations), for an account that has never fully imported. `listings` = the account&apos;s listings with their calendars. Omit to let Repull choose: `full` for an account that has never fully imported, else `listings`.</summary>
+        /// <summary>What to import. `full` = the first-connect import again (Airbnb: listings, calendars, reservations, payouts, reviews, conversations; PMS: listings, reservations, calendars), for an account that has never fully imported. `listings` = the account&apos;s listings with their calendars. Omit to let Repull choose: `full` for an account that has never fully imported, else `listings`.</summary>
         public global::Repull.SDK.V1.Connections.Item.Imports.ImportsPostRequestBody_scope? Scope
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Connections.Item.Imports.ImportsPostRequestBody_scope?>("scope"); }

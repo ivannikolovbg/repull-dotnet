@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Connections.Item.Imports
 {
-    /// <summary>What to import. `full` = the first-connect import again (listings, calendars, reservations, payouts, reviews, conversations), for an account that has never fully imported. `listings` = the account&apos;s listings with their calendars. Omit to let Repull choose: `full` for an account that has never fully imported, else `listings`.</summary>
+    /// <summary>What to import. `full` = the first-connect import again (Airbnb: listings, calendars, reservations, payouts, reviews, conversations; PMS: listings, reservations, calendars), for an account that has never fully imported. `listings` = the account&apos;s listings with their calendars. Omit to let Repull choose: `full` for an account that has never fully imported, else `listings`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ImportsPostRequestBody_scope
     {
