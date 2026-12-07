@@ -278,6 +278,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("customFields", value); }
         }
 #endif
+        /// <summary>The last moment the guest can cancel free of charge; null when not stated. Same value as `financials.freeCancellationUntil` on `GET /v1/reservations/{id}`.</summary>
+        public DateTimeOffset? FreeCancellationUntil
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("freeCancellationUntil"); }
+            set { BackingStore?.Set("freeCancellationUntil", value); }
+        }
         /// <summary>The guestCount property</summary>
         public int? GuestCount
         {
@@ -498,6 +504,38 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("priceBreakdown", value); }
         }
 #endif
+        /// <summary>The channel rate plan id the booking was sold on; null when not stated. Same as `financials.ratePlan.id` on `GET /v1/reservations/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RatePlanId
+        {
+            get { return BackingStore?.Get<string?>("ratePlanId"); }
+            set { BackingStore?.Set("ratePlanId", value); }
+        }
+#nullable restore
+#else
+        public string RatePlanId
+        {
+            get { return BackingStore?.Get<string>("ratePlanId"); }
+            set { BackingStore?.Set("ratePlanId", value); }
+        }
+#endif
+        /// <summary>The rate plan&apos;s name; null when not stated. Same as `financials.ratePlan.name` on `GET /v1/reservations/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RatePlanName
+        {
+            get { return BackingStore?.Get<string?>("ratePlanName"); }
+            set { BackingStore?.Set("ratePlanName", value); }
+        }
+#nullable restore
+#else
+        public string RatePlanName
+        {
+            get { return BackingStore?.Get<string>("ratePlanName"); }
+            set { BackingStore?.Set("ratePlanName", value); }
+        }
+#endif
         /// <summary>The unified reservation id: `GET /v1/reservations/{id}`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -645,6 +683,7 @@ namespace Repull.SDK.Models
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "customFields", n => { CustomFields = n.GetObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_customFields>(global::Repull.SDK.Models.AirbnbReservationDetail_customFields.CreateFromDiscriminatorValue); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
+                { "freeCancellationUntil", n => { FreeCancellationUntil = n.GetDateTimeOffsetValue(); } },
                 { "guestCount", n => { GuestCount = n.GetIntValue(); } },
                 { "guestDetails", n => { GuestDetails = n.GetObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_guestDetails>(global::Repull.SDK.Models.AirbnbReservationDetail_guestDetails.CreateFromDiscriminatorValue); } },
                 { "guestId", n => { GuestId = n.GetStringValue(); } },
@@ -660,6 +699,8 @@ namespace Repull.SDK.Models
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "pmsSource", n => { PmsSource = n.GetStringValue(); } },
                 { "priceBreakdown", n => { PriceBreakdown = n.GetObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_priceBreakdown>(global::Repull.SDK.Models.AirbnbReservationDetail_priceBreakdown.CreateFromDiscriminatorValue); } },
+                { "ratePlanId", n => { RatePlanId = n.GetStringValue(); } },
+                { "ratePlanName", n => { RatePlanName = n.GetStringValue(); } },
                 { "reservationId", n => { ReservationId = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "timeZone", n => { TimeZone = n.GetStringValue(); } },
@@ -695,6 +736,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_customFields>("customFields", CustomFields);
+            writer.WriteDateTimeOffsetValue("freeCancellationUntil", FreeCancellationUntil);
             writer.WriteIntValue("guestCount", GuestCount);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_guestDetails>("guestDetails", GuestDetails);
             writer.WriteStringValue("guestId", GuestId);
@@ -710,6 +752,8 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("platform", Platform);
             writer.WriteStringValue("pmsSource", PmsSource);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_priceBreakdown>("priceBreakdown", PriceBreakdown);
+            writer.WriteStringValue("ratePlanId", RatePlanId);
+            writer.WriteStringValue("ratePlanName", RatePlanName);
             writer.WriteStringValue("reservationId", ReservationId);
             writer.WriteStringValue("status", Status);
             writer.WriteStringValue("timeZone", TimeZone);

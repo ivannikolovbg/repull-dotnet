@@ -54,7 +54,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingId", value); }
         }
 #endif
-        /// <summary>Why the live read was not used. Null when `source` is `booking`.</summary>
+        /// <summary>Why the live read was not used. Null when `source` is `booking`. With `source: extranet`, set only while the rate plans have not been read yet.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MirrorReason
@@ -86,6 +86,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("otherHotelIds", value); }
         }
 #endif
+        /// <summary>When the rooms and rate plans were read off the Extranet. Present only with `source: extranet`.</summary>
+        public DateTimeOffset? ReadAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("readAt"); }
+            set { BackingStore?.Set("readAt", value); }
+        }
         /// <summary>Empty only when Booking.com reports no rooms for this property AND nothing was recorded at the last import. A failed read is never an empty list — it is an error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,7 +108,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("rooms", value); }
         }
 #endif
-        /// <summary>Where the rooms came from. `booking` — read live from Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans recorded at the last import; the ids are Booking.com&apos;s own and are safe to write against, but they can be stale and `maxPersons`, `policy`, `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them.</summary>
+        /// <summary>Where the rooms came from. `booking` — read live from Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans recorded at the last import; the ids are Booking.com&apos;s own and are safe to write against, but they can be stale and `maxPersons`, `policy`, `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them. `extranet` — the property is connected with the Booking.com Extranet login: rooms and rate plans, with each rate plan&apos;s `policy` and `policyId`, as last read off the Extranet (once a day, see `readAt`); `maxPersons` and `pricingType` are `null`.</summary>
         public global::Repull.SDK.Models.BookingRoomsRatesResponse_source? Source
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomsRatesResponse_source?>("source"); }
@@ -138,6 +144,7 @@ namespace Repull.SDK.Models
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "mirrorReason", n => { MirrorReason = n.GetStringValue(); } },
                 { "otherHotelIds", n => { OtherHotelIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "readAt", n => { ReadAt = n.GetDateTimeOffsetValue(); } },
                 { "rooms", n => { Rooms = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.BookingRoomsRatesResponse_rooms>(global::Repull.SDK.Models.BookingRoomsRatesResponse_rooms.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "source", n => { Source = n.GetEnumValue<global::Repull.SDK.Models.BookingRoomsRatesResponse_source>(); } },
             };
@@ -153,6 +160,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteStringValue("mirrorReason", MirrorReason);
             writer.WriteCollectionOfPrimitiveValues<string>("otherHotelIds", OtherHotelIds);
+            writer.WriteDateTimeOffsetValue("readAt", ReadAt);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.BookingRoomsRatesResponse_rooms>("rooms", Rooms);
             writer.WriteEnumValue<global::Repull.SDK.Models.BookingRoomsRatesResponse_source>("source", Source);
             writer.WriteAdditionalData(AdditionalData);
