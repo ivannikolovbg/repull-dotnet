@@ -60,12 +60,6 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("roomBookingId", value); }
         }
 #endif
-        /// <summary>Whether the resulting channel link has sync enabled.</summary>
-        public bool? SyncEnabled
-        {
-            get { return BackingStore?.Get<bool?>("syncEnabled"); }
-            set { BackingStore?.Set("syncEnabled", value); }
-        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.MapBookingRoomRequest"/> and sets the default values.
         /// </summary>
@@ -73,7 +67,6 @@ namespace Repull.SDK.Models
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
             AdditionalData = new Dictionary<string, object>();
-            SyncEnabled = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -96,7 +89,6 @@ namespace Repull.SDK.Models
                 { "hotelId", n => { HotelId = n.GetStringValue(); } },
                 { "listingId", n => { ListingId = n.GetIntValue(); } },
                 { "roomBookingId", n => { RoomBookingId = n.GetStringValue(); } },
-                { "syncEnabled", n => { SyncEnabled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -109,7 +101,6 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("hotelId", HotelId);
             writer.WriteIntValue("listingId", ListingId);
             writer.WriteStringValue("roomBookingId", RoomBookingId);
-            writer.WriteBoolValue("syncEnabled", SyncEnabled);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

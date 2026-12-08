@@ -60,12 +60,6 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
-        /// <summary>Whether the resulting platform link has sync enabled.</summary>
-        public bool? SyncEnabled
-        {
-            get { return BackingStore?.Get<bool?>("syncEnabled"); }
-            set { BackingStore?.Set("syncEnabled", value); }
-        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.MapAirbnbListingRequest"/> and sets the default values.
         /// </summary>
@@ -73,7 +67,6 @@ namespace Repull.SDK.Models
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
             AdditionalData = new Dictionary<string, object>();
-            SyncEnabled = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -96,7 +89,6 @@ namespace Repull.SDK.Models
                 { "airbnbId", n => { AirbnbId = n.GetStringValue(); } },
                 { "hostId", n => { HostId = n.GetStringValue(); } },
                 { "listingId", n => { ListingId = n.GetIntValue(); } },
-                { "syncEnabled", n => { SyncEnabled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -109,7 +101,6 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("airbnbId", AirbnbId);
             writer.WriteStringValue("hostId", HostId);
             writer.WriteIntValue("listingId", ListingId);
-            writer.WriteBoolValue("syncEnabled", SyncEnabled);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
