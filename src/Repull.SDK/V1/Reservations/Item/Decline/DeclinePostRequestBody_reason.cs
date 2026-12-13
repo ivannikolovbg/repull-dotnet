@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Reservations.Item.Decline
 {
-    /// <summary>Airbnb’s decline reason, verbatim. `dates_not_available` — the dates are taken; `not_comfortable` — you are not comfortable with the booking; `listing_not_ready` — the listing cannot be booked right now; `different_dates_needed` — you want different dates; `spam` — the request is spam; `other` — anything else (explain in `message`).</summary>
+    /// <summary>Airbnb’s decline reason, verbatim. `dates_not_available` — the dates are taken; `not_comfortable` — you are not comfortable with the booking; `listing_not_ready` — the listing cannot be booked right now; `different_dates_needed` — you want different dates; `spam` — the request is spam; `other` — anything else (explain in `message`).On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum DeclinePostRequestBody_reason
     {

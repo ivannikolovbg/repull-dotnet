@@ -15,7 +15,7 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
     {
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Sent to the guest by Airbnb with the decline.</summary>
+        /// <summary>Sent to the guest with the decline (on Booking.com, as a message in the request’s conversation).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message
@@ -31,7 +31,7 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
             set { BackingStore?.Set("message", value); }
         }
 #endif
-        /// <summary>Airbnb’s decline reason, verbatim. `dates_not_available` — the dates are taken; `not_comfortable` — you are not comfortable with the booking; `listing_not_ready` — the listing cannot be booked right now; `different_dates_needed` — you want different dates; `spam` — the request is spam; `other` — anything else (explain in `message`).</summary>
+        /// <summary>Airbnb’s decline reason, verbatim. `dates_not_available` — the dates are taken; `not_comfortable` — you are not comfortable with the booking; `listing_not_ready` — the listing cannot be booked right now; `different_dates_needed` — you want different dates; `spam` — the request is spam; `other` — anything else (explain in `message`).On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.</summary>
         public global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostRequestBody_reason? Reason
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostRequestBody_reason?>("reason"); }

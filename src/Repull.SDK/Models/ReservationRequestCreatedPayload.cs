@@ -50,7 +50,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationRequestCreatedPayload_requestStatus?>("requestStatus"); }
             set { BackingStore?.Set("requestStatus", value); }
         }
-        /// <summary>When the request lapses if nobody answers — Airbnb gives the host 24 hours from the request. `null` on channels without a request clock.</summary>
+        /// <summary>When the request lapses if nobody answers — Airbnb, Vrbo and Booking.com give the host 24 hours from the request. `null` on channels without a request clock.</summary>
         public DateTimeOffset? RespondBy
         {
             get { return BackingStore?.Get<DateTimeOffset?>("respondBy"); }

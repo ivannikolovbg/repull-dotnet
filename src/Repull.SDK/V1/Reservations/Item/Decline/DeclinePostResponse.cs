@@ -27,12 +27,22 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The channel property</summary>
-        public global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_channel? Channel
+        /// <summary>The channel the request came from: `airbnb`, `vrbo` or `booking` (Booking.com) when it was answered on the channel. A request relayed by a PMS (`pms` is set) carries the channel that PMS reported for it, which can be any reservation `platform` value.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Channel
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_channel?>("channel"); }
+            get { return BackingStore?.Get<string?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
+#nullable restore
+#else
+        public string Channel
+        {
+            get { return BackingStore?.Get<string>("channel"); }
+            set { BackingStore?.Set("channel", value); }
+        }
+#endif
         /// <summary>The confirmationCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,6 +65,22 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_declineReason?>("declineReason"); }
             set { BackingStore?.Set("declineReason", value); }
         }
+        /// <summary>Present only when the request came through a PMS and was answered in it: the PMS (e.g. `guesty`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Pms
+        {
+            get { return BackingStore?.Get<string?>("pms"); }
+            set { BackingStore?.Set("pms", value); }
+        }
+#nullable restore
+#else
+        public string Pms
+        {
+            get { return BackingStore?.Get<string>("pms"); }
+            set { BackingStore?.Set("pms", value); }
+        }
+#endif
         /// <summary>The reservationId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,7 +97,7 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
             set { BackingStore?.Set("reservationId", value); }
         }
 #endif
-        /// <summary>What Airbnb was asked to do and did not refuse. The reservation itself moves when Airbnb’s own notification lands, usually within seconds — that is when `reservation.request.updated` fires (`requestStatus` `accepted` or `declined`), plus `reservation.created` for an accepted request.</summary>
+        /// <summary>What the channel was asked to do and did not refuse. The reservation itself moves when the channel’s own update lands, usually within seconds — that is when `reservation.request.updated` fires (`requestStatus` `accepted` or `declined`), plus `reservation.created` for an accepted request.</summary>
         public global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_status? Status
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_status?>("status"); }
@@ -104,9 +130,10 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "action", n => { Action = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_action>(); } },
-                { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_channel>(); } },
+                { "channel", n => { Channel = n.GetStringValue(); } },
                 { "confirmationCode", n => { ConfirmationCode = n.GetStringValue(); } },
                 { "declineReason", n => { DeclineReason = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_declineReason>(); } },
+                { "pms", n => { Pms = n.GetStringValue(); } },
                 { "reservationId", n => { ReservationId = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_status>(); } },
             };
@@ -119,9 +146,10 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_action>("action", Action);
-            writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_channel>("channel", Channel);
+            writer.WriteStringValue("channel", Channel);
             writer.WriteStringValue("confirmationCode", ConfirmationCode);
             writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_declineReason>("declineReason", DeclineReason);
+            writer.WriteStringValue("pms", Pms);
             writer.WriteStringValue("reservationId", ReservationId);
             writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostResponse_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
