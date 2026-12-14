@@ -176,6 +176,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("externalThreadId", value); }
         }
 #endif
+        /// <summary>Extra beds booked with the stay, and their charge. `null` when none were booked or the channel does not report them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationExtraBeds? ExtraBeds
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationExtraBeds?>("extraBeds"); }
+            set { BackingStore?.Set("extraBeds", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationExtraBeds ExtraBeds
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationExtraBeds>("extraBeds"); }
+            set { BackingStore?.Set("extraBeds", value); }
+        }
+#endif
         /// <summary>Normalized money block. Always populated for paid reservations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -338,6 +354,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("occupancy", value); }
         }
 #endif
+        /// <summary>Who collects the guest&apos;s payment, and the virtual card the channel pays with. Filled for Booking.com reservations (Payments by Booking.com or a virtual card → `channel`; paid to the property → `property`; Booking.com does not share the card&apos;s details, so a virtual card&apos;s fields are `null`). `null` when the channel did not state it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationPaymentCollection? PaymentCollection
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationPaymentCollection?>("paymentCollection"); }
+            set { BackingStore?.Set("paymentCollection", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationPaymentCollection PaymentCollection
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationPaymentCollection>("paymentCollection"); }
+            set { BackingStore?.Set("paymentCollection", value); }
+        }
+#endif
         /// <summary>Why a `pending` reservation is pending — who has to act next. `host_approval`: a booking request the host must accept or decline (see `respondBy`). `guest_payment`: Airbnb is waiting for the guest to pay, or the host approved a Booking.com inquiry and the guest has 24 hours to book (it reads `cancelled` / `request_expired` after that). `guest_verification`: Airbnb is holding the booking while the guest completes identity verification. The last two need no action from the host, and no `respondBy` is reported for them. Present only while `status` is `pending`; when it changes you receive `reservation.updated` with the previous raw status in `previousAttributes.status`, even if `status` stays `pending`.</summary>
         public global::Repull.SDK.Models.Reservation_pendingReason? PendingReason
         {
@@ -383,18 +415,82 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("primaryGuest", value); }
         }
 #endif
+        /// <summary>Promotions the channel applied to the booking. `[]` when none were applied or the channel does not report them. For the discount amounts see `financials.host.discounts`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ReservationPromotion>? Promotions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationPromotion>?>("promotions"); }
+            set { BackingStore?.Set("promotions", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ReservationPromotion> Promotions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationPromotion>>("promotions"); }
+            set { BackingStore?.Set("promotions", value); }
+        }
+#endif
+        /// <summary>The rate plan the booking was sold on, with what it includes. `null` when the channel did not state it. Filled for Booking.com reservations that carry their rate plan (`benefits` is then `[]`). `financials.ratePlan` keeps serving the id and name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationBookingRatePlan? RatePlan
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationBookingRatePlan?>("ratePlan"); }
+            set { BackingStore?.Set("ratePlan", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationBookingRatePlan RatePlan
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationBookingRatePlan>("ratePlan"); }
+            set { BackingStore?.Set("ratePlan", value); }
+        }
+#endif
         /// <summary>On a `pending` Airbnb, Vrbo or Booking.com booking request (`pendingReason: host_approval`) that can still be answered: when it lapses (24 hours after the guest asked; on Booking.com, Booking&apos;s own request time). Accept or decline before then with `POST /v1/reservations/{id}/accept` / `/decline`. Absent on every other reservation, including bookings held for the guest&apos;s payment or verification — those have no host deadline.</summary>
         public DateTimeOffset? RespondBy
         {
             get { return BackingStore?.Get<DateTimeOffset?>("respondBy"); }
             set { BackingStore?.Set("respondBy", value); }
         }
+        /// <summary>The channel&apos;s own sales sub-channel the booking came through (e.g. its mobile app). Not the platform — that is `source`. `null` when the channel does not report one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationSalesChannel? SalesChannel
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationSalesChannel?>("salesChannel"); }
+            set { BackingStore?.Set("salesChannel", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationSalesChannel SalesChannel
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationSalesChannel>("salesChannel"); }
+            set { BackingStore?.Set("salesChannel", value); }
+        }
+#endif
         /// <summary>Booking source / channel. Lowercase. May be null on legacy rows. Booking.com reservations are `booking`. Canonical name as of 2026-05; `platform` is kept as an alias.</summary>
         public global::Repull.SDK.Models.Reservation_source? Source
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Reservation_source?>("source"); }
             set { BackingStore?.Set("source", value); }
         }
+        /// <summary>The guest&apos;s special requests as separate items (e.g. `Non-smoking room`, `Late check-in`), when the channel sends them as a list. `[]` otherwise. Free-text remarks stay in `guestNotes`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SpecialRequests
+        {
+            get { return BackingStore?.Get<List<string>?>("specialRequests"); }
+            set { BackingStore?.Set("specialRequests", value); }
+        }
+#nullable restore
+#else
+        public List<string> SpecialRequests
+        {
+            get { return BackingStore?.Get<List<string>>("specialRequests"); }
+            set { BackingStore?.Set("specialRequests", value); }
+        }
+#endif
         /// <summary>Lifecycle status. The API normalises a multi-decade internal taxonomy down to these four buckets, so the value you receive is always one of the enum constants. `completed` is derived from `checkOut &lt; today`. A `pending` booking request the channel already let lapse — Airbnb, Vrbo and Booking.com expire an unanswered request 24 hours after the guest asks, Booking.com gives the guest 24 hours to book an inquiry the host approved, and no request can be answered once its check-in has passed — is reported as `cancelled` with `statusDetail: &quot;request_expired&quot;`, even when the channel never told us. Every `cancelled` reservation says how it ended in `statusDetail` when the channel tells us.</summary>
         public global::Repull.SDK.Models.Reservation_status? Status
         {
@@ -500,6 +596,7 @@ namespace Repull.SDK.Models
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "externalThreadId", n => { ExternalThreadId = n.GetStringValue(); } },
+                { "extraBeds", n => { ExtraBeds = n.GetObjectValue<global::Repull.SDK.Models.ReservationExtraBeds>(global::Repull.SDK.Models.ReservationExtraBeds.CreateFromDiscriminatorValue); } },
                 { "financials", n => { Financials = n.GetObjectValue<global::Repull.SDK.Models.ReservationFinancials>(global::Repull.SDK.Models.ReservationFinancials.CreateFromDiscriminatorValue); } },
                 { "guestDetails", n => { GuestDetails = n.GetObjectValue<global::Repull.SDK.Models.Reservation_guestDetails>(global::Repull.SDK.Models.Reservation_guestDetails.CreateFromDiscriminatorValue); } },
                 { "guestId", n => { GuestId = n.GetStringValue(); } },
@@ -510,12 +607,17 @@ namespace Repull.SDK.Models
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "listingName", n => { ListingName = n.GetStringValue(); } },
                 { "occupancy", n => { Occupancy = n.GetObjectValue<global::Repull.SDK.Models.ReservationOccupancy>(global::Repull.SDK.Models.ReservationOccupancy.CreateFromDiscriminatorValue); } },
+                { "paymentCollection", n => { PaymentCollection = n.GetObjectValue<global::Repull.SDK.Models.ReservationPaymentCollection>(global::Repull.SDK.Models.ReservationPaymentCollection.CreateFromDiscriminatorValue); } },
                 { "pendingReason", n => { PendingReason = n.GetEnumValue<global::Repull.SDK.Models.Reservation_pendingReason>(); } },
                 { "platform", n => { Platform = n.GetEnumValue<global::Repull.SDK.Models.Reservation_platform>(); } },
                 { "pmsReservationId", n => { PmsReservationId = n.GetStringValue(); } },
                 { "primaryGuest", n => { PrimaryGuest = n.GetObjectValue<global::Repull.SDK.Models.ReservationPrimaryGuest>(global::Repull.SDK.Models.ReservationPrimaryGuest.CreateFromDiscriminatorValue); } },
+                { "promotions", n => { Promotions = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationPromotion>(global::Repull.SDK.Models.ReservationPromotion.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "ratePlan", n => { RatePlan = n.GetObjectValue<global::Repull.SDK.Models.ReservationBookingRatePlan>(global::Repull.SDK.Models.ReservationBookingRatePlan.CreateFromDiscriminatorValue); } },
                 { "respondBy", n => { RespondBy = n.GetDateTimeOffsetValue(); } },
+                { "salesChannel", n => { SalesChannel = n.GetObjectValue<global::Repull.SDK.Models.ReservationSalesChannel>(global::Repull.SDK.Models.ReservationSalesChannel.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetEnumValue<global::Repull.SDK.Models.Reservation_source>(); } },
+                { "specialRequests", n => { SpecialRequests = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.Models.Reservation_status>(); } },
                 { "statusDetail", n => { StatusDetail = n.GetEnumValue<global::Repull.SDK.Models.Reservation_statusDetail>(); } },
                 { "suggestedDoorCode", n => { SuggestedDoorCode = n.GetStringValue(); } },
@@ -543,6 +645,7 @@ namespace Repull.SDK.Models
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("externalThreadId", ExternalThreadId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationExtraBeds>("extraBeds", ExtraBeds);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationFinancials>("financials", Financials);
             writer.WriteObjectValue<global::Repull.SDK.Models.Reservation_guestDetails>("guestDetails", GuestDetails);
             writer.WriteStringValue("guestId", GuestId);
@@ -553,12 +656,17 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteStringValue("listingName", ListingName);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationOccupancy>("occupancy", Occupancy);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationPaymentCollection>("paymentCollection", PaymentCollection);
             writer.WriteEnumValue<global::Repull.SDK.Models.Reservation_pendingReason>("pendingReason", PendingReason);
             writer.WriteEnumValue<global::Repull.SDK.Models.Reservation_platform>("platform", Platform);
             writer.WriteStringValue("pmsReservationId", PmsReservationId);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationPrimaryGuest>("primaryGuest", PrimaryGuest);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationPromotion>("promotions", Promotions);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationBookingRatePlan>("ratePlan", RatePlan);
             writer.WriteDateTimeOffsetValue("respondBy", RespondBy);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationSalesChannel>("salesChannel", SalesChannel);
             writer.WriteEnumValue<global::Repull.SDK.Models.Reservation_source>("source", Source);
+            writer.WriteCollectionOfPrimitiveValues<string>("specialRequests", SpecialRequests);
             writer.WriteEnumValue<global::Repull.SDK.Models.Reservation_status>("status", Status);
             writer.WriteEnumValue<global::Repull.SDK.Models.Reservation_statusDetail>("statusDetail", StatusDetail);
             writer.WriteStringValue("suggestedDoorCode", SuggestedDoorCode);

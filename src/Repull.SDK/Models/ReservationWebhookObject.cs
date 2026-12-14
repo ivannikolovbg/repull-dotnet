@@ -137,6 +137,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("externalThreadId", value); }
         }
 #endif
+        /// <summary>Same as `extraBeds` on `GET /v1/reservations/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationExtraBeds? ExtraBeds
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationExtraBeds?>("extraBeds"); }
+            set { BackingStore?.Set("extraBeds", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationExtraBeds ExtraBeds
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationExtraBeds>("extraBeds"); }
+            set { BackingStore?.Set("extraBeds", value); }
+        }
+#endif
         /// <summary>What the guest wrote with the booking — on Booking.com, the estimated arrival time and special requests. Free text. `null` when there were none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -181,6 +197,86 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
+        /// <summary>Same as `paymentCollection` on `GET /v1/reservations/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationPaymentCollection? PaymentCollection
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationPaymentCollection?>("paymentCollection"); }
+            set { BackingStore?.Set("paymentCollection", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationPaymentCollection PaymentCollection
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationPaymentCollection>("paymentCollection"); }
+            set { BackingStore?.Set("paymentCollection", value); }
+        }
+#endif
+        /// <summary>Same as `promotions` on `GET /v1/reservations/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ReservationPromotion>? Promotions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationPromotion>?>("promotions"); }
+            set { BackingStore?.Set("promotions", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ReservationPromotion> Promotions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationPromotion>>("promotions"); }
+            set { BackingStore?.Set("promotions", value); }
+        }
+#endif
+        /// <summary>Same as `ratePlan` on `GET /v1/reservations/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationBookingRatePlan? RatePlan
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationBookingRatePlan?>("ratePlan"); }
+            set { BackingStore?.Set("ratePlan", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationBookingRatePlan RatePlan
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationBookingRatePlan>("ratePlan"); }
+            set { BackingStore?.Set("ratePlan", value); }
+        }
+#endif
+        /// <summary>Same as `salesChannel` on `GET /v1/reservations/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationSalesChannel? SalesChannel
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationSalesChannel?>("salesChannel"); }
+            set { BackingStore?.Set("salesChannel", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationSalesChannel SalesChannel
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationSalesChannel>("salesChannel"); }
+            set { BackingStore?.Set("salesChannel", value); }
+        }
+#endif
+        /// <summary>Same as `specialRequests` on `GET /v1/reservations/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SpecialRequests
+        {
+            get { return BackingStore?.Get<List<string>?>("specialRequests"); }
+            set { BackingStore?.Set("specialRequests", value); }
+        }
+#nullable restore
+#else
+        public List<string> SpecialRequests
+        {
+            get { return BackingStore?.Get<List<string>>("specialRequests"); }
+            set { BackingStore?.Set("specialRequests", value); }
+        }
+#endif
         /// <summary>Lifecycle status — typically `confirmed`, `cancelled`, `pending`, `inquiry`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -248,10 +344,16 @@ namespace Repull.SDK.Models
                 { "conversationId", n => { ConversationId = n.GetStringValue(); } },
                 { "customerId", n => { CustomerId = n.GetIntValue(); } },
                 { "externalThreadId", n => { ExternalThreadId = n.GetStringValue(); } },
+                { "extraBeds", n => { ExtraBeds = n.GetObjectValue<global::Repull.SDK.Models.ReservationExtraBeds>(global::Repull.SDK.Models.ReservationExtraBeds.CreateFromDiscriminatorValue); } },
                 { "guestNotes", n => { GuestNotes = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "inquiryId", n => { InquiryId = n.GetStringValue(); } },
                 { "listingId", n => { ListingId = n.GetIntValue(); } },
+                { "paymentCollection", n => { PaymentCollection = n.GetObjectValue<global::Repull.SDK.Models.ReservationPaymentCollection>(global::Repull.SDK.Models.ReservationPaymentCollection.CreateFromDiscriminatorValue); } },
+                { "promotions", n => { Promotions = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationPromotion>(global::Repull.SDK.Models.ReservationPromotion.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "ratePlan", n => { RatePlan = n.GetObjectValue<global::Repull.SDK.Models.ReservationBookingRatePlan>(global::Repull.SDK.Models.ReservationBookingRatePlan.CreateFromDiscriminatorValue); } },
+                { "salesChannel", n => { SalesChannel = n.GetObjectValue<global::Repull.SDK.Models.ReservationSalesChannel>(global::Repull.SDK.Models.ReservationSalesChannel.CreateFromDiscriminatorValue); } },
+                { "specialRequests", n => { SpecialRequests = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "uid", n => { Uid = n.GetStringValue(); } },
             };
@@ -272,10 +374,16 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("conversationId", ConversationId);
             writer.WriteIntValue("customerId", CustomerId);
             writer.WriteStringValue("externalThreadId", ExternalThreadId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationExtraBeds>("extraBeds", ExtraBeds);
             writer.WriteStringValue("guestNotes", GuestNotes);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("inquiryId", InquiryId);
             writer.WriteIntValue("listingId", ListingId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationPaymentCollection>("paymentCollection", PaymentCollection);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationPromotion>("promotions", Promotions);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationBookingRatePlan>("ratePlan", RatePlan);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationSalesChannel>("salesChannel", SalesChannel);
+            writer.WriteCollectionOfPrimitiveValues<string>("specialRequests", SpecialRequests);
             writer.WriteStringValue("status", Status);
             writer.WriteStringValue("uid", Uid);
             writer.WriteAdditionalData(AdditionalData);
