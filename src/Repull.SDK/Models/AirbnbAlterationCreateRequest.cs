@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// A proposed change to an existing Airbnb reservation. `confirmation_code` names the reservation; at least one of `check_in`, `check_out`, `number_of_guests`, `total_price` or `listing_id` must be sent with it, because an alteration that changes nothing is not something Airbnb can act on (it is refused with `422 invalid_params`).Unknown fields are refused rather than silently dropped. The older connector-native spellings (`start_date`, `end_date`, `total_price_override`, and an Airbnb guest-details object in place of `number_of_guests`) are still accepted for existing integrations; send the canonical names above in new code, and never a canonical field and its older spelling with different values.
+    /// A proposed change to an existing Airbnb reservation. `confirmation_code` names the reservation; at least one of `check_in`, `check_out`, `number_of_guests`, `total_price` or `listing_id` must be sent with it, because an alteration that changes nothing is not something Airbnb can act on (it is refused with `422 invalid_params`).Unknown fields are refused rather than silently dropped. The older connector-native spellings (`start_date`, `end_date`, `total_price_override`) are still accepted for existing integrations; send the canonical names above in new code, and never a canonical field and its older spelling with different values.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AirbnbAlterationCreateRequest : IBackedModel, IParsable
@@ -61,6 +61,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("confirmation_code", value); }
         }
 #endif
+        /// <summary>The new guest count broken down by type, for a change that involves children, infants or pets. `number_of_guests` is required inside it and must equal the top-level `number_of_guests` when both are sent. **Children need ages:** Airbnb refuses an alteration that sends `number_of_children` without `child_ages` (`422 airbnb_rejected`), so send one age per child.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AirbnbAlterationCreateRequest_guest_details? GuestDetails
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbAlterationCreateRequest_guest_details?>("guest_details"); }
+            set { BackingStore?.Set("guest_details", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AirbnbAlterationCreateRequest_guest_details GuestDetails
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbAlterationCreateRequest_guest_details>("guest_details"); }
+            set { BackingStore?.Set("guest_details", value); }
+        }
+#endif
         /// <summary>Move the reservation to this listing — a **listing transfer**. This is the **Repull** listing id (the `id` from `GET /v1/properties`), the same id every other Airbnb channel route takes; Repull verifies you own it, that it is active and connected to Airbnb, and translates it to the Airbnb listing id before sending it. Airbnb decides whether to honour the move.</summary>
         public int? ListingId
         {
@@ -108,6 +124,7 @@ namespace Repull.SDK.Models
                 { "check_in", n => { CheckIn = n.GetDateValue(); } },
                 { "check_out", n => { CheckOut = n.GetDateValue(); } },
                 { "confirmation_code", n => { ConfirmationCode = n.GetStringValue(); } },
+                { "guest_details", n => { GuestDetails = n.GetObjectValue<global::Repull.SDK.Models.AirbnbAlterationCreateRequest_guest_details>(global::Repull.SDK.Models.AirbnbAlterationCreateRequest_guest_details.CreateFromDiscriminatorValue); } },
                 { "listing_id", n => { ListingId = n.GetIntValue(); } },
                 { "number_of_guests", n => { NumberOfGuests = n.GetIntValue(); } },
                 { "total_price", n => { TotalPrice = n.GetDoubleValue(); } },
@@ -124,6 +141,7 @@ namespace Repull.SDK.Models
             writer.WriteDateValue("check_in", CheckIn);
             writer.WriteDateValue("check_out", CheckOut);
             writer.WriteStringValue("confirmation_code", ConfirmationCode);
+            writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbAlterationCreateRequest_guest_details>("guest_details", GuestDetails);
             writer.WriteIntValue("listing_id", ListingId);
             writer.WriteIntValue("number_of_guests", NumberOfGuests);
             writer.WriteDoubleValue("total_price", TotalPrice);
