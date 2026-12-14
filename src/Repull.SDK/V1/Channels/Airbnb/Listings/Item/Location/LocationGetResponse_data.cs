@@ -41,6 +41,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location
             get { return BackingStore?.Get<bool?>("addressEditable"); }
             set { BackingStore?.Set("addressEditable", value); }
         }
+        /// <summary>The Airbnb property this listing is grouped into (B&amp;B and serviced-apartment listings sharing a host and an address), else `null`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>The directions property</summary>
@@ -71,6 +87,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location
             get { return BackingStore?.Get<double?>("lng"); }
             set { BackingStore?.Set("lng", value); }
         }
+        /// <summary>The fields read live from the Airbnb property (grouped listings only). Empty when the listing is not grouped, or when the property could not be read and the stored copy is shown.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? PropertyFields
+        {
+            get { return BackingStore?.Get<List<string>?>("propertyFields"); }
+            set { BackingStore?.Set("propertyFields", value); }
+        }
+#nullable restore
+#else
+        public List<string> PropertyFields
+        {
+            get { return BackingStore?.Get<List<string>>("propertyFields"); }
+            set { BackingStore?.Set("propertyFields", value); }
+        }
+#endif
         /// <summary>The showExactLocation property</summary>
         public bool? ShowExactLocation
         {
@@ -105,9 +137,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location
             {
                 { "address", n => { Address = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location.LocationGetResponse_data_address>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location.LocationGetResponse_data_address.CreateFromDiscriminatorValue); } },
                 { "addressEditable", n => { AddressEditable = n.GetBoolValue(); } },
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
                 { "directions", n => { Directions = n.GetStringValue(); } },
                 { "lat", n => { Lat = n.GetDoubleValue(); } },
                 { "lng", n => { Lng = n.GetDoubleValue(); } },
+                { "propertyFields", n => { PropertyFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "showExactLocation", n => { ShowExactLocation = n.GetBoolValue(); } },
             };
         }
@@ -120,9 +154,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location.LocationGetResponse_data_address>("address", Address);
             writer.WriteBoolValue("addressEditable", AddressEditable);
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
             writer.WriteStringValue("directions", Directions);
             writer.WriteDoubleValue("lat", Lat);
             writer.WriteDoubleValue("lng", Lng);
+            writer.WriteCollectionOfPrimitiveValues<string>("propertyFields", PropertyFields);
             writer.WriteBoolValue("showExactLocation", ShowExactLocation);
             writer.WriteAdditionalData(AdditionalData);
         }

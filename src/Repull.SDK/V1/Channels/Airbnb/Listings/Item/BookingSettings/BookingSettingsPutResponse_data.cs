@@ -19,7 +19,23 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>Which upstream groups this request wrote.</summary>
+        /// <summary>The Airbnb property this listing is grouped into (B&amp;B and serviced-apartment listings sharing a host and an address), else `null`. For a grouped listing the property owns check-in/out, Instant Book and the cancellation policy, and they are the same for every room.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
+        /// <summary>Which upstream groups this request wrote. `propertyAttributes` is the Airbnb property of a grouped listing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_applied?>? Applied
@@ -33,6 +49,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
         {
             get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_applied?>>("applied"); }
             set { BackingStore?.Set("applied", value); }
+        }
+#endif
+        /// <summary>Which of the fields you sent were written to the Airbnb **property** — they now apply to **every room** of the property — and which to this listing only. `property` is always `[]` for a listing that is not grouped into a property. Field names are the request&apos;s own.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_appliedTo? AppliedTo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_appliedTo?>("appliedTo"); }
+            set { BackingStore?.Set("appliedTo", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_appliedTo AppliedTo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_appliedTo>("appliedTo"); }
+            set { BackingStore?.Set("appliedTo", value); }
         }
 #endif
         /// <summary>Stores model information.</summary>
@@ -79,7 +111,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
                 { "applied", n => { Applied = n.GetCollectionOfEnumValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_applied>()?.AsList(); } },
+                { "appliedTo", n => { AppliedTo = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_appliedTo>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_appliedTo.CreateFromDiscriminatorValue); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings.CreateFromDiscriminatorValue); } },
             };
         }
@@ -90,7 +124,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
             writer.WriteCollectionOfEnumValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_applied>("applied", Applied);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_appliedTo>("appliedTo", AppliedTo);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings>("settings", Settings);
             writer.WriteAdditionalData(AdditionalData);
         }

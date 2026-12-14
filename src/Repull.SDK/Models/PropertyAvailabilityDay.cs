@@ -27,7 +27,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("available"); }
             set { BackingStore?.Set("available", value); }
         }
-        /// <summary>Units still sellable that night. 1 or 0 for a single home. For a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing) the units left, e.g. 3 of 5 — see `GET /v1/listings/{id}/units`. `available` is false whenever this is 0.</summary>
+        /// <summary>Units still sellable that night. 1 or 0 for a single home. For a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing, a Booking.com or Airbnb multi-unit listing) the units left, e.g. 3 of 5 — see `GET /v1/listings/{id}/units`. `available` is false whenever this is 0.</summary>
         public int? AvailableUnits
         {
             get { return BackingStore?.Get<int?>("availableUnits"); }

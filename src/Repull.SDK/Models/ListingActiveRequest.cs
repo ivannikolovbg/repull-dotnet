@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Repull.SDK.Models
 {
+    /// <summary>
+    /// Send `active`, `unitCount`, or both.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ListingActiveRequest : IAdditionalDataHolder, IBackedModel, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Target active state. `false` deactivates the listing and removes it from your billable listing count; `true` reactivates it. Free-tier workspaces are still subject to their listing cap.</summary>
         public bool? Active
@@ -27,6 +28,12 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Airbnb multi-unit: the identical units this listing sells. On a listing linked to Airbnb through a Full access connection, Repull sets the total on Airbnb, tags it with the Repull hotel id, and in the same step pushes the recount of the whole calendar window (units − bookings − units out of service; closed nights stay closed) to every channel in one batch, so nights holding reservations never reopen. After that every booking, change or cancellation sends the units left to Airbnb and Booking.com. Never turned on by Airbnb&apos;s or Booking.com&apos;s own counts. Refused with `422 airbnb_rejected` for an Airbnb `house` property type, `409 managed_by_pms` when a PMS owns the count, `403 listing_not_api_connected` without Full access.</summary>
+        public int? UnitCount
+        {
+            get { return BackingStore?.Get<int?>("unitCount"); }
+            set { BackingStore?.Set("unitCount", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ListingActiveRequest"/> and sets the default values.
         /// </summary>
@@ -54,6 +61,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "active", n => { Active = n.GetBoolValue(); } },
+                { "unitCount", n => { UnitCount = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -64,6 +72,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active", Active);
+            writer.WriteIntValue("unitCount", UnitCount);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

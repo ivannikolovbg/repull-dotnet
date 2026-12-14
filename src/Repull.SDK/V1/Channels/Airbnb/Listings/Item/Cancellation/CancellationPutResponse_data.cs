@@ -19,6 +19,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>The Airbnb property this listing is grouped into (B&amp;B and serviced-apartment listings sharing a host and an address), else `null`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
         /// <summary>The applied property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,6 +49,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         {
             get { return BackingStore?.Get<List<string>>("applied"); }
             set { BackingStore?.Set("applied", value); }
+        }
+#endif
+        /// <summary>Which of the fields you sent were written to the Airbnb property — they now apply to every room of it — and which to this listing only. `property` is `[]` for a listing that is not grouped into a property.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_appliedTo? AppliedTo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_appliedTo?>("appliedTo"); }
+            set { BackingStore?.Set("appliedTo", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_appliedTo AppliedTo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_appliedTo>("appliedTo"); }
+            set { BackingStore?.Set("appliedTo", value); }
         }
 #endif
         /// <summary>Stores model information.</summary>
@@ -79,7 +111,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
                 { "applied", n => { Applied = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "appliedTo", n => { AppliedTo = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_appliedTo>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_appliedTo.CreateFromDiscriminatorValue); } },
                 { "cancellation", n => { Cancellation = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation.CreateFromDiscriminatorValue); } },
             };
         }
@@ -90,7 +124,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
             writer.WriteCollectionOfPrimitiveValues<string>("applied", Applied);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_appliedTo>("appliedTo", AppliedTo);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation>("cancellation", Cancellation);
             writer.WriteAdditionalData(AdditionalData);
         }

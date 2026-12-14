@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews) or a Booking.com property with several room types or rooms. `null` for a standalone home. `GET /v1/hotels/{id}` lists its room types.
+    /// The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews), a Booking.com property with several room types or rooms, or an Airbnb property the listing is grouped into. `null` for a standalone home. `GET /v1/hotels/{id}` lists its room types.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Listing_hotel : IAdditionalDataHolder, IBackedModel, IParsable
@@ -22,7 +22,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>A Repull hotel id, or `booking:&lt;hotelId&gt;` for a Booking.com property.</summary>
+        /// <summary>A Repull hotel id, `booking:&lt;hotelId&gt;` for a Booking.com property, or `airbnb:&lt;propertyId&gt;` for an Airbnb property (listings Airbnb grouped by host and address).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id

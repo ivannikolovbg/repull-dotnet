@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
+using Repull.SDK.V1.Reservations.GuestMisconductCategories;
 using Repull.SDK.V1.Reservations.Item;
 using Repull.SDK.V1.Reservations.Quote;
 using Repull.SDK.V1.Reservations.Summary;
@@ -20,6 +21,11 @@ namespace Repull.SDK.V1.Reservations
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReservationsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The guestMisconductCategories property</summary>
+        public global::Repull.SDK.V1.Reservations.GuestMisconductCategories.GuestMisconductCategoriesRequestBuilder GuestMisconductCategories
+        {
+            get => new global::Repull.SDK.V1.Reservations.GuestMisconductCategories.GuestMisconductCategoriesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The quote property</summary>
         public global::Repull.SDK.V1.Reservations.Quote.QuoteRequestBuilder Quote
         {

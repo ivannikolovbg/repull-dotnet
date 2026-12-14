@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Hotels.Item
 {
-    /// <summary>`pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room counts. `booking`: a Booking.com property; room counts are the room count on Booking.com.</summary>
+    /// <summary>`pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room counts. `booking`: a Booking.com property; room counts are the room count on Booking.com. `airbnb`: listings Airbnb grouped into one property (B&amp;B and serviced apartments sharing a host and an address); the property&apos;s shared settings (check-in/out, house rules, Instant Book, cancellation, location) are the same for every room.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum HotelsGetResponse_source
     {
@@ -14,6 +14,10 @@ namespace Repull.SDK.V1.Hotels.Item
         [EnumMember(Value = "booking")]
         #pragma warning disable CS1591
         Booking,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "airbnb")]
+        #pragma warning disable CS1591
+        Airbnb,
         #pragma warning restore CS1591
     }
 }

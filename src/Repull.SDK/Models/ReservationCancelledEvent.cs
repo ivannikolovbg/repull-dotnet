@@ -53,7 +53,7 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Payload for `reservation.cancelled`. A reservation was cancelled by the guest, host, or platform. `data.object` reflects the post-cancel snapshot (status will be `cancelled`); top-level fields capture cancellation metadata.</summary>
+        /// <summary>Payload for `reservation.cancelled`. A reservation was cancelled by the guest, host, or platform. `data.object` reflects the post-cancel snapshot (status will be `cancelled`, `statusDetail` how it ended); top-level fields capture cancellation metadata. A reported no-show or a cancel for an invalid card arrives with `cancelledIn: &quot;channel&quot;` and `object.statusDetail` `no_show` / `cancelled_invalid_card`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.ReservationCancelledPayload? Data

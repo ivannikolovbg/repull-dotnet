@@ -79,6 +79,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
+        /// <summary>Booking.com stay change only: the new total for the whole stay, in the booking&apos;s currency, on a Booking.com booking that has checked in (with or without `checkOut`, and nothing else). Refused by name (`422 unsupported_field`) on any other reservation.</summary>
+        public double? Total
+        {
+            get { return BackingStore?.Get<double?>("total"); }
+            set { BackingStore?.Set("total", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ReservationUpdateRequest"/> and sets the default values.
         /// </summary>
@@ -111,6 +117,7 @@ namespace Repull.SDK.Models
                 { "checkOutTime", n => { CheckOutTime = n.GetStringValue(); } },
                 { "guestCount", n => { GuestCount = n.GetIntValue(); } },
                 { "listingId", n => { ListingId = n.GetIntValue(); } },
+                { "total", n => { Total = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -126,6 +133,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("checkOutTime", CheckOutTime);
             writer.WriteIntValue("guestCount", GuestCount);
             writer.WriteIntValue("listingId", ListingId);
+            writer.WriteDoubleValue("total", Total);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

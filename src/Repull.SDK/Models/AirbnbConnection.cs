@@ -90,6 +90,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("airbnbId", value); }
         }
 #endif
+        /// <summary>`GET /v1/channels/airbnb/listings/{id}`. The Airbnb property this listing is grouped into, else `null`. Airbnb groups B&amp;B and serviced-apartment listings that share a host and an address into a property; the property then owns check-in/out, pets and events, Instant Book, the cancellation policy (non-refundable option included), the location, directions and the house manual, and a change to those reaches every room. Repull routes such writes to the property and reports it in `appliedTo`. Also the hotel id `airbnb:&lt;propertyId&gt;` in `GET /v1/hotels`. Refreshed daily.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
         /// <summary>Present only when `?include=amenities` is passed. Sourced from the local `listings_airbnb_amenities` cache (populated by the Airbnb sync worker). Returns `null` when the cache is empty for this connection — see the top-level `dataFreshness` envelope to disambiguate &quot;never synced&quot; vs &quot;host disconnected&quot; vs &quot;fresh and genuinely empty&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -249,6 +265,7 @@ namespace Repull.SDK.Models
                 { "accountName", n => { AccountName = n.GetStringValue(); } },
                 { "active", n => { Active = n.GetBoolValue(); } },
                 { "airbnbId", n => { AirbnbId = n.GetStringValue(); } },
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
                 { "amenities", n => { Amenities = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbConnection_amenities>(global::Repull.SDK.Models.AirbnbConnection_amenities.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "hostId", n => { HostId = n.GetStringValue(); } },
@@ -274,6 +291,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("accountName", AccountName);
             writer.WriteBoolValue("active", Active);
             writer.WriteStringValue("airbnbId", AirbnbId);
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbConnection_amenities>("amenities", Amenities);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("hostId", HostId);

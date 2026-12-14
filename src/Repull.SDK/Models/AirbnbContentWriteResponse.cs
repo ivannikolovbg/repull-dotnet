@@ -36,6 +36,38 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("airbnbListingId", value); }
         }
 #endif
+        /// <summary>The Airbnb property the listing is grouped into, else `null`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
+        /// <summary>Which written fields went to the Airbnb **property** — they now apply to **every room** of it — and which to this listing only. For a listing Airbnb grouped into a property, `neighborhood_overview` and `transit` (descriptions) and `house_manual` and `directions` (details) belong to the property, which keeps one copy of them for all rooms and languages; Airbnb would accept them on the listing with a 200 and ignore them. `property` is `[]` for a listing that is not grouped.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AirbnbContentWriteResponse_appliedTo? AppliedTo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbContentWriteResponse_appliedTo?>("appliedTo"); }
+            set { BackingStore?.Set("appliedTo", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AirbnbContentWriteResponse_appliedTo AppliedTo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbContentWriteResponse_appliedTo>("appliedTo"); }
+            set { BackingStore?.Set("appliedTo", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>Fields you sent that Airbnb refused to change. Not retryable — the content is managed on Airbnb.</summary>
@@ -134,7 +166,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("result", value); }
         }
 #endif
-        /// <summary>Fields that were applied.</summary>
+        /// <summary>Fields that were applied — on the listing or, for a grouped listing, on its property (see `appliedTo`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Written
@@ -177,6 +209,8 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "airbnbListingId", n => { AirbnbListingId = n.GetStringValue(); } },
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
+                { "appliedTo", n => { AppliedTo = n.GetObjectValue<global::Repull.SDK.Models.AirbnbContentWriteResponse_appliedTo>(global::Repull.SDK.Models.AirbnbContentWriteResponse_appliedTo.CreateFromDiscriminatorValue); } },
                 { "blockedFields", n => { BlockedFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "fix", n => { Fix = n.GetStringValue(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
@@ -194,6 +228,8 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("airbnbListingId", AirbnbListingId);
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbContentWriteResponse_appliedTo>("appliedTo", AppliedTo);
             writer.WriteCollectionOfPrimitiveValues<string>("blockedFields", BlockedFields);
             writer.WriteStringValue("fix", Fix);
             writer.WriteStringValue("listingId", ListingId);

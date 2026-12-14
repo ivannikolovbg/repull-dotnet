@@ -61,6 +61,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("bookedAt"); }
             set { BackingStore?.Set("bookedAt", value); }
         }
+        /// <summary>Only on `GET /v1/reservations/{id}` (absent on list rows and webhooks): which reservation actions work on it right now, and when the window-bound ones open and close.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationActionCapabilities? Capabilities
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationActionCapabilities?>("capabilities"); }
+            set { BackingStore?.Set("capabilities", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationActionCapabilities Capabilities
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationActionCapabilities>("capabilities"); }
+            set { BackingStore?.Set("capabilities", value); }
+        }
+#endif
         /// <summary>The checkIn property</summary>
         public Date? CheckIn
         {
@@ -497,7 +513,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.Reservation_status?>("status"); }
             set { BackingStore?.Set("status", value); }
         }
-        /// <summary>On a `cancelled` reservation: how it ended. `request_expired` — a booking request nobody answered in time (the channel&apos;s 24-hour window passed — Airbnb, Vrbo, Booking.com — or the check-in did), whether the channel reported it or we derived it. `declined` — the host declined the request. `request_voided` — the request was withdrawn or voided before anyone answered it. `verification_failed` — the guest failed Airbnb&apos;s identity verification. `hold_voided` — Airbnb voided a booking it was holding for the guest&apos;s payment or verification. `cancelled_by_guest` / `cancelled_by_host` / `cancelled_by_platform` — a booking cancelled by that party (`platform` is the channel itself, e.g. Airbnb support). Matches what the webhooks report for the same change. Absent on every other status, and on a cancellation whose channel gives no reason.</summary>
+        /// <summary>On a `cancelled` reservation: how it ended. `no_show` — the host reported a no-show (`POST /v1/reservations/{id}/no-show`); Booking.com released the room and the booking cannot change any more. `cancelled_invalid_card` — the booking was cancelled because the guest&apos;s card was invalid (`POST /v1/reservations/{id}/invalid-card` with `cancel: true`). `request_expired` — a booking request nobody answered in time (the channel&apos;s 24-hour window passed — Airbnb, Vrbo, Booking.com — or the check-in did), whether the channel reported it or we derived it. `declined` — the host declined the request. `request_voided` — the request was withdrawn or voided before anyone answered it. `verification_failed` — the guest failed Airbnb&apos;s identity verification. `hold_voided` — Airbnb voided a booking it was holding for the guest&apos;s payment or verification. `cancelled_by_guest` / `cancelled_by_host` / `cancelled_by_platform` — a booking cancelled by that party (`platform` is the channel itself, e.g. Airbnb support). Matches what the webhooks report for the same change. Absent on every other status, and on a cancellation whose channel gives no reason.</summary>
         public global::Repull.SDK.Models.Reservation_statusDetail? StatusDetail
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Reservation_statusDetail?>("statusDetail"); }
@@ -587,6 +603,7 @@ namespace Repull.SDK.Models
                 { "accessCodes", n => { AccessCodes = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationAccessCode>(global::Repull.SDK.Models.ReservationAccessCode.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "account", n => { Account = n.GetObjectValue<global::Repull.SDK.Models.RecordAccount>(global::Repull.SDK.Models.RecordAccount.CreateFromDiscriminatorValue); } },
                 { "bookedAt", n => { BookedAt = n.GetDateTimeOffsetValue(); } },
+                { "capabilities", n => { Capabilities = n.GetObjectValue<global::Repull.SDK.Models.ReservationActionCapabilities>(global::Repull.SDK.Models.ReservationActionCapabilities.CreateFromDiscriminatorValue); } },
                 { "checkIn", n => { CheckIn = n.GetDateValue(); } },
                 { "checkInTime", n => { CheckInTime = n.GetStringValue(); } },
                 { "checkOut", n => { CheckOut = n.GetDateValue(); } },
@@ -636,6 +653,7 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationAccessCode>("accessCodes", AccessCodes);
             writer.WriteObjectValue<global::Repull.SDK.Models.RecordAccount>("account", Account);
             writer.WriteDateTimeOffsetValue("bookedAt", BookedAt);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationActionCapabilities>("capabilities", Capabilities);
             writer.WriteDateValue("checkIn", CheckIn);
             writer.WriteStringValue("checkInTime", CheckInTime);
             writer.WriteDateValue("checkOut", CheckOut);

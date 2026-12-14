@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Payload for `reservation.cancelled`. A reservation was cancelled by the guest, host, or platform. `data.object` reflects the post-cancel snapshot (status will be `cancelled`); top-level fields capture cancellation metadata.
+    /// Payload for `reservation.cancelled`. A reservation was cancelled by the guest, host, or platform. `data.object` reflects the post-cancel snapshot (status will be `cancelled`, `statusDetail` how it ended); top-level fields capture cancellation metadata. A reported no-show or a cancel for an invalid card arrives with `cancelledIn: &quot;channel&quot;` and `object.statusDetail` `no_show` / `cancelled_invalid_card`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReservationCancelledPayload : IAdditionalDataHolder, IBackedModel, IParsable

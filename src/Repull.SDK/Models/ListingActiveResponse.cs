@@ -59,6 +59,34 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("id", value); }
         }
 #endif
+        /// <summary>Only with `unitCount`: the listing is now a multi-unit listing.</summary>
+        public global::Repull.SDK.Models.ListingActiveResponse_kind? Kind
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingActiveResponse_kind?>("kind"); }
+            set { BackingStore?.Set("kind", value); }
+        }
+        /// <summary>Only with `unitCount`: what was sent to Airbnb and the recount pushed to every channel.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingActiveResponse_multiUnit? MultiUnit
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingActiveResponse_multiUnit?>("multiUnit"); }
+            set { BackingStore?.Set("multiUnit", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingActiveResponse_multiUnit MultiUnit
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingActiveResponse_multiUnit>("multiUnit"); }
+            set { BackingStore?.Set("multiUnit", value); }
+        }
+#endif
+        /// <summary>Only with `unitCount` in the request: the units the listing now sells.</summary>
+        public int? UnitCount
+        {
+            get { return BackingStore?.Get<int?>("unitCount"); }
+            set { BackingStore?.Set("unitCount", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ListingActiveResponse"/> and sets the default values.
         /// </summary>
@@ -88,6 +116,9 @@ namespace Repull.SDK.Models
                 { "active", n => { Active = n.GetBoolValue(); } },
                 { "bookingProperties", n => { BookingProperties = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.BookingPropertyOpenResult>(global::Repull.SDK.Models.BookingPropertyOpenResult.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Repull.SDK.Models.ListingActiveResponse_kind>(); } },
+                { "multiUnit", n => { MultiUnit = n.GetObjectValue<global::Repull.SDK.Models.ListingActiveResponse_multiUnit>(global::Repull.SDK.Models.ListingActiveResponse_multiUnit.CreateFromDiscriminatorValue); } },
+                { "unitCount", n => { UnitCount = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -100,6 +131,9 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("active", Active);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.BookingPropertyOpenResult>("bookingProperties", BookingProperties);
             writer.WriteStringValue("id", Id);
+            writer.WriteEnumValue<global::Repull.SDK.Models.ListingActiveResponse_kind>("kind", Kind);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingActiveResponse_multiUnit>("multiUnit", MultiUnit);
+            writer.WriteIntValue("unitCount", UnitCount);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -293,6 +293,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("status", value); }
         }
 #endif
+        /// <summary>On a `cancelled` reservation: how it ended, as `Reservation.statusDetail` — including `no_show` (a reported no-show) and `cancelled_invalid_card` (cancelled because the card was invalid). Absent otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? StatusDetail
+        {
+            get { return BackingStore?.Get<string?>("statusDetail"); }
+            set { BackingStore?.Set("statusDetail", value); }
+        }
+#nullable restore
+#else
+        public string StatusDetail
+        {
+            get { return BackingStore?.Get<string>("statusDetail"); }
+            set { BackingStore?.Set("statusDetail", value); }
+        }
+#endif
         /// <summary>Channel-side confirmation code (Airbnb HM-prefixed, Booking.com numeric, etc.). Stable across the lifetime of the reservation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -355,6 +371,7 @@ namespace Repull.SDK.Models
                 { "salesChannel", n => { SalesChannel = n.GetObjectValue<global::Repull.SDK.Models.ReservationSalesChannel>(global::Repull.SDK.Models.ReservationSalesChannel.CreateFromDiscriminatorValue); } },
                 { "specialRequests", n => { SpecialRequests = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
+                { "statusDetail", n => { StatusDetail = n.GetStringValue(); } },
                 { "uid", n => { Uid = n.GetStringValue(); } },
             };
         }
@@ -385,6 +402,7 @@ namespace Repull.SDK.Models
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationSalesChannel>("salesChannel", SalesChannel);
             writer.WriteCollectionOfPrimitiveValues<string>("specialRequests", SpecialRequests);
             writer.WriteStringValue("status", Status);
+            writer.WriteStringValue("statusDetail", StatusDetail);
             writer.WriteStringValue("uid", Uid);
             writer.WriteAdditionalData(AdditionalData);
         }

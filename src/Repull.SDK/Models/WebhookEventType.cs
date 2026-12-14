@@ -59,6 +59,10 @@ namespace Repull.SDK.Models
         #pragma warning disable CS1591
         ReservationRequestUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "reservation.card.status_changed")]
+        #pragma warning disable CS1591
+        ReservationCardStatus_changed,
+        #pragma warning restore CS1591
         [EnumMember(Value = "booking.unacknowledged")]
         #pragma warning disable CS1591
         BookingUnacknowledged,

@@ -26,7 +26,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("available"); }
             set { BackingStore?.Set("available", value); }
         }
-        /// <summary>Rooms to sell on these dates, for a listing that sells several identical rooms (`unitCount` &gt; 1, e.g. a Booking.com room type). Up to the listing&apos;s `unitCount`. Refused with `409 managed_by_pms` on a hotel PMS room type (Cloudbeds, Mews) — its PMS owns the room count.</summary>
+        /// <summary>Rooms to sell on these dates, for a listing that sells several identical rooms (`unitCount` &gt; 1, e.g. a Booking.com room type or an Airbnb multi-unit listing). Up to the listing&apos;s `unitCount`. Refused with `409 managed_by_pms` on a hotel PMS room type (Cloudbeds, Mews) — its PMS owns the room count — and with `409 invalid_state` above 1 on a listing whose units only Airbnb counts until multi-unit is turned on (`PATCH /v1/listings/{id}` `unitCount`). `capabilities.inventory.unitsToSell` on `GET /v1/listings/{id}` says whether it is writable.</summary>
         public int? AvailableUnits
         {
             get { return BackingStore?.Get<int?>("availableUnits"); }

@@ -156,7 +156,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("fees", value); }
         }
 #endif
-        /// <summary>The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews) or a Booking.com property with several room types or rooms. `null` for a standalone home. `GET /v1/hotels/{id}` lists its room types.</summary>
+        /// <summary>The hotel the listing belongs to: a hotel PMS hotel (Cloudbeds, Mews), a Booking.com property with several room types or rooms, or an Airbnb property the listing is grouped into. `null` for a standalone home. `GET /v1/hotels/{id}` lists its room types.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.Listing_hotel? Hotel
@@ -188,7 +188,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("id", value); }
         }
 #endif
-        /// <summary>`room_type` when the listing sells several units (a hotel room type or a Guesty multi-unit listing: `unitCount` &gt; 1) or is a hotel PMS room type; `home` otherwise. See the Hotels &amp; multi-unit guide.</summary>
+        /// <summary>`room_type` when the listing is a multi-unit listing — it sells several identical units (a hotel room type, a Guesty multi-unit listing, a Booking.com room with several rooms, an Airbnb multi-unit listing: `unitCount` &gt; 1) — or is a hotel PMS room type; `home` otherwise. See the Hotels &amp; multi-unit guide.</summary>
         public global::Repull.SDK.Models.Listing_kind? Kind
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Listing_kind?>("kind"); }
@@ -392,7 +392,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("thumbnailUrl", value); }
         }
 #endif
-        /// <summary>How many units (rooms) this listing sells: the hotel PMS rooms of the room type, the units of a Guesty multi-unit listing, the room count on Booking.com, or 1 for a home. Units left per night are `availableUnits` on `GET /v1/availability/{propertyId}`, and which unit is free is `units` there.</summary>
+        /// <summary>How many units (rooms) this listing sells: the hotel PMS rooms of the room type, the units of a Guesty multi-unit listing, the room count on Booking.com, the units Airbnb sells on this listing, or 1 for a home. Set it on an Airbnb listing with `PATCH /v1/listings/{id}` `{ &quot;unitCount&quot;: N }` to turn on multi-unit writes. Units left per night are `availableUnits` on `GET /v1/availability/{propertyId}`, and which unit is free is `units` there.</summary>
         public int? UnitCount
         {
             get { return BackingStore?.Get<int?>("unitCount"); }

@@ -37,7 +37,7 @@ namespace Repull.SDK.V1.Hotels.Item
             set { BackingStore?.Set("city", value); }
         }
 #endif
-        /// <summary>A Repull hotel id, or `booking:&lt;hotelId&gt;` for a Booking.com property.</summary>
+        /// <summary>A Repull hotel id, `booking:&lt;hotelId&gt;` for a Booking.com property, or `airbnb:&lt;propertyId&gt;` for an Airbnb property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id
@@ -107,7 +107,7 @@ namespace Repull.SDK.V1.Hotels.Item
             set { BackingStore?.Set("roomTypes", value); }
         }
 #endif
-        /// <summary>`pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room counts. `booking`: a Booking.com property; room counts are the room count on Booking.com.</summary>
+        /// <summary>`pms`: a hotel PMS (Cloudbeds, Mews) owns rooms and room counts. `booking`: a Booking.com property; room counts are the room count on Booking.com. `airbnb`: listings Airbnb grouped into one property (B&amp;B and serviced apartments sharing a host and an address); the property&apos;s shared settings (check-in/out, house rules, Instant Book, cancellation, location) are the same for every room.</summary>
         public global::Repull.SDK.V1.Hotels.Item.HotelsGetResponse_source? Source
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Hotels.Item.HotelsGetResponse_source?>("source"); }

@@ -19,6 +19,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>The Airbnb property this listing is grouped into (B&amp;B and serviced-apartment listings sharing a host and an address), else `null`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>Earliest check-in, `HH:00` or `FLEXIBLE`.</summary>
@@ -171,6 +187,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             set { BackingStore?.Set("pets", value); }
         }
 #endif
+        /// <summary>The fields read live from the Airbnb property (grouped listings only). Empty when the listing is not grouped, or when the property could not be read and the stored copy is shown.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? PropertyFields
+        {
+            get { return BackingStore?.Get<List<string>?>("propertyFields"); }
+            set { BackingStore?.Set("propertyFields", value); }
+        }
+#nullable restore
+#else
+        public List<string> PropertyFields
+        {
+            get { return BackingStore?.Get<List<string>>("propertyFields"); }
+            set { BackingStore?.Set("propertyFields", value); }
+        }
+#endif
         /// <summary>The smoking property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -213,6 +245,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
                 { "checkInTime", n => { CheckInTime = n.GetStringValue(); } },
                 { "checkInTimeEnd", n => { CheckInTimeEnd = n.GetStringValue(); } },
                 { "checkOutTime", n => { CheckOutTime = n.GetStringValue(); } },
@@ -223,6 +256,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
                 { "infants", n => { Infants = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_infants>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_infants.CreateFromDiscriminatorValue); } },
                 { "maxGuests", n => { MaxGuests = n.GetIntValue(); } },
                 { "pets", n => { Pets = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_pets>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_pets.CreateFromDiscriminatorValue); } },
+                { "propertyFields", n => { PropertyFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "smoking", n => { Smoking = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_smoking>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_smoking.CreateFromDiscriminatorValue); } },
             };
         }
@@ -233,6 +267,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
             writer.WriteStringValue("checkInTime", CheckInTime);
             writer.WriteStringValue("checkInTimeEnd", CheckInTimeEnd);
             writer.WriteStringValue("checkOutTime", CheckOutTime);
@@ -243,6 +278,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_infants>("infants", Infants);
             writer.WriteIntValue("maxGuests", MaxGuests);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_pets>("pets", Pets);
+            writer.WriteCollectionOfPrimitiveValues<string>("propertyFields", PropertyFields);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_smoking>("smoking", Smoking);
             writer.WriteAdditionalData(AdditionalData);
         }

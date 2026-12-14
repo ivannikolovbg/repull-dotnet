@@ -38,6 +38,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("cancellationPolicy", value); }
         }
 #endif
+        /// <summary>Booking.com bookings (Smart Pay at Property): Booking.com&apos;s view of the guest&apos;s card. `verified` — the card checked out; `check_failed` — Booking.com&apos;s first card check failed; `invalid` — the card was reported or found invalid; `pending_update` — the guest was asked for a new card and has not given one; `unknown` — Booking.com could not tell. `null` on every other channel, and on a Booking.com booking until Booking.com reports one. When it changes, `reservation.card.status_changed` fires.</summary>
+        public global::Repull.SDK.Models.ReservationFinancials_cardStatus? CardStatus
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationFinancials_cardStatus?>("cardStatus"); }
+            set { BackingStore?.Set("cardStatus", value); }
+        }
         /// <summary>ISO 4217 currency code.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -157,6 +163,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "cancellationPolicy", n => { CancellationPolicy = n.GetStringValue(); } },
+                { "cardStatus", n => { CardStatus = n.GetEnumValue<global::Repull.SDK.Models.ReservationFinancials_cardStatus>(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "freeCancellationUntil", n => { FreeCancellationUntil = n.GetDateTimeOffsetValue(); } },
                 { "guest", n => { Guest = n.GetObjectValue<global::Repull.SDK.Models.ReservationGuestFinancials>(global::Repull.SDK.Models.ReservationGuestFinancials.CreateFromDiscriminatorValue); } },
@@ -174,6 +181,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("cancellationPolicy", CancellationPolicy);
+            writer.WriteEnumValue<global::Repull.SDK.Models.ReservationFinancials_cardStatus>("cardStatus", CardStatus);
             writer.WriteStringValue("currency", Currency);
             writer.WriteDateTimeOffsetValue("freeCancellationUntil", FreeCancellationUntil);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationGuestFinancials>("guest", Guest);

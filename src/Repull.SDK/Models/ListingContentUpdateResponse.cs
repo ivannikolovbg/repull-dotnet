@@ -19,6 +19,38 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>The Airbnb property the listing is grouped into, else `null`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
+        /// <summary>The `changed` sections by the level Airbnb holds them at. For a listing Airbnb grouped into a property (`airbnbPropertyId`), `address`, `checkInOut` and `policies` belong to the property: on Airbnb they are the same for every room of it. `property` is `[]` for a listing that is not grouped.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingContentUpdateResponse_appliedTo? AppliedTo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateResponse_appliedTo?>("appliedTo"); }
+            set { BackingStore?.Set("appliedTo", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingContentUpdateResponse_appliedTo AppliedTo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateResponse_appliedTo>("appliedTo"); }
+            set { BackingStore?.Set("appliedTo", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>Content slabs that were actually written, e.g. [&quot;title&quot;,&quot;occupancy&quot;,&quot;amenities&quot;]. A non-English write also reports `locale:&lt;tag&gt;` so you can see which row was written. A rate change reports `pricing`, and `calendar` as well when nights on the calendar moved to the new rate.</summary>
@@ -111,6 +143,8 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
+                { "appliedTo", n => { AppliedTo = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateResponse_appliedTo>(global::Repull.SDK.Models.ListingContentUpdateResponse_appliedTo.CreateFromDiscriminatorValue); } },
                 { "changed", n => { Changed = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "deferred", n => { Deferred = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -124,6 +158,8 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateResponse_appliedTo>("appliedTo", AppliedTo);
             writer.WriteCollectionOfPrimitiveValues<string>("changed", Changed);
             writer.WriteCollectionOfPrimitiveValues<string>("deferred", Deferred);
             writer.WriteStringValue("id", Id);

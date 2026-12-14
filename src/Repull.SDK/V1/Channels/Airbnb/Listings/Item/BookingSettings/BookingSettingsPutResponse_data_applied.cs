@@ -8,6 +8,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
     public enum BookingSettingsPutResponse_data_applied
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "propertyAttributes")]
+        #pragma warning disable CS1591
+        PropertyAttributes,
+        #pragma warning restore CS1591
         [EnumMember(Value = "bookingSettings")]
         #pragma warning disable CS1591
         BookingSettings,

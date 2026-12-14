@@ -35,6 +35,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             set { BackingStore?.Set("advanceNotice", value); }
         }
 #endif
+        /// <summary>The Airbnb property this listing is grouped into (B&amp;B and serviced-apartment listings sharing a host and an address), else `null`. For a grouped listing the property owns check-in/out, Instant Book and the cancellation policy, and they are the same for every room.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>Derived from `instantBook`. `request_to_book` means every booking needs the host to approve it.</summary>
@@ -139,6 +155,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             set { BackingStore?.Set("preparationTime", value); }
         }
 #endif
+        /// <summary>The fields read live from the Airbnb property (grouped listings only), e.g. `checkIn`, `instantBook`, `cancellation.shortStayPolicy`. Empty when the listing is not grouped, or when the property could not be read and the stored copy is shown.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? PropertyFields
+        {
+            get { return BackingStore?.Get<List<string>?>("propertyFields"); }
+            set { BackingStore?.Set("propertyFields", value); }
+        }
+#nullable restore
+#else
+        public List<string> PropertyFields
+        {
+            get { return BackingStore?.Get<List<string>>("propertyFields"); }
+            set { BackingStore?.Set("propertyFields", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -166,6 +198,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "advanceNotice", n => { AdvanceNotice = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_advanceNotice>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_advanceNotice.CreateFromDiscriminatorValue); } },
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
                 { "bookingMode", n => { BookingMode = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_bookingMode>(); } },
                 { "bookingWindow", n => { BookingWindow = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_bookingWindow>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_bookingWindow.CreateFromDiscriminatorValue); } },
                 { "cancellation", n => { Cancellation = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_cancellation>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_cancellation.CreateFromDiscriminatorValue); } },
@@ -173,6 +206,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
                 { "checkOut", n => { CheckOut = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_checkOut>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_checkOut.CreateFromDiscriminatorValue); } },
                 { "instantBook", n => { InstantBook = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_instantBook>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_instantBook.CreateFromDiscriminatorValue); } },
                 { "preparationTime", n => { PreparationTime = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_preparationTime>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_preparationTime.CreateFromDiscriminatorValue); } },
+                { "propertyFields", n => { PropertyFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -183,6 +217,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_advanceNotice>("advanceNotice", AdvanceNotice);
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
             writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_bookingMode>("bookingMode", BookingMode);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_bookingWindow>("bookingWindow", BookingWindow);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_cancellation>("cancellation", Cancellation);
@@ -190,6 +225,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_checkOut>("checkOut", CheckOut);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_instantBook>("instantBook", InstantBook);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_preparationTime>("preparationTime", PreparationTime);
+            writer.WriteCollectionOfPrimitiveValues<string>("propertyFields", PropertyFields);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

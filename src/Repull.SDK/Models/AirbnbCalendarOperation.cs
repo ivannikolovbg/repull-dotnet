@@ -21,6 +21,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbCalendarOperation_availability?>("availability"); }
             set { BackingStore?.Set("availability", value); }
         }
+        /// <summary>Airbnb multi-unit listings only: units left to sell on the date(s) (0 closes them). Airbnb never lowers it on a booking. Refused with `409 invalid_state` on a listing that is not multi-unit in Repull (turn it on with `PATCH /v1/listings/{id}` `unitCount`), `422 invalid_params` above its units, `403 forbidden` while multi-unit writes are not open to the workspace.</summary>
+        public int? AvailableCount
+        {
+            get { return BackingStore?.Get<int?>("available_count"); }
+            set { BackingStore?.Set("available_count", value); }
+        }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>Why a blocked date is blocked. Airbnb requires it whenever `availability` is `unavailable`; when you leave it out, Repull sends **`BLOCKED_BY_HOST`**. Use `OUTSIDE_RESERVATION` for a date held by a booking made on another channel.</summary>
@@ -129,6 +135,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "availability", n => { Availability = n.GetEnumValue<global::Repull.SDK.Models.AirbnbCalendarOperation_availability>(); } },
+                { "available_count", n => { AvailableCount = n.GetIntValue(); } },
                 { "busy_subtype", n => { BusySubtype = n.GetEnumValue<global::Repull.SDK.Models.AirbnbCalendarOperation_busy_subtype>(); } },
                 { "closed_to_arrival", n => { ClosedToArrival = n.GetBoolValue(); } },
                 { "closed_to_departure", n => { ClosedToDeparture = n.GetBoolValue(); } },
@@ -149,6 +156,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Repull.SDK.Models.AirbnbCalendarOperation_availability>("availability", Availability);
+            writer.WriteIntValue("available_count", AvailableCount);
             writer.WriteEnumValue<global::Repull.SDK.Models.AirbnbCalendarOperation_busy_subtype>("busy_subtype", BusySubtype);
             writer.WriteBoolValue("closed_to_arrival", ClosedToArrival);
             writer.WriteBoolValue("closed_to_departure", ClosedToDeparture);

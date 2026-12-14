@@ -162,6 +162,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("status", value); }
         }
 #endif
+        /// <summary>Present when the change was a Booking.com stay change (a checked-in Booking.com booking with `checkOut` and/or `total`): what Booking.com answered. Booking.com does not recount availability for a stay change, so Repull reprices and recounts the nights and pushes them to your channels (`released`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationUpdateResponse_stayChange? StayChange
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationUpdateResponse_stayChange?>("stayChange"); }
+            set { BackingStore?.Set("stayChange", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationUpdateResponse_stayChange StayChange
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationUpdateResponse_stayChange>("stayChange"); }
+            set { BackingStore?.Set("stayChange", value); }
+        }
+#endif
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt
         {
@@ -204,6 +220,7 @@ namespace Repull.SDK.Models
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "pms", n => { Pms = n.GetObjectValue<global::Repull.SDK.Models.ReservationPmsOutcome>(global::Repull.SDK.Models.ReservationPmsOutcome.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetStringValue(); } },
+                { "stayChange", n => { StayChange = n.GetObjectValue<global::Repull.SDK.Models.ReservationUpdateResponse_stayChange>(global::Repull.SDK.Models.ReservationUpdateResponse_stayChange.CreateFromDiscriminatorValue); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -224,6 +241,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationPmsOutcome>("pms", Pms);
             writer.WriteStringValue("status", Status);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationUpdateResponse_stayChange>("stayChange", StayChange);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }

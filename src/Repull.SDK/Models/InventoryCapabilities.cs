@@ -72,6 +72,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("unitBlocks"); }
             set { BackingStore?.Set("unitBlocks", value); }
         }
+        /// <summary>On `GET /v1/listings/{id}`: Repull writes units to sell for this listing — `PUT /v1/availability/{propertyId}` `availableUnits` above 1. True for a multi-unit listing no PMS owns (a Booking.com room with several rooms, a room type created through Repull, an Airbnb multi-unit listing turned on with `PATCH /v1/listings/{id}` `unitCount`). False for a hotel PMS room type (`409 managed_by_pms`) and for a listing whose units only Airbnb counts.</summary>
+        public bool? UnitsToSell
+        {
+            get { return BackingStore?.Get<bool?>("unitsToSell"); }
+            set { BackingStore?.Set("unitsToSell", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.InventoryCapabilities"/> and sets the default values.
         /// </summary>
@@ -103,6 +109,7 @@ namespace Repull.SDK.Models
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "unitBlockHolds", n => { UnitBlockHolds = n.GetBoolValue(); } },
                 { "unitBlocks", n => { UnitBlocks = n.GetBoolValue(); } },
+                { "unitsToSell", n => { UnitsToSell = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -117,6 +124,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("provider", Provider);
             writer.WriteBoolValue("unitBlockHolds", UnitBlockHolds);
             writer.WriteBoolValue("unitBlocks", UnitBlocks);
+            writer.WriteBoolValue("unitsToSell", UnitsToSell);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
