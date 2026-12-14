@@ -19,7 +19,7 @@ namespace Repull.SDK.V1.Hotels
     public partial class HotelsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Repull.SDK.v1.hotels.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">A hotel id from `GET /v1/hotels`, or a listing&apos;s `hotel.id`: a Repull hotel id (`30910`), `booking:&lt;hotelId&gt;` for a Booking.com property, or `airbnb:&lt;propertyId&gt;` for an Airbnb property.</param>
         /// <returns>A <see cref="global::Repull.SDK.V1.Hotels.Item.HotelsItemRequestBuilder"/></returns>
         public global::Repull.SDK.V1.Hotels.Item.HotelsItemRequestBuilder this[string position]
         {
