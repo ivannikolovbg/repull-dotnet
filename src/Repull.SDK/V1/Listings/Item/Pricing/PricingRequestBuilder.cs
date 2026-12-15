@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using Repull.SDK.V1.Listings.Item.Pricing.History;
+using Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay;
 using Repull.SDK.V1.Listings.Item.Pricing.Strategy;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +24,11 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
         public global::Repull.SDK.V1.Listings.Item.Pricing.History.HistoryRequestBuilder History
         {
             get => new global::Repull.SDK.V1.Listings.Item.Pricing.History.HistoryRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The lengthOfStay property</summary>
+        public global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.LengthOfStayRequestBuilder LengthOfStay
+        {
+            get => new global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.LengthOfStayRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The strategy property</summary>
         public global::Repull.SDK.V1.Listings.Item.Pricing.Strategy.StrategyRequestBuilder Strategy

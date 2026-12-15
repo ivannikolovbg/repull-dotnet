@@ -18,6 +18,7 @@ using Repull.SDK.V1.Listings.Item.Promotions;
 using Repull.SDK.V1.Listings.Item.Publish;
 using Repull.SDK.V1.Listings.Item.PublishStatus;
 using Repull.SDK.V1.Listings.Item.Pull;
+using Repull.SDK.V1.Listings.Item.RatePlans;
 using Repull.SDK.V1.Listings.Item.Segments;
 using Repull.SDK.V1.Listings.Item.Units;
 using System.Collections.Generic;
@@ -102,6 +103,11 @@ namespace Repull.SDK.V1.Listings.Item
         public global::Repull.SDK.V1.Listings.Item.Pull.PullRequestBuilder Pull
         {
             get => new global::Repull.SDK.V1.Listings.Item.Pull.PullRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ratePlans property</summary>
+        public global::Repull.SDK.V1.Listings.Item.RatePlans.RatePlansRequestBuilder RatePlans
+        {
+            get => new global::Repull.SDK.V1.Listings.Item.RatePlans.RatePlansRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The segments property</summary>
         public global::Repull.SDK.V1.Listings.Item.Segments.SegmentsRequestBuilder Segments

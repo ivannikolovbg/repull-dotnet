@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// `GET /v1/listings/{id}` only. What the API can do with this listing: `reservations` (bookings, incl. several units in one booking), `inventory` (unit blocks and group holds). `pms` is present when a connected PMS manages it.
+    /// `GET /v1/listings/{id}` only. What the API can do with this listing: `reservations` (bookings, incl. several units in one booking), `inventory` (unit blocks and group holds), `ratePlans` (rate plans on its Booking.com / Expedia property). `pms` is present when a connected PMS manages it.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Listing_capabilities : IAdditionalDataHolder, IBackedModel, IParsable
@@ -52,6 +52,38 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.PmsCapabilities>("pms"); }
             set { BackingStore?.Set("pms", value); }
+        }
+#endif
+        /// <summary>The pricing property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.Listing_capabilities_pricing? Pricing
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Listing_capabilities_pricing?>("pricing"); }
+            set { BackingStore?.Set("pricing", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.Listing_capabilities_pricing Pricing
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Listing_capabilities_pricing>("pricing"); }
+            set { BackingStore?.Set("pricing", value); }
+        }
+#endif
+        /// <summary>Rate plans (`/v1/listings/{id}/rate-plans`): the channels of this listing that have them. Airbnb and Vrbo have none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.Listing_capabilities_ratePlans? RatePlans
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Listing_capabilities_ratePlans?>("ratePlans"); }
+            set { BackingStore?.Set("ratePlans", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.Listing_capabilities_ratePlans RatePlans
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Listing_capabilities_ratePlans>("ratePlans"); }
+            set { BackingStore?.Set("ratePlans", value); }
         }
 #endif
         /// <summary>Which reservation writes the API performs for this listing (or, on `GET /v1/connect/{provider}`, for any listing of that connection). Derived from the PMS connector, the connection, and its write policy — a flag is true only when all three allow it.</summary>
@@ -98,6 +130,8 @@ namespace Repull.SDK.Models
             {
                 { "inventory", n => { Inventory = n.GetObjectValue<global::Repull.SDK.Models.InventoryCapabilities>(global::Repull.SDK.Models.InventoryCapabilities.CreateFromDiscriminatorValue); } },
                 { "pms", n => { Pms = n.GetObjectValue<global::Repull.SDK.Models.PmsCapabilities>(global::Repull.SDK.Models.PmsCapabilities.CreateFromDiscriminatorValue); } },
+                { "pricing", n => { Pricing = n.GetObjectValue<global::Repull.SDK.Models.Listing_capabilities_pricing>(global::Repull.SDK.Models.Listing_capabilities_pricing.CreateFromDiscriminatorValue); } },
+                { "ratePlans", n => { RatePlans = n.GetObjectValue<global::Repull.SDK.Models.Listing_capabilities_ratePlans>(global::Repull.SDK.Models.Listing_capabilities_ratePlans.CreateFromDiscriminatorValue); } },
                 { "reservations", n => { Reservations = n.GetObjectValue<global::Repull.SDK.Models.ReservationCapabilities>(global::Repull.SDK.Models.ReservationCapabilities.CreateFromDiscriminatorValue); } },
             };
         }
@@ -110,6 +144,8 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.Models.InventoryCapabilities>("inventory", Inventory);
             writer.WriteObjectValue<global::Repull.SDK.Models.PmsCapabilities>("pms", Pms);
+            writer.WriteObjectValue<global::Repull.SDK.Models.Listing_capabilities_pricing>("pricing", Pricing);
+            writer.WriteObjectValue<global::Repull.SDK.Models.Listing_capabilities_ratePlans>("ratePlans", RatePlans);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationCapabilities>("reservations", Reservations);
             writer.WriteAdditionalData(AdditionalData);
         }
