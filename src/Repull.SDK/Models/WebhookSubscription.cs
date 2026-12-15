@@ -178,6 +178,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("url", value); }
         }
 #endif
+        /// <summary>The workspaces whose events this endpoint receives: your own workspace id and/or sub-workspace ids from `GET /v1/workspaces`. `null` = every workspace (your own and every sub-workspace).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? WorkspaceIds
+        {
+            get { return BackingStore?.Get<List<string>?>("workspaceIds"); }
+            set { BackingStore?.Set("workspaceIds", value); }
+        }
+#nullable restore
+#else
+        public List<string> WorkspaceIds
+        {
+            get { return BackingStore?.Get<List<string>>("workspaceIds"); }
+            set { BackingStore?.Set("workspaceIds", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.WebhookSubscription"/> and sets the default values.
         /// </summary>
@@ -220,6 +236,7 @@ namespace Repull.SDK.Models
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.Models.WebhookSubscription_status>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
+                { "workspaceIds", n => { WorkspaceIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -245,6 +262,7 @@ namespace Repull.SDK.Models
             writer.WriteEnumValue<global::Repull.SDK.Models.WebhookSubscription_status>("status", Status);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("url", Url);
+            writer.WriteCollectionOfPrimitiveValues<string>("workspaceIds", WorkspaceIds);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

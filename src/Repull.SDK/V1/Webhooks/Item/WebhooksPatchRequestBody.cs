@@ -76,6 +76,22 @@ namespace Repull.SDK.V1.Webhooks.Item
             set { BackingStore?.Set("url", value); }
         }
 #endif
+        /// <summary>Only receive events from these workspaces (omit to leave unchanged). Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). Send `null` to go back to receiving every workspace&apos;s events (your own and every sub-workspace&apos;s). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events too. Test events and pings are always sent. Set it with your own workspace&apos;s key, not with `X-Workspace-Id`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? WorkspaceIds
+        {
+            get { return BackingStore?.Get<List<string>?>("workspaceIds"); }
+            set { BackingStore?.Set("workspaceIds", value); }
+        }
+#nullable restore
+#else
+        public List<string> WorkspaceIds
+        {
+            get { return BackingStore?.Get<List<string>>("workspaceIds"); }
+            set { BackingStore?.Set("workspaceIds", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody"/> and sets the default values.
         /// </summary>
@@ -106,6 +122,7 @@ namespace Repull.SDK.V1.Webhooks.Item
                 { "events", n => { Events = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.WebhookEventType>()?.AsList(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody_status>(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
+                { "workspaceIds", n => { WorkspaceIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -119,6 +136,7 @@ namespace Repull.SDK.V1.Webhooks.Item
             writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.WebhookEventType>("events", Events);
             writer.WriteEnumValue<global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody_status>("status", Status);
             writer.WriteStringValue("url", Url);
+            writer.WriteCollectionOfPrimitiveValues<string>("workspaceIds", WorkspaceIds);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
