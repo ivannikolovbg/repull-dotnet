@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AccountCalendarAccessChangedEvent"/>, <see cref="global::Repull.SDK.Models.AccountCreatedEvent"/>, <see cref="global::Repull.SDK.Models.AccountDisconnectedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportCompletedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportFailedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportStartedEvent"/>, <see cref="global::Repull.SDK.Models.AccountNotificationsMissingEvent"/>, <see cref="global::Repull.SDK.Models.AccountUnitsAddedEvent"/>, <see cref="global::Repull.SDK.Models.AiOperationCompletedEvent"/>, <see cref="global::Repull.SDK.Models.AiOperationFailedEvent"/>, <see cref="global::Repull.SDK.Models.BookingUnacknowledgedEvent"/>, <see cref="global::Repull.SDK.Models.ChannelDegradedEvent"/>, <see cref="global::Repull.SDK.Models.ChannelSyncFailedEvent"/>, <see cref="global::Repull.SDK.Models.ConnectSessionAbandonedEvent"/>, <see cref="global::Repull.SDK.Models.ConnectSessionCompletedEvent"/>, <see cref="global::Repull.SDK.Models.ConversationMessageStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.InquiryCreatedEvent"/>, <see cref="global::Repull.SDK.Models.InquiryUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingDeletedEvent"/>, <see cref="global::Repull.SDK.Models.ListingIcalFeedChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingReactivatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingSuspendedEvent"/>, <see cref="global::Repull.SDK.Models.ListingUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.MigrationCompletedEvent"/>, <see cref="global::Repull.SDK.Models.MigrationFailedEvent"/>, <see cref="global::Repull.SDK.Models.PaymentCompletedEvent"/>, <see cref="global::Repull.SDK.Models.PaymentRefundedEvent"/>, <see cref="global::Repull.SDK.Models.PayoutCompletedEvent"/>, <see cref="global::Repull.SDK.Models.RepullPingEvent"/>, <see cref="global::Repull.SDK.Models.ReservationAlterationCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationAlterationRespondedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCancelledEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCardStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReactionEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReadEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReceivedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageSentEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationRequestCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationRequestUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationThreadAssignedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReviewCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReviewRespondedEvent"/>, <see cref="global::Repull.SDK.Models.UsageQuotaWarningEvent"/>
+    /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AccountCalendarAccessChangedEvent"/>, <see cref="global::Repull.SDK.Models.AccountCreatedEvent"/>, <see cref="global::Repull.SDK.Models.AccountDisconnectedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportCompletedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportFailedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportStartedEvent"/>, <see cref="global::Repull.SDK.Models.AccountNotificationsMissingEvent"/>, <see cref="global::Repull.SDK.Models.AccountUnitsAddedEvent"/>, <see cref="global::Repull.SDK.Models.AiOperationCompletedEvent"/>, <see cref="global::Repull.SDK.Models.AiOperationFailedEvent"/>, <see cref="global::Repull.SDK.Models.BookingUnacknowledgedEvent"/>, <see cref="global::Repull.SDK.Models.ChannelDegradedEvent"/>, <see cref="global::Repull.SDK.Models.ChannelSyncFailedEvent"/>, <see cref="global::Repull.SDK.Models.ConnectSessionAbandonedEvent"/>, <see cref="global::Repull.SDK.Models.ConnectSessionCompletedEvent"/>, <see cref="global::Repull.SDK.Models.ConversationMessageStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.InquiryCreatedEvent"/>, <see cref="global::Repull.SDK.Models.InquiryUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingDeletedEvent"/>, <see cref="global::Repull.SDK.Models.ListingIcalFeedChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingReactivatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingSuspendedEvent"/>, <see cref="global::Repull.SDK.Models.ListingUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.MigrationCompletedEvent"/>, <see cref="global::Repull.SDK.Models.MigrationFailedEvent"/>, <see cref="global::Repull.SDK.Models.PaymentCompletedEvent"/>, <see cref="global::Repull.SDK.Models.PaymentRefundedEvent"/>, <see cref="global::Repull.SDK.Models.PayoutCompletedEvent"/>, <see cref="global::Repull.SDK.Models.RepullPingEvent"/>, <see cref="global::Repull.SDK.Models.ReservationAlterationCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationAlterationRespondedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCancelledEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCardStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReactionEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReadEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReceivedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageSentEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationRequestCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationRequestUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationThreadAssignedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReviewCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReviewRespondedEvent"/>, <see cref="global::Repull.SDK.Models.UsageQuotaWarningEvent"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WebhookEvent : IBackedModel, IComposedTypeWrapper, IParsable
@@ -302,6 +302,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.InquiryUpdatedEvent>("InquiryUpdatedEvent"); }
             set { BackingStore?.Set("InquiryUpdatedEvent", value); }
+        }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent? ListingContentReviewStatusChangedEvent
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent?>("ListingContentReviewStatusChangedEvent"); }
+            set { BackingStore?.Set("ListingContentReviewStatusChangedEvent", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent ListingContentReviewStatusChangedEvent
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent>("ListingContentReviewStatusChangedEvent"); }
+            set { BackingStore?.Set("ListingContentReviewStatusChangedEvent", value); }
         }
 #endif
         /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.ListingCreatedEvent"/></summary>
@@ -857,6 +873,10 @@ namespace Repull.SDK.Models
             {
                 result.InquiryUpdatedEvent = new global::Repull.SDK.Models.InquiryUpdatedEvent();
             }
+            else if("listing.content_review.status_changed".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.ListingContentReviewStatusChangedEvent = new global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent();
+            }
             else if("listing.created".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.ListingCreatedEvent = new global::Repull.SDK.Models.ListingCreatedEvent();
@@ -1052,6 +1072,10 @@ namespace Repull.SDK.Models
             else if(InquiryUpdatedEvent != null)
             {
                 return InquiryUpdatedEvent.GetFieldDeserializers();
+            }
+            else if(ListingContentReviewStatusChangedEvent != null)
+            {
+                return ListingContentReviewStatusChangedEvent.GetFieldDeserializers();
             }
             else if(ListingCreatedEvent != null)
             {
@@ -1249,6 +1273,10 @@ namespace Repull.SDK.Models
             else if(InquiryUpdatedEvent != null)
             {
                 writer.WriteObjectValue<global::Repull.SDK.Models.InquiryUpdatedEvent>(null, InquiryUpdatedEvent);
+            }
+            else if(ListingContentReviewStatusChangedEvent != null)
+            {
+                writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent>(null, ListingContentReviewStatusChangedEvent);
             }
             else if(ListingCreatedEvent != null)
             {

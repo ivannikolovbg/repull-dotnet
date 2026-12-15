@@ -101,6 +101,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             set { BackingStore?.Set("children", value); }
         }
 #endif
+        /// <summary>Airbnb&apos;s content review of this text (`null` when Airbnb has not reviewed it). Full detail: `GET /v1/channels/airbnb/listings/{id}/content-reviews`. See https://repull.dev/docs/channels/airbnb/content-review.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_contentReview? ContentReview
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_contentReview?>("contentReview"); }
+            set { BackingStore?.Set("contentReview", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_contentReview ContentReview
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_contentReview>("contentReview"); }
+            set { BackingStore?.Set("contentReview", value); }
+        }
+#endif
         /// <summary>The events property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -250,6 +266,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
                 { "checkInTimeEnd", n => { CheckInTimeEnd = n.GetStringValue(); } },
                 { "checkOutTime", n => { CheckOutTime = n.GetStringValue(); } },
                 { "children", n => { Children = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_children>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_children.CreateFromDiscriminatorValue); } },
+                { "contentReview", n => { ContentReview = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_contentReview>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_contentReview.CreateFromDiscriminatorValue); } },
                 { "events", n => { Events = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_events>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_events.CreateFromDiscriminatorValue); } },
                 { "expectations", n => { Expectations = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_expectations>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_expectations.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "houseRules", n => { HouseRules = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_houseRules>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_houseRules.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -272,6 +289,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             writer.WriteStringValue("checkInTimeEnd", CheckInTimeEnd);
             writer.WriteStringValue("checkOutTime", CheckOutTime);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_children>("children", Children);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_contentReview>("contentReview", ContentReview);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_events>("events", Events);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_expectations>("expectations", Expectations);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_houseRules>("houseRules", HouseRules);
