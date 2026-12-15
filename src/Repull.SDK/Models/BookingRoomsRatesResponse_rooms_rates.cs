@@ -49,7 +49,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("occupancyPricing", value); }
         }
 #endif
-        /// <summary>Cancellation policy name.</summary>
+        /// <summary>The cancellation policy. Read live (`source: booking`): its name from Booking.com&apos;s cancellation code, the same names `GET /v1/listings/{id}/rate-plans` uses — `free_cancellation`, `flexible`, `moderate`, `strict`, `super_strict_30`, `super_strict_60`, `non_refundable` — or `null` for a code outside those (see `policyCode`). Booking.com&apos;s own label for the policy is not used: it does not follow the policy (a flexible policy can be labelled &quot;Non Refundable&quot;). From the Extranet (`source: extranet`): the policy name as the Extranet shows it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Policy
@@ -65,7 +65,13 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("policy", value); }
         }
 #endif
-        /// <summary>The policyId property</summary>
+        /// <summary>Booking.com cancellation-policy code (36 = free until 1 day before arrival, 1 = non-refundable, …) — the `cancellationPolicy.bookingPolicyCode` on rate plans. Null when `source` is `mirror` or `extranet`.</summary>
+        public int? PolicyCode
+        {
+            get { return BackingStore?.Get<int?>("policyCode"); }
+            set { BackingStore?.Set("policyCode", value); }
+        }
+        /// <summary>Booking.com policy id — the `cancellationPolicy.bookingPolicyId` on rate plans.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PolicyId
@@ -159,6 +165,7 @@ namespace Repull.SDK.Models
                 { "maxPersons", n => { MaxPersons = n.GetIntValue(); } },
                 { "occupancyPricing", n => { OccupancyPricing = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.BookingOccupancyRule>(global::Repull.SDK.Models.BookingOccupancyRule.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "policy", n => { Policy = n.GetStringValue(); } },
+                { "policyCode", n => { PolicyCode = n.GetIntValue(); } },
                 { "policyId", n => { PolicyId = n.GetStringValue(); } },
                 { "pricingType", n => { PricingType = n.GetStringValue(); } },
                 { "rateId", n => { RateId = n.GetStringValue(); } },
@@ -176,6 +183,7 @@ namespace Repull.SDK.Models
             writer.WriteIntValue("maxPersons", MaxPersons);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.BookingOccupancyRule>("occupancyPricing", OccupancyPricing);
             writer.WriteStringValue("policy", Policy);
+            writer.WriteIntValue("policyCode", PolicyCode);
             writer.WriteStringValue("policyId", PolicyId);
             writer.WriteStringValue("pricingType", PricingType);
             writer.WriteStringValue("rateId", RateId);

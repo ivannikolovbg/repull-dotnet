@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
-    /// <summary>Where the rooms came from. `booking` — read live from Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans recorded at the last import; the ids are Booking.com&apos;s own and are safe to write against, but they can be stale and `maxPersons`, `policy`, `policyId`, `pricingType` and `isChildRate` come back `null` because only the live feed states them. `extranet` — the property is connected with the Booking.com Extranet login: rooms and rate plans, with each rate plan&apos;s `policy` and `policyId`, as last read off the Extranet (once a day, see `readAt`); `maxPersons` and `pricingType` are `null`.</summary>
+    /// <summary>Where the rooms came from. `booking` — read live from Booking.com just now. `mirror` — Booking.com returned nothing usable, so these are the rooms and rate plans recorded at the last import; the ids are Booking.com&apos;s own and are safe to write against, but they can be stale and `maxPersons`, `policy`, `policyId`, `policyCode`, `pricingType` and `isChildRate` come back `null` because only the live feed states them. `extranet` — the property is connected with the Booking.com Extranet login: rooms and rate plans, with each rate plan&apos;s `policy` and `policyId`, as last read off the Extranet (once a day, see `readAt`); `maxPersons`, `policyCode` and `pricingType` are `null`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum BookingRoomsRatesResponse_source
     {
