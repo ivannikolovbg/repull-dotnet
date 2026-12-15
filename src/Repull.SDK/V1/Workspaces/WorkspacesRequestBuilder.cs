@@ -35,7 +35,7 @@ namespace Repull.SDK.V1.Workspaces
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WorkspacesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/workspaces{?cursor*,externalRef*,limit*}", pathParameters)
+        public WorkspacesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/workspaces{?active*,cursor*,externalRef*,limit*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace Repull.SDK.V1.Workspaces
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WorkspacesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/workspaces{?cursor*,externalRef*,limit*}", rawUrl)
+        public WorkspacesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/workspaces{?active*,cursor*,externalRef*,limit*}", rawUrl)
         {
         }
         /// <summary>
-        /// Every sub-workspace your workspace has opened, newest first: one per customer of yours, created by `POST /v1/connect` with `workspace` (or by Repull Migrate). Read or write a workspace&apos;s data by sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.
+        /// Every sub-workspace your workspace has opened, newest first: one per customer of yours, created by `POST /v1/connect` with `workspace` (or by Repull Migrate). Read or write a workspace&apos;s data by sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.**Deactivated workspaces are hidden by default** (changed 2026-12-15; before then every workspace was listed). Pass `?active=false` to list only deactivated workspaces, or `?active=all` to list both. A lookup by `externalRef` without `active` still finds a deactivated workspace. The filter applies before paging, so `pagination.total` and `nextCursor` count only the workspaces that match.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Workspaces.WorkspacesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +74,7 @@ namespace Repull.SDK.V1.Workspaces
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Workspaces.WorkspacesGetResponse>(requestInfo, global::Repull.SDK.V1.Workspaces.WorkspacesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Every sub-workspace your workspace has opened, newest first: one per customer of yours, created by `POST /v1/connect` with `workspace` (or by Repull Migrate). Read or write a workspace&apos;s data by sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.
+        /// Every sub-workspace your workspace has opened, newest first: one per customer of yours, created by `POST /v1/connect` with `workspace` (or by Repull Migrate). Read or write a workspace&apos;s data by sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.**Deactivated workspaces are hidden by default** (changed 2026-12-15; before then every workspace was listed). Pass `?active=false` to list only deactivated workspaces, or `?active=all` to list both. A lookup by `externalRef` without `active` still finds a deactivated workspace. The filter applies before paging, so `pagination.total` and `nextCursor` count only the workspaces that match.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Workspaces.WorkspacesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +102,7 @@ namespace Repull.SDK.V1.Workspaces
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Workspaces.WorkspacesResponse>(requestInfo, global::Repull.SDK.V1.Workspaces.WorkspacesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Every sub-workspace your workspace has opened, newest first: one per customer of yours, created by `POST /v1/connect` with `workspace` (or by Repull Migrate). Read or write a workspace&apos;s data by sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.
+        /// Every sub-workspace your workspace has opened, newest first: one per customer of yours, created by `POST /v1/connect` with `workspace` (or by Repull Migrate). Read or write a workspace&apos;s data by sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.**Deactivated workspaces are hidden by default** (changed 2026-12-15; before then every workspace was listed). Pass `?active=false` to list only deactivated workspaces, or `?active=all` to list both. A lookup by `externalRef` without `active` still finds a deactivated workspace. The filter applies before paging, so `pagination.total` and `nextCursor` count only the workspaces that match.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,11 +130,25 @@ namespace Repull.SDK.V1.Workspaces
             return new global::Repull.SDK.V1.Workspaces.WorkspacesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Every sub-workspace your workspace has opened, newest first: one per customer of yours, created by `POST /v1/connect` with `workspace` (or by Repull Migrate). Read or write a workspace&apos;s data by sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.
+        /// Every sub-workspace your workspace has opened, newest first: one per customer of yours, created by `POST /v1/connect` with `workspace` (or by Repull Migrate). Read or write a workspace&apos;s data by sending its `workspaceId` as `X-Workspace-Id`. Its webhook events arrive on your own webhook endpoints, tagged with `workspaceId`. Page with `pagination.nextCursor`.**Deactivated workspaces are hidden by default** (changed 2026-12-15; before then every workspace was listed). Pass `?active=false` to list only deactivated workspaces, or `?active=all` to list both. A lookup by `externalRef` without `active` still finds a deactivated workspace. The filter applies before paging, so `pagination.total` and `nextCursor` count only the workspaces that match.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WorkspacesRequestBuilderGetQueryParameters 
         {
+            /// <summary>`true` (default) lists active workspaces only, `false` only deactivated ones, `all` both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 `invalid_params` with `field: active`.</summary>
+            [Obsolete("This property is deprecated, use ActiveAsGetActiveQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("active")]
+            public string? Active { get; set; }
+#nullable restore
+#else
+            [QueryParameter("active")]
+            public string Active { get; set; }
+#endif
+            /// <summary>`true` (default) lists active workspaces only, `false` only deactivated ones, `all` both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 `invalid_params` with `field: active`.</summary>
+            [QueryParameter("active")]
+            public global::Repull.SDK.V1.Workspaces.GetActiveQueryParameterType? ActiveAsGetActiveQueryParameterType { get; set; }
             /// <summary>`pagination.nextCursor` from the previous page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -145,7 +159,7 @@ namespace Repull.SDK.V1.Workspaces
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
-            /// <summary>Only the workspace you tagged with this `externalRef` (your own id for the customer).</summary>
+            /// <summary>Only the workspace you tagged with this `externalRef` (your own id for the customer). Without `active`, this finds the workspace even when it is deactivated; pass `active` to filter the lookup too.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("externalRef")]
