@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Listings.Promotions.Bulk
         {
         }
         /// <summary>
-        /// Applies one promotion to up to 100 listings — `add` it, or `remove` the listing&apos;s running promotion of that channel and type. Each listing gets its own result with the channel&apos;s reason when refused, so one refusal doesn&apos;t stop the rest. Returns `403 listing_inactive` before doing anything when any listing is inactive.
+        /// Applies one promotion to up to 100 listings — `add` it, `remove` the listing&apos;s running promotion of that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb blackout dates on each listing&apos;s top-rated guests or mobile-only discount (30 per calendar year each). Each listing gets its own result with the channel&apos;s reason when refused, so one refusal doesn&apos;t stop the rest. Returns `403 listing_inactive` before doing anything when any listing is inactive.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.PromotionBulkResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -63,7 +63,7 @@ namespace Repull.SDK.V1.Listings.Promotions.Bulk
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.PromotionBulkResponse>(requestInfo, global::Repull.SDK.Models.PromotionBulkResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Applies one promotion to up to 100 listings — `add` it, or `remove` the listing&apos;s running promotion of that channel and type. Each listing gets its own result with the channel&apos;s reason when refused, so one refusal doesn&apos;t stop the rest. Returns `403 listing_inactive` before doing anything when any listing is inactive.
+        /// Applies one promotion to up to 100 listings — `add` it, `remove` the listing&apos;s running promotion of that channel and type, or `update` it: with `blackoutDates: { add, remove }`, set the same Airbnb blackout dates on each listing&apos;s top-rated guests or mobile-only discount (30 per calendar year each). Each listing gets its own result with the channel&apos;s reason when refused, so one refusal doesn&apos;t stop the rest. Returns `403 listing_inactive` before doing anything when any listing is inactive.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

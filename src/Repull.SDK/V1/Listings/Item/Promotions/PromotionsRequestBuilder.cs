@@ -60,7 +60,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PromotionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/promotions{?refresh*}", pathParameters)
+        public PromotionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/promotions{?refresh*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -68,11 +68,11 @@ namespace Repull.SDK.V1.Listings.Item.Promotions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PromotionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/promotions{?refresh*}", rawUrl)
+        public PromotionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/promotions{?refresh*,status*}", rawUrl)
         {
         }
         /// <summary>
-        /// Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb Custom promotions seen on bookings (read-only — they override your prices on Airbnb), and Booking.com promotions covering the listing&apos;s room, including deactivated ones.Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept current by Airbnb&apos;s notifications and a sync every 30 minutes).Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions covering the listing&apos;s room, including deactivated ones. Airbnb promotions you removed are disabled, not deleted: list them with `status=disabled`. Each Airbnb promotion&apos;s `usage.lastAppliedAt` / `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-only discounts carry `blackoutDates` and `blackoutQuota`.Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept current by Airbnb&apos;s notifications and a sync every 30 minutes).Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.PromotionListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -136,7 +136,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.PromotionResponse>(requestInfo, global::Repull.SDK.Models.PromotionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb Custom promotions seen on bookings (read-only — they override your prices on Airbnb), and Booking.com promotions covering the listing&apos;s room, including deactivated ones.Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept current by Airbnb&apos;s notifications and a sync every 30 minutes).Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions covering the listing&apos;s room, including deactivated ones. Airbnb promotions you removed are disabled, not deleted: list them with `status=disabled`. Each Airbnb promotion&apos;s `usage.lastAppliedAt` / `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-only discounts carry `blackoutDates` and `blackoutQuota`.Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept current by Airbnb&apos;s notifications and a sync every 30 minutes).Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -186,7 +186,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions
             return new global::Repull.SDK.V1.Listings.Item.Promotions.PromotionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb Custom promotions seen on bookings (read-only — they override your prices on Airbnb), and Booking.com promotions covering the listing&apos;s room, including deactivated ones.Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept current by Airbnb&apos;s notifications and a sync every 30 minutes).Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Airbnb and Booking.com promotions on the listing, in one model. Includes Airbnb promotions running or available (the new listing promotion shows as `eligible` when the listing qualifies), Airbnb Custom promotions (read-only — they override your prices on Airbnb), and Booking.com promotions covering the listing&apos;s room, including deactivated ones. Airbnb promotions you removed are disabled, not deleted: list them with `status=disabled`. Each Airbnb promotion&apos;s `usage.lastAppliedAt` / `lastAppliedAmount` come from the latest booking that names it, and the top-rated guests and mobile-only discounts carry `blackoutDates` and `blackoutQuota`.Pass `refresh=true` to re-read the channels first; otherwise the stored copy is returned (kept current by Airbnb&apos;s notifications and a sync every 30 minutes).Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PromotionsRequestBuilderGetQueryParameters 
@@ -194,6 +194,20 @@ namespace Repull.SDK.V1.Listings.Item.Promotions
             /// <summary>Re-read Airbnb and Booking.com before answering.</summary>
             [QueryParameter("refresh")]
             public bool? Refresh { get; set; }
+            /// <summary>`enabled` (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with `status: inactive`). `disabled`: only the switched-off ones — Airbnb promotions a `DELETE` disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. `all`: both.</summary>
+            [Obsolete("This property is deprecated, use StatusAsGetStatusQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("status")]
+            public string? Status { get; set; }
+#nullable restore
+#else
+            [QueryParameter("status")]
+            public string Status { get; set; }
+#endif
+            /// <summary>`enabled` (default): every promotion except Airbnb promotions you disabled (Booking.com deactivated ones are listed as before, with `status: inactive`). `disabled`: only the switched-off ones — Airbnb promotions a `DELETE` disabled (read from Airbnb, including ones disabled before Repull saw them), and deactivated Booking.com promotions. `all`: both.</summary>
+            [QueryParameter("status")]
+            public global::Repull.SDK.V1.Listings.Item.Promotions.GetStatusQueryParameterType? StatusAsGetStatusQueryParameterType { get; set; }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

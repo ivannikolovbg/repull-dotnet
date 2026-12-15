@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
+    /// <summary>`update`: set `blackoutDates` on each listing’s running promotion of that channel and type (Airbnb top-rated guests or mobile-only).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum PromotionBulkRequest_action
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "add")]
         #pragma warning disable CS1591
@@ -15,6 +14,10 @@ namespace Repull.SDK.Models
         [EnumMember(Value = "remove")]
         #pragma warning disable CS1591
         Remove,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "update")]
+        #pragma warning disable CS1591
+        Update,
         #pragma warning restore CS1591
     }
 }

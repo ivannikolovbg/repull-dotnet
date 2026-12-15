@@ -60,6 +60,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("name", value); }
         }
 #endif
+        /// <summary>Discount lines only: the channel’s id of the promotion behind it, when the channel names it (Airbnb) — the promotion’s `externalId` in `GET /v1/listings/{id}/promotions`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PromotionId
+        {
+            get { return BackingStore?.Get<string?>("promotionId"); }
+            set { BackingStore?.Set("promotionId", value); }
+        }
+#nullable restore
+#else
+        public string PromotionId
+        {
+            get { return BackingStore?.Get<string>("promotionId"); }
+            set { BackingStore?.Set("promotionId", value); }
+        }
+#endif
         /// <summary>Discount lines only: the listing promotion that produced the discount, named as in `GET /v1/listings/{id}/promotions` (Airbnb reports each applied promotion as its own line). `custom` is an Airbnb Custom promotion.</summary>
         public global::Repull.SDK.Models.ReservationMoneyLine_promotionType? PromotionType
         {
@@ -123,6 +139,7 @@ namespace Repull.SDK.Models
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "promotionId", n => { PromotionId = n.GetStringValue(); } },
                 { "promotionType", n => { PromotionType = n.GetEnumValue<global::Repull.SDK.Models.ReservationMoneyLine_promotionType>(); } },
                 { "quantity", n => { Quantity = n.GetDoubleValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
@@ -139,6 +156,7 @@ namespace Repull.SDK.Models
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("promotionId", PromotionId);
             writer.WriteEnumValue<global::Repull.SDK.Models.ReservationMoneyLine_promotionType>("promotionType", PromotionType);
             writer.WriteDoubleValue("quantity", Quantity);
             writer.WriteStringValue("type", Type);

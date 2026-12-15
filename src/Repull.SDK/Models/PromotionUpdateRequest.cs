@@ -21,6 +21,22 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Airbnb top-rated guests and mobile-only discounts: blackout dates to add and remove, YYYY-MM-DD. Send alone. 30 per calendar year; from today, up to 2 years ahead.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.PromotionBlackoutDatesChange? BlackoutDates
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionBlackoutDatesChange?>("blackoutDates"); }
+            set { BackingStore?.Set("blackoutDates", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.PromotionBlackoutDatesChange BlackoutDates
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionBlackoutDatesChange>("blackoutDates"); }
+            set { BackingStore?.Set("blackoutDates", value); }
+        }
+#endif
         /// <summary>Required when the promotion also covers other listings’ rooms — the change applies to them too.</summary>
         public bool? ConfirmShared
         {
@@ -91,6 +107,7 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "blackoutDates", n => { BlackoutDates = n.GetObjectValue<global::Repull.SDK.Models.PromotionBlackoutDatesChange>(global::Repull.SDK.Models.PromotionBlackoutDatesChange.CreateFromDiscriminatorValue); } },
                 { "confirmShared", n => { ConfirmShared = n.GetBoolValue(); } },
                 { "discountPercent", n => { DiscountPercent = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -104,6 +121,7 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.Models.PromotionBlackoutDatesChange>("blackoutDates", BlackoutDates);
             writer.WriteBoolValue("confirmShared", ConfirmShared);
             writer.WriteIntValue("discountPercent", DiscountPercent);
             writer.WriteStringValue("name", Name);

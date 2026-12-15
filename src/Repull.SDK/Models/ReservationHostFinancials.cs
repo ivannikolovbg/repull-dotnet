@@ -76,6 +76,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("hostFees", value); }
         }
 #endif
+        /// <summary>Each channel promotion applied to the stay, by its id (Airbnb bookings made since December 2026). Informational: the same money is already in `discounts`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ReservationPromotionLine>? Promotions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationPromotionLine>?>("promotions"); }
+            set { BackingStore?.Set("promotions", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ReservationPromotionLine> Promotions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ReservationPromotionLine>>("promotions"); }
+            set { BackingStore?.Set("promotions", value); }
+        }
+#endif
         /// <summary>Expected host payout for the stay, in `currency`.</summary>
         public double? Revenue
         {
@@ -128,6 +144,7 @@ namespace Repull.SDK.Models
                 { "discounts", n => { Discounts = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationMoneyLine>(global::Repull.SDK.Models.ReservationMoneyLine.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "guestFees", n => { GuestFees = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationMoneyLine>(global::Repull.SDK.Models.ReservationMoneyLine.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "hostFees", n => { HostFees = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationMoneyLine>(global::Repull.SDK.Models.ReservationMoneyLine.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "promotions", n => { Promotions = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationPromotionLine>(global::Repull.SDK.Models.ReservationPromotionLine.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "revenue", n => { Revenue = n.GetDoubleValue(); } },
                 { "taxes", n => { Taxes = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationMoneyLine>(global::Repull.SDK.Models.ReservationMoneyLine.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -143,6 +160,7 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationMoneyLine>("discounts", Discounts);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationMoneyLine>("guestFees", GuestFees);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationMoneyLine>("hostFees", HostFees);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationPromotionLine>("promotions", Promotions);
             writer.WriteDoubleValue("revenue", Revenue);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationMoneyLine>("taxes", Taxes);
             writer.WriteAdditionalData(AdditionalData);
