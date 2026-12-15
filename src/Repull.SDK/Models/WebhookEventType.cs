@@ -115,6 +115,10 @@ namespace Repull.SDK.Models
         #pragma warning disable CS1591
         ListingContent_reviewStatus_changed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "listing.contract.status_changed")]
+        #pragma warning disable CS1591
+        ListingContractStatus_changed,
+        #pragma warning restore CS1591
         [EnumMember(Value = "account.created")]
         #pragma warning disable CS1591
         AccountCreated,

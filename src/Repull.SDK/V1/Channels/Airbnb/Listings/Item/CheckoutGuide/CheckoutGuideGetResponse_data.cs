@@ -21,6 +21,54 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The host&apos;s note for this task, as guests see it. `null` when the task has no note.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Instructions
+        {
+            get { return BackingStore?.Get<string?>("instructions"); }
+            set { BackingStore?.Set("instructions", value); }
+        }
+#nullable restore
+#else
+        public string Instructions
+        {
+            get { return BackingStore?.Get<string>("instructions"); }
+            set { BackingStore?.Set("instructions", value); }
+        }
+#endif
+        /// <summary>Repull&apos;s id for the listing&apos;s Airbnb connection.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ListingAirbnbId
+        {
+            get { return BackingStore?.Get<string?>("listingAirbnbId"); }
+            set { BackingStore?.Set("listingAirbnbId", value); }
+        }
+#nullable restore
+#else
+        public string ListingAirbnbId
+        {
+            get { return BackingStore?.Get<string>("listingAirbnbId"); }
+            set { BackingStore?.Set("listingAirbnbId", value); }
+        }
+#endif
+        /// <summary>The task, lower-case: gather towels, throw trash, turn things off, lock up, return keys, or additional requests (the free-text request). Same values as `checkoutTasks[].taskType` on `PUT /v1/listings/{id}/content`. Airbnb may add types: handle unknown values.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TaskType
+        {
+            get { return BackingStore?.Get<string?>("taskType"); }
+            set { BackingStore?.Set("taskType", value); }
+        }
+#nullable restore
+#else
+        public string TaskType
+        {
+            get { return BackingStore?.Get<string>("taskType"); }
+            set { BackingStore?.Set("taskType", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -47,6 +95,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "instructions", n => { Instructions = n.GetStringValue(); } },
+                { "listingAirbnbId", n => { ListingAirbnbId = n.GetStringValue(); } },
+                { "taskType", n => { TaskType = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -56,6 +107,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("instructions", Instructions);
+            writer.WriteStringValue("listingAirbnbId", ListingAirbnbId);
+            writer.WriteStringValue("taskType", TaskType);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

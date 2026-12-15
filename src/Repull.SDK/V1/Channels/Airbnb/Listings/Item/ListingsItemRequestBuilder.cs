@@ -12,6 +12,7 @@ using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckinGuide;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.ContentReviews;
+using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Contracts;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Descriptions;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Details;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees;
@@ -72,6 +73,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ContentReviews.ContentReviewsRequestBuilder ContentReviews
         {
             get => new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ContentReviews.ContentReviewsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The contracts property</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Contracts.ContractsRequestBuilder Contracts
+        {
+            get => new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Contracts.ContractsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The descriptions property</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Descriptions.DescriptionsRequestBuilder Descriptions
