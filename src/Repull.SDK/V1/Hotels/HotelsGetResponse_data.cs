@@ -37,6 +37,22 @@ namespace Repull.SDK.V1.Hotels
             set { BackingStore?.Set("city", value); }
         }
 #endif
+        /// <summary>Airbnb properties: the Airbnb account that owns it. Null otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? HostId
+        {
+            get { return BackingStore?.Get<string?>("hostId"); }
+            set { BackingStore?.Set("hostId", value); }
+        }
+#nullable restore
+#else
+        public string HostId
+        {
+            get { return BackingStore?.Get<string>("hostId"); }
+            set { BackingStore?.Set("hostId", value); }
+        }
+#endif
         /// <summary>A Repull hotel id, `booking:&lt;hotelId&gt;` for a Booking.com property, or `airbnb:&lt;propertyId&gt;` for an Airbnb property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -97,6 +113,22 @@ namespace Repull.SDK.V1.Hotels
             get { return BackingStore?.Get<global::Repull.SDK.V1.Hotels.HotelsGetResponse_data_source?>("source"); }
             set { BackingStore?.Set("source", value); }
         }
+        /// <summary>Airbnb properties: `in_progress` (being set up, not visible to guests), `activated`, or `published` (a room is published). Null for PMS and Booking.com hotels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Status
+        {
+            get { return BackingStore?.Get<string?>("status"); }
+            set { BackingStore?.Set("status", value); }
+        }
+#nullable restore
+#else
+        public string Status
+        {
+            get { return BackingStore?.Get<string>("status"); }
+            set { BackingStore?.Set("status", value); }
+        }
+#endif
         /// <summary>Rooms across all room types.</summary>
         public int? UnitCount
         {
@@ -130,11 +162,13 @@ namespace Repull.SDK.V1.Hotels
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "city", n => { City = n.GetStringValue(); } },
+                { "hostId", n => { HostId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "roomTypeCount", n => { RoomTypeCount = n.GetIntValue(); } },
                 { "source", n => { Source = n.GetEnumValue<global::Repull.SDK.V1.Hotels.HotelsGetResponse_data_source>(); } },
+                { "status", n => { Status = n.GetStringValue(); } },
                 { "unitCount", n => { UnitCount = n.GetIntValue(); } },
             };
         }
@@ -146,11 +180,13 @@ namespace Repull.SDK.V1.Hotels
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("city", City);
+            writer.WriteStringValue("hostId", HostId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("provider", Provider);
             writer.WriteIntValue("roomTypeCount", RoomTypeCount);
             writer.WriteEnumValue<global::Repull.SDK.V1.Hotels.HotelsGetResponse_data_source>("source", Source);
+            writer.WriteStringValue("status", Status);
             writer.WriteIntValue("unitCount", UnitCount);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -7,9 +7,11 @@ using Repull.SDK.V1.Channels.Airbnb.Connection;
 using Repull.SDK.V1.Channels.Airbnb.Listings;
 using Repull.SDK.V1.Channels.Airbnb.Messaging;
 using Repull.SDK.V1.Channels.Airbnb.Offers;
+using Repull.SDK.V1.Channels.Airbnb.Properties;
 using Repull.SDK.V1.Channels.Airbnb.Reservations;
 using Repull.SDK.V1.Channels.Airbnb.Resolutions;
 using Repull.SDK.V1.Channels.Airbnb.Reviews;
+using Repull.SDK.V1.Channels.Airbnb.Setup;
 using Repull.SDK.V1.Channels.Airbnb.Transactions;
 using System.Collections.Generic;
 using System.IO;
@@ -48,6 +50,11 @@ namespace Repull.SDK.V1.Channels.Airbnb
         {
             get => new global::Repull.SDK.V1.Channels.Airbnb.Offers.OffersRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The properties property</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Properties.PropertiesRequestBuilder Properties
+        {
+            get => new global::Repull.SDK.V1.Channels.Airbnb.Properties.PropertiesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The reservations property</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Reservations.ReservationsRequestBuilder Reservations
         {
@@ -62,6 +69,11 @@ namespace Repull.SDK.V1.Channels.Airbnb
         public global::Repull.SDK.V1.Channels.Airbnb.Reviews.ReviewsRequestBuilder Reviews
         {
             get => new global::Repull.SDK.V1.Channels.Airbnb.Reviews.ReviewsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The setup property</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Setup.SetupRequestBuilder Setup
+        {
+            get => new global::Repull.SDK.V1.Channels.Airbnb.Setup.SetupRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The transactions property</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Transactions.TransactionsRequestBuilder Transactions

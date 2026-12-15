@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Pass either `airbnbConnectionId` (update an already-mapped listing) or `hostId` (create a brand-new Airbnb listing under that host).
+    /// Pass either `airbnbConnectionId` (update an already-mapped listing) or `hostId` (create a brand-new Airbnb listing under that host). Add `airbnbPropertyId` to create it as a room inside an Airbnb multi-unit property.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ListingPublishAirbnbRequest : IAdditionalDataHolder, IBackedModel, IParsable
@@ -34,6 +34,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("airbnbConnectionId"); }
             set { BackingStore?.Set("airbnbConnectionId", value); }
+        }
+#endif
+        /// <summary>Create the listing as a ROOM inside this Airbnb multi-unit property (a string: property ids are 19 digits). The property&apos;s account is used, so `hostId` may be left out. The room takes the property&apos;s address, check-in/out, house rules, Instant Book and cancellation: they are not pushed, and `propertyOwnedLeftOut` names any the listing had. A new room can refuse prices for up to 24 hours (`pricingReadyAfter`); Repull sends them again after that. Cannot be combined with `airbnbConnectionId`. Errors: `409 airbnb_property_full`, `422 airbnb_host_mismatch`. See https://repull.dev/docs/channels/airbnb/properties</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
         }
 #endif
         /// <summary>Stores model information.</summary>
@@ -88,6 +104,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "airbnbConnectionId", n => { AirbnbConnectionId = n.GetStringValue(); } },
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
                 { "force", n => { Force = n.GetBoolValue(); } },
                 { "hostId", n => { HostId = n.GetStringValue(); } },
             };
@@ -100,6 +117,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("airbnbConnectionId", AirbnbConnectionId);
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
             writer.WriteBoolValue("force", Force);
             writer.WriteStringValue("hostId", HostId);
             writer.WriteAdditionalData(AdditionalData);

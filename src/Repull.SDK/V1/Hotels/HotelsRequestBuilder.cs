@@ -47,7 +47,7 @@ namespace Repull.SDK.V1.Hotels
         {
         }
         /// <summary>
-        /// Your workspace&apos;s hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with several room types or rooms, and Airbnb properties (listings Airbnb grouped by host and address, id `airbnb:&lt;propertyId&gt;`). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked: availability, prices and reservations live on its room types. See the Hotels &amp; multi-unit guide.
+        /// Your workspace&apos;s hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with several room types or rooms, and Airbnb multi-unit properties (id `airbnb:&lt;propertyId&gt;`, with `name`, `status` and `hostId`; a property with no rooms yet is listed too). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked: availability, prices and reservations live on its room types. See the Hotels &amp; multi-unit guide.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Hotels.HotelsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Repull.SDK.V1.Hotels
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Hotels.HotelsGetResponse>(requestInfo, global::Repull.SDK.V1.Hotels.HotelsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Your workspace&apos;s hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with several room types or rooms, and Airbnb properties (listings Airbnb grouped by host and address, id `airbnb:&lt;propertyId&gt;`). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked: availability, prices and reservations live on its room types. See the Hotels &amp; multi-unit guide.
+        /// Your workspace&apos;s hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with several room types or rooms, and Airbnb multi-unit properties (id `airbnb:&lt;propertyId&gt;`, with `name`, `status` and `hostId`; a property with no rooms yet is listed too). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked: availability, prices and reservations live on its room types. See the Hotels &amp; multi-unit guide.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Hotels.HotelsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -94,7 +94,7 @@ namespace Repull.SDK.V1.Hotels
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Hotels.HotelsResponse>(requestInfo, global::Repull.SDK.V1.Hotels.HotelsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Your workspace&apos;s hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with several room types or rooms, and Airbnb properties (listings Airbnb grouped by host and address, id `airbnb:&lt;propertyId&gt;`). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked: availability, prices and reservations live on its room types. See the Hotels &amp; multi-unit guide.
+        /// Your workspace&apos;s hotels: hotels from a hotel PMS (Cloudbeds, Mews), Booking.com properties with several room types or rooms, and Airbnb multi-unit properties (id `airbnb:&lt;propertyId&gt;`, with `name`, `status` and `hostId`; a property with no rooms yet is listed too). Each room type is a listing — `GET /v1/hotels/{id}` lists them with their room counts. A hotel itself is never booked: availability, prices and reservations live on its room types. See the Hotels &amp; multi-unit guide.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

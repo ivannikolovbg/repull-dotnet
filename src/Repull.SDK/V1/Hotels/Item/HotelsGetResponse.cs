@@ -37,6 +37,22 @@ namespace Repull.SDK.V1.Hotels.Item
             set { BackingStore?.Set("city", value); }
         }
 #endif
+        /// <summary>Airbnb properties: the Airbnb account that owns it. Null otherwise. Full detail (rooms, limit, shared settings): `GET /v1/channels/airbnb/properties/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? HostId
+        {
+            get { return BackingStore?.Get<string?>("hostId"); }
+            set { BackingStore?.Set("hostId", value); }
+        }
+#nullable restore
+#else
+        public string HostId
+        {
+            get { return BackingStore?.Get<string>("hostId"); }
+            set { BackingStore?.Set("hostId", value); }
+        }
+#endif
         /// <summary>A Repull hotel id, `booking:&lt;hotelId&gt;` for a Booking.com property, or `airbnb:&lt;propertyId&gt;` for an Airbnb property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -113,6 +129,22 @@ namespace Repull.SDK.V1.Hotels.Item
             get { return BackingStore?.Get<global::Repull.SDK.V1.Hotels.Item.HotelsGetResponse_source?>("source"); }
             set { BackingStore?.Set("source", value); }
         }
+        /// <summary>Airbnb properties: `in_progress`, `activated` or `published`. Null for PMS and Booking.com hotels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Status
+        {
+            get { return BackingStore?.Get<string?>("status"); }
+            set { BackingStore?.Set("status", value); }
+        }
+#nullable restore
+#else
+        public string Status
+        {
+            get { return BackingStore?.Get<string>("status"); }
+            set { BackingStore?.Set("status", value); }
+        }
+#endif
         /// <summary>Rooms across all room types.</summary>
         public int? UnitCount
         {
@@ -146,12 +178,14 @@ namespace Repull.SDK.V1.Hotels.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "city", n => { City = n.GetStringValue(); } },
+                { "hostId", n => { HostId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "roomTypeCount", n => { RoomTypeCount = n.GetIntValue(); } },
                 { "roomTypes", n => { RoomTypes = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Hotels.Item.HotelsGetResponse_roomTypes>(global::Repull.SDK.V1.Hotels.Item.HotelsGetResponse_roomTypes.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "source", n => { Source = n.GetEnumValue<global::Repull.SDK.V1.Hotels.Item.HotelsGetResponse_source>(); } },
+                { "status", n => { Status = n.GetStringValue(); } },
                 { "unitCount", n => { UnitCount = n.GetIntValue(); } },
             };
         }
@@ -163,12 +197,14 @@ namespace Repull.SDK.V1.Hotels.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("city", City);
+            writer.WriteStringValue("hostId", HostId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("provider", Provider);
             writer.WriteIntValue("roomTypeCount", RoomTypeCount);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Hotels.Item.HotelsGetResponse_roomTypes>("roomTypes", RoomTypes);
             writer.WriteEnumValue<global::Repull.SDK.V1.Hotels.Item.HotelsGetResponse_source>("source", Source);
+            writer.WriteStringValue("status", Status);
             writer.WriteIntValue("unitCount", UnitCount);
             writer.WriteAdditionalData(AdditionalData);
         }

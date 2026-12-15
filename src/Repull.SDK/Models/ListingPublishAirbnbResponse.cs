@@ -19,6 +19,22 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>Only when the request sent `airbnbPropertyId`: the Airbnb multi-unit property the new room was created in.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string?>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#nullable restore
+#else
+        public string AirbnbPropertyId
+        {
+            get { return BackingStore?.Get<string>("airbnbPropertyId"); }
+            set { BackingStore?.Set("airbnbPropertyId", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>The channel property</summary>
@@ -41,6 +57,28 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
+        }
+#endif
+        /// <summary>Only for a room created in a property: from when Airbnb takes prices for it (24 hours after creation). Prices it refused before then are sent again automatically; `result.warnings` carries `pricing_deferred` when that happened.</summary>
+        public DateTimeOffset? PricingReadyAfter
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("pricingReadyAfter"); }
+            set { BackingStore?.Set("pricingReadyAfter", value); }
+        }
+        /// <summary>Only for a room created in a property: settings the listing had that belong to the property (e.g. `checkIn`, `cancellation`, `houseManual`) and were not pushed. Set them with `PUT /v1/channels/airbnb/properties/{id}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? PropertyOwnedLeftOut
+        {
+            get { return BackingStore?.Get<List<string>?>("propertyOwnedLeftOut"); }
+            set { BackingStore?.Set("propertyOwnedLeftOut", value); }
+        }
+#nullable restore
+#else
+        public List<string> PropertyOwnedLeftOut
+        {
+            get { return BackingStore?.Get<List<string>>("propertyOwnedLeftOut"); }
+            set { BackingStore?.Set("propertyOwnedLeftOut", value); }
         }
 #endif
         /// <summary>A publish is not one call to Airbnb: it is up to eight independent ones (details, description, amenities, rooms, policies, photos, pricing, checkout_tasks), each of which can fail on its own. A PARTIAL publish is normal — what succeeded stays applied; there is no rollback.**Content landing and the listing being live are two different answers.** `published` is about content; `live` is about whether the listing takes bookings. Read both.</summary>
@@ -85,8 +123,11 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.ListingPublishAirbnbResponse_channel>(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
+                { "pricingReadyAfter", n => { PricingReadyAfter = n.GetDateTimeOffsetValue(); } },
+                { "propertyOwnedLeftOut", n => { PropertyOwnedLeftOut = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "result", n => { Result = n.GetObjectValue<global::Repull.SDK.Models.AirbnbPublishResult>(global::Repull.SDK.Models.AirbnbPublishResult.CreateFromDiscriminatorValue); } },
             };
         }
@@ -97,8 +138,11 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
             writer.WriteEnumValue<global::Repull.SDK.Models.ListingPublishAirbnbResponse_channel>("channel", Channel);
             writer.WriteStringValue("listingId", ListingId);
+            writer.WriteDateTimeOffsetValue("pricingReadyAfter", PricingReadyAfter);
+            writer.WriteCollectionOfPrimitiveValues<string>("propertyOwnedLeftOut", PropertyOwnedLeftOut);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbPublishResult>("result", Result);
             writer.WriteAdditionalData(AdditionalData);
         }
