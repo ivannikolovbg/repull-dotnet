@@ -13,7 +13,7 @@ namespace Repull.SDK.Models
     public partial class PromotionBulkRequest : IAdditionalDataHolder, IBackedModel, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The action property</summary>
+        /// <summary>`update`: set `blackoutDates` on each listing’s running promotion of that channel and type (Airbnb top-rated guests or mobile-only).</summary>
         public global::Repull.SDK.Models.PromotionBulkRequest_action? Action
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionBulkRequest_action?>("action"); }
@@ -27,6 +27,22 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Airbnb top-rated guests and mobile-only discounts: blackout dates to add and remove, YYYY-MM-DD. Send alone. 30 per calendar year; from today, up to 2 years ahead.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.PromotionBlackoutDatesChange? BlackoutDates
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionBlackoutDatesChange?>("blackoutDates"); }
+            set { BackingStore?.Set("blackoutDates", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.PromotionBlackoutDatesChange BlackoutDates
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionBlackoutDatesChange>("blackoutDates"); }
+            set { BackingStore?.Set("blackoutDates", value); }
+        }
+#endif
         /// <summary>The listingIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,6 +102,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "action", n => { Action = n.GetEnumValue<global::Repull.SDK.Models.PromotionBulkRequest_action>(); } },
+                { "blackoutDates", n => { BlackoutDates = n.GetObjectValue<global::Repull.SDK.Models.PromotionBlackoutDatesChange>(global::Repull.SDK.Models.PromotionBlackoutDatesChange.CreateFromDiscriminatorValue); } },
                 { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "promotion", n => { Promotion = n.GetObjectValue<global::Repull.SDK.Models.PromotionInput>(global::Repull.SDK.Models.PromotionInput.CreateFromDiscriminatorValue); } },
             };
@@ -98,6 +115,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Repull.SDK.Models.PromotionBulkRequest_action>("action", Action);
+            writer.WriteObjectValue<global::Repull.SDK.Models.PromotionBlackoutDatesChange>("blackoutDates", BlackoutDates);
             writer.WriteCollectionOfPrimitiveValues<int?>("listingIds", ListingIds);
             writer.WriteObjectValue<global::Repull.SDK.Models.PromotionInput>("promotion", Promotion);
             writer.WriteAdditionalData(AdditionalData);

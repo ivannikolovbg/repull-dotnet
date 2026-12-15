@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions.Store;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -38,6 +39,38 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Airbnb top-rated guests and mobile-only discounts only: the dates the discount skips, sorted. Change them with `PATCH` and `blackoutDates: { add, remove }`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<Date?>? BlackoutDates
+        {
+            get { return BackingStore?.Get<List<Date?>?>("blackoutDates"); }
+            set { BackingStore?.Set("blackoutDates", value); }
+        }
+#nullable restore
+#else
+        public List<Date?> BlackoutDates
+        {
+            get { return BackingStore?.Get<List<Date?>>("blackoutDates"); }
+            set { BackingStore?.Set("blackoutDates", value); }
+        }
+#endif
+        /// <summary>With `blackoutDates`: Airbnb’s quota of 30 dates per calendar year, for this year and the next two.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.Promotion_blackoutQuota>? BlackoutQuota
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.Promotion_blackoutQuota>?>("blackoutQuota"); }
+            set { BackingStore?.Set("blackoutQuota", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.Promotion_blackoutQuota> BlackoutQuota
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.Promotion_blackoutQuota>>("blackoutQuota"); }
+            set { BackingStore?.Set("blackoutQuota", value); }
+        }
+#endif
         /// <summary>The channel property</summary>
         public global::Repull.SDK.Models.Promotion_channel? Channel
         {
@@ -263,6 +296,8 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "appliesTo", n => { AppliesTo = n.GetObjectValue<global::Repull.SDK.Models.Promotion_appliesTo>(global::Repull.SDK.Models.Promotion_appliesTo.CreateFromDiscriminatorValue); } },
+                { "blackoutDates", n => { BlackoutDates = n.GetCollectionOfPrimitiveValues<Date?>()?.AsList(); } },
+                { "blackoutQuota", n => { BlackoutQuota = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.Promotion_blackoutQuota>(global::Repull.SDK.Models.Promotion_blackoutQuota.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.Promotion_channel>(); } },
                 { "channelPropertyId", n => { ChannelPropertyId = n.GetStringValue(); } },
                 { "channelType", n => { ChannelType = n.GetStringValue(); } },
@@ -291,6 +326,8 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.Models.Promotion_appliesTo>("appliesTo", AppliesTo);
+            writer.WriteCollectionOfPrimitiveValues<Date?>("blackoutDates", BlackoutDates);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.Promotion_blackoutQuota>("blackoutQuota", BlackoutQuota);
             writer.WriteEnumValue<global::Repull.SDK.Models.Promotion_channel>("channel", Channel);
             writer.WriteStringValue("channelPropertyId", ChannelPropertyId);
             writer.WriteStringValue("channelType", ChannelType);

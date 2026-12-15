@@ -39,7 +39,7 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Airbnb — not yet available.</summary>
+        /// <summary>Airbnb top-rated guests and mobile-only discounts, as read (prefer the promotion’s top-level `blackoutDates`). Not taken on create — set them with `PATCH` and `blackoutDates: { add, remove }`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<Date?>? BlackoutDates
@@ -55,7 +55,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("blackoutDates", value); }
         }
 #endif
-        /// <summary>The blackoutDatesQuota property</summary>
+        /// <summary>Airbnb’s own quota answer. Prefer the promotion’s `blackoutQuota`, per year.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.PromotionRules_blackoutDatesQuota? BlackoutDatesQuota

@@ -49,7 +49,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("lastAppliedAmount", value); }
         }
 #endif
-        /// <summary>Airbnb Custom promotion: when it was last applied to a booking.</summary>
+        /// <summary>Airbnb: when the latest booking (last 180 days) that names this promotion was made.</summary>
         public DateTimeOffset? LastAppliedAt
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lastAppliedAt"); }
