@@ -51,6 +51,22 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Booking.com-only policy overrides, applied to every Booking.com property the listing is mapped to. Airbnb and the other channels keep following the fields above.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking? Booking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking?>("booking"); }
+            set { BackingStore?.Set("booking", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking Booking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking>("booking"); }
+            set { BackingStore?.Set("booking", value); }
+        }
+#endif
         /// <summary>Alias for `cancellationPolicy`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -248,6 +264,7 @@ namespace Repull.SDK.Models
                 { "allowsInfants", n => { AllowsInfants = n.GetBoolValue(); } },
                 { "allowsPets", n => { AllowsPets = n.GetBoolValue(); } },
                 { "allowsSmoking", n => { AllowsSmoking = n.GetBoolValue(); } },
+                { "booking", n => { Booking = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking>(global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking.CreateFromDiscriminatorValue); } },
                 { "cancellation", n => { Cancellation = n.GetStringValue(); } },
                 { "cancellationPolicy", n => { CancellationPolicy = n.GetStringValue(); } },
                 { "checkInInstruction", n => { CheckInInstruction = n.GetStringValue(); } },
@@ -273,6 +290,7 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("allowsInfants", AllowsInfants);
             writer.WriteBoolValue("allowsPets", AllowsPets);
             writer.WriteBoolValue("allowsSmoking", AllowsSmoking);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking>("booking", Booking);
             writer.WriteStringValue("cancellation", Cancellation);
             writer.WriteStringValue("cancellationPolicy", CancellationPolicy);
             writer.WriteStringValue("checkInInstruction", CheckInInstruction);

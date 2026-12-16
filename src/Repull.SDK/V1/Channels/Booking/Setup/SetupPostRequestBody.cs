@@ -43,6 +43,12 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             set { BackingStore?.Set("contacts", value); }
         }
 #endif
+        /// <summary>`create-property` only. `false` creates the property without copying the listing&apos;s fees (cleaning fee, pet fee) as Booking.com charges, now or on later publishes; set them with `PUT /v1/channels/booking/charges`. Default `true`. `copyFees` is accepted as an alias.</summary>
+        public bool? CopyFees
+        {
+            get { return BackingStore?.Get<bool?>("copy_fees"); }
+            set { BackingStore?.Set("copy_fees", value); }
+        }
         /// <summary>Used by `create-property` ONLY when this workspace has no legal entity yet — one is registered with Booking.com from these details and used for the property. Ignored when the workspace already has one, so a second is never registered.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,6 +133,7 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             {
                 { "action", n => { Action = n.GetEnumValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_action>(); } },
                 { "contacts", n => { Contacts = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "copy_fees", n => { CopyFees = n.GetBoolValue(); } },
                 { "legal_entity", n => { LegalEntity = n.GetObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity.CreateFromDiscriminatorValue); } },
                 { "legal_entity_id", n => { LegalEntityId = n.GetIntValue(); } },
                 { "leid", n => { Leid = n.GetIntValue(); } },
@@ -144,6 +151,7 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_action>("action", Action);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts>("contacts", Contacts);
+            writer.WriteBoolValue("copy_fees", CopyFees);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity>("legal_entity", LegalEntity);
             writer.WriteIntValue("legal_entity_id", LegalEntityId);
             writer.WriteIntValue("leid", Leid);
