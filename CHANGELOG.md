@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.2.96 — 2026-12-16
 
-- Find reservations by confirmation code: `V1.Reservations.GetAsync(c => c.QueryParameters.Confirmation_code = "...")` (exact match on the channel's code). `ConfirmationCode`, `Start_date` and `End_date` are deprecated aliases (`[Obsolete]`).
+- Find reservations by confirmation code: `V1.Reservations.GetAsync(c => c.QueryParameters.Confirmation_code = "...")` (exact match on the channel's code). `ConfirmationCode`, `StartDate` and `EndDate` are deprecated aliases (`[Obsolete]`).
 - `V1.Availability[id]`: `NumberOfDays` query parameter — how many days to return from the start date.
 - `PropertyAvailabilityDay`: `MaxNights`, `ClosedToArrival`, `ClosedToDeparture`.
 - `V1.Channels.Booking.Reservations`: documents 422 and 429 answers.
