@@ -224,7 +224,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("revision"); }
             set { BackingStore?.Set("revision", value); }
         }
-        /// <summary>The senderAvatar property</summary>
+        /// <summary>Photo of the teammate who wrote the message, when one is on file. Always `null` for a guest&apos;s message: Airbnb, Booking.com and Vrbo do not share guest photos.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SenderAvatar

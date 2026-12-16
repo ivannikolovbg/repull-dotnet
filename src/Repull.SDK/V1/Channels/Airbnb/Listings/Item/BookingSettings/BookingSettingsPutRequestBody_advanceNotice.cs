@@ -22,7 +22,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Counted back from 11:59 PM on the check-in day (listing time): `0` = same-day bookings until midnight, `1` = until 11 PM, `24` = no same-day bookings.</summary>
+        /// <summary>Counted back from 11:59 PM on the check-in day (listing time): `0` = no advance notice (same-day bookings until midnight), `1` = until 11 PM, `24` = no same-day bookings. No advance notice: `{&quot;advanceNotice&quot;: {&quot;hours&quot;: 0}}`.</summary>
         public int? Hours
         {
             get { return BackingStore?.Get<int?>("hours"); }
