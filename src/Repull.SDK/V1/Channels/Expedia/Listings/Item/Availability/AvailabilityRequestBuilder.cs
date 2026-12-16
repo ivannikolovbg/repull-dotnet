@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
         {
         }
         /// <summary>
-        /// The listing&apos;s nights as they are sold on Expedia. Expedia sells a room type, not a listing: each night its units are the mapped listings that are free, its rate the rate-source listing&apos;s price (or the lowest free unit&apos;s). So this listing&apos;s calendar is its Expedia inventory. `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the property.
+        /// **Deprecated** — use `GET /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.The listing&apos;s nights as they are sold on Expedia. Expedia sells a room type, not a listing: each night its units are the mapped listings that are free, its rate the rate-source listing&apos;s price (or the lowest free unit&apos;s). So this listing&apos;s calendar is its Expedia inventory. `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the property.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -43,6 +43,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse?> GetAsAvailabilityGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityRequestBuilder.AvailabilityRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -63,7 +64,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The listing&apos;s nights as they are sold on Expedia. Expedia sells a room type, not a listing: each night its units are the mapped listings that are free, its rate the rate-source listing&apos;s price (or the lowest free unit&apos;s). So this listing&apos;s calendar is its Expedia inventory. `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the property.
+        /// **Deprecated** — use `GET /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.The listing&apos;s nights as they are sold on Expedia. Expedia sells a room type, not a listing: each night its units are the mapped listings that are free, its rate the rate-source listing&apos;s price (or the lowest free unit&apos;s). So this listing&apos;s calendar is its Expedia inventory. `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the property.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -93,7 +94,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`.
+        /// **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -103,6 +104,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityPutResponse?> PutAsAvailabilityPutResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -124,7 +126,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityPutResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`.
+        /// **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -156,10 +158,11 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The listing&apos;s nights as they are sold on Expedia. Expedia sells a room type, not a listing: each night its units are the mapped listings that are free, its rate the rate-source listing&apos;s price (or the lowest free unit&apos;s). So this listing&apos;s calendar is its Expedia inventory. `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the property.
+        /// **Deprecated** — use `GET /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.The listing&apos;s nights as they are sold on Expedia. Expedia sells a room type, not a listing: each night its units are the mapped listings that are free, its rate the rate-source listing&apos;s price (or the lowest free unit&apos;s). So this listing&apos;s calendar is its Expedia inventory. `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the property.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityRequestBuilder.AvailabilityRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -175,11 +178,12 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
             return requestInfo;
         }
         /// <summary>
-        /// Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`.
+        /// **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -201,12 +205,13 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Availability.AvailabilityRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The listing&apos;s nights as they are sold on Expedia. Expedia sells a room type, not a listing: each night its units are the mapped listings that are free, its rate the rate-source listing&apos;s price (or the lowest free unit&apos;s). So this listing&apos;s calendar is its Expedia inventory. `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the property.
+        /// **Deprecated** — use `GET /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.The listing&apos;s nights as they are sold on Expedia. Expedia sells a room type, not a listing: each night its units are the mapped listings that are free, its rate the rate-source listing&apos;s price (or the lowest free unit&apos;s). So this listing&apos;s calendar is its Expedia inventory. `coverage.missingDates` lists nights with no calendar row; a `warning` says when sync is off for the property.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AvailabilityRequestBuilderGetQueryParameters 

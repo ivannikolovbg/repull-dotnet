@@ -5,6 +5,15 @@ All notable changes to `Repull.SDK` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.96 — 2026-12-16
+
+- Find reservations by confirmation code: `V1.Reservations.GetAsync(c => c.QueryParameters.Confirmation_code = "...")` (exact match on the channel's code). `ConfirmationCode`, `Start_date` and `End_date` are deprecated aliases (`[Obsolete]`).
+- `V1.Availability[id]`: `NumberOfDays` query parameter — how many days to return from the start date.
+- `PropertyAvailabilityDay`: `MaxNights`, `ClosedToArrival`, `ClosedToDeparture`.
+- `V1.Channels.Booking.Reservations`: documents 422 and 429 answers.
+- Deprecated (`[Obsolete]`, still working): `V1.Channels.Vrbo.Reservations.GetAsync` (use `V1.Reservations` with `Platform = "vrbo"`) and the Expedia listing availability and rate-plan request builders.
+- Regenerated from the live spec.
+
 ## 0.2.95 — 2026-12-16
 
 - Booking.com charges: remove a charge with configuration null; copy_fees on create-property; Booking.com-only pets (policies.booking.allowsPets).

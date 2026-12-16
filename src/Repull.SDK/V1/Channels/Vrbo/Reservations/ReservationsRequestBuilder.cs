@@ -47,11 +47,12 @@ namespace Repull.SDK.V1.Channels.Vrbo.Reservations
         {
         }
         /// <summary>
-        /// Cursor-paginated list of Vrbo reservations imported from the host&apos;s connected Vrbo account (host sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=` (mutually exclusive; offset capped at 10000).Reservations on inactive listings are left out (counts and cursors included); they keep syncing and reappear once the listing is activated.
+        /// **Deprecated** — use `GET /v1/reservations?platform=vrbo`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-reservations). It is removed only once no one calls it.Cursor-paginated list of Vrbo reservations imported from the host&apos;s connected Vrbo account (host sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=` (mutually exclusive; offset capped at 10000).Reservations on inactive listings are left out (counts and cursors included); they keep syncing and reappear once the listing is activated.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.VrboReservationListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.Models.VrboReservationListResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Vrbo.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,10 +66,11 @@ namespace Repull.SDK.V1.Channels.Vrbo.Reservations
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.VrboReservationListResponse>(requestInfo, global::Repull.SDK.Models.VrboReservationListResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Cursor-paginated list of Vrbo reservations imported from the host&apos;s connected Vrbo account (host sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=` (mutually exclusive; offset capped at 10000).Reservations on inactive listings are left out (counts and cursors included); they keep syncing and reappear once the listing is activated.
+        /// **Deprecated** — use `GET /v1/reservations?platform=vrbo`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-reservations). It is removed only once no one calls it.Cursor-paginated list of Vrbo reservations imported from the host&apos;s connected Vrbo account (host sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=` (mutually exclusive; offset capped at 10000).Reservations on inactive listings are left out (counts and cursors included); they keep syncing and reappear once the listing is activated.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Vrbo.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -88,12 +90,13 @@ namespace Repull.SDK.V1.Channels.Vrbo.Reservations
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Vrbo.Reservations.ReservationsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Repull.SDK.V1.Channels.Vrbo.Reservations.ReservationsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Channels.Vrbo.Reservations.ReservationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Cursor-paginated list of Vrbo reservations imported from the host&apos;s connected Vrbo account (host sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=` (mutually exclusive; offset capped at 10000).Reservations on inactive listings are left out (counts and cursors included); they keep syncing and reappear once the listing is activated.
+        /// **Deprecated** — use `GET /v1/reservations?platform=vrbo`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#vrbo-reservations). It is removed only once no one calls it.Cursor-paginated list of Vrbo reservations imported from the host&apos;s connected Vrbo account (host sign-in, beta). The full normalised record — guest, price breakdown, policy — is on `GET /v1/reservations?platform=vrbo`. `?offset=` is accepted as a first-class alias for `?cursor=` (mutually exclusive; offset capped at 10000).Reservations on inactive listings are left out (counts and cursors included); they keep syncing and reappear once the listing is activated.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ReservationsRequestBuilderGetQueryParameters 
