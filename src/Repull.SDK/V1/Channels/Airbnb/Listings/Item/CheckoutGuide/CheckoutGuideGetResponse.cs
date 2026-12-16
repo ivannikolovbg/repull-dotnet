@@ -70,6 +70,50 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
             set { BackingStore?.Set("dataFreshness", value); }
         }
 #endif
+        /// <summary>The &quot;lock up&quot; checkout step and its note. `detail` is `null` when there is no note or lock-up is off.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp? LockUp
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp?>("lockUp"); }
+            set { BackingStore?.Set("lockUp", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp LockUp
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp>("lockUp"); }
+            set { BackingStore?.Set("lockUp", value); }
+        }
+#endif
+        /// <summary>What the guest is asked to do before leaving, as one text. `null` when empty.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RequestsBeforeCheckout
+        {
+            get { return BackingStore?.Get<string?>("requestsBeforeCheckout"); }
+            set { BackingStore?.Set("requestsBeforeCheckout", value); }
+        }
+#nullable restore
+#else
+        public string RequestsBeforeCheckout
+        {
+            get { return BackingStore?.Get<string>("requestsBeforeCheckout"); }
+            set { BackingStore?.Set("requestsBeforeCheckout", value); }
+        }
+#endif
+        /// <summary>Where the request fields come from: `airbnb` = Repull&apos;s copy of Airbnb&apos;s current read (see `requestsSyncedAt`); `legacy_sync` = the listing has not been read on Airbnb&apos;s newer API yet, so the values come from the older sync (it has no local rules or quiet hours); `none` = no data yet. `?source=live` reads Airbnb now.</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_requestsSource? RequestsSource
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_requestsSource?>("requestsSource"); }
+            set { BackingStore?.Set("requestsSource", value); }
+        }
+        /// <summary>When Repull last read these fields from Airbnb.</summary>
+        public DateTimeOffset? RequestsSyncedAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("requestsSyncedAt"); }
+            set { BackingStore?.Set("requestsSyncedAt", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse"/> and sets the default values.
         /// </summary>
@@ -99,6 +143,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
                 { "contentReview", n => { ContentReview = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_contentReview>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_contentReview.CreateFromDiscriminatorValue); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_data>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "dataFreshness", n => { DataFreshness = n.GetObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>(global::Repull.SDK.Models.AirbnbDataFreshness.CreateFromDiscriminatorValue); } },
+                { "lockUp", n => { LockUp = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp.CreateFromDiscriminatorValue); } },
+                { "requestsBeforeCheckout", n => { RequestsBeforeCheckout = n.GetStringValue(); } },
+                { "requestsSource", n => { RequestsSource = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_requestsSource>(); } },
+                { "requestsSyncedAt", n => { RequestsSyncedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -111,6 +159,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_contentReview>("contentReview", ContentReview);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_data>("data", Data);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>("dataFreshness", DataFreshness);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp>("lockUp", LockUp);
+            writer.WriteStringValue("requestsBeforeCheckout", RequestsBeforeCheckout);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_requestsSource>("requestsSource", RequestsSource);
+            writer.WriteDateTimeOffsetValue("requestsSyncedAt", RequestsSyncedAt);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
