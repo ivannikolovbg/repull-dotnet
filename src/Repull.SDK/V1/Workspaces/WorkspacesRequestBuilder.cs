@@ -135,7 +135,7 @@ namespace Repull.SDK.V1.Workspaces
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WorkspacesRequestBuilderGetQueryParameters 
         {
-            /// <summary>`true` (default) lists active workspaces only, `false` only deactivated ones, `all` both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 `invalid_params` with `field: active`.</summary>
+            /// <summary>`true` lists active workspaces only, `false` only deactivated ones, `all` both. Left out, it works as `true`, except with `externalRef`, which then finds the workspace whether it is active or not. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 `invalid_params` with `field: active`.</summary>
             [Obsolete("This property is deprecated, use ActiveAsGetActiveQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -146,7 +146,7 @@ namespace Repull.SDK.V1.Workspaces
             [QueryParameter("active")]
             public string Active { get; set; }
 #endif
-            /// <summary>`true` (default) lists active workspaces only, `false` only deactivated ones, `all` both. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 `invalid_params` with `field: active`.</summary>
+            /// <summary>`true` lists active workspaces only, `false` only deactivated ones, `all` both. Left out, it works as `true`, except with `externalRef`, which then finds the workspace whether it is active or not. The default changed on 2026-12-15: before then deactivated workspaces were always listed. Any other value returns 422 `invalid_params` with `field: active`.</summary>
             [QueryParameter("active")]
             public global::Repull.SDK.V1.Workspaces.GetActiveQueryParameterType? ActiveAsGetActiveQueryParameterType { get; set; }
             /// <summary>`pagination.nextCursor` from the previous page.</summary>
