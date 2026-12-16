@@ -86,7 +86,7 @@ namespace Repull.SDK.V1.Webhooks
             set { BackingStore?.Set("url", value); }
         }
 #endif
-        /// <summary>Only receive events from these workspaces. Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). Omit it or send `null` to receive every workspace&apos;s events (your own and every sub-workspace&apos;s). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events too. Test events and pings are always sent. Set it with your own workspace&apos;s key, not with `X-Workspace-Id`.</summary>
+        /// <summary>The workspaces this endpoint receives events from when `workspaceScope` is `attached`. Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). A list without `workspaceScope` means `attached`; omit it or send `null` to receive every workspace&apos;s events. An empty list is accepted only with `&quot;workspaceScope&quot;: &quot;attached&quot;` (the endpoint receives nothing until you attach a workspace). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events, test events and replays too; pings are always sent. Set it with your own workspace&apos;s key, not with `X-Workspace-Id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? WorkspaceIds
@@ -102,6 +102,12 @@ namespace Repull.SDK.V1.Webhooks
             set { BackingStore?.Set("workspaceIds", value); }
         }
 #endif
+        /// <summary>Which workspaces&apos; events this endpoint receives. `all` (the default): every workspace — your own and every sub-workspace&apos;s. `attached`: only the workspaces in `workspaceIds`; an empty list (or no list) is allowed and the endpoint then receives nothing until you attach one — e.g. a production endpoint that must never get staging&apos;s events. Omit it and it is implied: a `workspaceIds` list means `attached`, `null` or no list means `all`. `all` together with a `workspaceIds` list (or `attached` with `null`) is refused with `422 workspace_scope_conflict`.</summary>
+        public global::Repull.SDK.V1.Webhooks.WebhooksPostRequestBody_workspaceScope? WorkspaceScope
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Webhooks.WebhooksPostRequestBody_workspaceScope?>("workspaceScope"); }
+            set { BackingStore?.Set("workspaceScope", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Webhooks.WebhooksPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -133,6 +139,7 @@ namespace Repull.SDK.V1.Webhooks
                 { "events", n => { Events = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.WebhookEventType>()?.AsList(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
                 { "workspaceIds", n => { WorkspaceIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "workspaceScope", n => { WorkspaceScope = n.GetEnumValue<global::Repull.SDK.V1.Webhooks.WebhooksPostRequestBody_workspaceScope>(); } },
             };
         }
         /// <summary>
@@ -147,6 +154,7 @@ namespace Repull.SDK.V1.Webhooks
             writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.WebhookEventType>("events", Events);
             writer.WriteStringValue("url", Url);
             writer.WriteCollectionOfPrimitiveValues<string>("workspaceIds", WorkspaceIds);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Webhooks.WebhooksPostRequestBody_workspaceScope>("workspaceScope", WorkspaceScope);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

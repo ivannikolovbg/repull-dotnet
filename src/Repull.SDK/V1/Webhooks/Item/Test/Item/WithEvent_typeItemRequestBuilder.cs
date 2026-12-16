@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Repull.SDK.Models;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -33,11 +34,12 @@ namespace Repull.SDK.V1.Webhooks.Item.Test.Item
         {
         }
         /// <summary>
-        /// Delivers a realistic fixture payload of the requested event type to the subscription URL.
+        /// Delivers a realistic fixture payload of the requested event type to the subscription URL. The event comes from a workspace the endpoint receives: your own workspace, or — for an endpoint with `workspaceScope: &quot;attached&quot;` that does not list your own — the first attached workspace, and then the envelope carries its `workspaceId` like a live event would.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,10 +50,14 @@ namespace Repull.SDK.V1.Webhooks.Item.Test.Item
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delivers a realistic fixture payload of the requested event type to the subscription URL.
+        /// Delivers a realistic fixture payload of the requested event type to the subscription URL. The event comes from a workspace the endpoint receives: your own workspace, or — for an endpoint with `workspaceScope: &quot;attached&quot;` that does not list your own — the first attached workspace, and then the envelope carries its `workspaceId` like a live event would.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -66,6 +72,7 @@ namespace Repull.SDK.V1.Webhooks.Item.Test.Item
 #endif
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
