@@ -94,7 +94,7 @@ namespace Repull.SDK.V1.Webhooks.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.WebhookSubscription>(requestInfo, global::Repull.SDK.Models.WebhookSubscription.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update url, description, events, workspaceIds, or status (active|paused). Re-enabling clears `consecutiveFailures` and `disabledAt`. Endpoints are managed on your main workspace: a call with `X-Workspace-Id` is answered `422 invalid_params` (`field: X-Workspace-Id`). An endpoint saved inside a sub-workspace before this rule receives nothing; delete it with the same `X-Workspace-Id` and create it on your main workspace with `workspaceIds`.
+        /// Update url, description, events, workspaceScope and workspaceIds, or status (active|paused). Re-enabling clears `consecutiveFailures` and `disabledAt`. Endpoints are managed on your main workspace: a call with `X-Workspace-Id` is answered `422 invalid_params` (`field: X-Workspace-Id`). An endpoint saved inside a sub-workspace before this rule receives nothing; delete it with the same `X-Workspace-Id` and create it on your main workspace with `workspaceIds`. Detaching the last workspace of an `attached` endpoint (`workspaceIds: []`) keeps it `attached`: it receives nothing.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.WebhookSubscription"/></returns>
         /// <param name="body">The request body</param>
@@ -151,7 +151,7 @@ namespace Repull.SDK.V1.Webhooks.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update url, description, events, workspaceIds, or status (active|paused). Re-enabling clears `consecutiveFailures` and `disabledAt`. Endpoints are managed on your main workspace: a call with `X-Workspace-Id` is answered `422 invalid_params` (`field: X-Workspace-Id`). An endpoint saved inside a sub-workspace before this rule receives nothing; delete it with the same `X-Workspace-Id` and create it on your main workspace with `workspaceIds`.
+        /// Update url, description, events, workspaceScope and workspaceIds, or status (active|paused). Re-enabling clears `consecutiveFailures` and `disabledAt`. Endpoints are managed on your main workspace: a call with `X-Workspace-Id` is answered `422 invalid_params` (`field: X-Workspace-Id`). An endpoint saved inside a sub-workspace before this rule receives nothing; delete it with the same `X-Workspace-Id` and create it on your main workspace with `workspaceIds`. Detaching the last workspace of an `attached` endpoint (`workspaceIds: []`) keeps it `attached`: it receives nothing.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -76,7 +76,7 @@ namespace Repull.SDK.V1.Webhooks.Item
             set { BackingStore?.Set("url", value); }
         }
 #endif
-        /// <summary>Only receive events from these workspaces (omit to leave unchanged). Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). Send `null` to go back to receiving every workspace&apos;s events (your own and every sub-workspace&apos;s). Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events too. Test events and pings are always sent. Set it with your own workspace&apos;s key, not with `X-Workspace-Id`.</summary>
+        /// <summary>The workspaces this endpoint receives events from when `workspaceScope` is `attached` (omit to leave unchanged). Ids are the strings `GET /v1/workspaces` returns; your own workspace is your own workspace id (the dashboard shows it; an unknown id is answered with every valid one in `valid_values`). A list without `workspaceScope` makes the endpoint `attached`; `null` makes it `all` (every workspace&apos;s events). `[]` on an `attached` endpoint detaches every workspace: it stays `attached` and receives nothing; on an `all` endpoint `[]` is refused. Each id must be your own workspace or one of its sub-workspaces, otherwise `422 invalid_params` with `field: workspaceIds`; a deactivated sub-workspace is accepted and sends nothing until it is reactivated. Applies to account-level events, test events and replays too; pings are always sent. Set it with your own workspace&apos;s key, not with `X-Workspace-Id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? WorkspaceIds
@@ -92,6 +92,12 @@ namespace Repull.SDK.V1.Webhooks.Item
             set { BackingStore?.Set("workspaceIds", value); }
         }
 #endif
+        /// <summary>Which workspaces&apos; events this endpoint receives (omit to leave unchanged). `all`: every workspace — your own and every sub-workspace&apos;s; clears `workspaceIds`. `attached`: only the workspaces in `workspaceIds` (sent alone, it keeps the current list, or starts with none when the endpoint was `all`). An `attached` endpoint with no workspaces receives nothing; detaching the last one keeps it `attached`. Omit it and it is implied from `workspaceIds`: a list means `attached`, `null` means `all`. `all` with a `workspaceIds` list (or `attached` with `null`) is refused with `422 workspace_scope_conflict`.</summary>
+        public global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody_workspaceScope? WorkspaceScope
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody_workspaceScope?>("workspaceScope"); }
+            set { BackingStore?.Set("workspaceScope", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody"/> and sets the default values.
         /// </summary>
@@ -123,6 +129,7 @@ namespace Repull.SDK.V1.Webhooks.Item
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody_status>(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
                 { "workspaceIds", n => { WorkspaceIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "workspaceScope", n => { WorkspaceScope = n.GetEnumValue<global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody_workspaceScope>(); } },
             };
         }
         /// <summary>
@@ -137,6 +144,7 @@ namespace Repull.SDK.V1.Webhooks.Item
             writer.WriteEnumValue<global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody_status>("status", Status);
             writer.WriteStringValue("url", Url);
             writer.WriteCollectionOfPrimitiveValues<string>("workspaceIds", WorkspaceIds);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Webhooks.Item.WebhooksPatchRequestBody_workspaceScope>("workspaceScope", WorkspaceScope);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

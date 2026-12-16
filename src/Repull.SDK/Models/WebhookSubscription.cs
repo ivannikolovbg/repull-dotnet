@@ -178,7 +178,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("url", value); }
         }
 #endif
-        /// <summary>The workspaces whose events this endpoint receives: your own workspace id and/or sub-workspace ids from `GET /v1/workspaces`. `null` = every workspace (your own and every sub-workspace).</summary>
+        /// <summary>With `workspaceScope: &quot;attached&quot;`, the workspaces whose events this endpoint receives: your own workspace id and/or sub-workspace ids from `GET /v1/workspaces`; `[]` = none (receives nothing). `null` with `workspaceScope: &quot;all&quot;` (every workspace).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? WorkspaceIds
@@ -194,6 +194,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("workspaceIds", value); }
         }
 #endif
+        /// <summary>`all`: every workspace&apos;s events (your own and every sub-workspace&apos;s); `workspaceIds` is `null`. `attached`: only the workspaces in `workspaceIds`, which may be empty — the endpoint then receives nothing.</summary>
+        public global::Repull.SDK.Models.WebhookSubscription_workspaceScope? WorkspaceScope
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.WebhookSubscription_workspaceScope?>("workspaceScope"); }
+            set { BackingStore?.Set("workspaceScope", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.WebhookSubscription"/> and sets the default values.
         /// </summary>
@@ -237,6 +243,7 @@ namespace Repull.SDK.Models
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
                 { "workspaceIds", n => { WorkspaceIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "workspaceScope", n => { WorkspaceScope = n.GetEnumValue<global::Repull.SDK.Models.WebhookSubscription_workspaceScope>(); } },
             };
         }
         /// <summary>
@@ -263,6 +270,7 @@ namespace Repull.SDK.Models
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("url", Url);
             writer.WriteCollectionOfPrimitiveValues<string>("workspaceIds", WorkspaceIds);
+            writer.WriteEnumValue<global::Repull.SDK.Models.WebhookSubscription_workspaceScope>("workspaceScope", WorkspaceScope);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
