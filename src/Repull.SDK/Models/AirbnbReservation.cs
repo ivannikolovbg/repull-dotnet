@@ -252,7 +252,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("expectedPayoutCurrency", value); }
         }
 #endif
-        /// <summary>The guest&apos;s Airbnb user id.</summary>
+        /// <summary>The guest&apos;s Airbnb user id, as a string — the number in the guest&apos;s airbnb.com profile URL. Not the same as `guestId`, which is the guest in Repull (`GET /v1/guests/{id}`). `null` when Airbnb has not given it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GuestAirbnbId
@@ -338,7 +338,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("guestName", value); }
         }
 #endif
-        /// <summary>The guestProfilePicture property</summary>
+        /// <summary>Always `null`: Airbnb does not share guest photos with connected software (its reservation, message and review data carry none). Kept for existing integrations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GuestProfilePicture

@@ -76,22 +76,6 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("externalId", value); }
         }
 #endif
-        /// <summary>The guestAvatar property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GuestAvatar
-        {
-            get { return BackingStore?.Get<string?>("guestAvatar"); }
-            set { BackingStore?.Set("guestAvatar", value); }
-        }
-#nullable restore
-#else
-        public string GuestAvatar
-        {
-            get { return BackingStore?.Get<string>("guestAvatar"); }
-            set { BackingStore?.Set("guestAvatar", value); }
-        }
-#endif
         /// <summary>The guestId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -356,7 +340,6 @@ namespace Repull.SDK.Models
                 { "categories", n => { Categories = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReviewCategory>(global::Repull.SDK.Models.ReviewCategory.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "expiresAt", n => { ExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "externalId", n => { ExternalId = n.GetStringValue(); } },
-                { "guestAvatar", n => { GuestAvatar = n.GetStringValue(); } },
                 { "guestId", n => { GuestId = n.GetStringValue(); } },
                 { "guestName", n => { GuestName = n.GetStringValue(); } },
                 { "hidden", n => { Hidden = n.GetBoolValue(); } },
@@ -389,7 +372,6 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReviewCategory>("categories", Categories);
             writer.WriteDateTimeOffsetValue("expiresAt", ExpiresAt);
             writer.WriteStringValue("externalId", ExternalId);
-            writer.WriteStringValue("guestAvatar", GuestAvatar);
             writer.WriteStringValue("guestId", GuestId);
             writer.WriteStringValue("guestName", GuestName);
             writer.WriteBoolValue("hidden", Hidden);

@@ -284,6 +284,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("freeCancellationUntil"); }
             set { BackingStore?.Set("freeCancellationUntil", value); }
         }
+        /// <summary>The guest&apos;s Airbnb user id, as a string — the number in the guest&apos;s airbnb.com profile URL. Same as `airbnb.guestAirbnbId`. `null` when Airbnb has not given it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GuestAirbnbId
+        {
+            get { return BackingStore?.Get<string?>("guestAirbnbId"); }
+            set { BackingStore?.Set("guestAirbnbId", value); }
+        }
+#nullable restore
+#else
+        public string GuestAirbnbId
+        {
+            get { return BackingStore?.Get<string>("guestAirbnbId"); }
+            set { BackingStore?.Set("guestAirbnbId", value); }
+        }
+#endif
         /// <summary>The guestCount property</summary>
         public int? GuestCount
         {
@@ -306,7 +322,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("guestDetails", value); }
         }
 #endif
-        /// <summary>The guestId property</summary>
+        /// <summary>The guest in Repull: `GET /v1/guests/{id}`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GuestId
@@ -684,6 +700,7 @@ namespace Repull.SDK.Models
                 { "customFields", n => { CustomFields = n.GetObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_customFields>(global::Repull.SDK.Models.AirbnbReservationDetail_customFields.CreateFromDiscriminatorValue); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
                 { "freeCancellationUntil", n => { FreeCancellationUntil = n.GetDateTimeOffsetValue(); } },
+                { "guestAirbnbId", n => { GuestAirbnbId = n.GetStringValue(); } },
                 { "guestCount", n => { GuestCount = n.GetIntValue(); } },
                 { "guestDetails", n => { GuestDetails = n.GetObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_guestDetails>(global::Repull.SDK.Models.AirbnbReservationDetail_guestDetails.CreateFromDiscriminatorValue); } },
                 { "guestId", n => { GuestId = n.GetStringValue(); } },
@@ -737,6 +754,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_customFields>("customFields", CustomFields);
             writer.WriteDateTimeOffsetValue("freeCancellationUntil", FreeCancellationUntil);
+            writer.WriteStringValue("guestAirbnbId", GuestAirbnbId);
             writer.WriteIntValue("guestCount", GuestCount);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbReservationDetail_guestDetails>("guestDetails", GuestDetails);
             writer.WriteStringValue("guestId", GuestId);

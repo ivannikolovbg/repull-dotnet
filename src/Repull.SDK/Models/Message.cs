@@ -154,22 +154,6 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("readAt"); }
             set { BackingStore?.Set("readAt", value); }
         }
-        /// <summary>The senderAvatar property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SenderAvatar
-        {
-            get { return BackingStore?.Get<string?>("senderAvatar"); }
-            set { BackingStore?.Set("senderAvatar", value); }
-        }
-#nullable restore
-#else
-        public string SenderAvatar
-        {
-            get { return BackingStore?.Get<string>("senderAvatar"); }
-            set { BackingStore?.Set("senderAvatar", value); }
-        }
-#endif
         /// <summary>The senderName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -284,7 +268,6 @@ namespace Repull.SDK.Models
                 { "isAutomated", n => { IsAutomated = n.GetBoolValue(); } },
                 { "reactions", n => { Reactions = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.MessageReaction>(global::Repull.SDK.Models.MessageReaction.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "readAt", n => { ReadAt = n.GetDateTimeOffsetValue(); } },
-                { "senderAvatar", n => { SenderAvatar = n.GetStringValue(); } },
                 { "senderName", n => { SenderName = n.GetStringValue(); } },
                 { "senderType", n => { SenderType = n.GetStringValue(); } },
                 { "sentAt", n => { SentAt = n.GetDateTimeOffsetValue(); } },
@@ -312,7 +295,6 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("isAutomated", IsAutomated);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.MessageReaction>("reactions", Reactions);
             writer.WriteDateTimeOffsetValue("readAt", ReadAt);
-            writer.WriteStringValue("senderAvatar", SenderAvatar);
             writer.WriteStringValue("senderName", SenderName);
             writer.WriteStringValue("senderType", SenderType);
             writer.WriteDateTimeOffsetValue("sentAt", SentAt);
