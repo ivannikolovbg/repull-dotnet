@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions.Store;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using System.Collections.Generic;
@@ -22,7 +23,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public HouseRulesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/channels/airbnb/listings/{id}/house-rules", pathParameters)
+        public HouseRulesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/channels/airbnb/listings/{id}/house-rules{?source*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +31,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public HouseRulesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/channels/airbnb/listings/{id}/house-rules", rawUrl)
+        public HouseRulesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/channels/airbnb/listings/{id}/house-rules{?source*}", rawUrl)
         {
         }
         /// <summary>
-        /// The listing&apos;s house rules under the names Vrbo&apos;s `GET /v1/channels/vrbo/listings/{id}/house-rules` uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and events are allowed, Airbnb&apos;s &quot;things to know&quot; (`expectations`), and the written rules per language. `contentReview` is Airbnb&apos;s review of the written rules — what it flagged and how to fix it (`GET …/content-reviews` has the full detail). **Repull&apos;s stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.**Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the fields the property owns are read live from it and named in `propertyFields`.
+        /// The listing&apos;s house rules under the names Vrbo&apos;s `GET /v1/channels/vrbo/listings/{id}/house-rules` uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and events are allowed, Airbnb&apos;s &quot;things to know&quot; (`expectations`), and the written rules per language. It also has the rules Airbnb keeps on the listing itself: the requests during the stay (`requestsDuringStay`), local rules from a homeowners association or the local government (`localRules`) and quiet hours (`quietHours`). `contentReview` is Airbnb&apos;s review of the written rules — what it flagged and how to fix it (`GET …/content-reviews` has the full detail). **Repull&apos;s stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb. `?source=live` reads the request fields from Airbnb now.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.**Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the fields the property owns are read live from it and named in `propertyFields`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -42,14 +43,17 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 429 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 500 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse?> GetAsHouseRulesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse?> GetAsHouseRulesGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse> GetAsHouseRulesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse> GetAsHouseRulesGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -58,12 +62,15 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
                 { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "429", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The listing&apos;s house rules under the names Vrbo&apos;s `GET /v1/channels/vrbo/listings/{id}/house-rules` uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and events are allowed, Airbnb&apos;s &quot;things to know&quot; (`expectations`), and the written rules per language. `contentReview` is Airbnb&apos;s review of the written rules — what it flagged and how to fix it (`GET …/content-reviews` has the full detail). **Repull&apos;s stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.**Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the fields the property owns are read live from it and named in `propertyFields`.
+        /// The listing&apos;s house rules under the names Vrbo&apos;s `GET /v1/channels/vrbo/listings/{id}/house-rules` uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and events are allowed, Airbnb&apos;s &quot;things to know&quot; (`expectations`), and the written rules per language. It also has the rules Airbnb keeps on the listing itself: the requests during the stay (`requestsDuringStay`), local rules from a homeowners association or the local government (`localRules`) and quiet hours (`quietHours`). `contentReview` is Airbnb&apos;s review of the written rules — what it flagged and how to fix it (`GET …/content-reviews` has the full detail). **Repull&apos;s stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb. `?source=live` reads the request fields from Airbnb now.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.**Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the fields the property owns are read live from it and named in `propertyFields`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -71,15 +78,18 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 429 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 500 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsHouseRulesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -88,14 +98,17 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
                 { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "429", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Write the house rules text for one language — the same write as `PUT …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`, `blockedFields`). On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`; pets, events and check-in/out are the property&apos;s.
+        /// Two kinds of write, one per request:**Listing-wide rules** — any of `requestsDuringStay` (the house rules as one text), `localRules` (`{ types, description }`, types `HOMEOWNERS_ASSOCIATION` / `LOCAL_GOVERNMENT`; rules that carry fines go here) and `quietHours` (`{ start, end }`, whole hours, one window that may not overlap 9:00–17:00). Written to the listing on Airbnb; the answer is what Airbnb holds after the write, read back. Send only the fields to change; a field you leave out keeps its value. `null` (or `&quot;&quot;` for text) removes a field — Repull sends Airbnb the value that clears it.Airbnb allows 300 writes per minute that change the requests during the stay or before checkout, shared by every app user. Over it Airbnb rejects the **whole** update — no field in it is saved. Repull retries with backoff first; if it still fails you get `429 airbnb_rate_limited` saying so, and the same request can be sent again.Airbnb reviews the requests text after saving it and never blocks the save: `contentReview` shows the result (webhook `listing.content_review.status_changed`).**Written rules for one language** — `{ locale, houseRules }`, the same write as `PUT …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`, `blockedFields`).On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -107,11 +120,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse?> PutAsHouseRulesPutResponseAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse?> PutAsHouseRulesPutResponseAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse> PutAsHouseRulesPutResponseAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse> PutAsHouseRulesPutResponseAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -125,12 +138,12 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
                 { "429", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Write the house rules text for one language — the same write as `PUT …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`, `blockedFields`). On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`; pets, events and check-in/out are the property&apos;s.
+        /// Two kinds of write, one per request:**Listing-wide rules** — any of `requestsDuringStay` (the house rules as one text), `localRules` (`{ types, description }`, types `HOMEOWNERS_ASSOCIATION` / `LOCAL_GOVERNMENT`; rules that carry fines go here) and `quietHours` (`{ start, end }`, whole hours, one window that may not overlap 9:00–17:00). Written to the listing on Airbnb; the answer is what Airbnb holds after the write, read back. Send only the fields to change; a field you leave out keeps its value. `null` (or `&quot;&quot;` for text) removes a field — Repull sends Airbnb the value that clears it.Airbnb allows 300 writes per minute that change the requests during the stay or before checkout, shared by every app user. Over it Airbnb rejects the **whole** update — no field in it is saved. Repull retries with backoff first; if it still fails you get `429 airbnb_rate_limited` saying so, and the same request can be sent again.Airbnb reviews the requests text after saving it and never blocks the save: `contentReview` shows the result (webhook `listing.content_review.status_changed`).**Written rules for one language** — `{ locale, houseRules }`, the same write as `PUT …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`, `blockedFields`).On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,11 +156,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         [Obsolete("This method is obsolete. Use PutAsHouseRulesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse?> PutAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse?> PutAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse> PutAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse> PutAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -161,20 +174,20 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
                 { "429", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The listing&apos;s house rules under the names Vrbo&apos;s `GET /v1/channels/vrbo/listings/{id}/house-rules` uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and events are allowed, Airbnb&apos;s &quot;things to know&quot; (`expectations`), and the written rules per language. `contentReview` is Airbnb&apos;s review of the written rules — what it flagged and how to fix it (`GET …/content-reviews` has the full detail). **Repull&apos;s stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.**Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the fields the property owns are read live from it and named in `propertyFields`.
+        /// The listing&apos;s house rules under the names Vrbo&apos;s `GET /v1/channels/vrbo/listings/{id}/house-rules` uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and events are allowed, Airbnb&apos;s &quot;things to know&quot; (`expectations`), and the written rules per language. It also has the rules Airbnb keeps on the listing itself: the requests during the stay (`requestsDuringStay`), local rules from a homeowners association or the local government (`localRules`) and quiet hours (`quietHours`). `contentReview` is Airbnb&apos;s review of the written rules — what it flagged and how to fix it (`GET …/content-reviews` has the full detail). **Repull&apos;s stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb. `?source=live` reads the request fields from Airbnb now.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.**Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the fields the property owns are read live from it and named in `propertyFields`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -183,18 +196,18 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             return requestInfo;
         }
         /// <summary>
-        /// Write the house rules text for one language — the same write as `PUT …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`, `blockedFields`). On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.On a listing Airbnb has grouped into a property (`airbnbPropertyId`), the written house rules still belong to the listing (the property keeps no written house rules), so `appliedTo.property` is `[]`; pets, events and check-in/out are the property&apos;s.
+        /// Two kinds of write, one per request:**Listing-wide rules** — any of `requestsDuringStay` (the house rules as one text), `localRules` (`{ types, description }`, types `HOMEOWNERS_ASSOCIATION` / `LOCAL_GOVERNMENT`; rules that carry fines go here) and `quietHours` (`{ start, end }`, whole hours, one window that may not overlap 9:00–17:00). Written to the listing on Airbnb; the answer is what Airbnb holds after the write, read back. Send only the fields to change; a field you leave out keeps its value. `null` (or `&quot;&quot;` for text) removes a field — Repull sends Airbnb the value that clears it.Airbnb allows 300 writes per minute that change the requests during the stay or before checkout, shared by every app user. Over it Airbnb rejects the **whole** update — no field in it is saved. Repull retries with backoff first; if it still fails you get `429 airbnb_rate_limited` saying so, and the same request can be sent again.Airbnb reviews the requests text after saving it and never blocks the save: `contentReview` shows the result (webhook `listing.content_review.status_changed`).**Written rules for one language** — `{ locale, houseRules }`, the same write as `PUT …/descriptions` `{ locale, description: { house_rules } }`, with the same answer (`written`, `blockedFields`).On Airbnb the check-in and check-out times are booking settings: set them with `PUT …/booking-settings`. Whether pets, smoking, events or children are allowed is set in the Airbnb app.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -214,11 +227,216 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             return new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember1"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class HouseRulesPutRequestBody : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember1? HouseRulesPutRequestBodyMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember1?>("houseRulesPutRequestBodyMember1"); }
+                set { BackingStore?.Set("houseRulesPutRequestBodyMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember1 HouseRulesPutRequestBodyMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember1>("houseRulesPutRequestBodyMember1"); }
+                set { BackingStore?.Set("houseRulesPutRequestBodyMember1", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember2? HouseRulesPutRequestBodyMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember2?>("houseRulesPutRequestBodyMember2"); }
+                set { BackingStore?.Set("houseRulesPutRequestBodyMember2", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember2 HouseRulesPutRequestBodyMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember2>("houseRulesPutRequestBodyMember2"); }
+                set { BackingStore?.Set("houseRulesPutRequestBodyMember2", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody"/> and sets the default values.
+            /// </summary>
+            public HouseRulesPutRequestBody()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutRequestBody();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(HouseRulesPutRequestBodyMember1 != null)
+                {
+                    return HouseRulesPutRequestBodyMember1.GetFieldDeserializers();
+                }
+                else if(HouseRulesPutRequestBodyMember2 != null)
+                {
+                    return HouseRulesPutRequestBodyMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(HouseRulesPutRequestBodyMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember1>(null, HouseRulesPutRequestBodyMember1);
+                }
+                else if(HouseRulesPutRequestBodyMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutRequestBodyMember2>(null, HouseRulesPutRequestBodyMember2);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class HouseRulesPutResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1? HouseRulesPutResponseMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1?>("houseRulesPutResponseMember1"); }
+                set { BackingStore?.Set("houseRulesPutResponseMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1 HouseRulesPutResponseMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1>("houseRulesPutResponseMember1"); }
+                set { BackingStore?.Set("houseRulesPutResponseMember1", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2? HouseRulesPutResponseMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2?>("houseRulesPutResponseMember2"); }
+                set { BackingStore?.Set("houseRulesPutResponseMember2", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2 HouseRulesPutResponseMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2>("houseRulesPutResponseMember2"); }
+                set { BackingStore?.Set("houseRulesPutResponseMember2", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse"/> and sets the default values.
+            /// </summary>
+            public HouseRulesPutResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesPutResponse();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(HouseRulesPutResponseMember1 != null)
+                {
+                    return HouseRulesPutResponseMember1.GetFieldDeserializers();
+                }
+                else if(HouseRulesPutResponseMember2 != null)
+                {
+                    return HouseRulesPutResponseMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(HouseRulesPutResponseMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1>(null, HouseRulesPutResponseMember1);
+                }
+                else if(HouseRulesPutResponseMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2>(null, HouseRulesPutResponseMember2);
+                }
+            }
+        }
+        /// <summary>
+        /// The listing&apos;s house rules under the names Vrbo&apos;s `GET /v1/channels/vrbo/listings/{id}/house-rules` uses: check-in and check-out times, guest capacity, whether children, infants, pets, smoking and events are allowed, Airbnb&apos;s &quot;things to know&quot; (`expectations`), and the written rules per language. It also has the rules Airbnb keeps on the listing itself: the requests during the stay (`requestsDuringStay`), local rules from a homeowners association or the local government (`localRules`) and quiet hours (`quietHours`). `contentReview` is Airbnb&apos;s review of the written rules — what it flagged and how to fix it (`GET …/content-reviews` has the full detail). **Repull&apos;s stored copy**, like every Airbnb read: check `dataFreshness` before treating a value as current. `POST /v1/listings/{id}/pull/airbnb` refreshes it from Airbnb. `?source=live` reads the request fields from Airbnb now.Returns `404` when the listing has no Airbnb connection in this workspace, and `403 listing_inactive` when the listing is inactive.**Grouped listings:** when Airbnb has grouped the listing into a property (`airbnbPropertyId`), the fields the property owns are read live from it and named in `propertyFields`.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class HouseRulesRequestBuilderGetQueryParameters 
+        {
+            /// <summary>`live` reads the request fields from Airbnb now (and updates Repull&apos;s copy); default is Repull&apos;s stored copy.</summary>
+            [Obsolete("This property is deprecated, use SourceAsGetSourceQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("source")]
+            public string? Source { get; set; }
+#nullable restore
+#else
+            [QueryParameter("source")]
+            public string Source { get; set; }
+#endif
+            /// <summary>`live` reads the request fields from Airbnb now (and updates Repull&apos;s copy); default is Repull&apos;s stored copy.</summary>
+            [QueryParameter("source")]
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.GetSourceQueryParameterType? SourceAsGetSourceQueryParameterType { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class HouseRulesRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class HouseRulesRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesRequestBuilderGetQueryParameters>
         {
         }
         /// <summary>
@@ -228,6 +446,98 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class HouseRulesRequestBuilderPutRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class HouseRulesResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1? HouseRulesPutResponseMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1?>("houseRulesPutResponseMember1"); }
+                set { BackingStore?.Set("houseRulesPutResponseMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1 HouseRulesPutResponseMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1>("houseRulesPutResponseMember1"); }
+                set { BackingStore?.Set("houseRulesPutResponseMember1", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2? HouseRulesPutResponseMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2?>("houseRulesPutResponseMember2"); }
+                set { BackingStore?.Set("houseRulesPutResponseMember2", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2 HouseRulesPutResponseMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2>("houseRulesPutResponseMember2"); }
+                set { BackingStore?.Set("houseRulesPutResponseMember2", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse"/> and sets the default values.
+            /// </summary>
+            public HouseRulesResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesRequestBuilder.HouseRulesResponse();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(HouseRulesPutResponseMember1 != null)
+                {
+                    return HouseRulesPutResponseMember1.GetFieldDeserializers();
+                }
+                else if(HouseRulesPutResponseMember2 != null)
+                {
+                    return HouseRulesPutResponseMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(HouseRulesPutResponseMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1>(null, HouseRulesPutResponseMember1);
+                }
+                else if(HouseRulesPutResponseMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2>(null, HouseRulesPutResponseMember2);
+                }
+            }
         }
     }
 }

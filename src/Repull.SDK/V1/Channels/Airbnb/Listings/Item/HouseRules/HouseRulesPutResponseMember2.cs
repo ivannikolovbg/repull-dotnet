@@ -10,7 +10,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class HouseRulesPutResponse : IAdditionalDataHolder, IBackedModel, IParsable
+    public partial class HouseRulesPutResponseMember2 : IAdditionalDataHolder, IBackedModel, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -54,16 +54,16 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         /// <summary>Which of the fields you sent were written to the Airbnb property — they now apply to every room of it — and which to this listing only. `property` is `[]` for a listing that is not grouped into a property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo? AppliedTo
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2_appliedTo? AppliedTo
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo?>("appliedTo"); }
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2_appliedTo?>("appliedTo"); }
             set { BackingStore?.Set("appliedTo", value); }
         }
 #nullable restore
 #else
-        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo AppliedTo
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2_appliedTo AppliedTo
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo>("appliedTo"); }
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2_appliedTo>("appliedTo"); }
             set { BackingStore?.Set("appliedTo", value); }
         }
 #endif
@@ -134,9 +134,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2"/> and sets the default values.
         /// </summary>
-        public HouseRulesPutResponse()
+        public HouseRulesPutResponseMember2()
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
             AdditionalData = new Dictionary<string, object>();
@@ -144,12 +144,12 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2 CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse();
+            return new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -161,7 +161,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             {
                 { "airbnbListingId", n => { AirbnbListingId = n.GetStringValue(); } },
                 { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
-                { "appliedTo", n => { AppliedTo = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo.CreateFromDiscriminatorValue); } },
+                { "appliedTo", n => { AppliedTo = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2_appliedTo>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2_appliedTo.CreateFromDiscriminatorValue); } },
                 { "blockedFields", n => { BlockedFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
@@ -177,7 +177,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("airbnbListingId", AirbnbListingId);
             writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
-            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo>("appliedTo", AppliedTo);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember2_appliedTo>("appliedTo", AppliedTo);
             writer.WriteCollectionOfPrimitiveValues<string>("blockedFields", BlockedFields);
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteStringValue("locale", Locale);

@@ -9,10 +9,10 @@ using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
 {
     /// <summary>
-    /// Which of the fields you sent were written to the Airbnb property — they now apply to every room of it — and which to this listing only. `property` is `[]` for a listing that is not grouped into a property.
+    /// Rules set by a homeowners association or the local government, including any fines. `null` when the listing has none.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class HouseRulesPutResponse_appliedTo : IAdditionalDataHolder, IBackedModel, IParsable
+    public partial class HouseRulesPutResponseMember1_data_localRules : IAdditionalDataHolder, IBackedModel, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
@@ -22,42 +22,42 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The listing property</summary>
+        /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Listing
+        public string? Description
         {
-            get { return BackingStore?.Get<List<string>?>("listing"); }
-            set { BackingStore?.Set("listing", value); }
+            get { return BackingStore?.Get<string?>("description"); }
+            set { BackingStore?.Set("description", value); }
         }
 #nullable restore
 #else
-        public List<string> Listing
+        public string Description
         {
-            get { return BackingStore?.Get<List<string>>("listing"); }
-            set { BackingStore?.Set("listing", value); }
+            get { return BackingStore?.Get<string>("description"); }
+            set { BackingStore?.Set("description", value); }
         }
 #endif
-        /// <summary>The property property</summary>
+        /// <summary>The types property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Property
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules_types?>? Types
         {
-            get { return BackingStore?.Get<List<string>?>("property"); }
-            set { BackingStore?.Set("property", value); }
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules_types?>?>("types"); }
+            set { BackingStore?.Set("types", value); }
         }
 #nullable restore
 #else
-        public List<string> Property
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules_types?> Types
         {
-            get { return BackingStore?.Get<List<string>>("property"); }
-            set { BackingStore?.Set("property", value); }
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules_types?>>("types"); }
+            set { BackingStore?.Set("types", value); }
         }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules"/> and sets the default values.
         /// </summary>
-        public HouseRulesPutResponse_appliedTo()
+        public HouseRulesPutResponseMember1_data_localRules()
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
             AdditionalData = new Dictionary<string, object>();
@@ -65,12 +65,12 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponse_appliedTo();
+            return new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -80,8 +80,8 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "listing", n => { Listing = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "property", n => { Property = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "types", n => { Types = n.GetCollectionOfEnumValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules_types>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -91,8 +91,8 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<string>("listing", Listing);
-            writer.WriteCollectionOfPrimitiveValues<string>("property", Property);
+            writer.WriteStringValue("description", Description);
+            writer.WriteCollectionOfEnumValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesPutResponseMember1_data_localRules_types>("types", Types);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

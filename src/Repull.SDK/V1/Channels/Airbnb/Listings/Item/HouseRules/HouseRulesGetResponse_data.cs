@@ -181,6 +181,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             set { BackingStore?.Set("infants", value); }
         }
 #endif
+        /// <summary>Rules set by a homeowners association or the local government, including any fines. `null` when the listing has none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_localRules? LocalRules
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_localRules?>("localRules"); }
+            set { BackingStore?.Set("localRules", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_localRules LocalRules
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_localRules>("localRules"); }
+            set { BackingStore?.Set("localRules", value); }
+        }
+#endif
         /// <summary>The maxGuests property</summary>
         public int? MaxGuests
         {
@@ -219,6 +235,50 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             set { BackingStore?.Set("propertyFields", value); }
         }
 #endif
+        /// <summary>One quiet-hours window, whole hours on a 24 h clock. `null` when the listing has none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_quietHours? QuietHours
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_quietHours?>("quietHours"); }
+            set { BackingStore?.Set("quietHours", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_quietHours QuietHours
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_quietHours>("quietHours"); }
+            set { BackingStore?.Set("quietHours", value); }
+        }
+#endif
+        /// <summary>The requests during the stay: the house rules as one text, as Airbnb shows them on the listing. `null` when empty.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RequestsDuringStay
+        {
+            get { return BackingStore?.Get<string?>("requestsDuringStay"); }
+            set { BackingStore?.Set("requestsDuringStay", value); }
+        }
+#nullable restore
+#else
+        public string RequestsDuringStay
+        {
+            get { return BackingStore?.Get<string>("requestsDuringStay"); }
+            set { BackingStore?.Set("requestsDuringStay", value); }
+        }
+#endif
+        /// <summary>Where the request fields come from: `airbnb` = Repull&apos;s copy of Airbnb&apos;s current read (see `requestsSyncedAt`); `legacy_sync` = the listing has not been read on Airbnb&apos;s newer API yet, so the values come from the older sync (it has no local rules or quiet hours); `none` = no data yet. `?source=live` reads Airbnb now.</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_requestsSource? RequestsSource
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_requestsSource?>("requestsSource"); }
+            set { BackingStore?.Set("requestsSource", value); }
+        }
+        /// <summary>When Repull last read these fields from Airbnb.</summary>
+        public DateTimeOffset? RequestsSyncedAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("requestsSyncedAt"); }
+            set { BackingStore?.Set("requestsSyncedAt", value); }
+        }
         /// <summary>The smoking property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -271,9 +331,14 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
                 { "expectations", n => { Expectations = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_expectations>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_expectations.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "houseRules", n => { HouseRules = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_houseRules>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_houseRules.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "infants", n => { Infants = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_infants>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_infants.CreateFromDiscriminatorValue); } },
+                { "localRules", n => { LocalRules = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_localRules>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_localRules.CreateFromDiscriminatorValue); } },
                 { "maxGuests", n => { MaxGuests = n.GetIntValue(); } },
                 { "pets", n => { Pets = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_pets>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_pets.CreateFromDiscriminatorValue); } },
                 { "propertyFields", n => { PropertyFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "quietHours", n => { QuietHours = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_quietHours>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_quietHours.CreateFromDiscriminatorValue); } },
+                { "requestsDuringStay", n => { RequestsDuringStay = n.GetStringValue(); } },
+                { "requestsSource", n => { RequestsSource = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_requestsSource>(); } },
+                { "requestsSyncedAt", n => { RequestsSyncedAt = n.GetDateTimeOffsetValue(); } },
                 { "smoking", n => { Smoking = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_smoking>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_smoking.CreateFromDiscriminatorValue); } },
             };
         }
@@ -294,9 +359,14 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_expectations>("expectations", Expectations);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_houseRules>("houseRules", HouseRules);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_infants>("infants", Infants);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_localRules>("localRules", LocalRules);
             writer.WriteIntValue("maxGuests", MaxGuests);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_pets>("pets", Pets);
             writer.WriteCollectionOfPrimitiveValues<string>("propertyFields", PropertyFields);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_quietHours>("quietHours", QuietHours);
+            writer.WriteStringValue("requestsDuringStay", RequestsDuringStay);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_requestsSource>("requestsSource", RequestsSource);
+            writer.WriteDateTimeOffsetValue("requestsSyncedAt", RequestsSyncedAt);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules.HouseRulesGetResponse_data_smoking>("smoking", Smoking);
             writer.WriteAdditionalData(AdditionalData);
         }
