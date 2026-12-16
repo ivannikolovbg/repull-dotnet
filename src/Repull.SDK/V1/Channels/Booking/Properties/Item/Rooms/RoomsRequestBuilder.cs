@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
+using Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,18 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RoomsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Gets an item from the Repull.SDK.v1.channels.booking.properties.item.rooms.item collection</summary>
+        /// <param name="position">Booking.com room id (`roomId` from `GET /v1/channels/booking/properties/{id}/rooms`).</param>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder"/></returns>
+        public global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                urlTplParams.Add("roomId", position);
+                return new global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.RoomsRequestBuilder"/> and sets the default values.
         /// </summary>
