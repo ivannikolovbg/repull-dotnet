@@ -20,6 +20,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
     public partial class RatesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The bulk property</summary>
+        [Obsolete("")]
         public global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkRequestBuilder Bulk
         {
             get => new global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkRequestBuilder(PathParameters, RequestAdapter);
@@ -53,7 +54,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
         {
         }
         /// <summary>
-        /// The rate plans of this listing&apos;s room type (`?withForms=true`: each plan&apos;s settings).
+        /// **Deprecated** — use `GET /v1/listings/{id}/rate-plans?channel=expedia`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.The rate plans of this listing&apos;s room type (`?withForms=true`: each plan&apos;s settings).
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,6 +64,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesGetResponse?> GetAsRatesGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesRequestBuilder.RatesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -84,7 +86,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The rate plans of this listing&apos;s room type (`?withForms=true`: each plan&apos;s settings).
+        /// **Deprecated** — use `GET /v1/listings/{id}/rate-plans?channel=expedia`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.The rate plans of this listing&apos;s room type (`?withForms=true`: each plan&apos;s settings).
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -116,7 +118,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// A new rate plan on the room type: Partner Central makes the standalone plan and its linked package plan (10% package discount by default). Names may not contain &quot;_&quot;.
+        /// **Deprecated** — use `POST /v1/listings/{id}/rate-plans`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.A new rate plan on the room type: Partner Central makes the standalone plan and its linked package plan (10% package discount by default). Names may not contain &quot;_&quot;.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -127,6 +129,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesPostResponse?> PostAsRatesPostResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesPostRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesRequestBuilder.RatesRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -149,7 +152,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesPostResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// A new rate plan on the room type: Partner Central makes the standalone plan and its linked package plan (10% package discount by default). Names may not contain &quot;_&quot;.
+        /// **Deprecated** — use `POST /v1/listings/{id}/rate-plans`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.A new rate plan on the room type: Partner Central makes the standalone plan and its linked package plan (10% package discount by default). Names may not contain &quot;_&quot;.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -183,10 +186,11 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The rate plans of this listing&apos;s room type (`?withForms=true`: each plan&apos;s settings).
+        /// **Deprecated** — use `GET /v1/listings/{id}/rate-plans?channel=expedia`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.The rate plans of this listing&apos;s room type (`?withForms=true`: each plan&apos;s settings).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesRequestBuilder.RatesRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -202,11 +206,12 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
             return requestInfo;
         }
         /// <summary>
-        /// A new rate plan on the room type: Partner Central makes the standalone plan and its linked package plan (10% package discount by default). Names may not contain &quot;_&quot;.
+        /// **Deprecated** — use `POST /v1/listings/{id}/rate-plans`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.A new rate plan on the room type: Partner Central makes the standalone plan and its linked package plan (10% package discount by default). Names may not contain &quot;_&quot;.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesPostRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesRequestBuilder.RatesRequestBuilderPostQueryParameters>>? requestConfiguration = default)
@@ -228,12 +233,13 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.RatesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The rate plans of this listing&apos;s room type (`?withForms=true`: each plan&apos;s settings).
+        /// **Deprecated** — use `GET /v1/listings/{id}/rate-plans?channel=expedia`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.The rate plans of this listing&apos;s room type (`?withForms=true`: each plan&apos;s settings).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RatesRequestBuilderGetQueryParameters 
@@ -255,7 +261,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates
         {
         }
         /// <summary>
-        /// A new rate plan on the room type: Partner Central makes the standalone plan and its linked package plan (10% package discount by default). Names may not contain &quot;_&quot;.
+        /// **Deprecated** — use `POST /v1/listings/{id}/rate-plans`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.A new rate plan on the room type: Partner Central makes the standalone plan and its linked package plan (10% package discount by default). Names may not contain &quot;_&quot;.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RatesRequestBuilderPostQueryParameters 

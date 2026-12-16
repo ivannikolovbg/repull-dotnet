@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status
         {
         }
         /// <summary>
-        /// `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
+        /// **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId} with `active``, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.`active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -45,6 +45,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusPutResponse?> PutAsStatusPutResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusRequestBuilder.StatusRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,7 +68,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusPutResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
+        /// **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId} with `active``, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.`active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -101,11 +102,12 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
+        /// **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId} with `active``, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.`active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusRequestBuilder.StatusRequestBuilderPutQueryParameters>>? requestConfiguration = default)
@@ -127,12 +129,13 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.Status.StatusRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// `active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
+        /// **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId} with `active``, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.`active: false` deactivates, `true` reactivates. A linked package plan follows its parent.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class StatusRequestBuilderPutQueryParameters 

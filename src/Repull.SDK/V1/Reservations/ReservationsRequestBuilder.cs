@@ -37,7 +37,7 @@ namespace Repull.SDK.V1.Reservations
             get => new global::Repull.SDK.V1.Reservations.Summary.SummaryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Repull.SDK.v1.reservations.item collection</summary>
-        /// <param name="position">Internal Repull reservation ID.</param>
+        /// <param name="position">Internal Repull reservation ID. The booking&apos;s channel number (an Airbnb code such as `HMABCD1234`, a Booking.com reservation number) is also accepted here, so `/v1/reservations/HMABCD1234` replaces `GET /v1/channels/airbnb/reservations/{code}`; typed SDKs can use `list_reservations` with `confirmation_code`.</param>
         /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder"/></returns>
         public global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder this[int position]
         {
@@ -49,7 +49,7 @@ namespace Repull.SDK.V1.Reservations
             }
         }
         /// <summary>Gets an item from the Repull.SDK.v1.reservations.item collection</summary>
-        /// <param name="position">Internal Repull reservation ID.</param>
+        /// <param name="position">Internal Repull reservation ID. The booking&apos;s channel number (an Airbnb code such as `HMABCD1234`, a Booking.com reservation number) is also accepted here, so `/v1/reservations/HMABCD1234` replaces `GET /v1/channels/airbnb/reservations/{code}`; typed SDKs can use `list_reservations` with `confirmation_code`.</param>
         /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder this[string position]
@@ -66,7 +66,7 @@ namespace Repull.SDK.V1.Reservations
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReservationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations{?account*,checkInAfter*,checkInBefore*,checkInFrom*,checkInTo*,checkOutAfter*,checkOutBefore*,check_in_after*,check_in_before*,check_out_after*,check_out_before*,cursor*,include_total*,limit*,listingId*,offset*,platform*,status*,updated_since*}", pathParameters)
+        public ReservationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations{?account*,checkInAfter*,checkInBefore*,checkInFrom*,checkInTo*,checkOutAfter*,checkOutBefore*,check_in_after*,check_in_before*,check_out_after*,check_out_before*,confirmationCode*,confirmation_code*,cursor*,end_date*,include_total*,limit*,listingId*,offset*,platform*,start_date*,status*,updated_since*}", pathParameters)
         {
         }
         /// <summary>
@@ -74,7 +74,7 @@ namespace Repull.SDK.V1.Reservations
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReservationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations{?account*,checkInAfter*,checkInBefore*,checkInFrom*,checkInTo*,checkOutAfter*,checkOutBefore*,check_in_after*,check_in_before*,check_out_after*,check_out_before*,cursor*,include_total*,limit*,listingId*,offset*,platform*,status*,updated_since*}", rawUrl)
+        public ReservationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations{?account*,checkInAfter*,checkInBefore*,checkInFrom*,checkInTo*,checkOutAfter*,checkOutBefore*,check_in_after*,check_in_before*,check_out_after*,check_out_before*,confirmationCode*,confirmation_code*,cursor*,end_date*,include_total*,limit*,listingId*,offset*,platform*,start_date*,status*,updated_since*}", rawUrl)
         {
         }
         /// <summary>
@@ -239,6 +239,25 @@ namespace Repull.SDK.V1.Reservations
             [Obsolete("")]
             [QueryParameter("checkOutBefore")]
             public Date? CheckOutBefore { get; set; }
+            /// <summary>One booking by its channel number: an Airbnb confirmation code, a Booking.com reservation number (also matched as the canonical number of a Booking.com booking imported through the Extranet), a Vrbo or Expedia confirmation. Replaces `GET /v1/channels/{channel}/reservations/{code}`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? Confirmation_code { get; set; }
+#nullable restore
+#else
+            public string Confirmation_code { get; set; }
+#endif
+            /// <summary>Use `confirmation_code` (snake_case) instead.</summary>
+            [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("confirmationCode")]
+            public string? ConfirmationCode { get; set; }
+#nullable restore
+#else
+            [QueryParameter("confirmationCode")]
+            public string ConfirmationCode { get; set; }
+#endif
             /// <summary>Opaque cursor returned in the previous response&apos;s `pagination.nextCursor`. Omit to fetch the first page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -249,6 +268,10 @@ namespace Repull.SDK.V1.Reservations
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
+            /// <summary>Alias for `check_in_before`, the name `GET /v1/channels/airbnb/reservations` takes. Use `check_in_before`.</summary>
+            [Obsolete("")]
+            [QueryParameter("end_date")]
+            public Date? EndDate { get; set; }
             /// <summary>When `true` (default), the response&apos;s `pagination.total` carries the count of rows matching the current filter, across all pages. Pass `false` to skip the count for very large workspaces where the per-page COUNT(*) cost matters.</summary>
             [QueryParameter("include_total")]
             public bool? IncludeTotal { get; set; }
@@ -271,6 +294,10 @@ namespace Repull.SDK.V1.Reservations
             [QueryParameter("platform")]
             public string Platform { get; set; }
 #endif
+            /// <summary>Alias for `check_in_after`, the name `GET /v1/channels/airbnb/reservations` takes. Use `check_in_after`.</summary>
+            [Obsolete("")]
+            [QueryParameter("start_date")]
+            public Date? StartDate { get; set; }
             /// <summary>Filter by lifecycle status. **Case-insensitive** — `confirmed`, `Confirmed`, and `CONFIRMED` all match. Each public value expands to the full set of internal sub-states server-side: `confirmed` matches `accept`/`confirmed`/`modified`, `cancelled` matches every cancellation sub-state (`cancelled_by_host`, `declined`, `expired`, etc.), `pending` covers three different situations, told apart by `pendingReason` on each reservation: a booking **request** awaiting the host (`host_approval` — answer it with `POST /v1/reservations/{id}/accept` or `/decline` before its `respondBy`), and a booking Airbnb is holding for the guest to pay (`guest_payment`) or to complete identity verification (`guest_verification`), which need no action from the host. `completed` is a derived state — combine `status=confirmed` with `check_out_before=&lt;today&gt;` to filter for past stays. `pending` lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under `cancelled` with `statusDetail: &quot;request_expired&quot;` instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with `GET /v1/inquiries`.</summary>
             [Obsolete("This property is deprecated, use StatusAsGetStatusQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

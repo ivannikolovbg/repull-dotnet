@@ -35,11 +35,29 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>No arrival on this date.</summary>
+        public bool? ClosedToArrival
+        {
+            get { return BackingStore?.Get<bool?>("closedToArrival"); }
+            set { BackingStore?.Set("closedToArrival", value); }
+        }
+        /// <summary>No departure on this date.</summary>
+        public bool? ClosedToDeparture
+        {
+            get { return BackingStore?.Get<bool?>("closedToDeparture"); }
+            set { BackingStore?.Set("closedToDeparture", value); }
+        }
         /// <summary>The calendar date, ISO `YYYY-MM-DD`.</summary>
         public Date? Date
         {
             get { return BackingStore?.Get<Date?>("date"); }
             set { BackingStore?.Set("date", value); }
+        }
+        /// <summary>Longest stay allowed starting on this date; null when none is set.</summary>
+        public int? MaxNights
+        {
+            get { return BackingStore?.Get<int?>("maxNights"); }
+            set { BackingStore?.Set("maxNights", value); }
         }
         /// <summary>Minimum-stay requirement for a stay starting on this date. Falls back to the listing-level default min-nights when the calendar row carries none.</summary>
         public int? MinNights
@@ -97,7 +115,10 @@ namespace Repull.SDK.Models
             {
                 { "available", n => { Available = n.GetBoolValue(); } },
                 { "availableUnits", n => { AvailableUnits = n.GetIntValue(); } },
+                { "closedToArrival", n => { ClosedToArrival = n.GetBoolValue(); } },
+                { "closedToDeparture", n => { ClosedToDeparture = n.GetBoolValue(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
+                { "maxNights", n => { MaxNights = n.GetIntValue(); } },
                 { "minNights", n => { MinNights = n.GetIntValue(); } },
                 { "price", n => { Price = n.GetDoubleValue(); } },
                 { "units", n => { Units = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.PropertyAvailabilityUnit>(global::Repull.SDK.Models.PropertyAvailabilityUnit.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -112,7 +133,10 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("available", Available);
             writer.WriteIntValue("availableUnits", AvailableUnits);
+            writer.WriteBoolValue("closedToArrival", ClosedToArrival);
+            writer.WriteBoolValue("closedToDeparture", ClosedToDeparture);
             writer.WriteDateValue("date", Date);
+            writer.WriteIntValue("maxNights", MaxNights);
             writer.WriteIntValue("minNights", MinNights);
             writer.WriteDoubleValue("price", Price);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.PropertyAvailabilityUnit>("units", Units);

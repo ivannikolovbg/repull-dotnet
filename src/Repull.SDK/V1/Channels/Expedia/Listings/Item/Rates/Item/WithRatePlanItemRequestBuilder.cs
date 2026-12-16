@@ -103,7 +103,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The plan&apos;s settings: cancellation policy, occupancy, restrictions, value-adds.
+        /// **Deprecated** — use `GET /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.The plan&apos;s settings: cancellation policy, occupancy, restrictions, value-adds.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -113,6 +113,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanGetResponse?> GetAsWithRatePlanGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanItemRequestBuilder.WithRatePlanItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -134,7 +135,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The plan&apos;s settings: cancellation policy, occupancy, restrictions, value-adds.
+        /// **Deprecated** — use `GET /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.The plan&apos;s settings: cancellation policy, occupancy, restrictions, value-adds.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -166,7 +167,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Keys left out keep their value; null clears a restriction. The read-back and any field Partner Central did not take (`mismatches`) are returned.
+        /// **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.Keys left out keep their value; null clears a restriction. The read-back and any field Partner Central did not take (`mismatches`) are returned.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -177,6 +178,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanPutResponse?> PutAsWithRatePlanPutResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanItemRequestBuilder.WithRatePlanItemRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -199,7 +201,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanPutResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Keys left out keep their value; null clears a restriction. The read-back and any field Partner Central did not take (`mismatches`) are returned.
+        /// **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.Keys left out keep their value; null clears a restriction. The read-back and any field Partner Central did not take (`mismatches`) are returned.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -252,10 +254,11 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
             return requestInfo;
         }
         /// <summary>
-        /// The plan&apos;s settings: cancellation policy, occupancy, restrictions, value-adds.
+        /// **Deprecated** — use `GET /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.The plan&apos;s settings: cancellation policy, occupancy, restrictions, value-adds.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanItemRequestBuilder.WithRatePlanItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -271,11 +274,12 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
             return requestInfo;
         }
         /// <summary>
-        /// Keys left out keep their value; null clears a restriction. The read-back and any field Partner Central did not take (`mismatches`) are returned.
+        /// **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.Keys left out keep their value; null clears a restriction. The read-back and any field Partner Central did not take (`mismatches`) are returned.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item.WithRatePlanItemRequestBuilder.WithRatePlanItemRequestBuilderPutQueryParameters>>? requestConfiguration = default)
@@ -320,7 +324,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
         {
         }
         /// <summary>
-        /// The plan&apos;s settings: cancellation policy, occupancy, restrictions, value-adds.
+        /// **Deprecated** — use `GET /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.The plan&apos;s settings: cancellation policy, occupancy, restrictions, value-adds.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithRatePlanItemRequestBuilderGetQueryParameters 
@@ -338,7 +342,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Item
         {
         }
         /// <summary>
-        /// Keys left out keep their value; null clears a restriction. The read-back and any field Partner Central did not take (`mismatches`) are returned.
+        /// **Deprecated** — use `PATCH /v1/listings/{id}/rate-plans/expedia:{ratePlanId}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates). It is removed only once no one calls it.Keys left out keep their value; null clears a restriction. The read-back and any field Partner Central did not take (`mismatches`) are returned.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithRatePlanItemRequestBuilderPutQueryParameters 
