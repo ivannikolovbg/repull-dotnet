@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Repull.SDK.V1.Channels.Booking.Charges
 {
+    /// <summary>
+    /// Charges to set or remove, in Booking.com&apos;s Charges API shape. Only the charge types named are changed. A period with `configuration: null` removes the charge for that period.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ChargesPutRequestBody_charges : IAdditionalDataHolder, IBackedModel, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
@@ -21,6 +22,38 @@ namespace Repull.SDK.V1.Channels.Booking.Charges
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Property-level charges: `{ charge_key: { type, guest_origin, travel_purpose }, charge_periods: [{ applicable: { from }, configuration: { amount: { value, mode, base }, excluded } | null }] }`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges>? PropertyCharges
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges>?>("property_charges"); }
+            set { BackingStore?.Set("property_charges", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges> PropertyCharges
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges>>("property_charges"); }
+            set { BackingStore?.Set("property_charges", value); }
+        }
+#endif
+        /// <summary>Room-level charges, each with a `room_id`. Leave empty to leave room charges alone.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_room_charges>? RoomCharges
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_room_charges>?>("room_charges"); }
+            set { BackingStore?.Set("room_charges", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_room_charges> RoomCharges
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_room_charges>>("room_charges"); }
+            set { BackingStore?.Set("room_charges", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges"/> and sets the default values.
         /// </summary>
@@ -47,6 +80,8 @@ namespace Repull.SDK.V1.Channels.Booking.Charges
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "property_charges", n => { PropertyCharges = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges>(global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "room_charges", n => { RoomCharges = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_room_charges>(global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_room_charges.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -56,6 +91,8 @@ namespace Repull.SDK.V1.Channels.Booking.Charges
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges>("property_charges", PropertyCharges);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_room_charges>("room_charges", RoomCharges);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
