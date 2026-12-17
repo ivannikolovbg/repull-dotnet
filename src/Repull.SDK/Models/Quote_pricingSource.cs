@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
-    /// <summary>What the price is based on. `website`: the workspace&apos;s booking website, with its markup, custom fees and tax overrides. `listing`: the host&apos;s own rates, fees and taxes for the listing (the workspace has no booking website). A listing price does not include the guest fees a channel such as Airbnb or Booking.com adds on its side.</summary>
+    /// <summary>What the price is based on. `website`: the workspace&apos;s booking website, with its markup, custom fees and tax overrides. `listing`: the host&apos;s own rates, fees and taxes for the listing (the workspace has no booking website). `pms`: a live quote from the PMS that manages the listing (named in `provider`), at the PMS&apos;s own price. A listing or PMS price does not include the guest fees a channel such as Airbnb or Booking.com adds on its side.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum Quote_pricingSource
     {
@@ -14,6 +14,10 @@ namespace Repull.SDK.Models
         [EnumMember(Value = "listing")]
         #pragma warning disable CS1591
         Listing,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "pms")]
+        #pragma warning disable CS1591
+        Pms,
         #pragma warning restore CS1591
     }
 }

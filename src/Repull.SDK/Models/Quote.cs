@@ -106,12 +106,28 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("pricing", value); }
         }
 #endif
-        /// <summary>What the price is based on. `website`: the workspace&apos;s booking website, with its markup, custom fees and tax overrides. `listing`: the host&apos;s own rates, fees and taxes for the listing (the workspace has no booking website). A listing price does not include the guest fees a channel such as Airbnb or Booking.com adds on its side.</summary>
+        /// <summary>What the price is based on. `website`: the workspace&apos;s booking website, with its markup, custom fees and tax overrides. `listing`: the host&apos;s own rates, fees and taxes for the listing (the workspace has no booking website). `pms`: a live quote from the PMS that manages the listing (named in `provider`), at the PMS&apos;s own price. A listing or PMS price does not include the guest fees a channel such as Airbnb or Booking.com adds on its side.</summary>
         public global::Repull.SDK.Models.Quote_pricingSource? PricingSource
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Quote_pricingSource?>("pricingSource"); }
             set { BackingStore?.Set("pricingSource", value); }
         }
+        /// <summary>The PMS that priced the stay, when `pricingSource` is `pms` (e.g. `streamline`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Provider
+        {
+            get { return BackingStore?.Get<string?>("provider"); }
+            set { BackingStore?.Set("provider", value); }
+        }
+#nullable restore
+#else
+        public string Provider
+        {
+            get { return BackingStore?.Get<string>("provider"); }
+            set { BackingStore?.Set("provider", value); }
+        }
+#endif
         /// <summary>Why it is unavailable. Present only when `available` is false.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -180,6 +196,7 @@ namespace Repull.SDK.Models
                 { "nights", n => { Nights = n.GetIntValue(); } },
                 { "pricing", n => { Pricing = n.GetObjectValue<global::Repull.SDK.Models.Quote_pricing>(global::Repull.SDK.Models.Quote_pricing.CreateFromDiscriminatorValue); } },
                 { "pricingSource", n => { PricingSource = n.GetEnumValue<global::Repull.SDK.Models.Quote_pricingSource>(); } },
+                { "provider", n => { Provider = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "websiteId", n => { WebsiteId = n.GetStringValue(); } },
             };
@@ -201,6 +218,7 @@ namespace Repull.SDK.Models
             writer.WriteIntValue("nights", Nights);
             writer.WriteObjectValue<global::Repull.SDK.Models.Quote_pricing>("pricing", Pricing);
             writer.WriteEnumValue<global::Repull.SDK.Models.Quote_pricingSource>("pricingSource", PricingSource);
+            writer.WriteStringValue("provider", Provider);
             writer.WriteStringValue("reason", Reason);
             writer.WriteStringValue("websiteId", WebsiteId);
             writer.WriteAdditionalData(AdditionalData);
