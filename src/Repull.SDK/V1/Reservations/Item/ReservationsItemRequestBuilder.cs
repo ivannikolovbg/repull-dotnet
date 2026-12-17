@@ -64,7 +64,7 @@ namespace Repull.SDK.V1.Reservations.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReservationsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations/{id}", pathParameters)
+        public ReservationsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations/{id}{?include*}", pathParameters)
         {
         }
         /// <summary>
@@ -72,7 +72,7 @@ namespace Repull.SDK.V1.Reservations.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReservationsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations/{id}", rawUrl)
+        public ReservationsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations/{id}{?include*}", rawUrl)
         {
         }
         /// <summary>
@@ -88,11 +88,11 @@ namespace Repull.SDK.V1.Reservations.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.Reservation?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.Reservation?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.Reservation> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.Reservation> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -150,11 +150,11 @@ namespace Repull.SDK.V1.Reservations.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -194,11 +194,32 @@ namespace Repull.SDK.V1.Reservations.Item
             return new global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Returns the full record for a single reservation, scoped to the authenticated workspace. Response shape is identical to a single row in `GET /v1/reservations` so SDK consumers can use the same type for both, plus `capabilities`: which reservation actions (accept, decline, cancel, report a no-show or an invalid card, change the stay, report misconduct) work on it right now, and the channel&apos;s time window for the window-bound ones. Returns **404** if the id does not exist OR belongs to a different workspace — the API never differentiates the two so caller can&apos;t enumerate other workspaces&apos; ids.Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ReservationsItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>`channel_data` adds `channelData`: the booking as its channel describes it, from the same read as the channel&apos;s own endpoint. Airbnb: what `GET /v1/channels/airbnb/reservations/{code}` returns (stored; raw Airbnb status, Airbnb ids, account, payout). Booking.com: the reservation as Booking.com returns it, read live (a property connected through the Extranet login: Repull&apos;s stored copy). tiket.com: the rows of `GET /v1/channels/tiket/reservations` (one per room). Vrbo and Expedia: their live view (`GET /v1/channels/vrbo/reservations/{code}`, `GET /v1/channels/expedia/reservations/{code}`). `null` for a direct booking or a stay that came through a PMS. When a live read fails, `channelData` is `null` and `channelDataError` says why; the reservation is still returned.</summary>
+            [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include")]
+            public string? Include { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include")]
+            public string Include { get; set; }
+#endif
+            /// <summary>`channel_data` adds `channelData`: the booking as its channel describes it, from the same read as the channel&apos;s own endpoint. Airbnb: what `GET /v1/channels/airbnb/reservations/{code}` returns (stored; raw Airbnb status, Airbnb ids, account, payout). Booking.com: the reservation as Booking.com returns it, read live (a property connected through the Extranet login: Repull&apos;s stored copy). tiket.com: the rows of `GET /v1/channels/tiket/reservations` (one per room). Vrbo and Expedia: their live view (`GET /v1/channels/vrbo/reservations/{code}`, `GET /v1/channels/expedia/reservations/{code}`). `null` for a direct booking or a stay that came through a PMS. When a live read fails, `channelData` is `null` and `channelDataError` says why; the reservation is still returned.</summary>
+            [QueryParameter("include")]
+            public global::Repull.SDK.V1.Reservations.Item.GetIncludeQueryParameterType? IncludeAsGetIncludeQueryParameterType { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ReservationsItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class ReservationsItemRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>
         {
         }
         /// <summary>

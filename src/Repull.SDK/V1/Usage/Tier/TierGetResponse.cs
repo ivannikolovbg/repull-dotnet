@@ -21,6 +21,28 @@ namespace Repull.SDK.V1.Usage.Tier
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>What the plan counts today. Billable listings are the active ones (not merged, not hotel shells) across the workspace and its sub-workspaces. `null` if it could not be read.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable? Billable
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable?>("billable"); }
+            set { BackingStore?.Set("billable", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable Billable
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable>("billable"); }
+            set { BackingStore?.Set("billable", value); }
+        }
+#endif
+        /// <summary>What the plan counts: `listing` (each billable listing counts 1, the default) or `room` (for hotels that list room types as listings: each billable listing counts its rooms, at least 1). A sub-workspace follows the plan of the workspace that opened it. `null` if it could not be read.</summary>
+        public global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billingUnit? BillingUnit
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billingUnit?>("billingUnit"); }
+            set { BackingStore?.Set("billingUnit", value); }
+        }
         /// <summary>The dailyResetsAt property</summary>
         public DateTimeOffset? DailyResetsAt
         {
@@ -123,6 +145,8 @@ namespace Repull.SDK.V1.Usage.Tier
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "billable", n => { Billable = n.GetObjectValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable>(global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable.CreateFromDiscriminatorValue); } },
+                { "billingUnit", n => { BillingUnit = n.GetEnumValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billingUnit>(); } },
                 { "dailyResetsAt", n => { DailyResetsAt = n.GetDateTimeOffsetValue(); } },
                 { "limits", n => { Limits = n.GetObjectValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_limits>(global::Repull.SDK.V1.Usage.Tier.TierGetResponse_limits.CreateFromDiscriminatorValue); } },
                 { "remaining", n => { Remaining = n.GetObjectValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_remaining>(global::Repull.SDK.V1.Usage.Tier.TierGetResponse_remaining.CreateFromDiscriminatorValue); } },
@@ -138,6 +162,8 @@ namespace Repull.SDK.V1.Usage.Tier
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable>("billable", Billable);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billingUnit>("billingUnit", BillingUnit);
             writer.WriteDateTimeOffsetValue("dailyResetsAt", DailyResetsAt);
             writer.WriteObjectValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_limits>("limits", Limits);
             writer.WriteObjectValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_remaining>("remaining", Remaining);

@@ -21,7 +21,7 @@ namespace Repull.SDK.V1.Billing
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BillingRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/billing", pathParameters)
+        public BillingRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/billing{?include*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,29 +29,29 @@ namespace Repull.SDK.V1.Billing
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BillingRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/billing", rawUrl)
+        public BillingRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/billing{?include*}", rawUrl)
         {
         }
         /// <summary>
-        /// The workspace&apos;s plan, its request limits, usage this period, and where the owner manages the plan. Same numbers as `GET /v1/usage/tier`.
+        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. Add `?include=listings` to see each billable listing and its rooms. Same numbers as `GET /v1/usage/tier`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Billing.BillingGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Billing.BillingGetResponse?> GetAsBillingGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Billing.BillingGetResponse?> GetAsBillingGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Billing.BillingRequestBuilder.BillingRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Billing.BillingGetResponse> GetAsBillingGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Billing.BillingGetResponse> GetAsBillingGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Billing.BillingRequestBuilder.BillingRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Billing.BillingGetResponse>(requestInfo, global::Repull.SDK.V1.Billing.BillingGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The workspace&apos;s plan, its request limits, usage this period, and where the owner manages the plan. Same numbers as `GET /v1/usage/tier`.
+        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. Add `?include=listings` to see each billable listing and its rooms. Same numbers as `GET /v1/usage/tier`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Billing.BillingResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,11 +59,11 @@ namespace Repull.SDK.V1.Billing
         [Obsolete("This method is obsolete. Use GetAsBillingGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Billing.BillingResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Billing.BillingResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Billing.BillingRequestBuilder.BillingRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Billing.BillingResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Billing.BillingResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Billing.BillingRequestBuilder.BillingRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -111,17 +111,17 @@ namespace Repull.SDK.V1.Billing
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Billing.BillingResponse>(requestInfo, global::Repull.SDK.V1.Billing.BillingResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The workspace&apos;s plan, its request limits, usage this period, and where the owner manages the plan. Same numbers as `GET /v1/usage/tier`.
+        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. Add `?include=listings` to see each billable listing and its rooms. Same numbers as `GET /v1/usage/tier`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Billing.BillingRequestBuilder.BillingRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Billing.BillingRequestBuilder.BillingRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -161,11 +161,32 @@ namespace Repull.SDK.V1.Billing
             return new global::Repull.SDK.V1.Billing.BillingRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. Add `?include=listings` to see each billable listing and its rooms. Same numbers as `GET /v1/usage/tier`.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BillingRequestBuilderGetQueryParameters 
+        {
+            /// <summary>`listings` adds `billable.byListing`: each billable listing and the rooms it counts for.</summary>
+            [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include")]
+            public string? Include { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include")]
+            public string Include { get; set; }
+#endif
+            /// <summary>`listings` adds `billable.byListing`: each billable listing and the rooms it counts for.</summary>
+            [QueryParameter("include")]
+            public global::Repull.SDK.V1.Billing.GetIncludeQueryParameterType? IncludeAsGetIncludeQueryParameterType { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class BillingRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class BillingRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Billing.BillingRequestBuilder.BillingRequestBuilderGetQueryParameters>
         {
         }
         /// <summary>

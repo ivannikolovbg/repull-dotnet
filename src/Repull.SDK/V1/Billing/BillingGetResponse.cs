@@ -21,6 +21,28 @@ namespace Repull.SDK.V1.Billing
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>What the plan counts today. Billable listings are the active ones (not merged, not hotel shells) across the workspace and its sub-workspaces. `null` if it could not be read.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Billing.BillingGetResponse_billable? Billable
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Billing.BillingGetResponse_billable?>("billable"); }
+            set { BackingStore?.Set("billable", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Billing.BillingGetResponse_billable Billable
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Billing.BillingGetResponse_billable>("billable"); }
+            set { BackingStore?.Set("billable", value); }
+        }
+#endif
+        /// <summary>What the plan counts: `listing` (each billable listing counts 1, the default) or `room` (for hotels that list room types as listings: each billable listing counts its rooms, at least 1). A sub-workspace follows the plan of the workspace that opened it. `null` if it could not be read.</summary>
+        public global::Repull.SDK.V1.Billing.BillingGetResponse_billingUnit? BillingUnit
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Billing.BillingGetResponse_billingUnit?>("billingUnit"); }
+            set { BackingStore?.Set("billingUnit", value); }
+        }
         /// <summary>The limits property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -117,6 +139,8 @@ namespace Repull.SDK.V1.Billing
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "billable", n => { Billable = n.GetObjectValue<global::Repull.SDK.V1.Billing.BillingGetResponse_billable>(global::Repull.SDK.V1.Billing.BillingGetResponse_billable.CreateFromDiscriminatorValue); } },
+                { "billingUnit", n => { BillingUnit = n.GetEnumValue<global::Repull.SDK.V1.Billing.BillingGetResponse_billingUnit>(); } },
                 { "limits", n => { Limits = n.GetObjectValue<global::Repull.SDK.V1.Billing.BillingGetResponse_limits>(global::Repull.SDK.V1.Billing.BillingGetResponse_limits.CreateFromDiscriminatorValue); } },
                 { "manageUrl", n => { ManageUrl = n.GetStringValue(); } },
                 { "plan", n => { Plan = n.GetStringValue(); } },
@@ -131,6 +155,8 @@ namespace Repull.SDK.V1.Billing
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.V1.Billing.BillingGetResponse_billable>("billable", Billable);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Billing.BillingGetResponse_billingUnit>("billingUnit", BillingUnit);
             writer.WriteObjectValue<global::Repull.SDK.V1.Billing.BillingGetResponse_limits>("limits", Limits);
             writer.WriteStringValue("manageUrl", ManageUrl);
             writer.WriteStringValue("plan", Plan);

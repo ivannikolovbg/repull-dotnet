@@ -77,6 +77,38 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("capabilities", value); }
         }
 #endif
+        /// <summary>Only with `?include=channel_data`. The booking as its channel describes it, from the same read as the channel&apos;s own endpoint: Airbnb — `GET /v1/channels/airbnb/reservations/{code}` (on the list: a row of `GET /v1/channels/airbnb/reservations`); Booking.com — the reservation as Booking.com returns it (detail only, read live); tiket.com — the rows of `GET /v1/channels/tiket/reservations`; Vrbo / Expedia — their live view (detail only). `null` for a direct booking, a stay that came through a PMS, or (on the list) a channel read live.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? ChannelData
+        {
+            get { return BackingStore?.Get<UntypedNode?>("channelData"); }
+            set { BackingStore?.Set("channelData", value); }
+        }
+#nullable restore
+#else
+        public UntypedNode ChannelData
+        {
+            get { return BackingStore?.Get<UntypedNode>("channelData"); }
+            set { BackingStore?.Set("channelData", value); }
+        }
+#endif
+        /// <summary>Only with `?include=channel_data`, when the channel could not be read live: why `channelData` is null. The reservation itself is unaffected.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.Reservation_channelDataError? ChannelDataError
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Reservation_channelDataError?>("channelDataError"); }
+            set { BackingStore?.Set("channelDataError", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.Reservation_channelDataError ChannelDataError
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Reservation_channelDataError>("channelDataError"); }
+            set { BackingStore?.Set("channelDataError", value); }
+        }
+#endif
         /// <summary>The checkIn property</summary>
         public Date? CheckIn
         {
@@ -604,6 +636,8 @@ namespace Repull.SDK.Models
                 { "account", n => { Account = n.GetObjectValue<global::Repull.SDK.Models.RecordAccount>(global::Repull.SDK.Models.RecordAccount.CreateFromDiscriminatorValue); } },
                 { "bookedAt", n => { BookedAt = n.GetDateTimeOffsetValue(); } },
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::Repull.SDK.Models.ReservationActionCapabilities>(global::Repull.SDK.Models.ReservationActionCapabilities.CreateFromDiscriminatorValue); } },
+                { "channelData", n => { ChannelData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "channelDataError", n => { ChannelDataError = n.GetObjectValue<global::Repull.SDK.Models.Reservation_channelDataError>(global::Repull.SDK.Models.Reservation_channelDataError.CreateFromDiscriminatorValue); } },
                 { "checkIn", n => { CheckIn = n.GetDateValue(); } },
                 { "checkInTime", n => { CheckInTime = n.GetStringValue(); } },
                 { "checkOut", n => { CheckOut = n.GetDateValue(); } },
@@ -654,6 +688,8 @@ namespace Repull.SDK.Models
             writer.WriteObjectValue<global::Repull.SDK.Models.RecordAccount>("account", Account);
             writer.WriteDateTimeOffsetValue("bookedAt", BookedAt);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationActionCapabilities>("capabilities", Capabilities);
+            writer.WriteObjectValue<UntypedNode>("channelData", ChannelData);
+            writer.WriteObjectValue<global::Repull.SDK.Models.Reservation_channelDataError>("channelDataError", ChannelDataError);
             writer.WriteDateValue("checkIn", CheckIn);
             writer.WriteStringValue("checkInTime", CheckInTime);
             writer.WriteDateValue("checkOut", CheckOut);

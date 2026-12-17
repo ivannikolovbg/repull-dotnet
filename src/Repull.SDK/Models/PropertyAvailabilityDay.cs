@@ -21,6 +21,22 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>Why the night is or isn&apos;t bookable: `available`, `booked` (a reservation holds it) or `blocked` (closed by the host or a rule). Null when not stored.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AvailabilityType
+        {
+            get { return BackingStore?.Get<string?>("availabilityType"); }
+            set { BackingStore?.Set("availabilityType", value); }
+        }
+#nullable restore
+#else
+        public string AvailabilityType
+        {
+            get { return BackingStore?.Get<string>("availabilityType"); }
+            set { BackingStore?.Set("availabilityType", value); }
+        }
+#endif
         /// <summary>Whether the property is bookable on this date. `false` when the calendar marks the date booked or blocked. Only dates we actually hold a calendar row for appear in `days`, so this is never a guess — a date with no data is listed in `coverage.missingDates` instead.</summary>
         public bool? Available
         {
@@ -65,6 +81,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("minNights"); }
             set { BackingStore?.Set("minNights", value); }
         }
+        /// <summary>The host&apos;s note on the night (Airbnb calendar notes). Null when none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Notes
+        {
+            get { return BackingStore?.Get<string?>("notes"); }
+            set { BackingStore?.Set("notes", value); }
+        }
+#nullable restore
+#else
+        public string Notes
+        {
+            get { return BackingStore?.Get<string>("notes"); }
+            set { BackingStore?.Set("notes", value); }
+        }
+#endif
         /// <summary>Nightly price for this date in the property currency. Falls back to the property&apos;s default nightly price when the calendar row itself carries no price.</summary>
         public double? Price
         {
@@ -113,6 +145,7 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "availabilityType", n => { AvailabilityType = n.GetStringValue(); } },
                 { "available", n => { Available = n.GetBoolValue(); } },
                 { "availableUnits", n => { AvailableUnits = n.GetIntValue(); } },
                 { "closedToArrival", n => { ClosedToArrival = n.GetBoolValue(); } },
@@ -120,6 +153,7 @@ namespace Repull.SDK.Models
                 { "date", n => { Date = n.GetDateValue(); } },
                 { "maxNights", n => { MaxNights = n.GetIntValue(); } },
                 { "minNights", n => { MinNights = n.GetIntValue(); } },
+                { "notes", n => { Notes = n.GetStringValue(); } },
                 { "price", n => { Price = n.GetDoubleValue(); } },
                 { "units", n => { Units = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.PropertyAvailabilityUnit>(global::Repull.SDK.Models.PropertyAvailabilityUnit.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -131,6 +165,7 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("availabilityType", AvailabilityType);
             writer.WriteBoolValue("available", Available);
             writer.WriteIntValue("availableUnits", AvailableUnits);
             writer.WriteBoolValue("closedToArrival", ClosedToArrival);
@@ -138,6 +173,7 @@ namespace Repull.SDK.Models
             writer.WriteDateValue("date", Date);
             writer.WriteIntValue("maxNights", MaxNights);
             writer.WriteIntValue("minNights", MinNights);
+            writer.WriteStringValue("notes", Notes);
             writer.WriteDoubleValue("price", Price);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.PropertyAvailabilityUnit>("units", Units);
             writer.WriteAdditionalData(AdditionalData);

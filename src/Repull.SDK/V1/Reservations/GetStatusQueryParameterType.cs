@@ -24,5 +24,25 @@ namespace Repull.SDK.V1.Reservations
         #pragma warning disable CS1591
         Completed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "accepted")]
+        #pragma warning disable CS1591
+        Accepted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "denied")]
+        #pragma warning disable CS1591
+        Denied,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "request_voided")]
+        #pragma warning disable CS1591
+        Request_voided,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "expired")]
+        #pragma warning disable CS1591
+        Expired,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "failed_verification")]
+        #pragma warning disable CS1591
+        Failed_verification,
+        #pragma warning restore CS1591
     }
 }

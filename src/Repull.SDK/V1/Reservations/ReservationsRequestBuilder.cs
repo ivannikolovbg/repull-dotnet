@@ -66,7 +66,7 @@ namespace Repull.SDK.V1.Reservations
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReservationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations{?account*,checkInAfter*,checkInBefore*,checkInFrom*,checkInTo*,checkOutAfter*,checkOutBefore*,check_in_after*,check_in_before*,check_out_after*,check_out_before*,confirmationCode*,confirmation_code*,cursor*,end_date*,include_total*,limit*,listingId*,offset*,platform*,start_date*,status*,updated_since*}", pathParameters)
+        public ReservationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations{?account*,airbnb_listing_id*,checkInAfter*,checkInBefore*,checkInFrom*,checkInTo*,checkOutAfter*,checkOutBefore*,check_in_after*,check_in_before*,check_out_after*,check_out_before*,confirmationCode*,confirmation_code*,cursor*,end_date*,include*,include_total*,limit*,listingId*,offset*,platform*,start_date*,status*,updated_since*}", pathParameters)
         {
         }
         /// <summary>
@@ -74,7 +74,7 @@ namespace Repull.SDK.V1.Reservations
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReservationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations{?account*,checkInAfter*,checkInBefore*,checkInFrom*,checkInTo*,checkOutAfter*,checkOutBefore*,check_in_after*,check_in_before*,check_out_after*,check_out_before*,confirmationCode*,confirmation_code*,cursor*,end_date*,include_total*,limit*,listingId*,offset*,platform*,start_date*,status*,updated_since*}", rawUrl)
+        public ReservationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/reservations{?account*,airbnb_listing_id*,checkInAfter*,checkInBefore*,checkInFrom*,checkInTo*,checkOutAfter*,checkOutBefore*,check_in_after*,check_in_before*,check_out_after*,check_out_before*,confirmationCode*,confirmation_code*,cursor*,end_date*,include*,include_total*,limit*,listingId*,offset*,platform*,start_date*,status*,updated_since*}", rawUrl)
         {
         }
         /// <summary>
@@ -207,6 +207,16 @@ namespace Repull.SDK.V1.Reservations
             [QueryParameter("account")]
             public string Account { get; set; }
 #endif
+            /// <summary>Airbnb&apos;s own listing id: the Airbnb bookings of the listing linked to it. This is what `listing_id` meant on `GET /v1/channels/airbnb/reservations`; here `listing_id` is the Repull listing id. An Airbnb id not linked in this workspace returns an empty page.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("airbnb_listing_id")]
+            public string? AirbnbListingId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("airbnb_listing_id")]
+            public string AirbnbListingId { get; set; }
+#endif
             /// <summary>Check-in date &gt;= this value</summary>
             public Date? Check_in_after { get; set; }
             /// <summary>Check-in date &lt;= this value</summary>
@@ -272,6 +282,20 @@ namespace Repull.SDK.V1.Reservations
             [Obsolete("")]
             [QueryParameter("end_date")]
             public Date? EndDate { get; set; }
+            /// <summary>`channel_data` adds `channelData` to each row: the booking as its channel describes it, from Repull&apos;s stored copy — for Airbnb the row `GET /v1/channels/airbnb/reservations` returns (raw Airbnb status, Airbnb listing and guest ids, account, payout), for tiket.com the rows of `GET /v1/channels/tiket/reservations` (one per room). Other rows carry `channelData: null` on the list; `GET /v1/reservations/{id}?include=channel_data` also reads Booking.com, Vrbo and Expedia live.</summary>
+            [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include")]
+            public string? Include { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include")]
+            public string Include { get; set; }
+#endif
+            /// <summary>`channel_data` adds `channelData` to each row: the booking as its channel describes it, from Repull&apos;s stored copy — for Airbnb the row `GET /v1/channels/airbnb/reservations` returns (raw Airbnb status, Airbnb listing and guest ids, account, payout), for tiket.com the rows of `GET /v1/channels/tiket/reservations` (one per room). Other rows carry `channelData: null` on the list; `GET /v1/reservations/{id}?include=channel_data` also reads Booking.com, Vrbo and Expedia live.</summary>
+            [QueryParameter("include")]
+            public global::Repull.SDK.V1.Reservations.GetIncludeQueryParameterType? IncludeAsGetIncludeQueryParameterType { get; set; }
             /// <summary>When `true` (default), the response&apos;s `pagination.total` carries the count of rows matching the current filter, across all pages. Pass `false` to skip the count for very large workspaces where the per-page COUNT(*) cost matters.</summary>
             [QueryParameter("include_total")]
             public bool? IncludeTotal { get; set; }
@@ -298,7 +322,7 @@ namespace Repull.SDK.V1.Reservations
             [Obsolete("")]
             [QueryParameter("start_date")]
             public Date? StartDate { get; set; }
-            /// <summary>Filter by lifecycle status. **Case-insensitive** — `confirmed`, `Confirmed`, and `CONFIRMED` all match. Each public value expands to the full set of internal sub-states server-side: `confirmed` matches `accept`/`confirmed`/`modified`, `cancelled` matches every cancellation sub-state (`cancelled_by_host`, `declined`, `expired`, etc.), `pending` covers three different situations, told apart by `pendingReason` on each reservation: a booking **request** awaiting the host (`host_approval` — answer it with `POST /v1/reservations/{id}/accept` or `/decline` before its `respondBy`), and a booking Airbnb is holding for the guest to pay (`guest_payment`) or to complete identity verification (`guest_verification`), which need no action from the host. `completed` is a derived state — combine `status=confirmed` with `check_out_before=&lt;today&gt;` to filter for past stays. `pending` lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under `cancelled` with `statusDetail: &quot;request_expired&quot;` instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with `GET /v1/inquiries`.</summary>
+            /// <summary>Filter by lifecycle status. Airbnb&apos;s own status names are accepted too, so a filter moved from `GET /v1/channels/airbnb/reservations` keeps working: `accepted` (= `confirmed`), `denied` (the host declined the request), `request_voided`, `expired` (a request nobody answered in time) and `failed_verification`. **Case-insensitive** — `confirmed`, `Confirmed`, and `CONFIRMED` all match. Each public value expands to the full set of internal sub-states server-side: `confirmed` matches `accept`/`confirmed`/`modified`, `cancelled` matches every cancellation sub-state (`cancelled_by_host`, `declined`, `expired`, etc.), `pending` covers three different situations, told apart by `pendingReason` on each reservation: a booking **request** awaiting the host (`host_approval` — answer it with `POST /v1/reservations/{id}/accept` or `/decline` before its `respondBy`), and a booking Airbnb is holding for the guest to pay (`guest_payment`) or to complete identity verification (`guest_verification`), which need no action from the host. `completed` is a derived state — combine `status=confirmed` with `check_out_before=&lt;today&gt;` to filter for past stays. `pending` lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under `cancelled` with `statusDetail: &quot;request_expired&quot;` instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with `GET /v1/inquiries`.</summary>
             [Obsolete("This property is deprecated, use StatusAsGetStatusQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -309,7 +333,7 @@ namespace Repull.SDK.V1.Reservations
             [QueryParameter("status")]
             public string Status { get; set; }
 #endif
-            /// <summary>Filter by lifecycle status. **Case-insensitive** — `confirmed`, `Confirmed`, and `CONFIRMED` all match. Each public value expands to the full set of internal sub-states server-side: `confirmed` matches `accept`/`confirmed`/`modified`, `cancelled` matches every cancellation sub-state (`cancelled_by_host`, `declined`, `expired`, etc.), `pending` covers three different situations, told apart by `pendingReason` on each reservation: a booking **request** awaiting the host (`host_approval` — answer it with `POST /v1/reservations/{id}/accept` or `/decline` before its `respondBy`), and a booking Airbnb is holding for the guest to pay (`guest_payment`) or to complete identity verification (`guest_verification`), which need no action from the host. `completed` is a derived state — combine `status=confirmed` with `check_out_before=&lt;today&gt;` to filter for past stays. `pending` lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under `cancelled` with `statusDetail: &quot;request_expired&quot;` instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with `GET /v1/inquiries`.</summary>
+            /// <summary>Filter by lifecycle status. Airbnb&apos;s own status names are accepted too, so a filter moved from `GET /v1/channels/airbnb/reservations` keeps working: `accepted` (= `confirmed`), `denied` (the host declined the request), `request_voided`, `expired` (a request nobody answered in time) and `failed_verification`. **Case-insensitive** — `confirmed`, `Confirmed`, and `CONFIRMED` all match. Each public value expands to the full set of internal sub-states server-side: `confirmed` matches `accept`/`confirmed`/`modified`, `cancelled` matches every cancellation sub-state (`cancelled_by_host`, `declined`, `expired`, etc.), `pending` covers three different situations, told apart by `pendingReason` on each reservation: a booking **request** awaiting the host (`host_approval` — answer it with `POST /v1/reservations/{id}/accept` or `/decline` before its `respondBy`), and a booking Airbnb is holding for the guest to pay (`guest_payment`) or to complete identity verification (`guest_verification`), which need no action from the host. `completed` is a derived state — combine `status=confirmed` with `check_out_before=&lt;today&gt;` to filter for past stays. `pending` lists only bookings that can still go ahead: a request the channel already let lapse (Airbnb expires a request 24 hours after the guest asks) and any pending booking whose check-in date has passed are left out and appear under `cancelled` with `statusDetail: &quot;request_expired&quot;` instead. The stored record is not changed — this is derived when you read it. Airbnb **inquiries** (questions before booking) are not reservations: list them with `GET /v1/inquiries`.</summary>
             [QueryParameter("status")]
             public global::Repull.SDK.V1.Reservations.GetStatusQueryParameterType? StatusAsGetStatusQueryParameterType { get; set; }
             /// <summary>Incremental sync: return only records whose `updatedAt` is at or after this instant. This is the only filter on record **mutation** time — every `check_*` filter targets guest **stay** dates.**Accepted formats.** ISO 8601, with `Z` or a numeric offset — both work:- `2026-08-01T00:00:00Z`- `2026-08-01T00:00:00.123Z`- `2026-08-01T00:00:00+00:00`- `2026-08-01T02:30:00-07:00` (offset colon optional: `-0700`)- `2026-08-01T00:00` (seconds optional)- `2026-08-01T00:00:00` — no zone designator, interpreted as **UTC**- `2026-08-01` — date only, means midnight UTCAnything else returns 422 `invalid_params` naming the field; the value is never silently ignored.**Ordering changes when you pass this.** Results are ordered `updatedAt ASC, id ASC` (instead of the endpoint default) and the cursor keys on the same pair. That is required for correctness: under the default ordering a record amended mid-walk can move behind the cursor and never be emitted — which is exactly the event you are polling for. Ascending mutation time is monotonic with the cursor, so anything touched during a walk resurfaces later in it or on the next poll.**Cursors are not interchangeable between the two orderings.** Keep `updated_since` on every page of an incremental walk; replaying a cursor from the other ordering returns 422 rather than a page that silently skips rows.**Watermark.** The bound is inclusive (`updatedAt &gt;= value`), so the last row of the final page is the watermark for the next poll — re-polling with it re-emits that row. Delivery is at-least-once; upsert by `id`.</summary>
