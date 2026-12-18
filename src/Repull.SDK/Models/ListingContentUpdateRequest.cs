@@ -252,6 +252,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("title", value); }
         }
 #endif
+        /// <summary>The fields only Vrbo shows, stored with the listing and sent by `POST /v1/listings/{id}/publish/vrbo` (a creation, or a push onto a listing already on Vrbo). Partial: a key you send replaces that field, `null` removes it, a key you leave out keeps its value; `amenities` and `roomDescriptions` are replaced whole. The whole object is checked before anything is written; a refusal names the field (`vrbo.amenities`, …). Field-by-field map: https://repull.dev/docs/channels/vrbo/listing-content#vrbo-field-map.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo? Vrbo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo?>("vrbo"); }
+            set { BackingStore?.Set("vrbo", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo Vrbo
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo>("vrbo"); }
+            set { BackingStore?.Set("vrbo", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ListingContentUpdateRequest"/> and sets the default values.
         /// </summary>
@@ -294,6 +310,7 @@ namespace Repull.SDK.Models
                 { "rooms", n => { Rooms = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_rooms>(global::Repull.SDK.Models.ListingContentUpdateRequest_rooms.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
+                { "vrbo", n => { Vrbo = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo>(global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -318,6 +335,7 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_rooms>("rooms", Rooms);
             writer.WriteStringValue("summary", Summary);
             writer.WriteStringValue("title", Title);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo>("vrbo", Vrbo);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

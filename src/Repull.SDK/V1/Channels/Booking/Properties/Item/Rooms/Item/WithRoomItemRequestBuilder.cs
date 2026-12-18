@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions.Store;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.Names;
@@ -40,10 +41,9 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item
         {
         }
         /// <summary>
-        /// Give a Booking.com room a new name, and optionally a new unit type, without touching anything else. Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability or restrictions.`id` is a **Repull listing id** (as on `GET /v1/channels/booking/properties/{id}/rooms`); `roomId` is the Booking.com `roomId` from that endpoint. Any room of the listing&apos;s property can be renamed.Booking.com names rooms from a fixed list per unit type, not free text. Send `unitNameId`, or `name` with the exact text of a name. `GET /v1/channels/booking/properties/{id}/rooms/{roomId}/names` lists the names the room can take. A name that states a bedroom count (&quot;Two-Bedroom Apartment&quot;, &quot;Studio Apartment&quot; = none) must match the room&apos;s bedrooms on Booking.com.To change the unit type too, send `unitTypeId` with a name of that type. Booking.com changes the type on the same room; the room&apos;s beds and sub-rooms stay as they are.After the change the room is read back from Booking.com and the name it now holds is returned. Repull&apos;s stored copy of the room is updated, so `GET …/rooms` shows the new name. Sending the name the room already has changes nothing (`changed: false`).Refusals: `409 room_name_taken` (another room of the property has this name), `422 invalid_unit_name` (not a name for this unit type or bedroom count; `valid_values` lists the right ones), `422 invalid_unit_type`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property&apos;s rooms), `403 listing_inactive`, `409 ambiguous_booking_mapping` (listing on several properties: pass `?hotel_id=`), `422 booking_rejected`.
+        /// The room&apos;s max guests, adults, children and infants and its bathrooms, read live from Booking.com.`id` is a **Repull listing id**; `roomId` is the Booking.com `roomId` from `GET /v1/channels/booking/properties/{id}/rooms`.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.BookingRoomRenameResponse"/></returns>
-        /// <param name="body">Body of `PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send `unitNameId` or `name` (or both, naming the same name). Any other field is refused: prices, availability and restrictions are never sent from here.</param>
+        /// <returns>A <see cref="global::Repull.SDK.Models.BookingRoomSettingsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
@@ -54,11 +54,45 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.BookingRoomRenameResponse?> PatchAsync(global::Repull.SDK.Models.BookingRoomRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.BookingRoomSettingsResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.BookingRoomRenameResponse> PatchAsync(global::Repull.SDK.Models.BookingRoomRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.BookingRoomSettingsResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.BookingRoomSettingsResponse>(requestInfo, global::Repull.SDK.Models.BookingRoomSettingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Change a Booking.com room&apos;s name (and unit type), its occupancy (max guests, adults, children) and its bathrooms, without touching anything else. Send any combination.## Occupancy and bathrooms`maxGuests`, `maxAdults` and `maxChildren` go to the room&apos;s occupancy on Booking.com; adults and children can&apos;t be more than guests, and infants stay as they are. `bathrooms` sets how many bathrooms the room has, keeping the ones Booking.com already has and where they are; `bathroomDetails` sets the exact list (`[{&quot;type&quot;: &quot;private&quot;, &quot;location&quot;: &quot;ensuite&quot;}]`, `[]` for none). The room is read back and the answer is what Booking.com holds (`BookingRoomSettingsResponse`). The same values are stored on the listing that owns the room (`storedOnListingId`), so a later `POST /v1/listings/{id}/publish/booking` sends them again instead of reverting them. To set them on the listing first and publish later, use `PUT /v1/listings/{id}/content` with `occupancy.maxAdults`, `occupancy.maxChildren`, `occupancy.bathroomDetails`.When one part lands and Booking.com refuses another, the answer is 200 with `errors` naming the refused part and Booking.com&apos;s reason; when nothing lands it is `422 booking_rejected`.## NameGive a Booking.com room a new name, and optionally a new unit type, without touching anything else. Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability or restrictions.`id` is a **Repull listing id** (as on `GET /v1/channels/booking/properties/{id}/rooms`); `roomId` is the Booking.com `roomId` from that endpoint. Any room of the listing&apos;s property can be renamed.Booking.com names rooms from a fixed list per unit type, not free text. Send `unitNameId`, or `name` with the exact text of a name. `GET /v1/channels/booking/properties/{id}/rooms/{roomId}/names` lists the names the room can take. A name that states a bedroom count (&quot;Two-Bedroom Apartment&quot;, &quot;Studio Apartment&quot; = none) must match the room&apos;s bedrooms on Booking.com.To change the unit type too, send `unitTypeId` with a name of that type. Booking.com changes the type on the same room; the room&apos;s beds and sub-rooms stay as they are.After the change the room is read back from Booking.com and the name it now holds is returned. Repull&apos;s stored copy of the room is updated, so `GET …/rooms` shows the new name. Sending the name the room already has changes nothing (`changed: false`).Refusals: `409 room_name_taken` (another room of the property has this name), `422 invalid_unit_name` (not a name for this unit type or bedroom count; `valid_values` lists the right ones), `422 invalid_unit_type`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property&apos;s rooms), `403 listing_inactive`, `409 ambiguous_booking_mapping` (listing on several properties: pass `?hotel_id=`), `422 booking_rejected`.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse"/></returns>
+        /// <param name="body">Body of `PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send any of: a new name (`unitNameId` or `name`, optionally with `unitTypeId`); the room&apos;s occupancy (`maxGuests`, `maxAdults`, `maxChildren`); its bathrooms (`bathrooms` as a count, or `bathroomDetails` as the layout). Any other field is refused: prices, availability and restrictions are never sent from here.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse?> PatchAsWithRoomPatchResponseAsync(global::Repull.SDK.Models.BookingRoomRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse> PatchAsWithRoomPatchResponseAsync(global::Repull.SDK.Models.BookingRoomRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -72,13 +106,68 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item
                 { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.BookingRoomRenameResponse>(requestInfo, global::Repull.SDK.Models.BookingRoomRenameResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse>(requestInfo, global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Give a Booking.com room a new name, and optionally a new unit type, without touching anything else. Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability or restrictions.`id` is a **Repull listing id** (as on `GET /v1/channels/booking/properties/{id}/rooms`); `roomId` is the Booking.com `roomId` from that endpoint. Any room of the listing&apos;s property can be renamed.Booking.com names rooms from a fixed list per unit type, not free text. Send `unitNameId`, or `name` with the exact text of a name. `GET /v1/channels/booking/properties/{id}/rooms/{roomId}/names` lists the names the room can take. A name that states a bedroom count (&quot;Two-Bedroom Apartment&quot;, &quot;Studio Apartment&quot; = none) must match the room&apos;s bedrooms on Booking.com.To change the unit type too, send `unitTypeId` with a name of that type. Booking.com changes the type on the same room; the room&apos;s beds and sub-rooms stay as they are.After the change the room is read back from Booking.com and the name it now holds is returned. Repull&apos;s stored copy of the room is updated, so `GET …/rooms` shows the new name. Sending the name the room already has changes nothing (`changed: false`).Refusals: `409 room_name_taken` (another room of the property has this name), `422 invalid_unit_name` (not a name for this unit type or bedroom count; `valid_values` lists the right ones), `422 invalid_unit_type`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property&apos;s rooms), `403 listing_inactive`, `409 ambiguous_booking_mapping` (listing on several properties: pass `?hotel_id=`), `422 booking_rejected`.
+        /// Change a Booking.com room&apos;s name (and unit type), its occupancy (max guests, adults, children) and its bathrooms, without touching anything else. Send any combination.## Occupancy and bathrooms`maxGuests`, `maxAdults` and `maxChildren` go to the room&apos;s occupancy on Booking.com; adults and children can&apos;t be more than guests, and infants stay as they are. `bathrooms` sets how many bathrooms the room has, keeping the ones Booking.com already has and where they are; `bathroomDetails` sets the exact list (`[{&quot;type&quot;: &quot;private&quot;, &quot;location&quot;: &quot;ensuite&quot;}]`, `[]` for none). The room is read back and the answer is what Booking.com holds (`BookingRoomSettingsResponse`). The same values are stored on the listing that owns the room (`storedOnListingId`), so a later `POST /v1/listings/{id}/publish/booking` sends them again instead of reverting them. To set them on the listing first and publish later, use `PUT /v1/listings/{id}/content` with `occupancy.maxAdults`, `occupancy.maxChildren`, `occupancy.bathroomDetails`.When one part lands and Booking.com refuses another, the answer is 200 with `errors` naming the refused part and Booking.com&apos;s reason; when nothing lands it is `422 booking_rejected`.## NameGive a Booking.com room a new name, and optionally a new unit type, without touching anything else. Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability or restrictions.`id` is a **Repull listing id** (as on `GET /v1/channels/booking/properties/{id}/rooms`); `roomId` is the Booking.com `roomId` from that endpoint. Any room of the listing&apos;s property can be renamed.Booking.com names rooms from a fixed list per unit type, not free text. Send `unitNameId`, or `name` with the exact text of a name. `GET /v1/channels/booking/properties/{id}/rooms/{roomId}/names` lists the names the room can take. A name that states a bedroom count (&quot;Two-Bedroom Apartment&quot;, &quot;Studio Apartment&quot; = none) must match the room&apos;s bedrooms on Booking.com.To change the unit type too, send `unitTypeId` with a name of that type. Booking.com changes the type on the same room; the room&apos;s beds and sub-rooms stay as they are.After the change the room is read back from Booking.com and the name it now holds is returned. Repull&apos;s stored copy of the room is updated, so `GET …/rooms` shows the new name. Sending the name the room already has changes nothing (`changed: false`).Refusals: `409 room_name_taken` (another room of the property has this name), `422 invalid_unit_name` (not a name for this unit type or bedroom count; `valid_values` lists the right ones), `422 invalid_unit_type`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property&apos;s rooms), `403 listing_inactive`, `409 ambiguous_booking_mapping` (listing on several properties: pass `?hotel_id=`), `422 booking_rejected`.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse"/></returns>
+        /// <param name="body">Body of `PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send any of: a new name (`unitNameId` or `name`, optionally with `unitTypeId`); the room&apos;s occupancy (`maxGuests`, `maxAdults`, `maxChildren`); its bathrooms (`bathrooms` as a count, or `bathroomDetails` as the layout). Any other field is refused: prices, availability and restrictions are never sent from here.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        [Obsolete("This method is obsolete. Use PatchAsWithRoomPatchResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse?> PatchAsync(global::Repull.SDK.Models.BookingRoomRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse> PatchAsync(global::Repull.SDK.Models.BookingRoomRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse>(requestInfo, global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// The room&apos;s max guests, adults, children and infants and its bathrooms, read live from Booking.com.`id` is a **Repull listing id**; `roomId` is the Booking.com `roomId` from `GET /v1/channels/booking/properties/{id}/rooms`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Body of `PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send `unitNameId` or `name` (or both, naming the same name). Any other field is refused: prices, availability and restrictions are never sent from here.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Change a Booking.com room&apos;s name (and unit type), its occupancy (max guests, adults, children) and its bathrooms, without touching anything else. Send any combination.## Occupancy and bathrooms`maxGuests`, `maxAdults` and `maxChildren` go to the room&apos;s occupancy on Booking.com; adults and children can&apos;t be more than guests, and infants stay as they are. `bathrooms` sets how many bathrooms the room has, keeping the ones Booking.com already has and where they are; `bathroomDetails` sets the exact list (`[{&quot;type&quot;: &quot;private&quot;, &quot;location&quot;: &quot;ensuite&quot;}]`, `[]` for none). The room is read back and the answer is what Booking.com holds (`BookingRoomSettingsResponse`). The same values are stored on the listing that owns the room (`storedOnListingId`), so a later `POST /v1/listings/{id}/publish/booking` sends them again instead of reverting them. To set them on the listing first and publish later, use `PUT /v1/listings/{id}/content` with `occupancy.maxAdults`, `occupancy.maxChildren`, `occupancy.bathroomDetails`.When one part lands and Booking.com refuses another, the answer is 200 with `errors` naming the refused part and Booking.com&apos;s reason; when nothing lands it is `422 booking_rejected`.## NameGive a Booking.com room a new name, and optionally a new unit type, without touching anything else. Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability or restrictions.`id` is a **Repull listing id** (as on `GET /v1/channels/booking/properties/{id}/rooms`); `roomId` is the Booking.com `roomId` from that endpoint. Any room of the listing&apos;s property can be renamed.Booking.com names rooms from a fixed list per unit type, not free text. Send `unitNameId`, or `name` with the exact text of a name. `GET /v1/channels/booking/properties/{id}/rooms/{roomId}/names` lists the names the room can take. A name that states a bedroom count (&quot;Two-Bedroom Apartment&quot;, &quot;Studio Apartment&quot; = none) must match the room&apos;s bedrooms on Booking.com.To change the unit type too, send `unitTypeId` with a name of that type. Booking.com changes the type on the same room; the room&apos;s beds and sub-rooms stay as they are.After the change the room is read back from Booking.com and the name it now holds is returned. Repull&apos;s stored copy of the room is updated, so `GET …/rooms` shows the new name. Sending the name the room already has changes nothing (`changed: false`).Refusals: `409 room_name_taken` (another room of the property has this name), `422 invalid_unit_name` (not a name for this unit type or bedroom count; `valid_values` lists the right ones), `422 invalid_unit_type`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property&apos;s rooms), `403 listing_inactive`, `409 ambiguous_booking_mapping` (listing on several properties: pass `?hotel_id=`), `422 booking_rejected`.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Body of `PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send any of: a new name (`unitNameId` or `name`, optionally with `unitTypeId`); the room&apos;s occupancy (`maxGuests`, `maxAdults`, `maxChildren`); its bathrooms (`bathrooms` as a count, or `bathroomDetails` as the layout). Any other field is refused: prices, availability and restrictions are never sent from here.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -106,7 +195,32 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item
             return new global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Give a Booking.com room a new name, and optionally a new unit type, without touching anything else. Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability or restrictions.`id` is a **Repull listing id** (as on `GET /v1/channels/booking/properties/{id}/rooms`); `roomId` is the Booking.com `roomId` from that endpoint. Any room of the listing&apos;s property can be renamed.Booking.com names rooms from a fixed list per unit type, not free text. Send `unitNameId`, or `name` with the exact text of a name. `GET /v1/channels/booking/properties/{id}/rooms/{roomId}/names` lists the names the room can take. A name that states a bedroom count (&quot;Two-Bedroom Apartment&quot;, &quot;Studio Apartment&quot; = none) must match the room&apos;s bedrooms on Booking.com.To change the unit type too, send `unitTypeId` with a name of that type. Booking.com changes the type on the same room; the room&apos;s beds and sub-rooms stay as they are.After the change the room is read back from Booking.com and the name it now holds is returned. Repull&apos;s stored copy of the room is updated, so `GET …/rooms` shows the new name. Sending the name the room already has changes nothing (`changed: false`).Refusals: `409 room_name_taken` (another room of the property has this name), `422 invalid_unit_name` (not a name for this unit type or bedroom count; `valid_values` lists the right ones), `422 invalid_unit_type`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property&apos;s rooms), `403 listing_inactive`, `409 ambiguous_booking_mapping` (listing on several properties: pass `?hotel_id=`), `422 booking_rejected`.
+        /// The room&apos;s max guests, adults, children and infants and its bathrooms, read live from Booking.com.`id` is a **Repull listing id**; `roomId` is the Booking.com `roomId` from `GET /v1/channels/booking/properties/{id}/rooms`.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithRoomItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Booking.com hotel id, when the listing is on more than one property.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("hotel_id")]
+            public string? HotelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("hotel_id")]
+            public string HotelId { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithRoomItemRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderGetQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Change a Booking.com room&apos;s name (and unit type), its occupancy (max guests, adults, children) and its bathrooms, without touching anything else. Send any combination.## Occupancy and bathrooms`maxGuests`, `maxAdults` and `maxChildren` go to the room&apos;s occupancy on Booking.com; adults and children can&apos;t be more than guests, and infants stay as they are. `bathrooms` sets how many bathrooms the room has, keeping the ones Booking.com already has and where they are; `bathroomDetails` sets the exact list (`[{&quot;type&quot;: &quot;private&quot;, &quot;location&quot;: &quot;ensuite&quot;}]`, `[]` for none). The room is read back and the answer is what Booking.com holds (`BookingRoomSettingsResponse`). The same values are stored on the listing that owns the room (`storedOnListingId`), so a later `POST /v1/listings/{id}/publish/booking` sends them again instead of reverting them. To set them on the listing first and publish later, use `PUT /v1/listings/{id}/content` with `occupancy.maxAdults`, `occupancy.maxChildren`, `occupancy.bathroomDetails`.When one part lands and Booking.com refuses another, the answer is 200 with `errors` naming the refused part and Booking.com&apos;s reason; when nothing lands it is `422 booking_rejected`.## NameGive a Booking.com room a new name, and optionally a new unit type, without touching anything else. Only the name (and, for a type change, the type) is sent to Booking.com: never prices, availability or restrictions.`id` is a **Repull listing id** (as on `GET /v1/channels/booking/properties/{id}/rooms`); `roomId` is the Booking.com `roomId` from that endpoint. Any room of the listing&apos;s property can be renamed.Booking.com names rooms from a fixed list per unit type, not free text. Send `unitNameId`, or `name` with the exact text of a name. `GET /v1/channels/booking/properties/{id}/rooms/{roomId}/names` lists the names the room can take. A name that states a bedroom count (&quot;Two-Bedroom Apartment&quot;, &quot;Studio Apartment&quot; = none) must match the room&apos;s bedrooms on Booking.com.To change the unit type too, send `unitTypeId` with a name of that type. Booking.com changes the type on the same room; the room&apos;s beds and sub-rooms stay as they are.After the change the room is read back from Booking.com and the name it now holds is returned. Repull&apos;s stored copy of the room is updated, so `GET …/rooms` shows the new name. Sending the name the room already has changes nothing (`changed: false`).Refusals: `409 room_name_taken` (another room of the property has this name), `422 invalid_unit_name` (not a name for this unit type or bedroom count; `valid_values` lists the right ones), `422 invalid_unit_type`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property&apos;s rooms), `403 listing_inactive`, `409 ambiguous_booking_mapping` (listing on several properties: pass `?hotel_id=`), `422 booking_rejected`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithRoomItemRequestBuilderPatchQueryParameters 
@@ -129,6 +243,206 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithRoomItemRequestBuilderPatchRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomItemRequestBuilderPatchQueryParameters>
         {
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.BookingRoomRenameResponse"/>, <see cref="global::Repull.SDK.Models.BookingRoomSettingsResponse"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithRoomPatchResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingRoomRenameResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingRoomRenameResponse? BookingRoomRenameResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomRenameResponse?>("BookingRoomRenameResponse"); }
+                set { BackingStore?.Set("BookingRoomRenameResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingRoomRenameResponse BookingRoomRenameResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomRenameResponse>("BookingRoomRenameResponse"); }
+                set { BackingStore?.Set("BookingRoomRenameResponse", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingRoomSettingsResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingRoomSettingsResponse? BookingRoomSettingsResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomSettingsResponse?>("BookingRoomSettingsResponse"); }
+                set { BackingStore?.Set("BookingRoomSettingsResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingRoomSettingsResponse BookingRoomSettingsResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomSettingsResponse>("BookingRoomSettingsResponse"); }
+                set { BackingStore?.Set("BookingRoomSettingsResponse", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse"/> and sets the default values.
+            /// </summary>
+            public WithRoomPatchResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomPatchResponse();
+                if("BookingRoomRenameResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingRoomRenameResponse = new global::Repull.SDK.Models.BookingRoomRenameResponse();
+                }
+                else if("BookingRoomSettingsResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingRoomSettingsResponse = new global::Repull.SDK.Models.BookingRoomSettingsResponse();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BookingRoomRenameResponse != null)
+                {
+                    return BookingRoomRenameResponse.GetFieldDeserializers();
+                }
+                else if(BookingRoomSettingsResponse != null)
+                {
+                    return BookingRoomSettingsResponse.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(BookingRoomRenameResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingRoomRenameResponse>(null, BookingRoomRenameResponse);
+                }
+                else if(BookingRoomSettingsResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingRoomSettingsResponse>(null, BookingRoomSettingsResponse);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.BookingRoomRenameResponse"/>, <see cref="global::Repull.SDK.Models.BookingRoomSettingsResponse"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithRoomResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingRoomRenameResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingRoomRenameResponse? BookingRoomRenameResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomRenameResponse?>("BookingRoomRenameResponse"); }
+                set { BackingStore?.Set("BookingRoomRenameResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingRoomRenameResponse BookingRoomRenameResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomRenameResponse>("BookingRoomRenameResponse"); }
+                set { BackingStore?.Set("BookingRoomRenameResponse", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingRoomSettingsResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingRoomSettingsResponse? BookingRoomSettingsResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomSettingsResponse?>("BookingRoomSettingsResponse"); }
+                set { BackingStore?.Set("BookingRoomSettingsResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingRoomSettingsResponse BookingRoomSettingsResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingRoomSettingsResponse>("BookingRoomSettingsResponse"); }
+                set { BackingStore?.Set("BookingRoomSettingsResponse", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse"/> and sets the default values.
+            /// </summary>
+            public WithRoomResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder.WithRoomResponse();
+                if("BookingRoomRenameResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingRoomRenameResponse = new global::Repull.SDK.Models.BookingRoomRenameResponse();
+                }
+                else if("BookingRoomSettingsResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingRoomSettingsResponse = new global::Repull.SDK.Models.BookingRoomSettingsResponse();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BookingRoomRenameResponse != null)
+                {
+                    return BookingRoomRenameResponse.GetFieldDeserializers();
+                }
+                else if(BookingRoomSettingsResponse != null)
+                {
+                    return BookingRoomSettingsResponse.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(BookingRoomRenameResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingRoomRenameResponse>(null, BookingRoomRenameResponse);
+                }
+                else if(BookingRoomSettingsResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingRoomSettingsResponse>(null, BookingRoomSettingsResponse);
+                }
+            }
         }
     }
 }

@@ -47,7 +47,7 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
             set { BackingStore?.Set("propertyId", value); }
         }
 #endif
-        /// <summary>Update only: push just these sections (default: all of them).</summary>
+        /// <summary>Update only: push just these sections (default: all of them except `rooms`, which is pushed only when named).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboPostRequestBody_sections?>? Sections

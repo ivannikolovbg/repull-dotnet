@@ -75,6 +75,22 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
             get { return BackingStore?.Get<DateTimeOffset?>("finishedAt"); }
             set { BackingStore?.Set("finishedAt", value); }
         }
+        /// <summary>Creation, once `linked`: the push that writes what the creation itself does not — the listing&apos;s `vrbo` fields (Vrbo amenity values, Additional info, story, custom rules, welcome guide), living rooms with beds and room descriptions. Poll it with its `jobId`; `null` `jobId` with no `error` means there was nothing more to write. When it could not start (`error`, e.g. Vrbo paused the account), the next read of the creation starts it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboGetResponse_job_followUp? FollowUp
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboGetResponse_job_followUp?>("followUp"); }
+            set { BackingStore?.Set("followUp", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboGetResponse_job_followUp FollowUp
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboGetResponse_job_followUp>("followUp"); }
+            set { BackingStore?.Set("followUp", value); }
+        }
+#endif
         /// <summary>Pass to `GET /v1/listings/{id}/publish/vrbo?jobId=`. A creation is `vrbo_&lt;n&gt;_&lt;n&gt;`, a push onto an existing Vrbo listing `vrbo_push_&lt;n&gt;_&lt;n&gt;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -263,6 +279,7 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
                 { "adjustments", n => { Adjustments = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "error", n => { Error = n.GetStringValue(); } },
                 { "finishedAt", n => { FinishedAt = n.GetDateTimeOffsetValue(); } },
+                { "followUp", n => { FollowUp = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboGetResponse_job_followUp>(global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboGetResponse_job_followUp.CreateFromDiscriminatorValue); } },
                 { "jobId", n => { JobId = n.GetStringValue(); } },
                 { "linked", n => { Linked = n.GetBoolValue(); } },
                 { "listingId", n => { ListingId = n.GetIntValue(); } },
@@ -289,6 +306,7 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
             writer.WriteCollectionOfPrimitiveValues<string>("adjustments", Adjustments);
             writer.WriteStringValue("error", Error);
             writer.WriteDateTimeOffsetValue("finishedAt", FinishedAt);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboGetResponse_job_followUp>("followUp", FollowUp);
             writer.WriteStringValue("jobId", JobId);
             writer.WriteBoolValue("linked", Linked);
             writer.WriteIntValue("listingId", ListingId);

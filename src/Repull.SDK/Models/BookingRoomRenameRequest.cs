@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Body of `PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send `unitNameId` or `name` (or both, naming the same name). Any other field is refused: prices, availability and restrictions are never sent from here.
+    /// Body of `PATCH /v1/channels/booking/properties/{id}/rooms/{roomId}`. Send any of: a new name (`unitNameId` or `name`, optionally with `unitTypeId`); the room&apos;s occupancy (`maxGuests`, `maxAdults`, `maxChildren`); its bathrooms (`bathrooms` as a count, or `bathroomDetails` as the layout). Any other field is refused: prices, availability and restrictions are never sent from here.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BookingRoomRenameRequest : IAdditionalDataHolder, IBackedModel, IParsable
@@ -22,6 +22,46 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The room&apos;s bathrooms, exactly: replaces what Booking.com has. `[]` removes them all. Send this or `bathrooms`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.BookingRoomRenameRequest_bathroomDetails>? BathroomDetails
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.BookingRoomRenameRequest_bathroomDetails>?>("bathroomDetails"); }
+            set { BackingStore?.Set("bathroomDetails", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.BookingRoomRenameRequest_bathroomDetails> BathroomDetails
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.BookingRoomRenameRequest_bathroomDetails>>("bathroomDetails"); }
+            set { BackingStore?.Set("bathroomDetails", value); }
+        }
+#endif
+        /// <summary>How many bathrooms the room has. Booking.com&apos;s existing bathrooms (and where they are) are kept; private ones are added or the last ones removed to reach the count. Send this or `bathroomDetails`.</summary>
+        public int? Bathrooms
+        {
+            get { return BackingStore?.Get<int?>("bathrooms"); }
+            set { BackingStore?.Set("bathrooms", value); }
+        }
+        /// <summary>Max adults, at most max guests. Booking.com prices an RLO rate for up to this many adults.</summary>
+        public int? MaxAdults
+        {
+            get { return BackingStore?.Get<int?>("maxAdults"); }
+            set { BackingStore?.Set("maxAdults", value); }
+        }
+        /// <summary>Max children (ages 3-17), at most max guests. Infants are left as they are.</summary>
+        public int? MaxChildren
+        {
+            get { return BackingStore?.Get<int?>("maxChildren"); }
+            set { BackingStore?.Set("maxChildren", value); }
+        }
+        /// <summary>Max guests in the room.</summary>
+        public int? MaxGuests
+        {
+            get { return BackingStore?.Get<int?>("maxGuests"); }
+            set { BackingStore?.Set("maxGuests", value); }
+        }
         /// <summary>The exact text of a Booking.com unit name (case-insensitive), resolved to its id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -76,6 +116,11 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "bathroomDetails", n => { BathroomDetails = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.BookingRoomRenameRequest_bathroomDetails>(global::Repull.SDK.Models.BookingRoomRenameRequest_bathroomDetails.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "bathrooms", n => { Bathrooms = n.GetIntValue(); } },
+                { "maxAdults", n => { MaxAdults = n.GetIntValue(); } },
+                { "maxChildren", n => { MaxChildren = n.GetIntValue(); } },
+                { "maxGuests", n => { MaxGuests = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "unitNameId", n => { UnitNameId = n.GetIntValue(); } },
                 { "unitTypeId", n => { UnitTypeId = n.GetIntValue(); } },
@@ -88,6 +133,11 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.BookingRoomRenameRequest_bathroomDetails>("bathroomDetails", BathroomDetails);
+            writer.WriteIntValue("bathrooms", Bathrooms);
+            writer.WriteIntValue("maxAdults", MaxAdults);
+            writer.WriteIntValue("maxChildren", MaxChildren);
+            writer.WriteIntValue("maxGuests", MaxGuests);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("unitNameId", UnitNameId);
             writer.WriteIntValue("unitTypeId", UnitTypeId);

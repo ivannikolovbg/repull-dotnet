@@ -44,5 +44,29 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
         #pragma warning disable CS1591
         Rates,
         #pragma warning restore CS1591
+        [EnumMember(Value = "story")]
+        #pragma warning disable CS1591
+        Story,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "additional-info")]
+        #pragma warning disable CS1591
+        AdditionalInfo,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "location")]
+        #pragma warning disable CS1591
+        Location,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "checkin-guide")]
+        #pragma warning disable CS1591
+        CheckinGuide,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "protection")]
+        #pragma warning disable CS1591
+        Protection,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "rooms")]
+        #pragma warning disable CS1591
+        Rooms,
+        #pragma warning restore CS1591
     }
 }

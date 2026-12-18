@@ -77,6 +77,41 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Change the property name guests see on Booking.com. Only the name is sent (Booking.com&apos;s Property API) — never rooms, prices or availability.`id` is a **Repull listing id**: the property is the one this listing is on (send `?hotel_id=` when it is on several; without it such a listing is refused with `409 ambiguous_booking_mapping`).The name is checked against Booking.com&apos;s rules before anything is sent: 3–255 characters, no emoji, none of `| &lt; &gt;`, and not all capitals (`422 invalid_params` naming `name`). Booking.com&apos;s own refusal comes back as `422 booking_rejected` with its reason. The property is read back and the name it now holds is returned; Repull&apos;s stored copy is updated. Sending the name it already has changes nothing (`changed: false`).To name a property when you create it, send `name` to `POST /v1/channels/booking/setup` `create-property`.Refusals: `422 invalid_params`, `422 booking_rejected`, `422 not_available_on_extranet` (property connected through the Extranet login), `409 ambiguous_booking_mapping`, `403 listing_inactive`, `404 not_found`.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.Models.BookingPropertyRenameResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.Models.BookingPropertyRenameResponse?> PatchAsync(global::Repull.SDK.Models.BookingPropertyRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.PropertiesItemRequestBuilder.PropertiesItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.Models.BookingPropertyRenameResponse> PatchAsync(global::Repull.SDK.Models.BookingPropertyRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.PropertiesItemRequestBuilder.PropertiesItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.BookingPropertyRenameResponse>(requestInfo, global::Repull.SDK.Models.BookingPropertyRenameResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Stop this listing&apos;s Booking.com property being sold, or start it again. `id` is a **Repull listing id**, not a Booking.com hotel id, as on the GET.**Booking.com has no unlist, so this is an availability write.** Airbnb has a real deactivate; Booking.com does not. `unlist` closes the mapped room across the whole forward window, so the property stops selling. `relist` is not its mirror image: it re-syncs the true calendar, so dates that are genuinely blocked (a reservation, an owner stay) stay blocked and only the closure `unlist` wrote lifts. Re-opening everything would sell dates that are not for sale.**Which property gets closed.** A listing can be mapped to more than one Booking.com property — the same unit re-listed under a new property keeps its old mapping, and workspaces routinely sit on five or six. With exactly one, send nothing. With several, name one with `hotelId` (or `?hotel_id=`); omit it and the request is refused with **`409 ambiguous_booking_mapping`** listing the candidates, and nothing is written. That refusal matters more here than on a publish: writing content into the wrong property is recoverable, closing the wrong property&apos;s availability takes real inventory off sale while the property you meant keeps selling. Naming a property this listing is not mapped to is a `404` that names the ones it is.**This does not change the listing in Repull.** `active` — what Repull bills and serves — is untouched by both actions and is deliberately not echoed in the response, so the two ideas can never be read as one field. To take a listing off the market on every channel at once, use `POST /v1/listings/{id}/offline`.**Opening and closing the property on Booking.com.** `open` runs Booking.com&apos;s readiness check and, only if it passes, opens the property. On a property that is not ready it changes nothing and answers **`422 booking_rejected`** with Booking.com&apos;s own reasons in `blockers` (for example &quot;Room 1554900501 does not have kitchen or kitchenette&quot;), so it is safe to ask. It opens a property Booking.com has in a build stage (`XML: Being built`, `XML: Ready to open`) or closed; an open property answers `changed: false`. `close` closes the property on Booking.com, with an optional `reason` (default `PROPERTY_NOT_AVAILABLE`). An inactive listing cannot be opened (`403 listing_inactive`), and neither can a property another inactive listing shares.**When Repull opens a property by itself.** Repull opens a Booking.com property automatically only while every listing mapped to it is active. Keep a listing that is not ready inactive and its property is never opened; activate it and Repull opens the property, provided Booking.com&apos;s own readiness check passes. Activate with `POST /v1/listings/status` (or `PATCH /v1/listings/{id}`); its response has a `bookingProperties` entry per property saying whether it opened. Deactivating never closes a property that is already open — use `close` for that.Any other action returns a structured `422` naming the ones that are supported. To push content use `POST /v1/listings/{id}/publish/booking`; to map rooms use `POST /v1/connect/booking/map-rooms`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.BookingPropertyActionResponse"/></returns>
@@ -139,6 +174,28 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item
             return requestInfo;
         }
         /// <summary>
+        /// Change the property name guests see on Booking.com. Only the name is sent (Booking.com&apos;s Property API) — never rooms, prices or availability.`id` is a **Repull listing id**: the property is the one this listing is on (send `?hotel_id=` when it is on several; without it such a listing is refused with `409 ambiguous_booking_mapping`).The name is checked against Booking.com&apos;s rules before anything is sent: 3–255 characters, no emoji, none of `| &lt; &gt;`, and not all capitals (`422 invalid_params` naming `name`). Booking.com&apos;s own refusal comes back as `422 booking_rejected` with its reason. The property is read back and the name it now holds is returned; Repull&apos;s stored copy is updated. Sending the name it already has changes nothing (`changed: false`).To name a property when you create it, send `name` to `POST /v1/channels/booking/setup` `create-property`.Refusals: `422 invalid_params`, `422 booking_rejected`, `422 not_available_on_extranet` (property connected through the Extranet login), `409 ambiguous_booking_mapping`, `403 listing_inactive`, `404 not_found`.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.Models.BookingPropertyRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.PropertiesItemRequestBuilder.PropertiesItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.Models.BookingPropertyRenameRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.PropertiesItemRequestBuilder.PropertiesItemRequestBuilderPatchQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
         /// Stop this listing&apos;s Booking.com property being sold, or start it again. `id` is a **Repull listing id**, not a Booking.com hotel id, as on the GET.**Booking.com has no unlist, so this is an availability write.** Airbnb has a real deactivate; Booking.com does not. `unlist` closes the mapped room across the whole forward window, so the property stops selling. `relist` is not its mirror image: it re-syncs the true calendar, so dates that are genuinely blocked (a reservation, an owner stay) stay blocked and only the closure `unlist` wrote lifts. Re-opening everything would sell dates that are not for sale.**Which property gets closed.** A listing can be mapped to more than one Booking.com property — the same unit re-listed under a new property keeps its old mapping, and workspaces routinely sit on five or six. With exactly one, send nothing. With several, name one with `hotelId` (or `?hotel_id=`); omit it and the request is refused with **`409 ambiguous_booking_mapping`** listing the candidates, and nothing is written. That refusal matters more here than on a publish: writing content into the wrong property is recoverable, closing the wrong property&apos;s availability takes real inventory off sale while the property you meant keeps selling. Naming a property this listing is not mapped to is a `404` that names the ones it is.**This does not change the listing in Repull.** `active` — what Repull bills and serves — is untouched by both actions and is deliberately not echoed in the response, so the two ideas can never be read as one field. To take a listing off the market on every channel at once, use `POST /v1/listings/{id}/offline`.**Opening and closing the property on Booking.com.** `open` runs Booking.com&apos;s readiness check and, only if it passes, opens the property. On a property that is not ready it changes nothing and answers **`422 booking_rejected`** with Booking.com&apos;s own reasons in `blockers` (for example &quot;Room 1554900501 does not have kitchen or kitchenette&quot;), so it is safe to ask. It opens a property Booking.com has in a build stage (`XML: Being built`, `XML: Ready to open`) or closed; an open property answers `changed: false`. `close` closes the property on Booking.com, with an optional `reason` (default `PROPERTY_NOT_AVAILABLE`). An inactive listing cannot be opened (`403 listing_inactive`), and neither can a property another inactive listing shares.**When Repull opens a property by itself.** Repull opens a Booking.com property automatically only while every listing mapped to it is active. Keep a listing that is not ready inactive and its property is never opened; activate it and Repull opens the property, provided Booking.com&apos;s own readiness check passes. Activate with `POST /v1/listings/status` (or `PATCH /v1/listings/{id}`); its response has a `bookingProperties` entry per property saying whether it opened. Deactivating never closes a property that is already open — use `close` for that.Any other action returns a structured `422` naming the ones that are supported. To push content use `POST /v1/listings/{id}/publish/booking`; to map rooms use `POST /v1/connect/booking/map-rooms`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -175,6 +232,31 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PropertiesItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Change the property name guests see on Booking.com. Only the name is sent (Booking.com&apos;s Property API) — never rooms, prices or availability.`id` is a **Repull listing id**: the property is the one this listing is on (send `?hotel_id=` when it is on several; without it such a listing is refused with `409 ambiguous_booking_mapping`).The name is checked against Booking.com&apos;s rules before anything is sent: 3–255 characters, no emoji, none of `| &lt; &gt;`, and not all capitals (`422 invalid_params` naming `name`). Booking.com&apos;s own refusal comes back as `422 booking_rejected` with its reason. The property is read back and the name it now holds is returned; Repull&apos;s stored copy is updated. Sending the name it already has changes nothing (`changed: false`).To name a property when you create it, send `name` to `POST /v1/channels/booking/setup` `create-property`.Refusals: `422 invalid_params`, `422 booking_rejected`, `422 not_available_on_extranet` (property connected through the Extranet login), `409 ambiguous_booking_mapping`, `403 listing_inactive`, `404 not_found`.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PropertiesItemRequestBuilderPatchQueryParameters 
+        {
+            /// <summary>Booking.com hotel id, when the listing is on more than one property.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("hotel_id")]
+            public string? HotelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("hotel_id")]
+            public string HotelId { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PropertiesItemRequestBuilderPatchRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.PropertiesItemRequestBuilder.PropertiesItemRequestBuilderPatchQueryParameters>
         {
         }
         /// <summary>

@@ -20,6 +20,22 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>How far ahead guests can book on Booking.com. `minHours`: at least this many hours before arrival (0 to 8640). `maxDays`: at most this many days ahead (1 to 360, Booking.com&apos;s limit). A field you leave out keeps its value; `null` in a field clears it; `advanceBooking: null` clears both, so Booking.com follows the listing&apos;s Airbnb settings again. Sent by the next `POST /v1/listings/{id}/publish/booking` and kept by every calendar push after it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking? AdvanceBooking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking?>("advanceBooking"); }
+            set { BackingStore?.Set("advanceBooking", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking AdvanceBooking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking>("advanceBooking"); }
+            set { BackingStore?.Set("advanceBooking", value); }
+        }
+#endif
         /// <summary>`false` keeps pets — and the pet fee — off Booking.com while `allowsPets` stays true for Airbnb and the other channels. The next Booking.com publish sets the property to &quot;pets not allowed&quot; and removes any pet fee (`PETFEE`) from it. `true` allows pets on Booking.com only. `null` clears the override, so Booking.com follows `allowsPets` again.</summary>
         public bool? AllowsPets
         {
@@ -54,6 +70,7 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "advanceBooking", n => { AdvanceBooking = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking>(global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking.CreateFromDiscriminatorValue); } },
                 { "allowsPets", n => { AllowsPets = n.GetBoolValue(); } },
             };
         }
@@ -64,6 +81,7 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking>("advanceBooking", AdvanceBooking);
             writer.WriteBoolValue("allowsPets", AllowsPets);
             writer.WriteAdditionalData(AdditionalData);
         }

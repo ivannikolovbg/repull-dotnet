@@ -21,7 +21,23 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Decimal, e.g. 1.5.</summary>
+        /// <summary>The bathrooms, one entry each. Booking.com: the room gets exactly these (it replaces Booking.com&apos;s list). `[]` = no bathrooms; `null` clears it, so only `bathrooms` (the count) is sent.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy_bathroomDetails>? BathroomDetails
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy_bathroomDetails>?>("bathroomDetails"); }
+            set { BackingStore?.Set("bathroomDetails", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy_bathroomDetails> BathroomDetails
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy_bathroomDetails>>("bathroomDetails"); }
+            set { BackingStore?.Set("bathroomDetails", value); }
+        }
+#endif
+        /// <summary>Decimal, e.g. 1.5 (0 to 20, in halves). Booking.com: the room gets this many bathrooms (a half bathroom counts as one); when it already has that many, Booking.com&apos;s own bathrooms (and where they are) are left alone. Send `bathroomDetails` to say what they are.</summary>
         public double? Bathrooms
         {
             get { return BackingStore?.Get<double?>("bathrooms"); }
@@ -38,6 +54,18 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<int?>("beds"); }
             set { BackingStore?.Set("beds", value); }
+        }
+        /// <summary>Max adults, at most `maxGuests`. Booking.com: the room&apos;s max adults (an RLO rate is priced for up to this many). `null`: same as `maxGuests`, which is what Booking.com gets when this is not set.</summary>
+        public int? MaxAdults
+        {
+            get { return BackingStore?.Get<int?>("maxAdults"); }
+            set { BackingStore?.Set("maxAdults", value); }
+        }
+        /// <summary>Max children (ages 3-17), at most `maxGuests`. Booking.com: the room&apos;s max children. `null`: the Booking.com room keeps its own value.</summary>
+        public int? MaxChildren
+        {
+            get { return BackingStore?.Get<int?>("maxChildren"); }
+            set { BackingStore?.Set("maxChildren", value); }
         }
         /// <summary>The maxGuests property</summary>
         public int? MaxGuests
@@ -71,9 +99,12 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "bathroomDetails", n => { BathroomDetails = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy_bathroomDetails>(global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy_bathroomDetails.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "bathrooms", n => { Bathrooms = n.GetDoubleValue(); } },
                 { "bedrooms", n => { Bedrooms = n.GetIntValue(); } },
                 { "beds", n => { Beds = n.GetIntValue(); } },
+                { "maxAdults", n => { MaxAdults = n.GetIntValue(); } },
+                { "maxChildren", n => { MaxChildren = n.GetIntValue(); } },
                 { "maxGuests", n => { MaxGuests = n.GetIntValue(); } },
             };
         }
@@ -84,9 +115,12 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy_bathroomDetails>("bathroomDetails", BathroomDetails);
             writer.WriteDoubleValue("bathrooms", Bathrooms);
             writer.WriteIntValue("bedrooms", Bedrooms);
             writer.WriteIntValue("beds", Beds);
+            writer.WriteIntValue("maxAdults", MaxAdults);
+            writer.WriteIntValue("maxChildren", MaxChildren);
             writer.WriteIntValue("maxGuests", MaxGuests);
             writer.WriteAdditionalData(AdditionalData);
         }

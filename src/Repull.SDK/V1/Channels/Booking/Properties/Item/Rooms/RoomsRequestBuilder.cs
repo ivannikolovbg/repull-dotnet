@@ -19,7 +19,7 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms
     public partial class RoomsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Repull.SDK.v1.channels.booking.properties.item.rooms.item collection</summary>
-        /// <param name="position">Booking.com room id (`roomId` from `GET /v1/channels/booking/properties/{id}/rooms`).</param>
+        /// <param name="position">Booking.com room id.</param>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder"/></returns>
         public global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.Item.WithRoomItemRequestBuilder this[string position]
         {

@@ -148,6 +148,28 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("name", value); }
         }
 #endif
+        /// <summary>Booking.com: the pricing type of the plan&apos;s room-rates; `mixed` when its rooms differ, null when it is sold on none. Change it with PATCH `pricingType`.</summary>
+        public global::Repull.SDK.Models.RatePlan_pricingType? PricingType
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlan_pricingType?>("pricingType"); }
+            set { BackingStore?.Set("pricingType", value); }
+        }
+        /// <summary>Only on the answer to a PATCH that sent `pricingType`: what changed on each room. Booking.com removes a room-rate&apos;s prices when its pricing type changes, so `pricesRemoved: true` means the prices must be sent again.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.RatePlan_pricingTypeChange? PricingTypeChange
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlan_pricingTypeChange?>("pricingTypeChange"); }
+            set { BackingStore?.Set("pricingTypeChange", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.RatePlan_pricingTypeChange PricingTypeChange
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlan_pricingTypeChange>("pricingTypeChange"); }
+            set { BackingStore?.Set("pricingTypeChange", value); }
+        }
+#endif
         /// <summary>Booking.com Hotel ID / Expedia property id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -245,6 +267,8 @@ namespace Repull.SDK.Models
                 { "managedBy", n => { ManagedBy = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_managedBy>(); } },
                 { "mealPlan", n => { MealPlan = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_mealPlan>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "pricingType", n => { PricingType = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_pricingType>(); } },
+                { "pricingTypeChange", n => { PricingTypeChange = n.GetObjectValue<global::Repull.SDK.Models.RatePlan_pricingTypeChange>(global::Repull.SDK.Models.RatePlan_pricingTypeChange.CreateFromDiscriminatorValue); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
                 { "rooms", n => { Rooms = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlan_rooms>(global::Repull.SDK.Models.RatePlan_rooms.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "scope", n => { Scope = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_scope>(); } },
@@ -270,6 +294,8 @@ namespace Repull.SDK.Models
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_managedBy>("managedBy", ManagedBy);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_mealPlan>("mealPlan", MealPlan);
             writer.WriteStringValue("name", Name);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_pricingType>("pricingType", PricingType);
+            writer.WriteObjectValue<global::Repull.SDK.Models.RatePlan_pricingTypeChange>("pricingTypeChange", PricingTypeChange);
             writer.WriteStringValue("propertyId", PropertyId);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlan_rooms>("rooms", Rooms);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_scope>("scope", Scope);

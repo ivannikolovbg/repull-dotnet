@@ -13,6 +13,22 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
     public partial class SetupPostRequestBody : IAdditionalDataHolder, IBackedModel, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>`create-property`: the payment methods the property accepts, as Booking.com payment type codes (developers.booking.com, &quot;Booking.com payment type codes&quot;); written to the property&apos;s settings (`accepted_payment_types`). The same block can be changed later with `POST /v1/channels/booking/content` `type: &quot;settings&quot;`. **Payments by Booking.com itself cannot be switched off through any Booking.com API** — only in the Extranet or by your Booking.com account manager. `acceptedPaymentTypes` is accepted as an alias.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? AcceptedPaymentTypes
+        {
+            get { return BackingStore?.Get<List<int?>?>("accepted_payment_types"); }
+            set { BackingStore?.Set("accepted_payment_types", value); }
+        }
+#nullable restore
+#else
+        public List<int?> AcceptedPaymentTypes
+        {
+            get { return BackingStore?.Get<List<int?>>("accepted_payment_types"); }
+            set { BackingStore?.Set("accepted_payment_types", value); }
+        }
+#endif
         /// <summary>The action property</summary>
         public global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_action? Action
         {
@@ -25,6 +41,22 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>`create-property`: how far ahead guests can book on Booking.com, saved on the listing (`policies.booking.advanceBooking`) and sent once the rate plan exists. `min_hours` 0–8640, `max_days` 1–360. `advanceBooking` (with `minHours` / `maxDays`) is accepted as an alias.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking? AdvanceBooking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking?>("advance_booking"); }
+            set { BackingStore?.Set("advance_booking", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking AdvanceBooking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking>("advance_booking"); }
+            set { BackingStore?.Set("advance_booking", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>Contacts payload for `set-contacts`.</summary>
@@ -83,6 +115,56 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             get { return BackingStore?.Get<int?>("listing_id"); }
             set { BackingStore?.Set("listing_id", value); }
         }
+        /// <summary>`create-property` with `pricing_type: &quot;rlo&quot;` only. `maxOccupancy` is accepted as an alias.</summary>
+        public int? MaxOccupancy
+        {
+            get { return BackingStore?.Get<int?>("max_occupancy"); }
+            set { BackingStore?.Set("max_occupancy", value); }
+        }
+        /// <summary>`create-property`: the property name guests see on Booking.com. Default: the listing&apos;s guest title. 3–255 characters, no emoji, none of `| &lt; &gt;`, not all capitals. Rename later with `PATCH /v1/channels/booking/properties/{id}`. `propertyName` is accepted as an alias.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name
+        {
+            get { return BackingStore?.Get<string?>("name"); }
+            set { BackingStore?.Set("name", value); }
+        }
+#nullable restore
+#else
+        public string Name
+        {
+            get { return BackingStore?.Get<string>("name"); }
+            set { BackingStore?.Set("name", value); }
+        }
+#endif
+        /// <summary>`create-property`: saved on the listing first (as `PUT /v1/listings/{id}/content` `occupancy` would), then the room is created from it. Same fields and rules as there.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_occupancy? Occupancy
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_occupancy?>("occupancy"); }
+            set { BackingStore?.Set("occupancy", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_occupancy Occupancy
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_occupancy>("occupancy"); }
+            set { BackingStore?.Set("occupancy", value); }
+        }
+#endif
+        /// <summary>`create-property`: pricing type of the first room-rate, set as it is created (no price exists yet, so nothing is lost). `rlo` = one price with occupancy offsets, for up to `max_occupancy` (default: the room&apos;s max adults). `obp` and `los` only where Booking.com has enabled them for the property. Default: Booking.com&apos;s (`standard`). Change it later with `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` `pricingType` (which removes that rate&apos;s prices). `pricingType` is accepted as an alias.</summary>
+        public global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_pricing_type? PricingType
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_pricing_type?>("pricing_type"); }
+            set { BackingStore?.Set("pricing_type", value); }
+        }
+        /// <summary>`create-property`: Booking.com property category, e.g. 201 Apartment, 220 Holiday home, 213 Villa, 228 Chalet, 206 Resort. It decides the room&apos;s type (an Apartment property gets an Apartment room). Default: the category of the Booking.com property this listing is already on, else the listing&apos;s property type. `propertyCategory` is accepted as an alias.</summary>
+        public int? PropertyCategory
+        {
+            get { return BackingStore?.Get<int?>("property_category"); }
+            set { BackingStore?.Set("property_category", value); }
+        }
         /// <summary>Booking.com Hotel ID — required for `add-room`, `add-unit`, `advance`, and the readiness/open/contacts/policies actions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -105,6 +187,22 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             get { return BackingStore?.Get<int?>("room_id"); }
             set { BackingStore?.Set("room_id", value); }
         }
+        /// <summary>`create-property`: the listing&apos;s rooms and the beds in each — what the Booking.com room&apos;s bedrooms and beds are built from. Saved on the listing first; same shape as `PUT /v1/listings/{id}/content` `rooms` (a full replacement).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_rooms>? Rooms
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_rooms>?>("rooms"); }
+            set { BackingStore?.Set("rooms", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_rooms> Rooms
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_rooms>>("rooms"); }
+            set { BackingStore?.Set("rooms", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -131,15 +229,23 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "accepted_payment_types", n => { AcceptedPaymentTypes = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "action", n => { Action = n.GetEnumValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_action>(); } },
+                { "advance_booking", n => { AdvanceBooking = n.GetObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking.CreateFromDiscriminatorValue); } },
                 { "contacts", n => { Contacts = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "copy_fees", n => { CopyFees = n.GetBoolValue(); } },
                 { "legal_entity", n => { LegalEntity = n.GetObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity.CreateFromDiscriminatorValue); } },
                 { "legal_entity_id", n => { LegalEntityId = n.GetIntValue(); } },
                 { "leid", n => { Leid = n.GetIntValue(); } },
                 { "listing_id", n => { ListingId = n.GetIntValue(); } },
+                { "max_occupancy", n => { MaxOccupancy = n.GetIntValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
+                { "occupancy", n => { Occupancy = n.GetObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_occupancy>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_occupancy.CreateFromDiscriminatorValue); } },
+                { "pricing_type", n => { PricingType = n.GetEnumValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_pricing_type>(); } },
+                { "property_category", n => { PropertyCategory = n.GetIntValue(); } },
                 { "property_id", n => { PropertyId = n.GetStringValue(); } },
                 { "room_id", n => { RoomId = n.GetIntValue(); } },
+                { "rooms", n => { Rooms = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_rooms>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_rooms.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -149,15 +255,23 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfPrimitiveValues<int?>("accepted_payment_types", AcceptedPaymentTypes);
             writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_action>("action", Action);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking>("advance_booking", AdvanceBooking);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts>("contacts", Contacts);
             writer.WriteBoolValue("copy_fees", CopyFees);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity>("legal_entity", LegalEntity);
             writer.WriteIntValue("legal_entity_id", LegalEntityId);
             writer.WriteIntValue("leid", Leid);
             writer.WriteIntValue("listing_id", ListingId);
+            writer.WriteIntValue("max_occupancy", MaxOccupancy);
+            writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_occupancy>("occupancy", Occupancy);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_pricing_type>("pricing_type", PricingType);
+            writer.WriteIntValue("property_category", PropertyCategory);
             writer.WriteStringValue("property_id", PropertyId);
             writer.WriteIntValue("room_id", RoomId);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_rooms>("rooms", Rooms);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

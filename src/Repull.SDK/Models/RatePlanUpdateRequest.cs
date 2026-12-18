@@ -33,6 +33,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanUpdateRequest_cancellationPolicy?>("cancellationPolicy"); }
             set { BackingStore?.Set("cancellationPolicy", value); }
         }
+        /// <summary>Required as `true` with a `pricingType` that changes a room-rate: you accept that Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing is sent.</summary>
+        public bool? Confirm
+        {
+            get { return BackingStore?.Get<bool?>("confirm"); }
+            set { BackingStore?.Set("confirm", value); }
+        }
         /// <summary>The derived property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,6 +71,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingIds", value); }
         }
 #endif
+        /// <summary>With `pricingType: &quot;rlo&quot;` only: the occupancy the single price is for (at most the room&apos;s max adults). Default: the room&apos;s max adults.</summary>
+        public int? MaxOccupancy
+        {
+            get { return BackingStore?.Get<int?>("maxOccupancy"); }
+            set { BackingStore?.Set("maxOccupancy", value); }
+        }
         /// <summary>The mealPlan property</summary>
         public global::Repull.SDK.Models.RatePlanUpdateRequest_mealPlan? MealPlan
         {
@@ -87,6 +99,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("name", value); }
         }
 #endif
+        /// <summary>Booking.com: switch every room-rate of the plan to this pricing type. **Booking.com removes the existing prices of each room-rate that changes type** — send `confirm: true`, then send the prices again. `obp` and `los` work only where Booking.com has enabled them for the property.</summary>
+        public global::Repull.SDK.Models.RatePlanUpdateRequest_pricingType? PricingType
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanUpdateRequest_pricingType?>("pricingType"); }
+            set { BackingStore?.Set("pricingType", value); }
+        }
         /// <summary>The propertyId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -131,10 +149,13 @@ namespace Repull.SDK.Models
             {
                 { "active", n => { Active = n.GetBoolValue(); } },
                 { "cancellationPolicy", n => { CancellationPolicy = n.GetEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_cancellationPolicy>(); } },
+                { "confirm", n => { Confirm = n.GetBoolValue(); } },
                 { "derived", n => { Derived = n.GetObjectValue<global::Repull.SDK.Models.RatePlanUpdateRequest_derived>(global::Repull.SDK.Models.RatePlanUpdateRequest_derived.CreateFromDiscriminatorValue); } },
                 { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "maxOccupancy", n => { MaxOccupancy = n.GetIntValue(); } },
                 { "mealPlan", n => { MealPlan = n.GetEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_mealPlan>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "pricingType", n => { PricingType = n.GetEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_pricingType>(); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
             };
         }
@@ -147,10 +168,13 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active", Active);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_cancellationPolicy>("cancellationPolicy", CancellationPolicy);
+            writer.WriteBoolValue("confirm", Confirm);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanUpdateRequest_derived>("derived", Derived);
             writer.WriteCollectionOfPrimitiveValues<int?>("listingIds", ListingIds);
+            writer.WriteIntValue("maxOccupancy", MaxOccupancy);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_mealPlan>("mealPlan", MealPlan);
             writer.WriteStringValue("name", Name);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_pricingType>("pricingType", PricingType);
             writer.WriteStringValue("propertyId", PropertyId);
             writer.WriteAdditionalData(AdditionalData);
         }

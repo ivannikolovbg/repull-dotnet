@@ -37,6 +37,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingId", value); }
         }
 #endif
+        /// <summary>Booking.com: how this room-rate is priced — `standard` (one price), `rlo` (one price with occupancy offsets), `obp` (a price per occupancy), `los` (a price per length of stay). Null when the plan is not sold on the room.</summary>
+        public global::Repull.SDK.Models.RatePlan_rooms_pricingType? PricingType
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlan_rooms_pricingType?>("pricingType"); }
+            set { BackingStore?.Set("pricingType", value); }
+        }
         /// <summary>The roomId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,6 +92,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
+                { "pricingType", n => { PricingType = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_rooms_pricingType>(); } },
                 { "roomId", n => { RoomId = n.GetStringValue(); } },
                 { "sellable", n => { Sellable = n.GetBoolValue(); } },
             };
@@ -98,6 +105,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("listingId", ListingId);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_rooms_pricingType>("pricingType", PricingType);
             writer.WriteStringValue("roomId", RoomId);
             writer.WriteBoolValue("sellable", Sellable);
             writer.WriteAdditionalData(AdditionalData);
