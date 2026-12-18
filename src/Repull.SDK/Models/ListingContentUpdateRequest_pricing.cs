@@ -50,11 +50,35 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<double?>("defaultDailyPrice"); }
             set { BackingStore?.Set("defaultDailyPrice", value); }
         }
+        /// <summary>Days before check-in from which `earlyBirdDiscount` applies.</summary>
+        public int? EarlyBirdDays
+        {
+            get { return BackingStore?.Get<int?>("earlyBirdDays"); }
+            set { BackingStore?.Set("earlyBirdDays", value); }
+        }
+        /// <summary>A percentage off a stay booked at least `earlyBirdDays` days before check-in. Sent to Airbnb when both are set. `0` removes it.</summary>
+        public double? EarlyBirdDiscount
+        {
+            get { return BackingStore?.Get<double?>("earlyBirdDiscount"); }
+            set { BackingStore?.Set("earlyBirdDiscount", value); }
+        }
         /// <summary>Guests covered by the nightly rate before `pricePerExtraGuest` applies.</summary>
         public int? GuestsIncluded
         {
             get { return BackingStore?.Get<int?>("guestsIncluded"); }
             set { BackingStore?.Set("guestsIncluded", value); }
+        }
+        /// <summary>Days before check-in within which `lastMinuteDiscount` applies.</summary>
+        public int? LastMinuteDays
+        {
+            get { return BackingStore?.Get<int?>("lastMinuteDays"); }
+            set { BackingStore?.Set("lastMinuteDays", value); }
+        }
+        /// <summary>A percentage off a stay booked at most `lastMinuteDays` days before check-in. Sent to Airbnb when both are set. `0` removes it.</summary>
+        public double? LastMinuteDiscount
+        {
+            get { return BackingStore?.Get<double?>("lastMinuteDiscount"); }
+            set { BackingStore?.Set("lastMinuteDiscount", value); }
         }
         /// <summary>A percentage, not a fraction: `20` is 20% off a stay of 28 nights or more. Values between 0 and 1 are refused, as for `weeklyDiscount`.</summary>
         public double? MonthlyDiscount
@@ -115,7 +139,11 @@ namespace Repull.SDK.Models
                 { "cleaningFee", n => { CleaningFee = n.GetDoubleValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "defaultDailyPrice", n => { DefaultDailyPrice = n.GetDoubleValue(); } },
+                { "earlyBirdDays", n => { EarlyBirdDays = n.GetIntValue(); } },
+                { "earlyBirdDiscount", n => { EarlyBirdDiscount = n.GetDoubleValue(); } },
                 { "guestsIncluded", n => { GuestsIncluded = n.GetIntValue(); } },
+                { "lastMinuteDays", n => { LastMinuteDays = n.GetIntValue(); } },
+                { "lastMinuteDiscount", n => { LastMinuteDiscount = n.GetDoubleValue(); } },
                 { "monthlyDiscount", n => { MonthlyDiscount = n.GetDoubleValue(); } },
                 { "pricePerExtraGuest", n => { PricePerExtraGuest = n.GetDoubleValue(); } },
                 { "securityDeposit", n => { SecurityDeposit = n.GetDoubleValue(); } },
@@ -133,7 +161,11 @@ namespace Repull.SDK.Models
             writer.WriteDoubleValue("cleaningFee", CleaningFee);
             writer.WriteStringValue("currency", Currency);
             writer.WriteDoubleValue("defaultDailyPrice", DefaultDailyPrice);
+            writer.WriteIntValue("earlyBirdDays", EarlyBirdDays);
+            writer.WriteDoubleValue("earlyBirdDiscount", EarlyBirdDiscount);
             writer.WriteIntValue("guestsIncluded", GuestsIncluded);
+            writer.WriteIntValue("lastMinuteDays", LastMinuteDays);
+            writer.WriteDoubleValue("lastMinuteDiscount", LastMinuteDiscount);
             writer.WriteDoubleValue("monthlyDiscount", MonthlyDiscount);
             writer.WriteDoubleValue("pricePerExtraGuest", PricePerExtraGuest);
             writer.WriteDoubleValue("securityDeposit", SecurityDeposit);

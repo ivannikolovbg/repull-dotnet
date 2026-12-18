@@ -54,6 +54,22 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The check-in guide for `locale`. `steps` is a FULL replacement: omit `checkinGuide` to leave it, send `steps: []` to clear the stored guide (an empty guide never clears Airbnb&apos;s). The next Airbnb publish edits Airbnb&apos;s steps in place, so a step keeps its photo there.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_checkinGuide? CheckinGuide
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_checkinGuide?>("checkinGuide"); }
+            set { BackingStore?.Set("checkinGuide", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_checkinGuide CheckinGuide
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_checkinGuide>("checkinGuide"); }
+            set { BackingStore?.Set("checkinGuide", value); }
+        }
+#endif
         /// <summary>What the guest is asked to do before leaving. FULL replacement: omit to leave untouched; send `[]` to clear. An unknown `taskType` refuses the whole request with `422 invalid_params`.Published to Airbnb, which is the only channel with checkout tasks. Airbnb accepts them only from partner apps it has certified for the feature; until then the publish result reports Airbnb&apos;s own refusal for this section and every other section still lands.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,6 +118,38 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("details", value); }
         }
 #endif
+        /// <summary>What guests can use (&quot;Guest access&quot; on Airbnb). Stored per `locale`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GuestAccess
+        {
+            get { return BackingStore?.Get<string?>("guestAccess"); }
+            set { BackingStore?.Set("guestAccess", value); }
+        }
+#nullable restore
+#else
+        public string GuestAccess
+        {
+            get { return BackingStore?.Get<string>("guestAccess"); }
+            set { BackingStore?.Set("guestAccess", value); }
+        }
+#endif
+        /// <summary>How you are in touch during the stay (&quot;Interaction with guests&quot; on Airbnb). Stored per `locale`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? InteractionWithGuests
+        {
+            get { return BackingStore?.Get<string?>("interactionWithGuests"); }
+            set { BackingStore?.Set("interactionWithGuests", value); }
+        }
+#nullable restore
+#else
+        public string InteractionWithGuests
+        {
+            get { return BackingStore?.Get<string>("interactionWithGuests"); }
+            set { BackingStore?.Set("interactionWithGuests", value); }
+        }
+#endif
         /// <summary>Which language the `title` / `description` / `summary` / `policies.houseRules` in THIS request are written in. Defaults to `en`. Canonical content is stored per locale — one row per (listing, locale) — so sending Italian copy with `locale: &quot;it&quot;` creates or updates the Italian row instead of overwriting the English one. Distribution of a non-primary locale to Airbnb is a separate call: `PUT /v1/channels/airbnb/listings/{id}/descriptions`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,6 +182,38 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("name", value); }
         }
 #endif
+        /// <summary>The neighbourhood. Stored per `locale`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NeighborhoodOverview
+        {
+            get { return BackingStore?.Get<string?>("neighborhoodOverview"); }
+            set { BackingStore?.Set("neighborhoodOverview", value); }
+        }
+#nullable restore
+#else
+        public string NeighborhoodOverview
+        {
+            get { return BackingStore?.Get<string>("neighborhoodOverview"); }
+            set { BackingStore?.Set("neighborhoodOverview", value); }
+        }
+#endif
+        /// <summary>Other things to note. Stored per `locale`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Notes
+        {
+            get { return BackingStore?.Get<string?>("notes"); }
+            set { BackingStore?.Set("notes", value); }
+        }
+#nullable restore
+#else
+        public string Notes
+        {
+            get { return BackingStore?.Get<string>("notes"); }
+            set { BackingStore?.Set("notes", value); }
+        }
+#endif
         /// <summary>The occupancy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -148,6 +228,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy>("occupancy"); }
             set { BackingStore?.Set("occupancy", value); }
+        }
+#endif
+        /// <summary>Permit, licence or registration numbers. FULL replacement: omit to leave them, send `[]` to clear. Each one is in force: Booking.com gets the numbers as the property licence; Airbnb updates the number on the registration it already has for that `regulatoryBody`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ListingContentUpdateRequest_permits>? Permits
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ListingContentUpdateRequest_permits>?>("permits"); }
+            set { BackingStore?.Set("permits", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ListingContentUpdateRequest_permits> Permits
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ListingContentUpdateRequest_permits>>("permits"); }
+            set { BackingStore?.Set("permits", value); }
         }
 #endif
         /// <summary>Photo set — full replacement by default (pass `photosMode: &quot;append&quot;` to add after existing photos, or `[]` to clear; omit to leave untouched). Each entry is a hosted image URL (string) or a structured ref. URL-ingest only: the URL is persisted and attached to the listing in order — the OTA push downloads it at publish time. Binary/multipart upload is a follow-up. A non-empty array with no valid http(s) URL is reported in `deferred` (existing photos left untouched).</summary>
@@ -220,6 +316,38 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("rooms", value); }
         }
 #endif
+        /// <summary>About the property (&quot;Your property&quot; on Airbnb). Stored per `locale`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Space
+        {
+            get { return BackingStore?.Get<string?>("space"); }
+            set { BackingStore?.Set("space", value); }
+        }
+#nullable restore
+#else
+        public string Space
+        {
+            get { return BackingStore?.Get<string>("space"); }
+            set { BackingStore?.Set("space", value); }
+        }
+#endif
+        /// <summary>Booking rules other than the minimum stay. Only the fields you send are written; `null` clears one. Sent to Airbnb as its availability rules by the next Airbnb publish.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_stayRules? StayRules
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_stayRules?>("stayRules"); }
+            set { BackingStore?.Set("stayRules", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_stayRules StayRules
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_stayRules>("stayRules"); }
+            set { BackingStore?.Set("stayRules", value); }
+        }
+#endif
         /// <summary>Short summary / tagline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -236,7 +364,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("summary", value); }
         }
 #endif
-        /// <summary>Guest-facing title. Written to the listing name and the description row for `locale`.</summary>
+        /// <summary>Guest-facing title. Written to the listing name, its public name (what Airbnb and Booking.com show) and the description row for `locale`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title
@@ -250,6 +378,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("title"); }
             set { BackingStore?.Set("title", value); }
+        }
+#endif
+        /// <summary>Getting around. Stored per `locale`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Transit
+        {
+            get { return BackingStore?.Get<string?>("transit"); }
+            set { BackingStore?.Set("transit", value); }
+        }
+#nullable restore
+#else
+        public string Transit
+        {
+            get { return BackingStore?.Get<string>("transit"); }
+            set { BackingStore?.Set("transit", value); }
         }
 #endif
         /// <summary>The fields only Vrbo shows, stored with the listing and sent by `POST /v1/listings/{id}/publish/vrbo` (a creation, or a push onto a listing already on Vrbo). Partial: a key you send replaces that field, `null` removes it, a key you leave out keeps its value; `amenities` and `roomDescriptions` are replaced whole. The whole object is checked before anything is written; a refusal names the field (`vrbo.amenities`, …). Field-by-field map: https://repull.dev/docs/channels/vrbo/listing-content#vrbo-field-map.</summary>
@@ -297,19 +441,28 @@ namespace Repull.SDK.Models
             {
                 { "address", n => { Address = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_address>(global::Repull.SDK.Models.ListingContentUpdateRequest_address.CreateFromDiscriminatorValue); } },
                 { "amenities", n => { Amenities = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest.ListingContentUpdateRequest_amenities>(global::Repull.SDK.Models.ListingContentUpdateRequest.ListingContentUpdateRequest_amenities.CreateFromDiscriminatorValue); } },
+                { "checkinGuide", n => { CheckinGuide = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_checkinGuide>(global::Repull.SDK.Models.ListingContentUpdateRequest_checkinGuide.CreateFromDiscriminatorValue); } },
                 { "checkoutTasks", n => { CheckoutTasks = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_checkoutTasks>(global::Repull.SDK.Models.ListingContentUpdateRequest_checkoutTasks.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "details", n => { Details = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_details>(global::Repull.SDK.Models.ListingContentUpdateRequest_details.CreateFromDiscriminatorValue); } },
+                { "guestAccess", n => { GuestAccess = n.GetStringValue(); } },
+                { "interactionWithGuests", n => { InteractionWithGuests = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "neighborhoodOverview", n => { NeighborhoodOverview = n.GetStringValue(); } },
+                { "notes", n => { Notes = n.GetStringValue(); } },
                 { "occupancy", n => { Occupancy = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy>(global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy.CreateFromDiscriminatorValue); } },
+                { "permits", n => { Permits = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_permits>(global::Repull.SDK.Models.ListingContentUpdateRequest_permits.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "photos", n => { Photos = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "photosMode", n => { PhotosMode = n.GetEnumValue<global::Repull.SDK.Models.ListingContentUpdateRequest_photosMode>(); } },
                 { "policies", n => { Policies = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_policies>(global::Repull.SDK.Models.ListingContentUpdateRequest_policies.CreateFromDiscriminatorValue); } },
                 { "pricing", n => { Pricing = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_pricing>(global::Repull.SDK.Models.ListingContentUpdateRequest_pricing.CreateFromDiscriminatorValue); } },
                 { "rooms", n => { Rooms = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_rooms>(global::Repull.SDK.Models.ListingContentUpdateRequest_rooms.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "space", n => { Space = n.GetStringValue(); } },
+                { "stayRules", n => { StayRules = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_stayRules>(global::Repull.SDK.Models.ListingContentUpdateRequest_stayRules.CreateFromDiscriminatorValue); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
+                { "transit", n => { Transit = n.GetStringValue(); } },
                 { "vrbo", n => { Vrbo = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo>(global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo.CreateFromDiscriminatorValue); } },
             };
         }
@@ -322,19 +475,28 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_address>("address", Address);
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest.ListingContentUpdateRequest_amenities>("amenities", Amenities);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_checkinGuide>("checkinGuide", CheckinGuide);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_checkoutTasks>("checkoutTasks", CheckoutTasks);
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_details>("details", Details);
+            writer.WriteStringValue("guestAccess", GuestAccess);
+            writer.WriteStringValue("interactionWithGuests", InteractionWithGuests);
             writer.WriteStringValue("locale", Locale);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("neighborhoodOverview", NeighborhoodOverview);
+            writer.WriteStringValue("notes", Notes);
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_occupancy>("occupancy", Occupancy);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_permits>("permits", Permits);
             writer.WriteCollectionOfPrimitiveValues<string>("photos", Photos);
             writer.WriteEnumValue<global::Repull.SDK.Models.ListingContentUpdateRequest_photosMode>("photosMode", PhotosMode);
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_policies>("policies", Policies);
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_pricing>("pricing", Pricing);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_rooms>("rooms", Rooms);
+            writer.WriteStringValue("space", Space);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_stayRules>("stayRules", StayRules);
             writer.WriteStringValue("summary", Summary);
             writer.WriteStringValue("title", Title);
+            writer.WriteStringValue("transit", Transit);
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_vrbo>("vrbo", Vrbo);
             writer.WriteAdditionalData(AdditionalData);
         }

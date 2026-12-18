@@ -22,6 +22,66 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Directions to the property guests see after booking.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Directions
+        {
+            get { return BackingStore?.Get<string?>("directions"); }
+            set { BackingStore?.Set("directions", value); }
+        }
+#nullable restore
+#else
+        public string Directions
+        {
+            get { return BackingStore?.Get<string>("directions"); }
+            set { BackingStore?.Set("directions", value); }
+        }
+#endif
+        /// <summary>House manual guests see after booking.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? HouseManual
+        {
+            get { return BackingStore?.Get<string?>("houseManual"); }
+            set { BackingStore?.Set("houseManual", value); }
+        }
+#nullable restore
+#else
+        public string HouseManual
+        {
+            get { return BackingStore?.Get<string>("houseManual"); }
+            set { BackingStore?.Set("houseManual", value); }
+        }
+#endif
+        /// <summary>Floor the listing is on (0 = ground floor).</summary>
+        public int? ListingFloor
+        {
+            get { return BackingStore?.Get<int?>("listingFloor"); }
+            set { BackingStore?.Set("listingFloor", value); }
+        }
+        /// <summary>Floors in the building.</summary>
+        public int? NumberOfFloors
+        {
+            get { return BackingStore?.Get<int?>("numberOfFloors"); }
+            set { BackingStore?.Set("numberOfFloors", value); }
+        }
+        /// <summary>Floor area. `null` clears it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_details_propertySize? PropertySize
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_details_propertySize?>("propertySize"); }
+            set { BackingStore?.Set("propertySize", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingContentUpdateRequest_details_propertySize PropertySize
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_details_propertySize>("propertySize"); }
+            set { BackingStore?.Set("propertySize", value); }
+        }
+#endif
         /// <summary>Free-form property type; mapped to Airbnb&apos;s property-type group at publish time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -60,6 +120,44 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.ListingContentUpdateRequest_details_roomTypeCategory?>("roomTypeCategory"); }
             set { BackingStore?.Set("roomTypeCategory", value); }
         }
+        /// <summary>WiFi network name, sent to Airbnb with the listing details.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WifiNetwork
+        {
+            get { return BackingStore?.Get<string?>("wifiNetwork"); }
+            set { BackingStore?.Set("wifiNetwork", value); }
+        }
+#nullable restore
+#else
+        public string WifiNetwork
+        {
+            get { return BackingStore?.Get<string>("wifiNetwork"); }
+            set { BackingStore?.Set("wifiNetwork", value); }
+        }
+#endif
+        /// <summary>WiFi password, sent to Airbnb with the listing details.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WifiPassword
+        {
+            get { return BackingStore?.Get<string?>("wifiPassword"); }
+            set { BackingStore?.Set("wifiPassword", value); }
+        }
+#nullable restore
+#else
+        public string WifiPassword
+        {
+            get { return BackingStore?.Get<string>("wifiPassword"); }
+            set { BackingStore?.Set("wifiPassword", value); }
+        }
+#endif
+        /// <summary>Year the building was built.</summary>
+        public int? YearBuilt
+        {
+            get { return BackingStore?.Get<int?>("yearBuilt"); }
+            set { BackingStore?.Set("yearBuilt", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ListingContentUpdateRequest_details"/> and sets the default values.
         /// </summary>
@@ -86,9 +184,17 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "directions", n => { Directions = n.GetStringValue(); } },
+                { "houseManual", n => { HouseManual = n.GetStringValue(); } },
+                { "listingFloor", n => { ListingFloor = n.GetIntValue(); } },
+                { "numberOfFloors", n => { NumberOfFloors = n.GetIntValue(); } },
+                { "propertySize", n => { PropertySize = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_details_propertySize>(global::Repull.SDK.Models.ListingContentUpdateRequest_details_propertySize.CreateFromDiscriminatorValue); } },
                 { "propertyType", n => { PropertyType = n.GetStringValue(); } },
                 { "propertyTypeCategory", n => { PropertyTypeCategory = n.GetStringValue(); } },
                 { "roomTypeCategory", n => { RoomTypeCategory = n.GetEnumValue<global::Repull.SDK.Models.ListingContentUpdateRequest_details_roomTypeCategory>(); } },
+                { "wifiNetwork", n => { WifiNetwork = n.GetStringValue(); } },
+                { "wifiPassword", n => { WifiPassword = n.GetStringValue(); } },
+                { "yearBuilt", n => { YearBuilt = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -98,9 +204,17 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("directions", Directions);
+            writer.WriteStringValue("houseManual", HouseManual);
+            writer.WriteIntValue("listingFloor", ListingFloor);
+            writer.WriteIntValue("numberOfFloors", NumberOfFloors);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_details_propertySize>("propertySize", PropertySize);
             writer.WriteStringValue("propertyType", PropertyType);
             writer.WriteStringValue("propertyTypeCategory", PropertyTypeCategory);
             writer.WriteEnumValue<global::Repull.SDK.Models.ListingContentUpdateRequest_details_roomTypeCategory>("roomTypeCategory", RoomTypeCategory);
+            writer.WriteStringValue("wifiNetwork", WifiNetwork);
+            writer.WriteStringValue("wifiPassword", WifiPassword);
+            writer.WriteIntValue("yearBuilt", YearBuilt);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

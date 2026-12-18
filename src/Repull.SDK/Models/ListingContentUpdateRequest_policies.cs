@@ -169,6 +169,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("checkOutTime", value); }
         }
 #endif
+        /// <summary>Damage deposit, sent to Booking.com as its damage policy (Booking.com takes at most 300). The Airbnb security deposit is `pricing.securityDeposit`.</summary>
+        public double? DamageDeposit
+        {
+            get { return BackingStore?.Get<double?>("damageDeposit"); }
+            set { BackingStore?.Set("damageDeposit", value); }
+        }
         /// <summary>Guest-safety disclosures — exterior cameras, noise monitors, stairs, pets, an unfenced pool. FULL replacement of the canonical set: omit to leave untouched, send `[]` to clear. Canonical storage only — distributing them to Airbnb is `PUT /v1/channels/airbnb/listings/{id}/safety-disclosures`, which merges rather than replaces.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -201,6 +207,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("houseRules", value); }
         }
 #endif
+        /// <summary>Pet fee per stay. Sent to Airbnb as its pet fee and to Booking.com where pets are allowed there. `0` removes it.</summary>
+        public double? PetFee
+        {
+            get { return BackingStore?.Get<double?>("petFee"); }
+            set { BackingStore?.Set("petFee", value); }
+        }
         /// <summary>The quietHoursEnd property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -272,8 +284,10 @@ namespace Repull.SDK.Models
                 { "checkInTimeEnd", n => { CheckInTimeEnd = n.GetStringValue(); } },
                 { "checkInTimeStart", n => { CheckInTimeStart = n.GetStringValue(); } },
                 { "checkOutTime", n => { CheckOutTime = n.GetStringValue(); } },
+                { "damageDeposit", n => { DamageDeposit = n.GetDoubleValue(); } },
                 { "guestSafetyDisclosures", n => { GuestSafetyDisclosures = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbSafetyDisclosure>(global::Repull.SDK.Models.AirbnbSafetyDisclosure.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "houseRules", n => { HouseRules = n.GetStringValue(); } },
+                { "petFee", n => { PetFee = n.GetDoubleValue(); } },
                 { "quietHoursEnd", n => { QuietHoursEnd = n.GetStringValue(); } },
                 { "quietHoursStart", n => { QuietHoursStart = n.GetStringValue(); } },
             };
@@ -298,8 +312,10 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("checkInTimeEnd", CheckInTimeEnd);
             writer.WriteStringValue("checkInTimeStart", CheckInTimeStart);
             writer.WriteStringValue("checkOutTime", CheckOutTime);
+            writer.WriteDoubleValue("damageDeposit", DamageDeposit);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbSafetyDisclosure>("guestSafetyDisclosures", GuestSafetyDisclosures);
             writer.WriteStringValue("houseRules", HouseRules);
+            writer.WriteDoubleValue("petFee", PetFee);
             writer.WriteStringValue("quietHoursEnd", QuietHoursEnd);
             writer.WriteStringValue("quietHoursStart", QuietHoursStart);
             writer.WriteAdditionalData(AdditionalData);

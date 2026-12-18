@@ -44,6 +44,12 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>`false` stops copying the listing&apos;s fees (cleaning fee, pet fee) to the Booking.com property, for a property whose charges you manage elsewhere. `true` or `null` copies them again on the next Booking.com publish. Same setting as `copy_fees` when the property was created.</summary>
+        public bool? CopyFees
+        {
+            get { return BackingStore?.Get<bool?>("copyFees"); }
+            set { BackingStore?.Set("copyFees", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking"/> and sets the default values.
         /// </summary>
@@ -72,6 +78,7 @@ namespace Repull.SDK.Models
             {
                 { "advanceBooking", n => { AdvanceBooking = n.GetObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking>(global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking.CreateFromDiscriminatorValue); } },
                 { "allowsPets", n => { AllowsPets = n.GetBoolValue(); } },
+                { "copyFees", n => { CopyFees = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -83,6 +90,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContentUpdateRequest_policies_booking_advanceBooking>("advanceBooking", AdvanceBooking);
             writer.WriteBoolValue("allowsPets", AllowsPets);
+            writer.WriteBoolValue("copyFees", CopyFees);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
