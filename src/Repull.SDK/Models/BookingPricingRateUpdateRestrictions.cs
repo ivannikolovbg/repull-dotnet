@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Length-of-stay and arrival restrictions for the nights in this update. Omit a field to leave that restriction untouched — nothing you do not state is changed.These are written on Booking.com&apos;s availability notification, which is the wire that carries a restriction when no inventory changes hands. Sending them alongside a price is supported: the prices and the restrictions are two writes, and the response reports each one separately (`price` and `restrictions`), so a half that lands is never reported as a failure and a half that is refused is never reported as applied.Three restrictions are refused with `422 restriction_not_supported` naming the field: Booking.com&apos;s notification has no element for them, and dropping a restriction you stated would be worse than refusing it. Set those on the rate plan in the Booking.com Extranet.
+    /// Length-of-stay and arrival restrictions for the nights in this update. Omit a field to leave that restriction untouched — nothing you do not state is changed.These are written on Booking.com&apos;s availability notification, which is the wire that carries a restriction when no inventory changes hands. Sending them alongside a price is supported: the prices and the restrictions are two writes, and the response reports each one separately (`price` and `restrictions`), so a half that lands is never reported as a failure and a half that is refused is never reported as applied.The advance booking window (`minAdvanceRes` / `maxAdvanceRes`) goes on the same notification, beside each night&apos;s own open/closed status, which Repull reads first so a closed night stays closed.`exactStayArrival` is refused with `422 restriction_not_supported` naming the field: Repull does not write it, and dropping a restriction you stated would be worse than refusing it. Set it on the rate plan in the Booking.com Extranet.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BookingPricingRateUpdateRestrictions : IAdditionalDataHolder, IBackedModel, IParsable
@@ -34,15 +34,14 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("closedToDeparture"); }
             set { BackingStore?.Set("closedToDeparture", value); }
         }
-        /// <summary>Refused. Booking.com&apos;s restriction notification has no element for an exact arrival-based stay length, so it cannot be written through the API; sending it returns `422 restriction_not_supported` naming `updates[N].restrictions.exactStayArrival`. Set it on the rate plan in the Booking.com Extranet.</summary>
+        /// <summary>Refused. Repull does not write an exact arrival-based stay length to Booking.com; sending it returns `422 restriction_not_supported` naming `updates[N].restrictions.exactStayArrival`. Set it on the rate plan in the Booking.com Extranet.</summary>
         [Obsolete("")]
         public int? ExactStayArrival
         {
             get { return BackingStore?.Get<int?>("exactStayArrival"); }
             set { BackingStore?.Set("exactStayArrival", value); }
         }
-        /// <summary>Refused, for the same reason as `exactStayArrival` — returns `422 restriction_not_supported`. Set the maximum advance-reservation window on the rate plan in the Booking.com Extranet.</summary>
-        [Obsolete("")]
+        /// <summary>Maximum advance booking window — how far ahead a guest may book a night. Same format and limits as `minAdvanceRes` (`nD`, `nH` or `nDnH`, at most `&quot;360D&quot;`; `&quot;0D&quot;` removes it). Send only the one you want to change: the other is left as it is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MaxAdvanceRes
@@ -70,8 +69,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("maxStayArrival"); }
             set { BackingStore?.Set("maxStayArrival", value); }
         }
-        /// <summary>Refused, for the same reason as `exactStayArrival` — returns `422 restriction_not_supported`. Set the minimum advance-reservation window on the rate plan in the Booking.com Extranet.</summary>
-        [Obsolete("")]
+        /// <summary>Minimum advance booking window — how long before a night (counted to 24:00 on that night, property time) a guest must book it. Booking.com&apos;s format: days and/or hours as `nD`, `nH` or `nDnH` (`&quot;2D&quot;`, `&quot;12H&quot;`, `&quot;1D6H&quot;`), at most `&quot;360D&quot;`. `&quot;0D&quot;` removes it. Anything else returns `422 restriction_out_of_range`. Booking.com keeps the window per night beside the night&apos;s own open/closed status, so Repull reads each night first and writes it back with that status — a closed night stays closed. Read back after the write like the other restrictions (`verification.rows`, where no window reads as `&quot;0D&quot;`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MinAdvanceRes
