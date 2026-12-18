@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Repull.SDK.V1.Channels.Booking.Availability;
 using Repull.SDK.V1.Channels.Booking.Charges;
 using Repull.SDK.V1.Channels.Booking.Content;
+using Repull.SDK.V1.Channels.Booking.HostProfile;
 using Repull.SDK.V1.Channels.Booking.Listings;
 using Repull.SDK.V1.Channels.Booking.Messaging;
 using Repull.SDK.V1.Channels.Booking.Properties;
@@ -39,6 +40,11 @@ namespace Repull.SDK.V1.Channels.Booking
         public global::Repull.SDK.V1.Channels.Booking.Content.ContentRequestBuilder Content
         {
             get => new global::Repull.SDK.V1.Channels.Booking.Content.ContentRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The hostProfile property</summary>
+        public global::Repull.SDK.V1.Channels.Booking.HostProfile.HostProfileRequestBuilder HostProfile
+        {
+            get => new global::Repull.SDK.V1.Channels.Booking.HostProfile.HostProfileRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The listings property</summary>
         public global::Repull.SDK.V1.Channels.Booking.Listings.ListingsRequestBuilder Listings

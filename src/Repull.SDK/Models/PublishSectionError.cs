@@ -22,7 +22,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>`locked` — Airbnb refuses to change these fields on this listing; retrying cannot succeed and `lockedFields` names them. `no_content` — there was nothing canonical to send; write the content, then publish again. `rejected` — Airbnb refused the section as sent; fix the content and publish again.</summary>
+        /// <summary>`locked` — Airbnb has locked these fields on this listing because the host edited them on Airbnb; `lockedFields` names them. Retrying unchanged cannot succeed — the host unlocks them on Airbnb first (see `lockedFields`). `no_content` — there was nothing canonical to send; write the content, then publish again. `rejected` — Airbnb refused the section as sent; fix the content and publish again.</summary>
         public global::Repull.SDK.Models.PublishSectionError_code? Code
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.PublishSectionError_code?>("code"); }

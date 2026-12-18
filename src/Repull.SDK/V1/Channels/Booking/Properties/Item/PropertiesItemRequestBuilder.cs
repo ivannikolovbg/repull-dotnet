@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
+using Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile;
 using Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +19,11 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PropertiesItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The hostProfile property</summary>
+        public global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileRequestBuilder HostProfile
+        {
+            get => new global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The rooms property</summary>
         public global::Repull.SDK.V1.Channels.Booking.Properties.Item.Rooms.RoomsRequestBuilder Rooms
         {

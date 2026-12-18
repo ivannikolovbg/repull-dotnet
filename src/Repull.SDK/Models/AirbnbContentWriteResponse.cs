@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Result of a content write. **A 200 does not by itself mean the change was applied**: Airbnb locks host-managed fields on established listings and answers 200 while applying nothing for them. `blockedFields` is the list of fields YOU sent that Airbnb dropped; `blockedFields: []` is what a landed write looks like.
+    /// Result of a content write. **A 200 does not by itself mean the change was applied**: Airbnb locks a field from API updates once the host edits it on Airbnb, and answers 200 while applying nothing for it. `blockedFields` is the list of fields YOU sent that Airbnb dropped; `blockedFields: []` is what a landed write looks like.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AirbnbContentWriteResponse : IAdditionalDataHolder, IBackedModel, IParsable
@@ -70,7 +70,7 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Fields you sent that Airbnb refused to change. Not retryable — the content is managed on Airbnb.</summary>
+        /// <summary>Fields you sent that Airbnb ignored because they are locked on this listing. Retrying unchanged does not help; the host can unlock them on Airbnb, after which the write applies — `fix` gives the steps.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? BlockedFields
@@ -86,7 +86,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("blockedFields", value); }
         }
 #endif
-        /// <summary>Present only when `blockedFields` is non-empty: what to do about it.</summary>
+        /// <summary>Present only when `blockedFields` is non-empty: how the host unlocks the fields on Airbnb (with Airbnb&apos;s guide, https://www.airbnb.com/help/article/2973) and, for a listing grouped into an Airbnb property, where its texts live.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Fix
