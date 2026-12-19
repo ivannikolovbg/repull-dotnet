@@ -54,7 +54,7 @@ namespace Repull.SDK.V1.Availability
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AvailabilityRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/availability?from={from}&listing_ids={listing_ids}&to={to}{&hotel_id*,include*,number_of_days*,room_level*,source*}", pathParameters)
+        public AvailabilityRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/availability?from={from}&listing_ids={listing_ids}&to={to}{&channel*,hotel_id*,include*,number_of_days*,room_level*,source*}", pathParameters)
         {
         }
         /// <summary>
@@ -62,7 +62,7 @@ namespace Repull.SDK.V1.Availability
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AvailabilityRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/availability?from={from}&listing_ids={listing_ids}&to={to}{&hotel_id*,include*,number_of_days*,room_level*,source*}", rawUrl)
+        public AvailabilityRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/availability?from={from}&listing_ids={listing_ids}&to={to}{&channel*,hotel_id*,include*,number_of_days*,room_level*,source*}", rawUrl)
         {
         }
         /// <summary>
@@ -124,6 +124,20 @@ namespace Repull.SDK.V1.Availability
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AvailabilityRequestBuilderGetQueryParameters 
         {
+            /// <summary>With `source=channel`: which channel to read for a listing on both Booking.com and Vrbo. Without it, such a listing is reported in `errors[]` (`ambiguous_channel`).</summary>
+            [Obsolete("This property is deprecated, use ChannelAsGetChannelQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel")]
+            public string? Channel { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel")]
+            public string Channel { get; set; }
+#endif
+            /// <summary>With `source=channel`: which channel to read for a listing on both Booking.com and Vrbo. Without it, such a listing is reported in `errors[]` (`ambiguous_channel`).</summary>
+            [QueryParameter("channel")]
+            public global::Repull.SDK.V1.Availability.GetChannelQueryParameterType? ChannelAsGetChannelQueryParameterType { get; set; }
             /// <summary>Start of the window (inclusive). `start_date` is accepted as an alias.</summary>
             [QueryParameter("from")]
             public Date? From { get; set; }

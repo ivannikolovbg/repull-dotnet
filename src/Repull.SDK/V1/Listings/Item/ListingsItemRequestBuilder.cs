@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
+using Repull.SDK.V1.Listings.Item.BaseRates;
 using Repull.SDK.V1.Listings.Item.CalendarSettings;
 using Repull.SDK.V1.Listings.Item.CalendarSync;
 using Repull.SDK.V1.Listings.Item.Comps;
@@ -35,6 +36,11 @@ namespace Repull.SDK.V1.Listings.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ListingsItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The baseRates property</summary>
+        public global::Repull.SDK.V1.Listings.Item.BaseRates.BaseRatesRequestBuilder BaseRates
+        {
+            get => new global::Repull.SDK.V1.Listings.Item.BaseRates.BaseRatesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The calendarSettings property</summary>
         public global::Repull.SDK.V1.Listings.Item.CalendarSettings.CalendarSettingsRequestBuilder CalendarSettings
         {
