@@ -23,7 +23,7 @@ namespace Repull.SDK.V1.Availability.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPropertyItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/availability/{propertyId}{?number_of_days*}", pathParameters)
+        public WithPropertyItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/availability/{propertyId}{?hotel_id*,include*,number_of_days*,room_level*,source*}", pathParameters)
         {
         }
         /// <summary>
@@ -31,13 +31,13 @@ namespace Repull.SDK.V1.Availability.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPropertyItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/availability/{propertyId}{?number_of_days*}", rawUrl)
+        public WithPropertyItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/availability/{propertyId}{?hotel_id*,include*,number_of_days*,room_level*,source*}", rawUrl)
         {
         }
         /// <summary>
-        /// Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin per-date shape — `{ date, available, price, minNights, availableUnits }` — projected from the property calendar. `availableUnits` is 1 or 0 for a single home, and the units left for a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing). On such a listing each day also carries `units: [{ id, available }]` — which unit is free that night, with the ids of the listing&apos;s `units[]` and a reservation&apos;s `unit`.The `from` and `to` query params are **required** (ISO `YYYY-MM-DD`, inclusive) — omitting or malforming either returns 422. The window is capped at 366 days; longer ranges are truncated to the first 366 days.**`days` contains only the dates we actually hold calendar data for.** Requested dates with no calendar row are listed in `coverage.missingDates` — their availability is unknown. Never treat a missing date as bookable: this endpoint deliberately does not synthesise availability, because a fabricated open date can be double-booked. A property with no calendar still returns a real 200 (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does not exist or belongs to a different workspace.Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`, `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night&apos;s `notes` — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose Booking.com&apos;s per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property calendar and pushes to its connected channels; channel-only settings stay on the channel routes.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin per-date shape — `{ date, available, price, minNights, availableUnits }` — projected from the property calendar. `availableUnits` is 1 or 0 for a single home, and the units left for a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing). On such a listing each day also carries `units: [{ id, available }]` — which unit is free that night, with the ids of the listing&apos;s `units[]` and a reservation&apos;s `unit`.The `from` and `to` query params are **required** (ISO `YYYY-MM-DD`, inclusive) — omitting or malforming either returns 422. The window is capped at 366 days; longer ranges are truncated to the first 366 days.**`days` contains only the dates we actually hold calendar data for.** Requested dates with no calendar row are listed in `coverage.missingDates` — their availability is unknown. Never treat a missing date as bookable: this endpoint deliberately does not synthesise availability, because a fabricated open date can be double-booked. A property with no calendar still returns a real 200 (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does not exist or belongs to a different workspace.Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`, `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night&apos;s `notes` and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was last synced). That is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property calendar and pushes to its connected channels; channel-only settings stay on the channel routes.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**`source=channel`** reads Booking.com live for the listing&apos;s room instead of the stored calendar — the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId` (`booking:&lt;id&gt;`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data` adds Booking.com&apos;s answer as it came. A listing whose Booking.com room is not mapped answers `422 channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.PropertyAvailability"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
@@ -45,11 +45,11 @@ namespace Repull.SDK.V1.Availability.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.PropertyAvailability?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse?> GetAsWithPropertyGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.PropertyAvailability> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse> GetAsWithPropertyGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -59,10 +59,38 @@ namespace Repull.SDK.V1.Availability.Item
                 { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.PropertyAvailability>(requestInfo, global::Repull.SDK.Models.PropertyAvailability.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse>(requestInfo, global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Writes the calendar for one property AND pushes to every connected channel in the same step. A write that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.The fields apply to every date in `dates`; to give nights different values, send one request per group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo. `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).**Airbnb only (`channels: [&quot;airbnb&quot;]`).** Writes Airbnb&apos;s calendar without touching other channels, with everything Airbnb&apos;s calendar takes: date ranges (`startDate` + `endDate`, inclusive, or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`, `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`, `availableUnits` (Airbnb multi-unit listings). Repull&apos;s calendar is updated once Airbnb accepts; a night a reservation holds stays closed in Repull&apos;s calendar and is listed in `keptClosed`. Like any channel-only change, the next calendar push from Repull sends Repull&apos;s own values to Airbnb again. This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: &quot;calendar&quot;`.
+        /// Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin per-date shape — `{ date, available, price, minNights, availableUnits }` — projected from the property calendar. `availableUnits` is 1 or 0 for a single home, and the units left for a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing). On such a listing each day also carries `units: [{ id, available }]` — which unit is free that night, with the ids of the listing&apos;s `units[]` and a reservation&apos;s `unit`.The `from` and `to` query params are **required** (ISO `YYYY-MM-DD`, inclusive) — omitting or malforming either returns 422. The window is capped at 366 days; longer ranges are truncated to the first 366 days.**`days` contains only the dates we actually hold calendar data for.** Requested dates with no calendar row are listed in `coverage.missingDates` — their availability is unknown. Never treat a missing date as bookable: this endpoint deliberately does not synthesise availability, because a fabricated open date can be double-booked. A property with no calendar still returns a real 200 (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does not exist or belongs to a different workspace.Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`, `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night&apos;s `notes` and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was last synced). That is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property calendar and pushes to its connected channels; channel-only settings stay on the channel routes.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**`source=channel`** reads Booking.com live for the listing&apos;s room instead of the stored calendar — the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId` (`booking:&lt;id&gt;`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data` adds Booking.com&apos;s answer as it came. A listing whose Booking.com room is not mapped answers `422 channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        [Obsolete("This method is obsolete. Use GetAsWithPropertyGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse>(requestInfo, global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Writes the calendar for one property AND pushes to every connected channel in the same step. A write that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.The fields apply to every date in `dates`; to give nights different values, send one request per group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo. `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).**Airbnb only (`channels: [&quot;airbnb&quot;]`).** Writes Airbnb&apos;s calendar without touching other channels, with everything Airbnb&apos;s calendar takes: date ranges (`startDate` + `endDate`, inclusive, or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`, `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`, `availableUnits` (Airbnb multi-unit listings). Repull&apos;s calendar is updated once Airbnb accepts; a night a reservation holds stays closed in Repull&apos;s calendar and is listed in `keptClosed`. Like any channel-only change, the next calendar push from Repull sends Repull&apos;s own values to Airbnb again. This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: &quot;calendar&quot;`.**One Booking.com rate plan.** With `ratePlanId` (`booking:&lt;id&gt;`) the write goes to that rate plan on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer under `rates` and `availability`: `price` or `occupancyPrices`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`, the advance booking window `minAdvanceRes` / `maxAdvanceRes` (`&quot;2D&quot;`, `&quot;12H&quot;`, `&quot;1D6H&quot;`, at most `&quot;360D&quot;`; `&quot;0D&quot;` removes it), `closedToArrival`, `closedToDeparture`, `available` / `closed` (stop-sell), `availableUnits` (rooms to sell), `currency` and `verify` (read back, default `true`). Repull&apos;s stored calendar is not changed by it. `occupancyPrices`, `minNightsArrival`, `maxNightsArrival`, `closed`, `currency` and `verify` need `ratePlanId`. A listing whose Booking.com room is not mapped answers `422 booking_room_not_mapped`, naming `POST /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -95,7 +123,7 @@ namespace Repull.SDK.V1.Availability.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyPutResponse>(requestInfo, global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Writes the calendar for one property AND pushes to every connected channel in the same step. A write that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.The fields apply to every date in `dates`; to give nights different values, send one request per group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo. `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).**Airbnb only (`channels: [&quot;airbnb&quot;]`).** Writes Airbnb&apos;s calendar without touching other channels, with everything Airbnb&apos;s calendar takes: date ranges (`startDate` + `endDate`, inclusive, or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`, `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`, `availableUnits` (Airbnb multi-unit listings). Repull&apos;s calendar is updated once Airbnb accepts; a night a reservation holds stays closed in Repull&apos;s calendar and is listed in `keptClosed`. Like any channel-only change, the next calendar push from Repull sends Repull&apos;s own values to Airbnb again. This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: &quot;calendar&quot;`.
+        /// Writes the calendar for one property AND pushes to every connected channel in the same step. A write that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.The fields apply to every date in `dates`; to give nights different values, send one request per group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo. `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).**Airbnb only (`channels: [&quot;airbnb&quot;]`).** Writes Airbnb&apos;s calendar without touching other channels, with everything Airbnb&apos;s calendar takes: date ranges (`startDate` + `endDate`, inclusive, or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`, `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`, `availableUnits` (Airbnb multi-unit listings). Repull&apos;s calendar is updated once Airbnb accepts; a night a reservation holds stays closed in Repull&apos;s calendar and is listed in `keptClosed`. Like any channel-only change, the next calendar push from Repull sends Repull&apos;s own values to Airbnb again. This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: &quot;calendar&quot;`.**One Booking.com rate plan.** With `ratePlanId` (`booking:&lt;id&gt;`) the write goes to that rate plan on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer under `rates` and `availability`: `price` or `occupancyPrices`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`, the advance booking window `minAdvanceRes` / `maxAdvanceRes` (`&quot;2D&quot;`, `&quot;12H&quot;`, `&quot;1D6H&quot;`, at most `&quot;360D&quot;`; `&quot;0D&quot;` removes it), `closedToArrival`, `closedToDeparture`, `available` / `closed` (stop-sell), `availableUnits` (rooms to sell), `currency` and `verify` (read back, default `true`). Repull&apos;s stored calendar is not changed by it. `occupancyPrices`, `minNightsArrival`, `maxNightsArrival`, `closed`, `currency` and `verify` need `ratePlanId`. A listing whose Booking.com room is not mapped answers `422 booking_room_not_mapped`, naming `POST /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -129,7 +157,7 @@ namespace Repull.SDK.V1.Availability.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse>(requestInfo, global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin per-date shape — `{ date, available, price, minNights, availableUnits }` — projected from the property calendar. `availableUnits` is 1 or 0 for a single home, and the units left for a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing). On such a listing each day also carries `units: [{ id, available }]` — which unit is free that night, with the ids of the listing&apos;s `units[]` and a reservation&apos;s `unit`.The `from` and `to` query params are **required** (ISO `YYYY-MM-DD`, inclusive) — omitting or malforming either returns 422. The window is capped at 366 days; longer ranges are truncated to the first 366 days.**`days` contains only the dates we actually hold calendar data for.** Requested dates with no calendar row are listed in `coverage.missingDates` — their availability is unknown. Never treat a missing date as bookable: this endpoint deliberately does not synthesise availability, because a fabricated open date can be double-booked. A property with no calendar still returns a real 200 (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does not exist or belongs to a different workspace.Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`, `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night&apos;s `notes` — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose Booking.com&apos;s per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property calendar and pushes to its connected channels; channel-only settings stay on the channel routes.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin per-date shape — `{ date, available, price, minNights, availableUnits }` — projected from the property calendar. `availableUnits` is 1 or 0 for a single home, and the units left for a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing). On such a listing each day also carries `units: [{ id, available }]` — which unit is free that night, with the ids of the listing&apos;s `units[]` and a reservation&apos;s `unit`.The `from` and `to` query params are **required** (ISO `YYYY-MM-DD`, inclusive) — omitting or malforming either returns 422. The window is capped at 366 days; longer ranges are truncated to the first 366 days.**`days` contains only the dates we actually hold calendar data for.** Requested dates with no calendar row are listed in `coverage.missingDates` — their availability is unknown. Never treat a missing date as bookable: this endpoint deliberately does not synthesise availability, because a fabricated open date can be double-booked. A property with no calendar still returns a real 200 (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does not exist or belongs to a different workspace.Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`, `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night&apos;s `notes` and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was last synced). That is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property calendar and pushes to its connected channels; channel-only settings stay on the channel routes.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**`source=channel`** reads Booking.com live for the listing&apos;s room instead of the stored calendar — the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId` (`booking:&lt;id&gt;`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data` adds Booking.com&apos;s answer as it came. A listing whose Booking.com room is not mapped answers `422 channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -142,13 +170,13 @@ namespace Repull.SDK.V1.Availability.Item
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/v1/availability/{propertyId}?from={from}&to={to}{&number_of_days*}", PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/v1/availability/{propertyId}?from={from}&to={to}{&hotel_id*,include*,number_of_days*,room_level*,source*}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Writes the calendar for one property AND pushes to every connected channel in the same step. A write that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.The fields apply to every date in `dates`; to give nights different values, send one request per group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo. `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).**Airbnb only (`channels: [&quot;airbnb&quot;]`).** Writes Airbnb&apos;s calendar without touching other channels, with everything Airbnb&apos;s calendar takes: date ranges (`startDate` + `endDate`, inclusive, or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`, `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`, `availableUnits` (Airbnb multi-unit listings). Repull&apos;s calendar is updated once Airbnb accepts; a night a reservation holds stays closed in Repull&apos;s calendar and is listed in `keptClosed`. Like any channel-only change, the next calendar push from Repull sends Repull&apos;s own values to Airbnb again. This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: &quot;calendar&quot;`.
+        /// Writes the calendar for one property AND pushes to every connected channel in the same step. A write that only changed our copy would leave the OTA calendars stale and eventually double-book a guest.The fields apply to every date in `dates`; to give nights different values, send one request per group of nights. `closedToArrival` and `closedToDeparture` reach Airbnb, Booking.com and Vrbo. `maxNights` reaches Airbnb and Booking.com; Vrbo has no per-date maximum stay.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).**Airbnb only (`channels: [&quot;airbnb&quot;]`).** Writes Airbnb&apos;s calendar without touching other channels, with everything Airbnb&apos;s calendar takes: date ranges (`startDate` + `endDate`, inclusive, or ranges inside `dates` as `2026-09-15:2026-09-20`), `busySubtype` on a blocked night (`BLOCKED_BY_HOST`, the default, or `OUTSIDE_RESERVATION`), `notes`, and several changes in one call (`operations[]`, each with its own dates). Fields per change: `available`, `price`, `minNights`, `maxNights` (-1 = back to the listing default), `closedToArrival`, `closedToDeparture`, `availableUnits` (Airbnb multi-unit listings). Repull&apos;s calendar is updated once Airbnb accepts; a night a reservation holds stays closed in Repull&apos;s calendar and is listed in `keptClosed`. Like any channel-only change, the next calendar push from Repull sends Repull&apos;s own values to Airbnb again. This replaces `PUT /v1/channels/airbnb/listings/{id}/availability` with `type: &quot;calendar&quot;`.**One Booking.com rate plan.** With `ratePlanId` (`booking:&lt;id&gt;`) the write goes to that rate plan on Booking.com only — the write `PUT /v1/channels/booking/availability` makes, with the same answer under `rates` and `availability`: `price` or `occupancyPrices`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`, the advance booking window `minAdvanceRes` / `maxAdvanceRes` (`&quot;2D&quot;`, `&quot;12H&quot;`, `&quot;1D6H&quot;`, at most `&quot;360D&quot;`; `&quot;0D&quot;` removes it), `closedToArrival`, `closedToDeparture`, `available` / `closed` (stop-sell), `availableUnits` (rooms to sell), `currency` and `verify` (read back, default `true`). Repull&apos;s stored calendar is not changed by it. `occupancyPrices`, `minNightsArrival`, `maxNightsArrival`, `closed`, `currency` and `verify` need `ratePlanId`. A listing whose Booking.com room is not mapped answers `422 booking_room_not_mapped`, naming `POST /v1/channels/booking/listings/map`. Many listings and rate plans in one call: `PATCH /v1/availability/batch` with `items[]`. Occupancy rules (derived pricing) are on `PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` (`occupancyRules`).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -179,7 +207,107 @@ namespace Repull.SDK.V1.Availability.Item
             return new global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin per-date shape — `{ date, available, price, minNights, availableUnits }` — projected from the property calendar. `availableUnits` is 1 or 0 for a single home, and the units left for a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing). On such a listing each day also carries `units: [{ id, available }]` — which unit is free that night, with the ids of the listing&apos;s `units[]` and a reservation&apos;s `unit`.The `from` and `to` query params are **required** (ISO `YYYY-MM-DD`, inclusive) — omitting or malforming either returns 422. The window is capped at 366 days; longer ranges are truncated to the first 366 days.**`days` contains only the dates we actually hold calendar data for.** Requested dates with no calendar row are listed in `coverage.missingDates` — their availability is unknown. Never treat a missing date as bookable: this endpoint deliberately does not synthesise availability, because a fabricated open date can be double-booked. A property with no calendar still returns a real 200 (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does not exist or belongs to a different workspace.Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`, `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`) and the night&apos;s `notes` — the stored calendar the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`) returned, from the same rows. It does not expose Booking.com&apos;s per-rate-plan restrictions or the dedicated stop-sell flag; for those per rate plan use the channel routes: `GET`/`PUT /v1/channels/booking/availability` (with the room + rate ids from `GET /v1/channels/booking/properties/{id}/rooms`). To **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property calendar and pushes to its connected channels; channel-only settings stay on the channel routes.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.ChannelAvailability"/>, <see cref="global::Repull.SDK.Models.PropertyAvailability"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithPropertyGetResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.ChannelAvailability"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.ChannelAvailability? ChannelAvailability
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.ChannelAvailability?>("ChannelAvailability"); }
+                set { BackingStore?.Set("ChannelAvailability", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.ChannelAvailability ChannelAvailability
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.ChannelAvailability>("ChannelAvailability"); }
+                set { BackingStore?.Set("ChannelAvailability", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.PropertyAvailability"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.PropertyAvailability? PropertyAvailability
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.PropertyAvailability?>("PropertyAvailability"); }
+                set { BackingStore?.Set("PropertyAvailability", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.PropertyAvailability PropertyAvailability
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.PropertyAvailability>("PropertyAvailability"); }
+                set { BackingStore?.Set("PropertyAvailability", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse"/> and sets the default values.
+            /// </summary>
+            public WithPropertyGetResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyGetResponse();
+                if("ChannelAvailability".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.ChannelAvailability = new global::Repull.SDK.Models.ChannelAvailability();
+                }
+                else if("PropertyAvailability".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.PropertyAvailability = new global::Repull.SDK.Models.PropertyAvailability();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(ChannelAvailability != null)
+                {
+                    return ChannelAvailability.GetFieldDeserializers();
+                }
+                else if(PropertyAvailability != null)
+                {
+                    return PropertyAvailability.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(ChannelAvailability != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.ChannelAvailability>(null, ChannelAvailability);
+                }
+                else if(PropertyAvailability != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.PropertyAvailability>(null, PropertyAvailability);
+                }
+            }
+        }
+        /// <summary>
+        /// Channel-agnostic day-by-day availability calendar for a property over a date window. Returns a thin per-date shape — `{ date, available, price, minNights, availableUnits }` — projected from the property calendar. `availableUnits` is 1 or 0 for a single home, and the units left for a listing with units (a Mews or Cloudbeds room type, a Guesty multi-unit listing). On such a listing each day also carries `units: [{ id, available }]` — which unit is free that night, with the ids of the listing&apos;s `units[]` and a reservation&apos;s `unit`.The `from` and `to` query params are **required** (ISO `YYYY-MM-DD`, inclusive) — omitting or malforming either returns 422. The window is capped at 366 days; longer ranges are truncated to the first 366 days.**`days` contains only the dates we actually hold calendar data for.** Requested dates with no calendar row are listed in `coverage.missingDates` — their availability is unknown. Never treat a missing date as bookable: this endpoint deliberately does not synthesise availability, because a fabricated open date can be double-booked. A property with no calendar still returns a real 200 (`days: []`, every date in `coverage.missingDates`), never a 404 — 404 means the property id does not exist or belongs to a different workspace.Each day carries availability, units left, price, min-nights, `maxNights`, `closedToArrival`, `closedToDeparture`, `availabilityType` (`available`, `booked` or `blocked`), the night&apos;s `notes` and `fullStayRequired`. The response also carries `storedWindow` (the first and last date Repull holds for the property) and, for a property on Airbnb, `dataFreshness` (when its Airbnb calendar was last synced). That is everything the Airbnb channel read (`GET /v1/channels/airbnb/listings/{id}/availability`) returned with dates, from the same rows. To **write** calendar values — price, availability, minimum and maximum stay, closed to arrival and closed to departure — use `PUT /v1/availability/{propertyId}` (or `PATCH /v1/availability/batch`), which updates the property calendar and pushes to its connected channels; channel-only settings stay on the channel routes.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.**`source=channel`** reads Booking.com live for the listing&apos;s room instead of the stored calendar — the read `GET /v1/channels/booking/availability` makes, in one Booking.com call. Each day keeps the fields above and adds `roomsToSell`, `booked` and `rates`: per rate plan `ratePlanId` (`booking:&lt;id&gt;`), `price`, `occupancyPrices`, `closed`, `minNights`, `maxNights`, `minNightsArrival`, `maxNightsArrival`, `closedToArrival`, `closedToDeparture`, `booked`. The read is room level by default; `room_level=false` asks Booking.com per rate plan. `include=channel_data` adds Booking.com&apos;s answer as it came. A listing whose Booking.com room is not mapped answers `422 channel_source_not_available`, naming `POST /v1/channels/booking/listings/map`. For several listings (a whole Booking.com property in one Booking.com call) use `GET /v1/availability?listing_ids=…`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPropertyItemRequestBuilderGetQueryParameters 
@@ -187,9 +315,50 @@ namespace Repull.SDK.V1.Availability.Item
             /// <summary>Start of the window (inclusive), ISO `YYYY-MM-DD`. Required — missing/malformed returns 422. `startDate` and `start_date` are accepted as aliases.</summary>
             [QueryParameter("from")]
             public Date? From { get; set; }
+            /// <summary>With `source=channel`: the Booking.com property, when the listing is published under several.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("hotel_id")]
+            public string? HotelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("hotel_id")]
+            public string HotelId { get; set; }
+#endif
+            /// <summary>With `source=channel`, `include=channel_data` adds Booking.com&apos;s answer as it came, under `channelData`.</summary>
+            [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include")]
+            public string? Include { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include")]
+            public string Include { get; set; }
+#endif
+            /// <summary>With `source=channel`, `include=channel_data` adds Booking.com&apos;s answer as it came, under `channelData`.</summary>
+            [QueryParameter("include")]
+            public global::Repull.SDK.V1.Availability.Item.GetIncludeQueryParameterType? IncludeAsGetIncludeQueryParameterType { get; set; }
             /// <summary>Window length in days counted from `from`, instead of `to` — the parameter `GET /v1/channels/booking/availability` takes.</summary>
             [QueryParameter("number_of_days")]
             public int? NumberOfDays { get; set; }
+            /// <summary>With `source=channel`: `false` asks Booking.com for its per-rate-plan read instead of the room-level one.</summary>
+            [QueryParameter("room_level")]
+            public bool? RoomLevel { get; set; }
+            /// <summary>`stored` (default): Repull&apos;s calendar. `channel`: Booking.com live, per rate plan.</summary>
+            [Obsolete("This property is deprecated, use SourceAsGetSourceQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("source")]
+            public string? Source { get; set; }
+#nullable restore
+#else
+            [QueryParameter("source")]
+            public string Source { get; set; }
+#endif
+            /// <summary>`stored` (default): Repull&apos;s calendar. `channel`: Booking.com live, per rate plan.</summary>
+            [QueryParameter("source")]
+            public global::Repull.SDK.V1.Availability.Item.GetSourceQueryParameterType? SourceAsGetSourceQueryParameterType { get; set; }
             /// <summary>End of the window (inclusive), ISO `YYYY-MM-DD`. Required — missing/malformed returns 422. `endDate` and `end_date` are accepted as aliases, or give `number_of_days` instead.</summary>
             [QueryParameter("to")]
             public Date? To { get; set; }
@@ -211,7 +380,7 @@ namespace Repull.SDK.V1.Availability.Item
         {
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AvailabilityWriteRequest"/>, <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyPutRequestBodyMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AvailabilityWriteRequest"/>, <see cref="global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest"/>, <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyPutRequestBodyMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPropertyPutRequestBody : IBackedModel, IComposedTypeWrapper, IParsable
@@ -234,6 +403,22 @@ namespace Repull.SDK.V1.Availability.Item
 #endif
             /// <summary>Stores model information.</summary>
             public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest? RatePlanAvailabilityWriteRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest?>("RatePlanAvailabilityWriteRequest"); }
+                set { BackingStore?.Set("RatePlanAvailabilityWriteRequest", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest RatePlanAvailabilityWriteRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest>("RatePlanAvailabilityWriteRequest"); }
+                set { BackingStore?.Set("RatePlanAvailabilityWriteRequest", value); }
+            }
+#endif
             /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyPutRequestBodyMember1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -271,6 +456,10 @@ namespace Repull.SDK.V1.Availability.Item
                 {
                     result.AvailabilityWriteRequest = new global::Repull.SDK.Models.AvailabilityWriteRequest();
                 }
+                else if("RatePlanAvailabilityWriteRequest".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.RatePlanAvailabilityWriteRequest = new global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest();
+                }
                 return result;
             }
             /// <summary>
@@ -282,6 +471,10 @@ namespace Repull.SDK.V1.Availability.Item
                 if(AvailabilityWriteRequest != null)
                 {
                     return AvailabilityWriteRequest.GetFieldDeserializers();
+                }
+                else if(RatePlanAvailabilityWriteRequest != null)
+                {
+                    return RatePlanAvailabilityWriteRequest.GetFieldDeserializers();
                 }
                 else if(WithPropertyPutRequestBodyMember1 != null)
                 {
@@ -300,6 +493,10 @@ namespace Repull.SDK.V1.Availability.Item
                 {
                     writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteRequest>(null, AvailabilityWriteRequest);
                 }
+                else if(RatePlanAvailabilityWriteRequest != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest>(null, RatePlanAvailabilityWriteRequest);
+                }
                 else if(WithPropertyPutRequestBodyMember1 != null)
                 {
                     writer.WriteObjectValue<global::Repull.SDK.V1.Availability.Item.WithPropertyPutRequestBodyMember1>(null, WithPropertyPutRequestBodyMember1);
@@ -307,7 +504,7 @@ namespace Repull.SDK.V1.Availability.Item
             }
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/>, <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/>, <see cref="global::Repull.SDK.Models.RatePlanAvailabilityWriteResult"/>, <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPropertyPutResponse : IBackedModel, IComposedTypeWrapper, IParsable
@@ -330,6 +527,22 @@ namespace Repull.SDK.V1.Availability.Item
 #endif
             /// <summary>Stores model information.</summary>
             public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.RatePlanAvailabilityWriteResult"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.RatePlanAvailabilityWriteResult? RatePlanAvailabilityWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult?>("RatePlanAvailabilityWriteResult"); }
+                set { BackingStore?.Set("RatePlanAvailabilityWriteResult", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.RatePlanAvailabilityWriteResult RatePlanAvailabilityWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult>("RatePlanAvailabilityWriteResult"); }
+                set { BackingStore?.Set("RatePlanAvailabilityWriteResult", value); }
+            }
+#endif
             /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -367,6 +580,10 @@ namespace Repull.SDK.V1.Availability.Item
                 {
                     result.AvailabilityWriteResult = new global::Repull.SDK.Models.AvailabilityWriteResult();
                 }
+                else if("RatePlanAvailabilityWriteResult".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.RatePlanAvailabilityWriteResult = new global::Repull.SDK.Models.RatePlanAvailabilityWriteResult();
+                }
                 return result;
             }
             /// <summary>
@@ -378,6 +595,10 @@ namespace Repull.SDK.V1.Availability.Item
                 if(AvailabilityWriteResult != null)
                 {
                     return AvailabilityWriteResult.GetFieldDeserializers();
+                }
+                else if(RatePlanAvailabilityWriteResult != null)
+                {
+                    return RatePlanAvailabilityWriteResult.GetFieldDeserializers();
                 }
                 else if(WithPropertyPutResponseMember1 != null)
                 {
@@ -396,6 +617,10 @@ namespace Repull.SDK.V1.Availability.Item
                 {
                     writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult>(null, AvailabilityWriteResult);
                 }
+                else if(RatePlanAvailabilityWriteResult != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult>(null, RatePlanAvailabilityWriteResult);
+                }
                 else if(WithPropertyPutResponseMember1 != null)
                 {
                     writer.WriteObjectValue<global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1>(null, WithPropertyPutResponseMember1);
@@ -403,43 +628,43 @@ namespace Repull.SDK.V1.Availability.Item
             }
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/>, <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1"/>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.ChannelAvailability"/>, <see cref="global::Repull.SDK.Models.PropertyAvailability"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPropertyResponse : IBackedModel, IComposedTypeWrapper, IParsable
         {
-            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Repull.SDK.Models.AvailabilityWriteResult? AvailabilityWriteResult
-            {
-                get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult?>("AvailabilityWriteResult"); }
-                set { BackingStore?.Set("AvailabilityWriteResult", value); }
-            }
-#nullable restore
-#else
-            public global::Repull.SDK.Models.AvailabilityWriteResult AvailabilityWriteResult
-            {
-                get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult>("AvailabilityWriteResult"); }
-                set { BackingStore?.Set("AvailabilityWriteResult", value); }
-            }
-#endif
             /// <summary>Stores model information.</summary>
             public IBackingStore BackingStore { get; private set; }
-            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1"/></summary>
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.ChannelAvailability"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            public global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1? WithPropertyPutResponseMember1
+            public global::Repull.SDK.Models.ChannelAvailability? ChannelAvailability
             {
-                get { return BackingStore?.Get<global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1?>("WithPropertyPutResponseMember1"); }
-                set { BackingStore?.Set("WithPropertyPutResponseMember1", value); }
+                get { return BackingStore?.Get<global::Repull.SDK.Models.ChannelAvailability?>("ChannelAvailability"); }
+                set { BackingStore?.Set("ChannelAvailability", value); }
             }
 #nullable restore
 #else
-            public global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1 WithPropertyPutResponseMember1
+            public global::Repull.SDK.Models.ChannelAvailability ChannelAvailability
             {
-                get { return BackingStore?.Get<global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1>("WithPropertyPutResponseMember1"); }
-                set { BackingStore?.Set("WithPropertyPutResponseMember1", value); }
+                get { return BackingStore?.Get<global::Repull.SDK.Models.ChannelAvailability>("ChannelAvailability"); }
+                set { BackingStore?.Set("ChannelAvailability", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.PropertyAvailability"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.PropertyAvailability? PropertyAvailability
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.PropertyAvailability?>("PropertyAvailability"); }
+                set { BackingStore?.Set("PropertyAvailability", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.PropertyAvailability PropertyAvailability
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.PropertyAvailability>("PropertyAvailability"); }
+                set { BackingStore?.Set("PropertyAvailability", value); }
             }
 #endif
             /// <summary>
@@ -459,9 +684,13 @@ namespace Repull.SDK.V1.Availability.Item
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
                 var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Repull.SDK.V1.Availability.Item.WithPropertyItemRequestBuilder.WithPropertyResponse();
-                if("AvailabilityWriteResult".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                if("ChannelAvailability".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
                 {
-                    result.AvailabilityWriteResult = new global::Repull.SDK.Models.AvailabilityWriteResult();
+                    result.ChannelAvailability = new global::Repull.SDK.Models.ChannelAvailability();
+                }
+                else if("PropertyAvailability".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.PropertyAvailability = new global::Repull.SDK.Models.PropertyAvailability();
                 }
                 return result;
             }
@@ -471,13 +700,13 @@ namespace Repull.SDK.V1.Availability.Item
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(AvailabilityWriteResult != null)
+                if(ChannelAvailability != null)
                 {
-                    return AvailabilityWriteResult.GetFieldDeserializers();
+                    return ChannelAvailability.GetFieldDeserializers();
                 }
-                else if(WithPropertyPutResponseMember1 != null)
+                else if(PropertyAvailability != null)
                 {
-                    return WithPropertyPutResponseMember1.GetFieldDeserializers();
+                    return PropertyAvailability.GetFieldDeserializers();
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -488,13 +717,13 @@ namespace Repull.SDK.V1.Availability.Item
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(AvailabilityWriteResult != null)
+                if(ChannelAvailability != null)
                 {
-                    writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult>(null, AvailabilityWriteResult);
+                    writer.WriteObjectValue<global::Repull.SDK.Models.ChannelAvailability>(null, ChannelAvailability);
                 }
-                else if(WithPropertyPutResponseMember1 != null)
+                else if(PropertyAvailability != null)
                 {
-                    writer.WriteObjectValue<global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1>(null, WithPropertyPutResponseMember1);
+                    writer.WriteObjectValue<global::Repull.SDK.Models.PropertyAvailability>(null, PropertyAvailability);
                 }
             }
         }

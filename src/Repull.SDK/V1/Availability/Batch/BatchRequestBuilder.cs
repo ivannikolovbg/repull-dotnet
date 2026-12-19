@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions.Store;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using System.Collections.Generic;
@@ -34,9 +35,9 @@ namespace Repull.SDK.V1.Availability.Batch
         {
         }
         /// <summary>
-        /// Applies ONE settings object across up to 500 properties and pushes the result to every connected channel.Ownership is checked before anything is written: a batch containing a property from another workspace is refused as a whole and names the offending ids, rather than being partially applied.Per-property *different* values are separate calls — presenting them as one request would be a false claim about atomicity.Returns `403 listing_inactive` naming every inactive listing when any listing in the request is inactive; nothing is written.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).
+        /// Applies ONE settings object across up to 500 properties and pushes the result to every connected channel.Ownership is checked before anything is written: a batch containing a property from another workspace is refused as a whole and names the offending ids, rather than being partially applied.**Booking.com rate plans, different values per listing: `items[]`.** Instead of `propertyIds`, send `items: [{ propertyId, ratePlanId, dates, … }]` — each item is the body of `PUT /v1/availability/{propertyId}` with `ratePlanId` — plus an optional top-level `verify`. Items are grouped by Booking.com property and each property gets ONE price write and ONE rooms-to-sell/restrictions write, the same Booking.com requests `PUT /v1/channels/booking/availability` sends for the same updates. Every item is checked and resolved before anything is sent; one bad item refuses the batch, named as `items[i]…`. The answer lists each item (`hotelId`, `roomId`, `applied`, and its positions in that property&apos;s `rates` / `availability` reports) and each property&apos;s reports under `hotels`.Returns `403 listing_inactive` naming every inactive listing when any listing in the request is inactive; nothing is written.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -47,11 +48,11 @@ namespace Repull.SDK.V1.Availability.Batch
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.AvailabilityWriteResult?> PatchAsync(global::Repull.SDK.Models.AvailabilityBatchWriteRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse?> PatchAsBatchPatchResponseAsync(global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.AvailabilityWriteResult> PatchAsync(global::Repull.SDK.Models.AvailabilityBatchWriteRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse> PatchAsBatchPatchResponseAsync(global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -64,21 +65,55 @@ namespace Repull.SDK.V1.Availability.Batch
                 { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.AvailabilityWriteResult>(requestInfo, global::Repull.SDK.Models.AvailabilityWriteResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse>(requestInfo, global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Applies ONE settings object across up to 500 properties and pushes the result to every connected channel.Ownership is checked before anything is written: a batch containing a property from another workspace is refused as a whole and names the offending ids, rather than being partially applied.Per-property *different* values are separate calls — presenting them as one request would be a false claim about atomicity.Returns `403 listing_inactive` naming every inactive listing when any listing in the request is inactive; nothing is written.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).
+        /// Applies ONE settings object across up to 500 properties and pushes the result to every connected channel.Ownership is checked before anything is written: a batch containing a property from another workspace is refused as a whole and names the offending ids, rather than being partially applied.**Booking.com rate plans, different values per listing: `items[]`.** Instead of `propertyIds`, send `items: [{ propertyId, ratePlanId, dates, … }]` — each item is the body of `PUT /v1/availability/{propertyId}` with `ratePlanId` — plus an optional top-level `verify`. Items are grouped by Booking.com property and each property gets ONE price write and ONE rooms-to-sell/restrictions write, the same Booking.com requests `PUT /v1/channels/booking/availability` sends for the same updates. Every item is checked and resolved before anything is sent; one bad item refuses the batch, named as `items[i]…`. The answer lists each item (`hotelId`, `roomId`, `applied`, and its positions in that property&apos;s `rates` / `availability` reports) and each property&apos;s reports under `hotels`.Returns `403 listing_inactive` naming every inactive listing when any listing in the request is inactive; nothing is written.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        [Obsolete("This method is obsolete. Use PatchAsBatchPatchResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse?> PatchAsync(global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse> PatchAsync(global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse>(requestInfo, global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Applies ONE settings object across up to 500 properties and pushes the result to every connected channel.Ownership is checked before anything is written: a batch containing a property from another workspace is refused as a whole and names the offending ids, rather than being partially applied.**Booking.com rate plans, different values per listing: `items[]`.** Instead of `propertyIds`, send `items: [{ propertyId, ratePlanId, dates, … }]` — each item is the body of `PUT /v1/availability/{propertyId}` with `ratePlanId` — plus an optional top-level `verify`. Items are grouped by Booking.com property and each property gets ONE price write and ONE rooms-to-sell/restrictions write, the same Booking.com requests `PUT /v1/channels/booking/availability` sends for the same updates. Every item is checked and resolved before anything is sent; one bad item refuses the batch, named as `items[i]…`. The answer lists each item (`hotelId`, `roomId`, `applied`, and its positions in that property&apos;s `rates` / `availability` reports) and each property&apos;s reports under `hotels`.Returns `403 listing_inactive` naming every inactive listing when any listing in the request is inactive; nothing is written.**Nights a reservation holds are not opened.** `available: true` (or `availableUnits` above 0) on a night a reservation holds leaves that night unchanged, because a second guest could book it. Each such night is listed in `keptClosed` with the reservation, and `warning` is set; every other night is applied as asked. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.Models.AvailabilityBatchWriteRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.Models.AvailabilityBatchWriteRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -98,12 +133,312 @@ namespace Repull.SDK.V1.Availability.Batch
             return new global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AvailabilityBatchWriteRequest"/>, <see cref="global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BatchPatchRequestBody : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AvailabilityBatchWriteRequest"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.AvailabilityBatchWriteRequest? AvailabilityBatchWriteRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityBatchWriteRequest?>("AvailabilityBatchWriteRequest"); }
+                set { BackingStore?.Set("AvailabilityBatchWriteRequest", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.AvailabilityBatchWriteRequest AvailabilityBatchWriteRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityBatchWriteRequest>("AvailabilityBatchWriteRequest"); }
+                set { BackingStore?.Set("AvailabilityBatchWriteRequest", value); }
+            }
+#endif
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest? RatePlanAvailabilityBatchWriteRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest?>("RatePlanAvailabilityBatchWriteRequest"); }
+                set { BackingStore?.Set("RatePlanAvailabilityBatchWriteRequest", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest RatePlanAvailabilityBatchWriteRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest>("RatePlanAvailabilityBatchWriteRequest"); }
+                set { BackingStore?.Set("RatePlanAvailabilityBatchWriteRequest", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody"/> and sets the default values.
+            /// </summary>
+            public BatchPatchRequestBody()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchRequestBody();
+                if("AvailabilityBatchWriteRequest".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.AvailabilityBatchWriteRequest = new global::Repull.SDK.Models.AvailabilityBatchWriteRequest();
+                }
+                else if("RatePlanAvailabilityBatchWriteRequest".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.RatePlanAvailabilityBatchWriteRequest = new global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(AvailabilityBatchWriteRequest != null)
+                {
+                    return AvailabilityBatchWriteRequest.GetFieldDeserializers();
+                }
+                else if(RatePlanAvailabilityBatchWriteRequest != null)
+                {
+                    return RatePlanAvailabilityBatchWriteRequest.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(AvailabilityBatchWriteRequest != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityBatchWriteRequest>(null, AvailabilityBatchWriteRequest);
+                }
+                else if(RatePlanAvailabilityBatchWriteRequest != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest>(null, RatePlanAvailabilityBatchWriteRequest);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/>, <see cref="global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BatchPatchResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.AvailabilityWriteResult? AvailabilityWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult?>("AvailabilityWriteResult"); }
+                set { BackingStore?.Set("AvailabilityWriteResult", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.AvailabilityWriteResult AvailabilityWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult>("AvailabilityWriteResult"); }
+                set { BackingStore?.Set("AvailabilityWriteResult", value); }
+            }
+#endif
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult? RatePlanAvailabilityBatchWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult?>("RatePlanAvailabilityBatchWriteResult"); }
+                set { BackingStore?.Set("RatePlanAvailabilityBatchWriteResult", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult RatePlanAvailabilityBatchWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult>("RatePlanAvailabilityBatchWriteResult"); }
+                set { BackingStore?.Set("RatePlanAvailabilityBatchWriteResult", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse"/> and sets the default values.
+            /// </summary>
+            public BatchPatchResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchPatchResponse();
+                if("AvailabilityWriteResult".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.AvailabilityWriteResult = new global::Repull.SDK.Models.AvailabilityWriteResult();
+                }
+                else if("RatePlanAvailabilityBatchWriteResult".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.RatePlanAvailabilityBatchWriteResult = new global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(AvailabilityWriteResult != null)
+                {
+                    return AvailabilityWriteResult.GetFieldDeserializers();
+                }
+                else if(RatePlanAvailabilityBatchWriteResult != null)
+                {
+                    return RatePlanAvailabilityBatchWriteResult.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(AvailabilityWriteResult != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult>(null, AvailabilityWriteResult);
+                }
+                else if(RatePlanAvailabilityBatchWriteResult != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult>(null, RatePlanAvailabilityBatchWriteResult);
+                }
+            }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BatchRequestBuilderPatchRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/>, <see cref="global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BatchResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AvailabilityWriteResult"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.AvailabilityWriteResult? AvailabilityWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult?>("AvailabilityWriteResult"); }
+                set { BackingStore?.Set("AvailabilityWriteResult", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.AvailabilityWriteResult AvailabilityWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult>("AvailabilityWriteResult"); }
+                set { BackingStore?.Set("AvailabilityWriteResult", value); }
+            }
+#endif
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult? RatePlanAvailabilityBatchWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult?>("RatePlanAvailabilityBatchWriteResult"); }
+                set { BackingStore?.Set("RatePlanAvailabilityBatchWriteResult", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult RatePlanAvailabilityBatchWriteResult
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult>("RatePlanAvailabilityBatchWriteResult"); }
+                set { BackingStore?.Set("RatePlanAvailabilityBatchWriteResult", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse"/> and sets the default values.
+            /// </summary>
+            public BatchResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Availability.Batch.BatchRequestBuilder.BatchResponse();
+                if("AvailabilityWriteResult".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.AvailabilityWriteResult = new global::Repull.SDK.Models.AvailabilityWriteResult();
+                }
+                else if("RatePlanAvailabilityBatchWriteResult".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.RatePlanAvailabilityBatchWriteResult = new global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(AvailabilityWriteResult != null)
+                {
+                    return AvailabilityWriteResult.GetFieldDeserializers();
+                }
+                else if(RatePlanAvailabilityBatchWriteResult != null)
+                {
+                    return RatePlanAvailabilityBatchWriteResult.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(AvailabilityWriteResult != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult>(null, AvailabilityWriteResult);
+                }
+                else if(RatePlanAvailabilityBatchWriteResult != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteResult>(null, RatePlanAvailabilityBatchWriteResult);
+                }
+            }
         }
     }
 }

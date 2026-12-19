@@ -244,6 +244,18 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<double?>("rating"); }
             set { BackingStore?.Set("rating", value); }
         }
+        /// <summary>Booking.com: where the reply in `response` stands in Booking.com&apos;s moderation — `pending` (sent, awaiting Booking.com&apos;s approval; guests do not see it yet), `published` (approved, shown on Booking.com) or `rejected` (Booking.com rejected it; send the edited text with `POST /v1/reviews/{id}/reply`). Booking.com gives no reason per rejected reply. Kept current by the review sync. `null` when there is no reply, or on channels that publish replies without moderation.</summary>
+        public global::Repull.SDK.Models.Review_replyStatus? ReplyStatus
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Review_replyStatus?>("replyStatus"); }
+            set { BackingStore?.Set("replyStatus", value); }
+        }
+        /// <summary>When Booking.com recorded `replyStatus`: the approval time for `published`, the time the reply was sent for `pending` and `rejected`. `null` when `replyStatus` is.</summary>
+        public DateTimeOffset? ReplyStatusAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("replyStatusAt"); }
+            set { BackingStore?.Set("replyStatusAt", value); }
+        }
         /// <summary>Channel-side confirmation code for the reservation being reviewed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -353,6 +365,8 @@ namespace Repull.SDK.Models
                 { "providerPropertyId", n => { ProviderPropertyId = n.GetStringValue(); } },
                 { "publicReview", n => { PublicReview = n.GetStringValue(); } },
                 { "rating", n => { Rating = n.GetDoubleValue(); } },
+                { "replyStatus", n => { ReplyStatus = n.GetEnumValue<global::Repull.SDK.Models.Review_replyStatus>(); } },
+                { "replyStatusAt", n => { ReplyStatusAt = n.GetDateTimeOffsetValue(); } },
                 { "reservationConfirmationCode", n => { ReservationConfirmationCode = n.GetStringValue(); } },
                 { "reservationId", n => { ReservationId = n.GetStringValue(); } },
                 { "response", n => { Response = n.GetObjectValue<global::Repull.SDK.Models.ReviewResponse>(global::Repull.SDK.Models.ReviewResponse.CreateFromDiscriminatorValue); } },
@@ -385,6 +399,8 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("providerPropertyId", ProviderPropertyId);
             writer.WriteStringValue("publicReview", PublicReview);
             writer.WriteDoubleValue("rating", Rating);
+            writer.WriteEnumValue<global::Repull.SDK.Models.Review_replyStatus>("replyStatus", ReplyStatus);
+            writer.WriteDateTimeOffsetValue("replyStatusAt", ReplyStatusAt);
             writer.WriteStringValue("reservationConfirmationCode", ReservationConfirmationCode);
             writer.WriteStringValue("reservationId", ReservationId);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReviewResponse>("response", Response);

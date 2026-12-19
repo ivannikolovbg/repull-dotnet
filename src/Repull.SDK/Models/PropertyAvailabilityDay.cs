@@ -69,6 +69,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<Date?>("date"); }
             set { BackingStore?.Set("date", value); }
         }
+        /// <summary>The calendar&apos;s full-stay-required flag on this night, as stored (the Airbnb channel read returned it inside `restrictions`). `false` when not set.</summary>
+        public bool? FullStayRequired
+        {
+            get { return BackingStore?.Get<bool?>("fullStayRequired"); }
+            set { BackingStore?.Set("fullStayRequired", value); }
+        }
         /// <summary>Longest stay allowed starting on this date; null when none is set.</summary>
         public int? MaxNights
         {
@@ -151,6 +157,7 @@ namespace Repull.SDK.Models
                 { "closedToArrival", n => { ClosedToArrival = n.GetBoolValue(); } },
                 { "closedToDeparture", n => { ClosedToDeparture = n.GetBoolValue(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
+                { "fullStayRequired", n => { FullStayRequired = n.GetBoolValue(); } },
                 { "maxNights", n => { MaxNights = n.GetIntValue(); } },
                 { "minNights", n => { MinNights = n.GetIntValue(); } },
                 { "notes", n => { Notes = n.GetStringValue(); } },
@@ -171,6 +178,7 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("closedToArrival", ClosedToArrival);
             writer.WriteBoolValue("closedToDeparture", ClosedToDeparture);
             writer.WriteDateValue("date", Date);
+            writer.WriteBoolValue("fullStayRequired", FullStayRequired);
             writer.WriteIntValue("maxNights", MaxNights);
             writer.WriteIntValue("minNights", MinNights);
             writer.WriteStringValue("notes", Notes);

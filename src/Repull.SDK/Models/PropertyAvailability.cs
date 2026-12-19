@@ -54,6 +54,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("currency", value); }
         }
 #endif
+        /// <summary>How recently the Airbnb calendar was synced into Repull&apos;s copy, as on every Airbnb read. `null` when the property is not on Airbnb.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AirbnbDataFreshness? DataFreshness
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbDataFreshness?>("dataFreshness"); }
+            set { BackingStore?.Set("dataFreshness", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AirbnbDataFreshness DataFreshness
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbDataFreshness>("dataFreshness"); }
+            set { BackingStore?.Set("dataFreshness", value); }
+        }
+#endif
         /// <summary>Per-date calendar for the requested window (capped at 366 days), ordered ascending by date. Contains only dates we hold data for — it may be shorter than the window, or empty.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,6 +102,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("propertyId", value); }
         }
 #endif
+        /// <summary>The first and last date Repull holds a calendar for this property, whatever window you asked for. Outside it nothing is stored, so an empty read there means &quot;not covered&quot;, never &quot;nothing set&quot;. (The Airbnb channel read returned this as `data.coverage`.)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.PropertyAvailability_storedWindow? StoredWindow
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PropertyAvailability_storedWindow?>("storedWindow"); }
+            set { BackingStore?.Set("storedWindow", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.PropertyAvailability_storedWindow StoredWindow
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PropertyAvailability_storedWindow>("storedWindow"); }
+            set { BackingStore?.Set("storedWindow", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.PropertyAvailability"/> and sets the default values.
         /// </summary>
@@ -114,8 +146,10 @@ namespace Repull.SDK.Models
             {
                 { "coverage", n => { Coverage = n.GetObjectValue<global::Repull.SDK.Models.PropertyAvailabilityCoverage>(global::Repull.SDK.Models.PropertyAvailabilityCoverage.CreateFromDiscriminatorValue); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
+                { "dataFreshness", n => { DataFreshness = n.GetObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>(global::Repull.SDK.Models.AirbnbDataFreshness.CreateFromDiscriminatorValue); } },
                 { "days", n => { Days = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.PropertyAvailabilityDay>(global::Repull.SDK.Models.PropertyAvailabilityDay.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
+                { "storedWindow", n => { StoredWindow = n.GetObjectValue<global::Repull.SDK.Models.PropertyAvailability_storedWindow>(global::Repull.SDK.Models.PropertyAvailability_storedWindow.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -127,8 +161,10 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.Models.PropertyAvailabilityCoverage>("coverage", Coverage);
             writer.WriteStringValue("currency", Currency);
+            writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>("dataFreshness", DataFreshness);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.PropertyAvailabilityDay>("days", Days);
             writer.WriteStringValue("propertyId", PropertyId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.PropertyAvailability_storedWindow>("storedWindow", StoredWindow);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

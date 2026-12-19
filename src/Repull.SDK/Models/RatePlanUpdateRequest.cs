@@ -99,6 +99,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("name", value); }
         }
 #endif
+        /// <summary>Booking.com only, sent on its own (with `verify` and `propertyId` at most): the rate plan&apos;s occupancy rules — prices for fewer guests derived from the full-occupancy price. The list REPLACES the rules the rate plan has; `[]` removes them. Read back unless `verify: false`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.RatePlanUpdateRequest_occupancyRules? OccupancyRules
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanUpdateRequest_occupancyRules?>("occupancyRules"); }
+            set { BackingStore?.Set("occupancyRules", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.RatePlanUpdateRequest_occupancyRules OccupancyRules
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanUpdateRequest_occupancyRules>("occupancyRules"); }
+            set { BackingStore?.Set("occupancyRules", value); }
+        }
+#endif
         /// <summary>Booking.com: switch every room-rate of the plan to this pricing type. **Booking.com removes the existing prices of each room-rate that changes type** — send `confirm: true`, then send the prices again. `obp` and `los` work only where Booking.com has enabled them for the property.</summary>
         public global::Repull.SDK.Models.RatePlanUpdateRequest_pricingType? PricingType
         {
@@ -121,6 +137,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("propertyId", value); }
         }
 #endif
+        /// <summary>With `occupancyRules`: read the rules back off Booking.com.</summary>
+        public bool? Verify
+        {
+            get { return BackingStore?.Get<bool?>("verify"); }
+            set { BackingStore?.Set("verify", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.RatePlanUpdateRequest"/> and sets the default values.
         /// </summary>
@@ -128,6 +150,7 @@ namespace Repull.SDK.Models
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
             AdditionalData = new Dictionary<string, object>();
+            Verify = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -155,8 +178,10 @@ namespace Repull.SDK.Models
                 { "maxOccupancy", n => { MaxOccupancy = n.GetIntValue(); } },
                 { "mealPlan", n => { MealPlan = n.GetEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_mealPlan>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "occupancyRules", n => { OccupancyRules = n.GetObjectValue<global::Repull.SDK.Models.RatePlanUpdateRequest_occupancyRules>(global::Repull.SDK.Models.RatePlanUpdateRequest_occupancyRules.CreateFromDiscriminatorValue); } },
                 { "pricingType", n => { PricingType = n.GetEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_pricingType>(); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
+                { "verify", n => { Verify = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -174,8 +199,10 @@ namespace Repull.SDK.Models
             writer.WriteIntValue("maxOccupancy", MaxOccupancy);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_mealPlan>("mealPlan", MealPlan);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanUpdateRequest_occupancyRules>("occupancyRules", OccupancyRules);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_pricingType>("pricingType", PricingType);
             writer.WriteStringValue("propertyId", PropertyId);
+            writer.WriteBoolValue("verify", Verify);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

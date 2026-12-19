@@ -21,6 +21,12 @@ namespace Repull.SDK.V1.Reviews.Item.Reply
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Booking.com: `true` when the reply replaced one Booking.com had rejected (sent as an edit through the Extranet login).</summary>
+        public bool? Edited
+        {
+            get { return BackingStore?.Get<bool?>("edited"); }
+            set { BackingStore?.Set("edited", value); }
+        }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,7 +91,19 @@ namespace Repull.SDK.V1.Reviews.Item.Reply
             set { BackingStore?.Set("pms", value); }
         }
 #endif
-        /// <summary>The response property</summary>
+        /// <summary>Booking.com: where the reply stands in Booking.com&apos;s moderation — `pending` right after sending (Booking.com approves replies before guests see them), `published` once approved. Same field as on `GET /v1/reviews/{id}`, which keeps it current.</summary>
+        public global::Repull.SDK.V1.Reviews.Item.Reply.ReplyPostResponse_replyStatus? ReplyStatus
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reviews.Item.Reply.ReplyPostResponse_replyStatus?>("replyStatus"); }
+            set { BackingStore?.Set("replyStatus", value); }
+        }
+        /// <summary>Booking.com: when Booking.com recorded `replyStatus` (approval time for `published`, send time for `pending`).</summary>
+        public DateTimeOffset? ReplyStatusAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("replyStatusAt"); }
+            set { BackingStore?.Set("replyStatusAt", value); }
+        }
+        /// <summary>The reply. Booking.com: as Booking.com holds it after the read-back.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Response
@@ -143,10 +161,13 @@ namespace Repull.SDK.V1.Reviews.Item.Reply
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "edited", n => { Edited = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "jobId", n => { JobId = n.GetStringValue(); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "pms", n => { Pms = n.GetStringValue(); } },
+                { "replyStatus", n => { ReplyStatus = n.GetEnumValue<global::Repull.SDK.V1.Reviews.Item.Reply.ReplyPostResponse_replyStatus>(); } },
+                { "replyStatusAt", n => { ReplyStatusAt = n.GetDateTimeOffsetValue(); } },
                 { "response", n => { Response = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
             };
@@ -158,10 +179,13 @@ namespace Repull.SDK.V1.Reviews.Item.Reply
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("edited", Edited);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("jobId", JobId);
             writer.WriteStringValue("platform", Platform);
             writer.WriteStringValue("pms", Pms);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Reviews.Item.Reply.ReplyPostResponse_replyStatus>("replyStatus", ReplyStatus);
+            writer.WriteDateTimeOffsetValue("replyStatusAt", ReplyStatusAt);
             writer.WriteStringValue("response", Response);
             writer.WriteStringValue("status", Status);
             writer.WriteAdditionalData(AdditionalData);
