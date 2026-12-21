@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.V1.Health.Auth;
+using Repull.SDK.V1.Health.ChannelLogins;
 using Repull.SDK.V1.Health.Channels;
 using Repull.SDK.V1.Health.Mcp;
 using Repull.SDK.V1.Health.Webhooks;
@@ -24,6 +25,11 @@ namespace Repull.SDK.V1.Health
         public global::Repull.SDK.V1.Health.Auth.AuthRequestBuilder Auth
         {
             get => new global::Repull.SDK.V1.Health.Auth.AuthRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The channelLogins property</summary>
+        public global::Repull.SDK.V1.Health.ChannelLogins.ChannelLoginsRequestBuilder ChannelLogins
+        {
+            get => new global::Repull.SDK.V1.Health.ChannelLogins.ChannelLoginsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The channels property</summary>
         public global::Repull.SDK.V1.Health.Channels.ChannelsRequestBuilder Channels
