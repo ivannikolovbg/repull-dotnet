@@ -3,14 +3,21 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
+    /// <summary>Same as `platform`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum PayoutCompletedPayload_channel
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "airbnb")]
         #pragma warning disable CS1591
         Airbnb,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vrbo")]
+        #pragma warning disable CS1591
+        Vrbo,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "booking")]
+        #pragma warning disable CS1591
+        Booking,
         #pragma warning restore CS1591
     }
 }

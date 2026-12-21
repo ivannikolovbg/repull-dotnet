@@ -9,12 +9,12 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Payload for `payout.completed`: one Airbnb payout and every line it paid. `payout` and each of `lines` are `AirbnbTransaction` objects, identical — ids included — to what `GET /v1/channels/airbnb/transactions?payout_id=` returns, so you can deduplicate on `transactionId` across webhooks and reads. The lines&apos; signed `amount`s sum to `payout.payout.paidOutAmount`.
+    /// Payload for `payout.completed`: one payout a channel made to the host and every line it paid. Sent for Airbnb, Vrbo and Booking.com (Payments by Booking.com) payouts; `platform` says which. `lines` are exactly that channel&apos;s ledger rows for the payout — `AirbnbTransaction` (`GET /v1/channels/airbnb/transactions?payout_id=`), `VrboTransaction` (`GET /v1/channels/vrbo/transactions?payout_id=`) or `Transaction` (`GET /v1/channels/booking/transactions`, rows with that `payout.payoutId`) — ids included, so you can deduplicate on `transactionId` across webhooks and reads. `payout` is the payout&apos;s own row (Airbnb, Vrbo) or, for Booking.com, the bank transfer summed over the bookings sent (`transactionId` = `payout.payoutId`). The lines&apos; signed `amount`s sum to `payout.payout.paidOutAmount`. Payouts stored before Vrbo and Booking.com events existed (2026-12-21) are never sent.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PayoutCompletedPayload : IAdditionalDataHolder, IBackedModel, IParsable
     {
-        /// <summary>The Airbnb account (host id) that was paid.</summary>
+        /// <summary>The account that was paid: the Airbnb host id; the Vrbo account (`vrbo:…`, as `GET /v1/channels/vrbo/connection` names it); the Booking.com property (hotel) id, `null` when unknown.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountId
@@ -54,44 +54,50 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The channel property</summary>
+        /// <summary>Same as `platform`.</summary>
         public global::Repull.SDK.Models.PayoutCompletedPayload_channel? Channel
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.PayoutCompletedPayload_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
-        /// <summary>In payout order (`payout.lineIndex`).</summary>
+        /// <summary>In payout order (`payout.lineIndex`) for Airbnb and Vrbo. Same type as `payout`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Repull.SDK.Models.AirbnbTransaction>? Lines
+        public List<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines>? Lines
         {
-            get { return BackingStore?.Get<List<global::Repull.SDK.Models.AirbnbTransaction>?>("lines"); }
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines>?>("lines"); }
             set { BackingStore?.Set("lines", value); }
         }
 #nullable restore
 #else
-        public List<global::Repull.SDK.Models.AirbnbTransaction> Lines
+        public List<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines> Lines
         {
-            get { return BackingStore?.Get<List<global::Repull.SDK.Models.AirbnbTransaction>>("lines"); }
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines>>("lines"); }
             set { BackingStore?.Set("lines", value); }
         }
 #endif
-        /// <summary>One line of the Airbnb settlement ledger: a Payout row (`isPayout: true`) or a line it paid. Money is in the payout currency; `amount` is signed (negative = taken back, e.g. an adjustment offset against this payout). A payout&apos;s lines sum to its `payout.paidOutAmount`. Nothing about a listing inactive in Repull is served: its lines are left out, a payout that paid only such lines is left out, and a payout that also paid active listings carries the sum of its active lines as its `amount` / `paidOutAmount`.</summary>
+        /// <summary>`AirbnbTransaction` when `platform` is `airbnb`, `VrboTransaction` for `vrbo`, `Transaction` for `booking`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Repull.SDK.Models.AirbnbTransaction? Payout
+        public global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout? Payout
         {
-            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbTransaction?>("payout"); }
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout?>("payout"); }
             set { BackingStore?.Set("payout", value); }
         }
 #nullable restore
 #else
-        public global::Repull.SDK.Models.AirbnbTransaction Payout
+        public global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout Payout
         {
-            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbTransaction>("payout"); }
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout>("payout"); }
             set { BackingStore?.Set("payout", value); }
         }
 #endif
+        /// <summary>The channel that paid, as `GET /v1/transactions` names it (`booking` = Booking.com, however it is connected). Additive (2026-12-21): Airbnb events carry it too.</summary>
+        public global::Repull.SDK.Models.PayoutCompletedPayload_platform? Platform
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PayoutCompletedPayload_platform?>("platform"); }
+            set { BackingStore?.Set("platform", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.PayoutCompletedPayload"/> and sets the default values.
         /// </summary>
@@ -121,8 +127,9 @@ namespace Repull.SDK.Models
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "accountName", n => { AccountName = n.GetStringValue(); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.PayoutCompletedPayload_channel>(); } },
-                { "lines", n => { Lines = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbTransaction>(global::Repull.SDK.Models.AirbnbTransaction.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "payout", n => { Payout = n.GetObjectValue<global::Repull.SDK.Models.AirbnbTransaction>(global::Repull.SDK.Models.AirbnbTransaction.CreateFromDiscriminatorValue); } },
+                { "lines", n => { Lines = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines>(global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "payout", n => { Payout = n.GetObjectValue<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout>(global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout.CreateFromDiscriminatorValue); } },
+                { "platform", n => { Platform = n.GetEnumValue<global::Repull.SDK.Models.PayoutCompletedPayload_platform>(); } },
             };
         }
         /// <summary>
@@ -135,9 +142,266 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("accountId", AccountId);
             writer.WriteStringValue("accountName", AccountName);
             writer.WriteEnumValue<global::Repull.SDK.Models.PayoutCompletedPayload_channel>("channel", Channel);
-            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbTransaction>("lines", Lines);
-            writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbTransaction>("payout", Payout);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines>("lines", Lines);
+            writer.WriteObjectValue<global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout>("payout", Payout);
+            writer.WriteEnumValue<global::Repull.SDK.Models.PayoutCompletedPayload_platform>("platform", Platform);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AirbnbTransaction"/>, <see cref="global::Repull.SDK.Models.Transaction"/>, <see cref="global::Repull.SDK.Models.VrboTransaction"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PayoutCompletedPayload_lines : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AirbnbTransaction"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.AirbnbTransaction? AirbnbTransaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbTransaction?>("AirbnbTransaction"); }
+                set { BackingStore?.Set("AirbnbTransaction", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.AirbnbTransaction AirbnbTransaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbTransaction>("AirbnbTransaction"); }
+                set { BackingStore?.Set("AirbnbTransaction", value); }
+            }
+#endif
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.Transaction"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.Transaction? Transaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.Transaction?>("Transaction"); }
+                set { BackingStore?.Set("Transaction", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.Transaction Transaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.Transaction>("Transaction"); }
+                set { BackingStore?.Set("Transaction", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.VrboTransaction"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.VrboTransaction? VrboTransaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.VrboTransaction?>("VrboTransaction"); }
+                set { BackingStore?.Set("VrboTransaction", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.VrboTransaction VrboTransaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.VrboTransaction>("VrboTransaction"); }
+                set { BackingStore?.Set("VrboTransaction", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines"/> and sets the default values.
+            /// </summary>
+            public PayoutCompletedPayload_lines()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_lines();
+                if("AirbnbTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.AirbnbTransaction = new global::Repull.SDK.Models.AirbnbTransaction();
+                }
+                else if("Transaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.Transaction = new global::Repull.SDK.Models.Transaction();
+                }
+                else if("VrboTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.VrboTransaction = new global::Repull.SDK.Models.VrboTransaction();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(AirbnbTransaction != null)
+                {
+                    return AirbnbTransaction.GetFieldDeserializers();
+                }
+                else if(Transaction != null)
+                {
+                    return Transaction.GetFieldDeserializers();
+                }
+                else if(VrboTransaction != null)
+                {
+                    return VrboTransaction.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(AirbnbTransaction != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbTransaction>(null, AirbnbTransaction);
+                }
+                else if(Transaction != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.Transaction>(null, Transaction);
+                }
+                else if(VrboTransaction != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.VrboTransaction>(null, VrboTransaction);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AirbnbTransaction"/>, <see cref="global::Repull.SDK.Models.Transaction"/>, <see cref="global::Repull.SDK.Models.VrboTransaction"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PayoutCompletedPayload_payout : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AirbnbTransaction"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.AirbnbTransaction? AirbnbTransaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbTransaction?>("AirbnbTransaction"); }
+                set { BackingStore?.Set("AirbnbTransaction", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.AirbnbTransaction AirbnbTransaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbTransaction>("AirbnbTransaction"); }
+                set { BackingStore?.Set("AirbnbTransaction", value); }
+            }
+#endif
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.Transaction"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.Transaction? Transaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.Transaction?>("Transaction"); }
+                set { BackingStore?.Set("Transaction", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.Transaction Transaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.Transaction>("Transaction"); }
+                set { BackingStore?.Set("Transaction", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.VrboTransaction"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.VrboTransaction? VrboTransaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.VrboTransaction?>("VrboTransaction"); }
+                set { BackingStore?.Set("VrboTransaction", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.VrboTransaction VrboTransaction
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.VrboTransaction>("VrboTransaction"); }
+                set { BackingStore?.Set("VrboTransaction", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout"/> and sets the default values.
+            /// </summary>
+            public PayoutCompletedPayload_payout()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.Models.PayoutCompletedPayload.PayoutCompletedPayload_payout();
+                if("AirbnbTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.AirbnbTransaction = new global::Repull.SDK.Models.AirbnbTransaction();
+                }
+                else if("Transaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.Transaction = new global::Repull.SDK.Models.Transaction();
+                }
+                else if("VrboTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.VrboTransaction = new global::Repull.SDK.Models.VrboTransaction();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(AirbnbTransaction != null)
+                {
+                    return AirbnbTransaction.GetFieldDeserializers();
+                }
+                else if(Transaction != null)
+                {
+                    return Transaction.GetFieldDeserializers();
+                }
+                else if(VrboTransaction != null)
+                {
+                    return VrboTransaction.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(AirbnbTransaction != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbTransaction>(null, AirbnbTransaction);
+                }
+                else if(Transaction != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.Transaction>(null, Transaction);
+                }
+                else if(VrboTransaction != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.VrboTransaction>(null, VrboTransaction);
+                }
+            }
         }
     }
 }

@@ -53,7 +53,7 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Payload for `payout.completed`: one Airbnb payout and every line it paid. `payout` and each of `lines` are `AirbnbTransaction` objects, identical — ids included — to what `GET /v1/channels/airbnb/transactions?payout_id=` returns, so you can deduplicate on `transactionId` across webhooks and reads. The lines&apos; signed `amount`s sum to `payout.payout.paidOutAmount`.</summary>
+        /// <summary>Payload for `payout.completed`: one payout a channel made to the host and every line it paid. Sent for Airbnb, Vrbo and Booking.com (Payments by Booking.com) payouts; `platform` says which. `lines` are exactly that channel&apos;s ledger rows for the payout — `AirbnbTransaction` (`GET /v1/channels/airbnb/transactions?payout_id=`), `VrboTransaction` (`GET /v1/channels/vrbo/transactions?payout_id=`) or `Transaction` (`GET /v1/channels/booking/transactions`, rows with that `payout.payoutId`) — ids included, so you can deduplicate on `transactionId` across webhooks and reads. `payout` is the payout&apos;s own row (Airbnb, Vrbo) or, for Booking.com, the bank transfer summed over the bookings sent (`transactionId` = `payout.payoutId`). The lines&apos; signed `amount`s sum to `payout.payout.paidOutAmount`. Payouts stored before Vrbo and Booking.com events existed (2026-12-21) are never sent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.PayoutCompletedPayload? Data

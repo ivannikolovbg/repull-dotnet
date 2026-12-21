@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions or Wi-Fi details. At least one field required. These are among the attributes Airbnb locks on established listings — see `blockedFields` on the response.
+    /// Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the host-only listing nickname. At least one field required. These are among the attributes Airbnb locks on established listings — see `blockedFields` on the response.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AirbnbListingDetailsWriteRequest : IBackedModel, IParsable
@@ -62,6 +62,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("house_manual"); }
             set { BackingStore?.Set("house_manual", value); }
+        }
+#endif
+        /// <summary>The listing&apos;s internal name in Airbnb — shown only to the host (in the listings list, calendar and reservations), never to guests. 1-40 characters; Airbnb refuses longer. Not the guest-facing title, which is `name` on `PUT …/descriptions`. Read it back as `listingNickname` on `GET …/details`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ListingNickname
+        {
+            get { return BackingStore?.Get<string?>("listing_nickname"); }
+            set { BackingStore?.Set("listing_nickname", value); }
+        }
+#nullable restore
+#else
+        public string ListingNickname
+        {
+            get { return BackingStore?.Get<string>("listing_nickname"); }
+            set { BackingStore?.Set("listing_nickname", value); }
         }
 #endif
         /// <summary>The specific type inside the group, e.g. `apartment`, `condominium`, `townhouse`, `guesthouse`. Airbnb validates it against the group, so send both when you are changing the kind of property.</summary>
@@ -168,6 +184,7 @@ namespace Repull.SDK.Models
                 { "check_in_option", n => { CheckInOption = n.GetObjectValue<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_check_in_option>(global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_check_in_option.CreateFromDiscriminatorValue); } },
                 { "directions", n => { Directions = n.GetStringValue(); } },
                 { "house_manual", n => { HouseManual = n.GetStringValue(); } },
+                { "listing_nickname", n => { ListingNickname = n.GetStringValue(); } },
                 { "property_type_category", n => { PropertyTypeCategory = n.GetStringValue(); } },
                 { "property_type_group", n => { PropertyTypeGroup = n.GetEnumValue<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_property_type_group>(); } },
                 { "quiet_hours", n => { QuietHours = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_quiet_hours>(global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_quiet_hours.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -186,6 +203,7 @@ namespace Repull.SDK.Models
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_check_in_option>("check_in_option", CheckInOption);
             writer.WriteStringValue("directions", Directions);
             writer.WriteStringValue("house_manual", HouseManual);
+            writer.WriteStringValue("listing_nickname", ListingNickname);
             writer.WriteStringValue("property_type_category", PropertyTypeCategory);
             writer.WriteEnumValue<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_property_type_group>("property_type_group", PropertyTypeGroup);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_quiet_hours>("quiet_hours", QuietHours);

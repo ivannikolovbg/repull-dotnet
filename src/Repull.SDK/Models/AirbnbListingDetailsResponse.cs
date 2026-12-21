@@ -88,7 +88,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingAirbnbId", value); }
         }
 #endif
-        /// <summary>The listingNickname property</summary>
+        /// <summary>The listing&apos;s internal name in Airbnb — host-only, never shown to guests. Set it with `PUT …/details` and `listing_nickname`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ListingNickname
