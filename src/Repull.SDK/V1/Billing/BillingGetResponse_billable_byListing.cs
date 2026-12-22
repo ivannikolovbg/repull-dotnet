@@ -21,6 +21,12 @@ namespace Repull.SDK.V1.Billing
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>`ota` when the listing is connected to a booking channel (even if also to a PMS), `pms` when only a PMS connects it.</summary>
+        public global::Repull.SDK.V1.Billing.BillingGetResponse_billable_byListing_connectivity? Connectivity
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Billing.BillingGetResponse_billable_byListing_connectivity?>("connectivity"); }
+            set { BackingStore?.Set("connectivity", value); }
+        }
         /// <summary>The listingId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,6 +91,7 @@ namespace Repull.SDK.V1.Billing
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "connectivity", n => { Connectivity = n.GetEnumValue<global::Repull.SDK.V1.Billing.BillingGetResponse_billable_byListing_connectivity>(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "rooms", n => { Rooms = n.GetIntValue(); } },
@@ -97,6 +104,7 @@ namespace Repull.SDK.V1.Billing
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Repull.SDK.V1.Billing.BillingGetResponse_billable_byListing_connectivity>("connectivity", Connectivity);
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("rooms", Rooms);

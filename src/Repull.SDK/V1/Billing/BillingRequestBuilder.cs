@@ -33,7 +33,7 @@ namespace Repull.SDK.V1.Billing
         {
         }
         /// <summary>
-        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. Add `?include=listings` to see each billable listing and its rooms. Same numbers as `GET /v1/usage/tier`.
+        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. `billable.ota` and `billable.pms` split that count into channel-connected and PMS-only listings. Add `?include=listings` to see each billable listing, its rooms and how it is connected. Same numbers as `GET /v1/usage/tier`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Billing.BillingGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Repull.SDK.V1.Billing
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Billing.BillingGetResponse>(requestInfo, global::Repull.SDK.V1.Billing.BillingGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. Add `?include=listings` to see each billable listing and its rooms. Same numbers as `GET /v1/usage/tier`.
+        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. `billable.ota` and `billable.pms` split that count into channel-connected and PMS-only listings. Add `?include=listings` to see each billable listing, its rooms and how it is connected. Same numbers as `GET /v1/usage/tier`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Billing.BillingResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -111,7 +111,7 @@ namespace Repull.SDK.V1.Billing
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Billing.BillingResponse>(requestInfo, global::Repull.SDK.V1.Billing.BillingResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. Add `?include=listings` to see each billable listing and its rooms. Same numbers as `GET /v1/usage/tier`.
+        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. `billable.ota` and `billable.pms` split that count into channel-connected and PMS-only listings. Add `?include=listings` to see each billable listing, its rooms and how it is connected. Same numbers as `GET /v1/usage/tier`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -161,7 +161,7 @@ namespace Repull.SDK.V1.Billing
             return new global::Repull.SDK.V1.Billing.BillingRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. Add `?include=listings` to see each billable listing and its rooms. Same numbers as `GET /v1/usage/tier`.
+        /// The workspace&apos;s plan, its request limits, usage this period, where the owner manages the plan, and what the plan counts: `billingUnit` says whether the workspace is billed per listing or per room, and `billable` gives the count in that unit. `billable.ota` and `billable.pms` split that count into channel-connected and PMS-only listings. Add `?include=listings` to see each billable listing, its rooms and how it is connected. Same numbers as `GET /v1/usage/tier`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BillingRequestBuilderGetQueryParameters 
