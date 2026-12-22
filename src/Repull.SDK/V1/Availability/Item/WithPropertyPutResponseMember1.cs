@@ -39,6 +39,12 @@ namespace Repull.SDK.V1.Availability.Item
             set { BackingStore?.Set("keptClosed", value); }
         }
 #endif
+        /// <summary>Present only when Airbnb refused the write because the listing had no pricing model, and Repull set this model (Full access only) and applied the write.</summary>
+        public global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1_pricingModelSet? PricingModelSet
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1_pricingModelSet?>("pricingModelSet"); }
+            set { BackingStore?.Set("pricingModelSet", value); }
+        }
         /// <summary>The success property</summary>
         public bool? Success
         {
@@ -88,6 +94,7 @@ namespace Repull.SDK.V1.Availability.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "keptClosed", n => { KeptClosed = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.KeptClosedNight>(global::Repull.SDK.Models.KeptClosedNight.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "pricingModelSet", n => { PricingModelSet = n.GetEnumValue<global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1_pricingModelSet>(); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
                 { "warning", n => { Warning = n.GetStringValue(); } },
             };
@@ -100,6 +107,7 @@ namespace Repull.SDK.V1.Availability.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.KeptClosedNight>("keptClosed", KeptClosed);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Availability.Item.WithPropertyPutResponseMember1_pricingModelSet>("pricingModelSet", PricingModelSet);
             writer.WriteBoolValue("success", Success);
             writer.WriteStringValue("warning", Warning);
             writer.WriteAdditionalData(AdditionalData);
