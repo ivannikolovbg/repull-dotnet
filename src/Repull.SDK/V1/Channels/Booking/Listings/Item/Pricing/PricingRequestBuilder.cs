@@ -173,10 +173,9 @@ namespace Repull.SDK.V1.Channels.Booking.Listings.Item.Pricing
             [QueryParameter("hotel_id")]
             public string HotelId { get; set; }
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Window length in days, 1 to 366. Booking.com answers at most 31 days per read: a longer window is read in consecutive 31-day Booking.com calls and merged into one answer. More than 366 returns `400 invalid_params`.</summary>
             [QueryParameter("number_of_days")]
             public int? NumberOfDays { get; set; }
-            #pragma warning restore CS1591
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             #pragma warning disable CS1591
