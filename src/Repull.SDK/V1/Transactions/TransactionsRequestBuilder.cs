@@ -3,7 +3,9 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Repull.SDK.Models;
 using Repull.SDK.V1.Transactions.Item;
+using Repull.SDK.V1.Transactions.Refresh;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +19,11 @@ namespace Repull.SDK.V1.Transactions
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TransactionsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The refresh property</summary>
+        public global::Repull.SDK.V1.Transactions.Refresh.RefreshRequestBuilder Refresh
+        {
+            get => new global::Repull.SDK.V1.Transactions.Refresh.RefreshRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Repull.SDK.v1.transactions.item collection</summary>
         /// <param name="position">The payout transaction id (`transactionId`).</param>
         /// <returns>A <see cref="global::Repull.SDK.V1.Transactions.Item.TransactionsItemRequestBuilder"/></returns>
@@ -34,7 +41,7 @@ namespace Repull.SDK.V1.Transactions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransactionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/transactions{?cursor*,is_payout*,limit*,platform*,status*,type*}", pathParameters)
+        public TransactionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/transactions{?account*,account_id*,confirmation_code*,cursor*,end_date*,include_total*,is_payout*,limit*,payout_id*,platform*,start_date*,status*,type*}", pathParameters)
         {
         }
         /// <summary>
@@ -42,15 +49,16 @@ namespace Repull.SDK.V1.Transactions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransactionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/transactions{?cursor*,is_payout*,limit*,platform*,status*,type*}", rawUrl)
+        public TransactionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/transactions{?account*,account_id*,confirmation_code*,cursor*,end_date*,include_total*,is_payout*,limit*,payout_id*,platform*,start_date*,status*,type*}", rawUrl)
         {
         }
         /// <summary>
-        /// Every channel&apos;s money in one ledger: payouts that reached the host, reservation charges, refunds and adjustments, across Airbnb, Booking.com and Vrbo. Each row carries a normalized `platform` — `booking` always means Booking.com however the account was connected (official API or extranet); there is no `booking_extranet`, and `?platform=booking` matches all of them. A payout row&apos;s `amount` is the net the host received; `grossAmount` is what the guest paid and `fees` the deductions (commission, payments service fee, processing fee). Cursor-paginated, newest first. Nothing about a listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on inactive listings are left out; an Airbnb payout whose lines are all on inactive listings is left out; a payout that also paid active listings shows only those lines, and its `amount` / `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-level adjustment) is served only when its account has an active listing. A payout statement that lists a booking not served is not linked (`payout.statementUnavailableReason: &quot;covers_inactive_listings&quot;`). Activate the listings to see their rows.
+        /// Every channel&apos;s money in one ledger: payouts that reached the host, the lines each payout paid (reservations, adjustments, resolutions, cancellation fees), reservation charges, refunds, unpaid lines and Expedia invoices — across Airbnb, Booking.com, Vrbo and Expedia. This is the one transactions read: the per-channel `/v1/channels/{airbnb,booking,vrbo,expedia}/transactions` endpoints are deprecated and return the same rows in their old shapes.**Platform.** Each row carries a normalized `platform` — `booking` always means Booking.com however the account was connected (official API or extranet); there is no `booking_extranet`, and `?platform=booking` matches all of them.**Channel fields.** Every row carries `details` with one block per channel — `airbnb`, `booking`, `vrbo`, `expedia` — and only the row&apos;s own channel is set (the others are `null`): Airbnb&apos;s host service fee, cleaning fee, guest, nights and line position; Booking.com&apos;s commission, payments service fee, statement and Payments API breakdown; Vrbo&apos;s property number, guest and bank account; Expedia&apos;s payment method and invoice balance. `account` is the connected account the row belongs to, the same block as on reservations and webhooks.**Payouts.** A payout row&apos;s `amount` is the net the host received; the lines it paid share its `payout.payoutId` (group on it to reconcile a deposit). Airbnb and Vrbo lines sum to their payout exactly. `status`: `COMPLETED` (paid out), `RELEASED` (Airbnb released it, not paid out yet — the payout is held or accumulating) or `UPCOMING` (not released yet).**Order and paging.** Newest first by the row&apos;s filed date (its payout&apos;s date when settled), then by channel, each payout followed by its lines. Cursor-paginated; `pagination.total` counts every row the filters match (`include_total=false` to skip it). `dataFreshness` says when each connected account&apos;s ledger was last refreshed; refresh with `POST /v1/transactions/refresh`.Nothing about a listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on inactive listings are left out; a payout whose lines are all on inactive listings is left out; a payout that also paid active listings shows only those lines, and its `amount` / `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-level adjustment) is served only when its account has an active listing. A payout statement that lists a booking not served is not linked (`payout.statementUnavailableReason: &quot;covers_inactive_listings&quot;`), and an Expedia property that sells an inactive listing is not served (its statements cannot be redacted). Activate the listings to see their rows.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Transactions.TransactionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Transactions.TransactionsGetResponse?> GetAsTransactionsGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +69,19 @@ namespace Repull.SDK.V1.Transactions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Transactions.TransactionsGetResponse>(requestInfo, global::Repull.SDK.V1.Transactions.TransactionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Transactions.TransactionsGetResponse>(requestInfo, global::Repull.SDK.V1.Transactions.TransactionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Every channel&apos;s money in one ledger: payouts that reached the host, reservation charges, refunds and adjustments, across Airbnb, Booking.com and Vrbo. Each row carries a normalized `platform` — `booking` always means Booking.com however the account was connected (official API or extranet); there is no `booking_extranet`, and `?platform=booking` matches all of them. A payout row&apos;s `amount` is the net the host received; `grossAmount` is what the guest paid and `fees` the deductions (commission, payments service fee, processing fee). Cursor-paginated, newest first. Nothing about a listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on inactive listings are left out; an Airbnb payout whose lines are all on inactive listings is left out; a payout that also paid active listings shows only those lines, and its `amount` / `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-level adjustment) is served only when its account has an active listing. A payout statement that lists a booking not served is not linked (`payout.statementUnavailableReason: &quot;covers_inactive_listings&quot;`). Activate the listings to see their rows.
+        /// Every channel&apos;s money in one ledger: payouts that reached the host, the lines each payout paid (reservations, adjustments, resolutions, cancellation fees), reservation charges, refunds, unpaid lines and Expedia invoices — across Airbnb, Booking.com, Vrbo and Expedia. This is the one transactions read: the per-channel `/v1/channels/{airbnb,booking,vrbo,expedia}/transactions` endpoints are deprecated and return the same rows in their old shapes.**Platform.** Each row carries a normalized `platform` — `booking` always means Booking.com however the account was connected (official API or extranet); there is no `booking_extranet`, and `?platform=booking` matches all of them.**Channel fields.** Every row carries `details` with one block per channel — `airbnb`, `booking`, `vrbo`, `expedia` — and only the row&apos;s own channel is set (the others are `null`): Airbnb&apos;s host service fee, cleaning fee, guest, nights and line position; Booking.com&apos;s commission, payments service fee, statement and Payments API breakdown; Vrbo&apos;s property number, guest and bank account; Expedia&apos;s payment method and invoice balance. `account` is the connected account the row belongs to, the same block as on reservations and webhooks.**Payouts.** A payout row&apos;s `amount` is the net the host received; the lines it paid share its `payout.payoutId` (group on it to reconcile a deposit). Airbnb and Vrbo lines sum to their payout exactly. `status`: `COMPLETED` (paid out), `RELEASED` (Airbnb released it, not paid out yet — the payout is held or accumulating) or `UPCOMING` (not released yet).**Order and paging.** Newest first by the row&apos;s filed date (its payout&apos;s date when settled), then by channel, each payout followed by its lines. Cursor-paginated; `pagination.total` counts every row the filters match (`include_total=false` to skip it). `dataFreshness` says when each connected account&apos;s ledger was last refreshed; refresh with `POST /v1/transactions/refresh`.Nothing about a listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on inactive listings are left out; a payout whose lines are all on inactive listings is left out; a payout that also paid active listings shows only those lines, and its `amount` / `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-level adjustment) is served only when its account has an active listing. A payout statement that lists a booking not served is not linked (`payout.statementUnavailableReason: &quot;covers_inactive_listings&quot;`), and an Expedia property that sells an inactive listing is not served (its statements cannot be redacted). Activate the listings to see their rows.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Transactions.TransactionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsTransactionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,10 +93,14 @@ namespace Repull.SDK.V1.Transactions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Transactions.TransactionsResponse>(requestInfo, global::Repull.SDK.V1.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Transactions.TransactionsResponse>(requestInfo, global::Repull.SDK.V1.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Every channel&apos;s money in one ledger: payouts that reached the host, reservation charges, refunds and adjustments, across Airbnb, Booking.com and Vrbo. Each row carries a normalized `platform` — `booking` always means Booking.com however the account was connected (official API or extranet); there is no `booking_extranet`, and `?platform=booking` matches all of them. A payout row&apos;s `amount` is the net the host received; `grossAmount` is what the guest paid and `fees` the deductions (commission, payments service fee, processing fee). Cursor-paginated, newest first. Nothing about a listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on inactive listings are left out; an Airbnb payout whose lines are all on inactive listings is left out; a payout that also paid active listings shows only those lines, and its `amount` / `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-level adjustment) is served only when its account has an active listing. A payout statement that lists a booking not served is not linked (`payout.statementUnavailableReason: &quot;covers_inactive_listings&quot;`). Activate the listings to see their rows.
+        /// Every channel&apos;s money in one ledger: payouts that reached the host, the lines each payout paid (reservations, adjustments, resolutions, cancellation fees), reservation charges, refunds, unpaid lines and Expedia invoices — across Airbnb, Booking.com, Vrbo and Expedia. This is the one transactions read: the per-channel `/v1/channels/{airbnb,booking,vrbo,expedia}/transactions` endpoints are deprecated and return the same rows in their old shapes.**Platform.** Each row carries a normalized `platform` — `booking` always means Booking.com however the account was connected (official API or extranet); there is no `booking_extranet`, and `?platform=booking` matches all of them.**Channel fields.** Every row carries `details` with one block per channel — `airbnb`, `booking`, `vrbo`, `expedia` — and only the row&apos;s own channel is set (the others are `null`): Airbnb&apos;s host service fee, cleaning fee, guest, nights and line position; Booking.com&apos;s commission, payments service fee, statement and Payments API breakdown; Vrbo&apos;s property number, guest and bank account; Expedia&apos;s payment method and invoice balance. `account` is the connected account the row belongs to, the same block as on reservations and webhooks.**Payouts.** A payout row&apos;s `amount` is the net the host received; the lines it paid share its `payout.payoutId` (group on it to reconcile a deposit). Airbnb and Vrbo lines sum to their payout exactly. `status`: `COMPLETED` (paid out), `RELEASED` (Airbnb released it, not paid out yet — the payout is held or accumulating) or `UPCOMING` (not released yet).**Order and paging.** Newest first by the row&apos;s filed date (its payout&apos;s date when settled), then by channel, each payout followed by its lines. Cursor-paginated; `pagination.total` counts every row the filters match (`include_total=false` to skip it). `dataFreshness` says when each connected account&apos;s ledger was last refreshed; refresh with `POST /v1/transactions/refresh`.Nothing about a listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on inactive listings are left out; a payout whose lines are all on inactive listings is left out; a payout that also paid active listings shows only those lines, and its `amount` / `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-level adjustment) is served only when its account has an active listing. A payout statement that lists a booking not served is not linked (`payout.statementUnavailableReason: &quot;covers_inactive_listings&quot;`), and an Expedia property that sells an inactive listing is not served (its statements cannot be redacted). Activate the listings to see their rows.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -111,11 +128,41 @@ namespace Repull.SDK.V1.Transactions
             return new global::Repull.SDK.V1.Transactions.TransactionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Every channel&apos;s money in one ledger: payouts that reached the host, reservation charges, refunds and adjustments, across Airbnb, Booking.com and Vrbo. Each row carries a normalized `platform` — `booking` always means Booking.com however the account was connected (official API or extranet); there is no `booking_extranet`, and `?platform=booking` matches all of them. A payout row&apos;s `amount` is the net the host received; `grossAmount` is what the guest paid and `fees` the deductions (commission, payments service fee, processing fee). Cursor-paginated, newest first. Nothing about a listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on inactive listings are left out; an Airbnb payout whose lines are all on inactive listings is left out; a payout that also paid active listings shows only those lines, and its `amount` / `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-level adjustment) is served only when its account has an active listing. A payout statement that lists a booking not served is not linked (`payout.statementUnavailableReason: &quot;covers_inactive_listings&quot;`). Activate the listings to see their rows.
+        /// Every channel&apos;s money in one ledger: payouts that reached the host, the lines each payout paid (reservations, adjustments, resolutions, cancellation fees), reservation charges, refunds, unpaid lines and Expedia invoices — across Airbnb, Booking.com, Vrbo and Expedia. This is the one transactions read: the per-channel `/v1/channels/{airbnb,booking,vrbo,expedia}/transactions` endpoints are deprecated and return the same rows in their old shapes.**Platform.** Each row carries a normalized `platform` — `booking` always means Booking.com however the account was connected (official API or extranet); there is no `booking_extranet`, and `?platform=booking` matches all of them.**Channel fields.** Every row carries `details` with one block per channel — `airbnb`, `booking`, `vrbo`, `expedia` — and only the row&apos;s own channel is set (the others are `null`): Airbnb&apos;s host service fee, cleaning fee, guest, nights and line position; Booking.com&apos;s commission, payments service fee, statement and Payments API breakdown; Vrbo&apos;s property number, guest and bank account; Expedia&apos;s payment method and invoice balance. `account` is the connected account the row belongs to, the same block as on reservations and webhooks.**Payouts.** A payout row&apos;s `amount` is the net the host received; the lines it paid share its `payout.payoutId` (group on it to reconcile a deposit). Airbnb and Vrbo lines sum to their payout exactly. `status`: `COMPLETED` (paid out), `RELEASED` (Airbnb released it, not paid out yet — the payout is held or accumulating) or `UPCOMING` (not released yet).**Order and paging.** Newest first by the row&apos;s filed date (its payout&apos;s date when settled), then by channel, each payout followed by its lines. Cursor-paginated; `pagination.total` counts every row the filters match (`include_total=false` to skip it). `dataFreshness` says when each connected account&apos;s ledger was last refreshed; refresh with `POST /v1/transactions/refresh`.Nothing about a listing that is inactive in Repull (not billed) is served — no rows, no counts, no totals: rows on inactive listings are left out; a payout whose lines are all on inactive listings is left out; a payout that also paid active listings shows only those lines, and its `amount` / `payout.paidOutAmount` are their sum, not the bank transfer. A row tied to no listing (an account-level adjustment) is served only when its account has an active listing. A payout statement that lists a booking not served is not linked (`payout.statementUnavailableReason: &quot;covers_inactive_listings&quot;`), and an Expedia property that sells an inactive listing is not served (its statements cannot be redacted). Activate the listings to see their rows.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TransactionsRequestBuilderGetQueryParameters 
         {
+            /// <summary>One connected account, `provider:externalAccountId` — as in `account` on each row: `airbnb:&lt;host id&gt;`, `booking:&lt;hotel id&gt;`, `booking_extranet:&lt;account id&gt;`, `vrbo:&lt;account id&gt;`, `expedia:&lt;property id&gt;`. Implies its platform.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("account")]
+            public string? Account { get; set; }
+#nullable restore
+#else
+            [QueryParameter("account")]
+            public string Account { get; set; }
+#endif
+            /// <summary>The same as `account`. A bare id (e.g. an Airbnb host id, as `/v1/channels/airbnb/transactions` took it) needs `platform`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("account_id")]
+            public string? AccountId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("account_id")]
+            public string AccountId { get; set; }
+#endif
+            /// <summary>Every row for one reservation — each installment, adjustment and resolution — by the channel&apos;s confirmation code.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("confirmation_code")]
+            public string? ConfirmationCode { get; set; }
+#nullable restore
+#else
+            [QueryParameter("confirmation_code")]
+            public string ConfirmationCode { get; set; }
+#endif
             /// <summary>Opaque pagination cursor from a previous `pagination.nextCursor`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -126,13 +173,29 @@ namespace Repull.SDK.V1.Transactions
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
-            /// <summary>When `true`, only payout rows (money that reached the host).</summary>
+            /// <summary>Inclusive upper bound, as `start_date`.</summary>
+            [QueryParameter("end_date")]
+            public Date? EndDate { get; set; }
+            /// <summary>`false` skips counting `pagination.total`. Default `true`.</summary>
+            [QueryParameter("include_total")]
+            public bool? IncludeTotal { get; set; }
+            /// <summary>When `true`, only payout rows (money that reached the host); `false` leaves them out.</summary>
             [QueryParameter("is_payout")]
             public bool? IsPayout { get; set; }
             /// <summary>Page size (default 100, max 500).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Filter to one channel: `airbnb`, `booking` (Booking.com, however connected), or `vrbo`. Omit for all channels.</summary>
+            /// <summary>One payout: its payout row and every line it paid.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("payout_id")]
+            public string? PayoutId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("payout_id")]
+            public string PayoutId { get; set; }
+#endif
+            /// <summary>Filter to one channel: `airbnb`, `booking` (Booking.com, however connected), `vrbo` or `expedia`. Omit for all channels.</summary>
             [Obsolete("This property is deprecated, use PlatformAsGetPlatformQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -143,10 +206,13 @@ namespace Repull.SDK.V1.Transactions
             [QueryParameter("platform")]
             public string Platform { get; set; }
 #endif
-            /// <summary>Filter to one channel: `airbnb`, `booking` (Booking.com, however connected), or `vrbo`. Omit for all channels.</summary>
+            /// <summary>Filter to one channel: `airbnb`, `booking` (Booking.com, however connected), `vrbo` or `expedia`. Omit for all channels.</summary>
             [QueryParameter("platform")]
             public global::Repull.SDK.V1.Transactions.GetPlatformQueryParameterType? PlatformAsGetPlatformQueryParameterType { get; set; }
-            /// <summary>Filter by raw status.</summary>
+            /// <summary>Inclusive lower bound on the row&apos;s filed date — its payout&apos;s date when settled, its own date otherwise. YYYY-MM-DD.</summary>
+            [QueryParameter("start_date")]
+            public Date? StartDate { get; set; }
+            /// <summary>`COMPLETED`, `RELEASED` or `UPCOMING` (any case). Any other value matches the stored status exactly, as this filter did before.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("status")]
@@ -156,7 +222,7 @@ namespace Repull.SDK.V1.Transactions
             [QueryParameter("status")]
             public string Status { get; set; }
 #endif
-            /// <summary>Filter by transaction type, e.g. `Payout`, `Reservation`, `Refund`.</summary>
+            /// <summary>Transaction type, any case — e.g. `Payout`, `Reservation`, `Adjustment`, `Resolution Payout`, `Refund`, `Invoice`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("type")]

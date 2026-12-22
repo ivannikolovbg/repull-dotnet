@@ -59,7 +59,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("payoutDate", value); }
         }
 #endif
-        /// <summary>Reference of the payout this row belongs to.</summary>
+        /// <summary>Reference of the payout this row belongs to. A payout row carries its own reference, so a payout and the lines it paid share one value (group on it to reconcile a deposit).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PayoutId

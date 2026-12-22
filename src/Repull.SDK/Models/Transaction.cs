@@ -9,11 +9,27 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// One row of the unified transactions &amp; payments ledger: a payout (`isPayout: true`) or a reservation charge / refund, on any channel. `platform` is normalized — `booking` is Booking.com however the account was connected (never `booking_extranet`). For a payout, `amount` is the net the host received, `grossAmount` the guest-paid gross, and `fees` the deductions (commission, payments service fee, processing fee).
+    /// One row of the unified transactions &amp; payments ledger: a payout (`isPayout: true`), a line it paid, a reservation charge / refund, an unpaid line or an Expedia invoice, on any channel. `platform` is normalized — `booking` is Booking.com however the account was connected (never `booking_extranet`). For a payout, `amount` is the net the host received, `grossAmount` the guest-paid gross (Booking.com), and `fees` the deductions (commission, payments service fee, processing fee). The channel&apos;s own fields are in `details`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Transaction : IAdditionalDataHolder, IBackedModel, IParsable
     {
+        /// <summary>The connected account this row belongs to — the same block as on reservations and webhooks (Airbnb: the host; Booking.com: the hotel&apos;s account; Vrbo: the sign-in; Expedia: the Partner Central login, `hotelId` the property). Filter on it with `?account=`. Null when it cannot be resolved.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.RecordAccount? Account
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RecordAccount?>("account"); }
+            set { BackingStore?.Set("account", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.RecordAccount Account
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RecordAccount>("account"); }
+            set { BackingStore?.Set("account", value); }
+        }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
         {
@@ -83,7 +99,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("currency", value); }
         }
 #endif
-        /// <summary>Transaction / payout date (the channel&apos;s display form or ISO).</summary>
+        /// <summary>Transaction / payout date: `YYYY-MM-DD`, an ISO timestamp (Airbnb), or Booking.com&apos;s display form.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Date
@@ -97,6 +113,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("date"); }
             set { BackingStore?.Set("date", value); }
+        }
+#endif
+        /// <summary>The channel&apos;s own fields (always on `GET /v1/transactions`; not on the deprecated per-channel endpoints).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.TransactionDetails? Details
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.TransactionDetails?>("details"); }
+            set { BackingStore?.Set("details", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.TransactionDetails Details
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.TransactionDetails>("details"); }
+            set { BackingStore?.Set("details", value); }
         }
 #endif
         /// <summary>The fees property</summary>
@@ -156,7 +188,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("payout", value); }
         }
 #endif
-        /// <summary>Normalized channel: `airbnb`, `booking` (Booking.com, however connected — never `booking_extranet`), or `vrbo`.</summary>
+        /// <summary>Normalized channel: `airbnb`, `booking` (Booking.com, however connected — never `booking_extranet`), `vrbo` or `expedia` (other sources, such as website payments, pass through as stored).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Platform
@@ -178,7 +210,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("reservationId"); }
             set { BackingStore?.Set("reservationId", value); }
         }
-        /// <summary>Normalized settlement status (`COMPLETED` / `UPCOMING`; the raw value passes through when it maps to neither).</summary>
+        /// <summary>Normalized settlement status: `COMPLETED` (paid out), `RELEASED` (Airbnb released it and has not paid it out yet — the payout is held or accumulating toward the next one; it becomes `COMPLETED` under its payout), `UPCOMING` (not released / scheduled). The stored value passes through when it maps to none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status
@@ -200,7 +232,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("syncedAt"); }
             set { BackingStore?.Set("syncedAt", value); }
         }
-        /// <summary>Stable id of the transaction (the underlying payment id). Upsert on it.</summary>
+        /// <summary>Stable id of the transaction. Upsert on it. Airbnb rows: `c&lt;workspace&gt;:&lt;the line&apos;s Airbnb ledger id&gt;` (the ledger id alone is `details.airbnb.transactionId`); Expedia rows: `expedia:&lt;property id&gt;:payment:&lt;id&gt;` / `…:invoice:&lt;number&gt;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TransactionId
@@ -258,12 +290,14 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "account", n => { Account = n.GetObjectValue<global::Repull.SDK.Models.RecordAccount>(global::Repull.SDK.Models.RecordAccount.CreateFromDiscriminatorValue); } },
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "bookingPaymentsApi", n => { BookingPaymentsApi = n.GetObjectValue<global::Repull.SDK.Models.Transaction_bookingPaymentsApi>(global::Repull.SDK.Models.Transaction_bookingPaymentsApi.CreateFromDiscriminatorValue); } },
                 { "collapsedLineCount", n => { CollapsedLineCount = n.GetIntValue(); } },
                 { "confirmationCode", n => { ConfirmationCode = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "date", n => { Date = n.GetStringValue(); } },
+                { "details", n => { Details = n.GetObjectValue<global::Repull.SDK.Models.TransactionDetails>(global::Repull.SDK.Models.TransactionDetails.CreateFromDiscriminatorValue); } },
                 { "fees", n => { Fees = n.GetObjectValue<global::Repull.SDK.Models.Transaction_fees>(global::Repull.SDK.Models.Transaction_fees.CreateFromDiscriminatorValue); } },
                 { "grossAmount", n => { GrossAmount = n.GetDoubleValue(); } },
                 { "isPayout", n => { IsPayout = n.GetBoolValue(); } },
@@ -285,12 +319,14 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.Models.RecordAccount>("account", Account);
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteObjectValue<global::Repull.SDK.Models.Transaction_bookingPaymentsApi>("bookingPaymentsApi", BookingPaymentsApi);
             writer.WriteIntValue("collapsedLineCount", CollapsedLineCount);
             writer.WriteStringValue("confirmationCode", ConfirmationCode);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("date", Date);
+            writer.WriteObjectValue<global::Repull.SDK.Models.TransactionDetails>("details", Details);
             writer.WriteObjectValue<global::Repull.SDK.Models.Transaction_fees>("fees", Fees);
             writer.WriteDoubleValue("grossAmount", GrossAmount);
             writer.WriteBoolValue("isPayout", IsPayout);

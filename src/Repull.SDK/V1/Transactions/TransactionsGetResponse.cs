@@ -38,6 +38,22 @@ namespace Repull.SDK.V1.Transactions
             set { BackingStore?.Set("data", value); }
         }
 #endif
+        /// <summary>When each connected account&apos;s transactions were last read from its channel. `stale` is `true` only when every account is; `reason` is `partial_account_staleness` when some are — read `accounts[]`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.LedgerFreshness? DataFreshness
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.LedgerFreshness?>("dataFreshness"); }
+            set { BackingStore?.Set("dataFreshness", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.LedgerFreshness DataFreshness
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.LedgerFreshness>("dataFreshness"); }
+            set { BackingStore?.Set("dataFreshness", value); }
+        }
+#endif
         /// <summary>Canonical cursor-based pagination envelope. Pass `nextCursor` back as `?cursor=` to fetch the next page; stop when `hasMore` is `false`. The cursor is opaque base64 — do not parse or construct it by hand.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -81,6 +97,7 @@ namespace Repull.SDK.V1.Transactions
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.Transaction>(global::Repull.SDK.Models.Transaction.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "dataFreshness", n => { DataFreshness = n.GetObjectValue<global::Repull.SDK.Models.LedgerFreshness>(global::Repull.SDK.Models.LedgerFreshness.CreateFromDiscriminatorValue); } },
                 { "pagination", n => { Pagination = n.GetObjectValue<global::Repull.SDK.Models.CursorPagination>(global::Repull.SDK.Models.CursorPagination.CreateFromDiscriminatorValue); } },
             };
         }
@@ -92,6 +109,7 @@ namespace Repull.SDK.V1.Transactions
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.Transaction>("data", Data);
+            writer.WriteObjectValue<global::Repull.SDK.Models.LedgerFreshness>("dataFreshness", DataFreshness);
             writer.WriteObjectValue<global::Repull.SDK.Models.CursorPagination>("pagination", Pagination);
             writer.WriteAdditionalData(AdditionalData);
         }
