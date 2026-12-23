@@ -58,6 +58,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("reviews"); }
             set { BackingStore?.Set("reviews", value); }
         }
+        /// <summary>Expedia: bookings the import pulled that are on no listing yet because their units are not mapped (the import is then `partial` with reason `needs_mapping`). They land on their listings once the units are mapped. Not counted in `reservations`.</summary>
+        public int? UnplacedReservations
+        {
+            get { return BackingStore?.Get<int?>("unplacedReservations"); }
+            set { BackingStore?.Set("unplacedReservations", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.AccountImportCounts"/> and sets the default values.
         /// </summary>
@@ -90,6 +96,7 @@ namespace Repull.SDK.Models
                 { "payments", n => { Payments = n.GetIntValue(); } },
                 { "reservations", n => { Reservations = n.GetIntValue(); } },
                 { "reviews", n => { Reviews = n.GetIntValue(); } },
+                { "unplacedReservations", n => { UnplacedReservations = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -105,6 +112,7 @@ namespace Repull.SDK.Models
             writer.WriteIntValue("payments", Payments);
             writer.WriteIntValue("reservations", Reservations);
             writer.WriteIntValue("reviews", Reviews);
+            writer.WriteIntValue("unplacedReservations", UnplacedReservations);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

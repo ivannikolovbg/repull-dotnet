@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
-    /// <summary>`completed` imports only: `partial` when some units failed (see `stages`).</summary>
+    /// <summary>`completed` imports only: `partial` when some units failed (see `stages`), or when bookings it pulled wait for units to be mapped (`reason: needs_mapping`, `counts.unplacedReservations`).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AccountImport_outcome
     {
