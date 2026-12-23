@@ -28,6 +28,18 @@ namespace Repull.SDK.V1.Usage.Tier
             get { return BackingStore?.Get<int?>("listings"); }
             set { BackingStore?.Set("listings", value); }
         }
+        /// <summary>Of `quantity`, the count (in `unit`) for listings connected to at least one booking channel (Airbnb, Booking.com, Vrbo, Expedia and other OTAs). A listing on both a channel and a PMS counts here.</summary>
+        public int? Ota
+        {
+            get { return BackingStore?.Get<int?>("ota"); }
+            set { BackingStore?.Set("ota", value); }
+        }
+        /// <summary>Of `quantity`, the count (in `unit`) for listings connected through a PMS only, with no booking channel. `ota + pms = quantity`.</summary>
+        public int? Pms
+        {
+            get { return BackingStore?.Get<int?>("pms"); }
+            set { BackingStore?.Set("pms", value); }
+        }
         /// <summary>The billed count in `unit`: `rooms` when billed per room, otherwise `listings`.</summary>
         public int? Quantity
         {
@@ -40,6 +52,22 @@ namespace Repull.SDK.V1.Usage.Tier
             get { return BackingStore?.Get<int?>("rooms"); }
             set { BackingStore?.Set("rooms", value); }
         }
+        /// <summary>Only when the plan bills channel-connected and PMS-only listings separately; otherwise `null`. Counts in `unit`. The included listings are free whichever kind they are.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_split? Split
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_split?>("split"); }
+            set { BackingStore?.Set("split", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_split Split
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_split>("split"); }
+            set { BackingStore?.Set("split", value); }
+        }
+#endif
         /// <summary>Same as `billingUnit`.</summary>
         public global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_unit? Unit
         {
@@ -73,8 +101,11 @@ namespace Repull.SDK.V1.Usage.Tier
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "listings", n => { Listings = n.GetIntValue(); } },
+                { "ota", n => { Ota = n.GetIntValue(); } },
+                { "pms", n => { Pms = n.GetIntValue(); } },
                 { "quantity", n => { Quantity = n.GetIntValue(); } },
                 { "rooms", n => { Rooms = n.GetIntValue(); } },
+                { "split", n => { Split = n.GetObjectValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_split>(global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_split.CreateFromDiscriminatorValue); } },
                 { "unit", n => { Unit = n.GetEnumValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_unit>(); } },
             };
         }
@@ -86,8 +117,11 @@ namespace Repull.SDK.V1.Usage.Tier
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("listings", Listings);
+            writer.WriteIntValue("ota", Ota);
+            writer.WriteIntValue("pms", Pms);
             writer.WriteIntValue("quantity", Quantity);
             writer.WriteIntValue("rooms", Rooms);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_split>("split", Split);
             writer.WriteEnumValue<global::Repull.SDK.V1.Usage.Tier.TierGetResponse_billable_unit>("unit", Unit);
             writer.WriteAdditionalData(AdditionalData);
         }
