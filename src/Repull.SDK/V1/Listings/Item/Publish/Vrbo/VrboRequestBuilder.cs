@@ -22,7 +22,7 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public VrboRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/publish/vrbo", pathParameters)
+        public VrboRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/publish/vrbo{?jobId*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public VrboRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/publish/vrbo", rawUrl)
+        public VrboRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/publish/vrbo{?jobId*}", rawUrl)
         {
         }
         /// <summary>
@@ -181,7 +181,7 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Publish.Vrbo.VrboRequestBuilder.VrboRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/v1/listings/{id}/publish/vrbo?jobId={jobId}", PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
@@ -223,7 +223,7 @@ namespace Repull.SDK.V1.Listings.Item.Publish.Vrbo
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class VrboRequestBuilderGetQueryParameters 
         {
-            /// <summary>`job.jobId` from the POST.</summary>
+            /// <summary>`job.jobId` from the POST. Leave it out to get the listing&apos;s latest creation, including one re-run after a failure, whose job id differs from the one you started (`404` when the listing was never sent to Vrbo). A push (`vrbo_push_…`) always needs its `jobId`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("jobId")]
