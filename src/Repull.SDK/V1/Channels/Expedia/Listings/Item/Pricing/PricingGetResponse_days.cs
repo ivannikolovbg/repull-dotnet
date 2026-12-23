@@ -22,7 +22,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The basePrice property</summary>
+        /// <summary>The calendar&apos;s nightly base price, before the Expedia markup.</summary>
         public double? BasePrice
         {
             get { return BackingStore?.Get<double?>("basePrice"); }
@@ -46,7 +46,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
             get { return BackingStore?.Get<int?>("minNights"); }
             set { BackingStore?.Set("minNights", value); }
         }
-        /// <summary>The price property</summary>
+        /// <summary>The price Expedia sells this unit&apos;s night at, as the Expedia push sends it: the listing&apos;s Expedia price when set, else its base price plus the property&apos;s Expedia markup (a 177 base with an 18% markup is 208.86).</summary>
         public double? Price
         {
             get { return BackingStore?.Get<double?>("price"); }

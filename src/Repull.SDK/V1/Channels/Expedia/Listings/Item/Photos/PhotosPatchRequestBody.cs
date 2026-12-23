@@ -69,6 +69,12 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
             set { BackingStore?.Set("photo_id", value); }
         }
 #endif
+        /// <summary>The room_cover property</summary>
+        public bool? RoomCover
+        {
+            get { return BackingStore?.Get<bool?>("room_cover"); }
+            set { BackingStore?.Set("room_cover", value); }
+        }
         /// <summary>The room_type_ids property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -114,6 +120,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
                 { "caption", n => { Caption = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "photo_id", n => { PhotoId = n.GetStringValue(); } },
+                { "room_cover", n => { RoomCover = n.GetBoolValue(); } },
                 { "room_type_ids", n => { RoomTypeIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -127,6 +134,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
             writer.WriteStringValue("caption", Caption);
             writer.WriteStringValue("label", Label);
             writer.WriteStringValue("photo_id", PhotoId);
+            writer.WriteBoolValue("room_cover", RoomCover);
             writer.WriteCollectionOfPrimitiveValues<string>("room_type_ids", RoomTypeIds);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -44,7 +44,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
             get { return BackingStore?.Get<int?>("minNights"); }
             set { BackingStore?.Set("minNights", value); }
         }
-        /// <summary>Nightly base price.</summary>
+        /// <summary>Nightly base price. Expedia is sent it plus the property&apos;s Expedia markup.</summary>
         public double? Price
         {
             get { return BackingStore?.Get<double?>("price"); }

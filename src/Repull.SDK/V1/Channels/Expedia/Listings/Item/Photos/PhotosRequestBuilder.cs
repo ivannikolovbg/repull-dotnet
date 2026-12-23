@@ -176,7 +176,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Caption (alt text), label (`labels` id; null clears) and the room types the photo is on (`room_type_ids`; [] takes it off every room).
+        /// Caption (alt text), label (`labels` id; null clears), the room types the photo is on (`room_type_ids`; [] takes it off every room) and `room_cover: true` — the photo becomes the cover of this listing&apos;s room type (`rooms[].roomCover` in GET), and is put on the room type if it is not on it yet.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPatchResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -209,7 +209,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPatchResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Caption (alt text), label (`labels` id; null clears) and the room types the photo is on (`room_type_ids`; [] takes it off every room).
+        /// Caption (alt text), label (`labels` id; null clears), the room types the photo is on (`room_type_ids`; [] takes it off every room) and `room_cover: true` — the photo becomes the cover of this listing&apos;s room type (`rooms[].roomCover` in GET), and is put on the room type if it is not on it yet.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -351,7 +351,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
             return requestInfo;
         }
         /// <summary>
-        /// Caption (alt text), label (`labels` id; null clears) and the room types the photo is on (`room_type_ids`; [] takes it off every room).
+        /// Caption (alt text), label (`labels` id; null clears), the room types the photo is on (`room_type_ids`; [] takes it off every room) and `room_cover: true` — the photo becomes the cover of this listing&apos;s room type (`rooms[].roomCover` in GET), and is put on the room type if it is not on it yet.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -440,7 +440,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
         {
         }
         /// <summary>
-        /// Caption (alt text), label (`labels` id; null clears) and the room types the photo is on (`room_type_ids`; [] takes it off every room).
+        /// Caption (alt text), label (`labels` id; null clears), the room types the photo is on (`room_type_ids`; [] takes it off every room) and `room_cover: true` — the photo becomes the cover of this listing&apos;s room type (`rooms[].roomCover` in GET), and is put on the room type if it is not on it yet.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PhotosRequestBuilderPatchQueryParameters 
