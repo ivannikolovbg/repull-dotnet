@@ -19,7 +19,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.ConnectionAccessType?>("accessType"); }
             set { BackingStore?.Set("accessType", value); }
         }
-        /// <summary>Booking.com: `{ required, reason: &quot;needs_mapping&quot;, message }` while a room of this hotel is matched to no listing (nothing syncs for that room). Vrbo: set whenever the sign-in is not active — `reconnecting` (`required: false`: Vrbo signed it out and Repull is signing it back in automatically), `reconnect_required` (the host has to sign in again: Vrbo wants a code or a new password, the automatic sign-in kept failing for 30 minutes, or the account was disconnected) or `sign_in_required` (a sign-in that was never finished). Null when nothing is needed.</summary>
+        /// <summary>Booking.com: `{ required, reason: &quot;needs_mapping&quot;, message }` while a room of this hotel is matched to no listing (nothing syncs for that room). Vrbo: set whenever the sign-in is not active — `reconnecting` (`required: false`: Vrbo signed it out and Repull is signing it back in automatically), `reconnect_required` (the host has to sign in again: Vrbo wants a code or a new password, the automatic sign-in kept failing for 30 minutes, or the account was disconnected) or `sign_in_required` (a sign-in that was never finished). Expedia: `reconnecting`, `reconnect_required` or `sign_in_required` the same way while the login is not signed in, else `needs_mapping` while units are left to map. Null when nothing is needed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.ConnectStatus_accounts_action? Action

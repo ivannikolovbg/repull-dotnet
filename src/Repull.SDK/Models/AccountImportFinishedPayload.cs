@@ -55,7 +55,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.AccountImportFinishedPayload_outcome?>("outcome"); }
             set { BackingStore?.Set("outcome", value); }
         }
-        /// <summary>`account.import.failed`: why it stopped. `account.import.completed` with `outcome: partial`: why it is not complete (`units_failed`, `needs_mapping`).</summary>
+        /// <summary>`account.import.failed`: why it stopped. `account.import.completed` with `outcome: partial`: why it is not complete (`units_failed`, `needs_mapping`, `unplaced_reservations`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason

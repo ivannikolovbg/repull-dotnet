@@ -56,13 +56,13 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("lastActivityAt"); }
             set { BackingStore?.Set("lastActivityAt", value); }
         }
-        /// <summary>`completed` imports only: `partial` when some units failed (see `stages`), or when bookings it pulled wait for units to be mapped (`reason: needs_mapping`, `counts.unplacedReservations`).</summary>
+        /// <summary>`completed` imports only: `partial` when some units failed (see `stages`), or when bookings it pulled are on no listing (`reason: needs_mapping` or `unplaced_reservations`, `counts.unplacedReservations`).</summary>
         public global::Repull.SDK.Models.AccountImport_outcome? Outcome
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.AccountImport_outcome?>("outcome"); }
             set { BackingStore?.Set("outcome", value); }
         }
-        /// <summary>`partial` imports: why it is not complete — `units_failed`, or `needs_mapping` (bookings wait for units to be mapped; finish the mapping through the connection&apos;s `fixUrl`). `failed` imports: why it stopped — e.g. `needs_permissions`, `duplicate_account`, `stalled` (stopped reporting progress), `did_not_start` (queued, but no worker picked it up within 10 minutes: start it again with `POST /v1/connections/{id}/imports`), `queue_failed` (could not be queued).</summary>
+        /// <summary>`partial` imports: why it is not complete — `units_failed`, `needs_mapping` (bookings wait for units to be mapped; finish the mapping through the connection&apos;s `fixUrl`), or `unplaced_reservations` (every unit is mapped but some bookings are not on a listing yet; nothing for the host to do). `failed` imports: why it stopped — e.g. `needs_permissions`, `duplicate_account`, `stalled` (stopped reporting progress), `did_not_start` (queued, but no worker picked it up within 10 minutes: start it again with `POST /v1/connections/{id}/imports`), `queue_failed` (could not be queued).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason

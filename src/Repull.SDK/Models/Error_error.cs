@@ -378,6 +378,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("upgrade", value); }
         }
 #endif
+        /// <summary>The channel&apos;s own answer, kept in full. Present when Booking.com refused or failed the call (`booking_rejected`, `booking_error`, `booking_create_partial`, `booking_rate_limited`, `connection_reauth_required`). `body` is Booking.com&apos;s `errors` / `warnings` (with their codes) and `ruid`, or the XML / text it sent, capped at 4 KB. It is stored with the request, so quoting `request_id` to support is enough — no need to resend the call.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.Error_error_upstream? Upstream
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Error_error_upstream?>("upstream"); }
+            set { BackingStore?.Set("upstream", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.Error_error_upstream Upstream
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Error_error_upstream>("upstream"); }
+            set { BackingStore?.Set("upstream", value); }
+        }
+#endif
         /// <summary>How much of `limit` is used. Present on quota refusals.</summary>
         public int? Used
         {
@@ -484,6 +500,7 @@ namespace Repull.SDK.Models
                 { "sync_category", n => { SyncCategory = n.GetStringValue(); } },
                 { "tier", n => { Tier = n.GetStringValue(); } },
                 { "upgrade", n => { Upgrade = n.GetObjectValue<global::Repull.SDK.Models.Error_error_upgrade>(global::Repull.SDK.Models.Error_error_upgrade.CreateFromDiscriminatorValue); } },
+                { "upstream", n => { Upstream = n.GetObjectValue<global::Repull.SDK.Models.Error_error_upstream>(global::Repull.SDK.Models.Error_error_upstream.CreateFromDiscriminatorValue); } },
                 { "used", n => { Used = n.GetIntValue(); } },
                 { "validParams", n => { ValidParams = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "valid_values", n => { ValidValues = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -523,6 +540,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("sync_category", SyncCategory);
             writer.WriteStringValue("tier", Tier);
             writer.WriteObjectValue<global::Repull.SDK.Models.Error_error_upgrade>("upgrade", Upgrade);
+            writer.WriteObjectValue<global::Repull.SDK.Models.Error_error_upstream>("upstream", Upstream);
             writer.WriteIntValue("used", Used);
             writer.WriteCollectionOfPrimitiveValues<string>("validParams", ValidParams);
             writer.WriteCollectionOfPrimitiveValues<string>("valid_values", ValidValues);
