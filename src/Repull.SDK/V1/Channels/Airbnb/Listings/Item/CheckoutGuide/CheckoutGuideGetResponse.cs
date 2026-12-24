@@ -70,6 +70,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
             set { BackingStore?.Set("dataFreshness", value); }
         }
 #endif
+        /// <summary>Added to the body of every data read (reservations, conversations and messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries — unified and per channel) while an import of a connected account in scope is still running: the first import after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an item not imported yet is missing, not absent. A per-channel read is in scope of that channel&apos;s imports, and `?account_id=` narrows it to that account. The same response&apos;s `dataFreshness` says `reason: &quot;importing&quot;`. It disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import is still running; never present missing items as empty or totals as final.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ImportNotice? ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice?>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ImportNotice ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#endif
         /// <summary>The &quot;lock up&quot; checkout step and its note. `detail` is `null` when there is no note or lock-up is off.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -143,6 +159,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
                 { "contentReview", n => { ContentReview = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_contentReview>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_contentReview.CreateFromDiscriminatorValue); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_data>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "dataFreshness", n => { DataFreshness = n.GetObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>(global::Repull.SDK.Models.AirbnbDataFreshness.CreateFromDiscriminatorValue); } },
+                { "importNotice", n => { ImportNotice = n.GetObjectValue<global::Repull.SDK.Models.ImportNotice>(global::Repull.SDK.Models.ImportNotice.CreateFromDiscriminatorValue); } },
                 { "lockUp", n => { LockUp = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp.CreateFromDiscriminatorValue); } },
                 { "requestsBeforeCheckout", n => { RequestsBeforeCheckout = n.GetStringValue(); } },
                 { "requestsSource", n => { RequestsSource = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_requestsSource>(); } },
@@ -159,6 +176,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_contentReview>("contentReview", ContentReview);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_data>("data", Data);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>("dataFreshness", DataFreshness);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ImportNotice>("importNotice", ImportNotice);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_lockUp>("lockUp", LockUp);
             writer.WriteStringValue("requestsBeforeCheckout", RequestsBeforeCheckout);
             writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.CheckoutGuide.CheckoutGuideGetResponse_requestsSource>("requestsSource", RequestsSource);

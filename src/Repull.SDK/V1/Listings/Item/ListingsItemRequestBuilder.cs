@@ -20,6 +20,7 @@ using Repull.SDK.V1.Listings.Item.Promotions;
 using Repull.SDK.V1.Listings.Item.Publish;
 using Repull.SDK.V1.Listings.Item.PublishStatus;
 using Repull.SDK.V1.Listings.Item.Pull;
+using Repull.SDK.V1.Listings.Item.Quality;
 using Repull.SDK.V1.Listings.Item.RatePlans;
 using Repull.SDK.V1.Listings.Item.Segments;
 using Repull.SDK.V1.Listings.Item.Units;
@@ -116,6 +117,11 @@ namespace Repull.SDK.V1.Listings.Item
         {
             get => new global::Repull.SDK.V1.Listings.Item.Pull.PullRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The quality property</summary>
+        public global::Repull.SDK.V1.Listings.Item.Quality.QualityRequestBuilder Quality
+        {
+            get => new global::Repull.SDK.V1.Listings.Item.Quality.QualityRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The ratePlans property</summary>
         public global::Repull.SDK.V1.Listings.Item.RatePlans.RatePlansRequestBuilder RatePlans
         {
@@ -177,7 +183,7 @@ namespace Repull.SDK.V1.Listings.Item
         /// <summary>
         /// Fetch a single listing by id. Returns the same shape as one element of the `GET /v1/listings` response, so you can bind the result to the same model. Cross-tenant access (a listing that belongs to a different workspace) returns 404 — never 403, never reveals the listing&apos;s existence.**Optional expansions:** Pass `?include=amenities` to enrich the response with the listing&apos;s amenity rows (`[]` when the listing has none). Pass `?include=content` for the rich content slab (summary, description, space, house rules, etc. — sourced from `listings_descriptions` for the `en` locale; `null` when no row is stored). Pass `?include=details` for the structural slab (bedrooms, bathrooms, person capacity, check-in window, wifi, house manual, etc.; `null` when no row is stored). Pass `?include=rooms` for rooms and beds, `policies` for cancellation, house rules, check-in/out and guest rules, `rules` for stay rules (min/max nights, booking window, notice, preparation time), `pricing` for standing prices and discounts, `fees` and `taxes` for every fee and tax in one shape whatever channel or PMS the listing comes from, and `photos`. Combine comma-separated, e.g. `?include=content,details,rooms,policies,pricing,fees,taxes`. The default response stays lean; consumers must opt in.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.Listing"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.ListingsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
@@ -186,11 +192,11 @@ namespace Repull.SDK.V1.Listings.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.Listing?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.ListingsItemRequestBuilder.ListingsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Listings.Item.ListingsGetResponse?> GetAsListingsGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.ListingsItemRequestBuilder.ListingsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.Listing> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.ListingsItemRequestBuilder.ListingsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Listings.Item.ListingsGetResponse> GetAsListingsGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.ListingsItemRequestBuilder.ListingsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -201,7 +207,37 @@ namespace Repull.SDK.V1.Listings.Item
                 { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.Listing>(requestInfo, global::Repull.SDK.Models.Listing.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.ListingsGetResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.ListingsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Fetch a single listing by id. Returns the same shape as one element of the `GET /v1/listings` response, so you can bind the result to the same model. Cross-tenant access (a listing that belongs to a different workspace) returns 404 — never 403, never reveals the listing&apos;s existence.**Optional expansions:** Pass `?include=amenities` to enrich the response with the listing&apos;s amenity rows (`[]` when the listing has none). Pass `?include=content` for the rich content slab (summary, description, space, house rules, etc. — sourced from `listings_descriptions` for the `en` locale; `null` when no row is stored). Pass `?include=details` for the structural slab (bedrooms, bathrooms, person capacity, check-in window, wifi, house manual, etc.; `null` when no row is stored). Pass `?include=rooms` for rooms and beds, `policies` for cancellation, house rules, check-in/out and guest rules, `rules` for stay rules (min/max nights, booking window, notice, preparation time), `pricing` for standing prices and discounts, `fees` and `taxes` for every fee and tax in one shape whatever channel or PMS the listing comes from, and `photos`. Combine comma-separated, e.g. `?include=content,details,rooms,policies,pricing,fees,taxes`. The default response stays lean; consumers must opt in.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.ListingsResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        [Obsolete("This method is obsolete. Use GetAsListingsGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Listings.Item.ListingsResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.ListingsItemRequestBuilder.ListingsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Listings.Item.ListingsResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.ListingsItemRequestBuilder.ListingsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.ListingsResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.ListingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Toggle a listing&apos;s active state. Send `{ &quot;active&quot;: false }` to **deactivate** (exclude the listing from Repull) or `{ &quot;active&quot;: true }` to **reactivate** it.&quot;Deactivate&quot; keeps the listing row — it is NOT a hard delete, and it NEVER touches the upstream channel (Airbnb / Hospitable / Booking.com). Repull only mutates its own copy of the inventory. Activating opens the listing&apos;s Booking.com property if Booking.com still has it in a build stage and its check passes; `bookingProperties` in the response says what happened. Deactivating is the self-serve way to get back under the plan-listings cap without paying.Reactivation respects the plan-listings cap: if activating this listing would push you over the cap for your tier, the call returns `402 listings_limit_exceeded` and the listing stays inactive. Deactivate another listing or upgrade first.Idempotent: setting a listing to the state it&apos;s already in returns 200.To change many listings at once, all or nothing, use `POST /v1/listings/status`.**Airbnb multi-unit (`unitCount`).** Send `{ &quot;unitCount&quot;: N }` (2 or more) to make an Airbnb listing sell N identical units, in step with every other channel. The listing must be linked to Airbnb through a Full access connection and must not be an Airbnb `house`. Repull sets the total on Airbnb, tags the listing with the Repull hotel id, and in the same step pushes the recount of the whole calendar window to every channel in one batch, so nights holding reservations never reopen. From then on every booking, change or cancellation sends the units left to Airbnb (`available_count`) and Booking.com; channels without unit counts (Vrbo) stay open while at least 1 unit is left. Airbnb&apos;s and Booking.com&apos;s own counts never turn this on. `capabilities.inventory.unitsToSell` on `GET /v1/listings/{id}` reports the result. Refusals change nothing: `422 airbnb_rejected` (Airbnb `house`, or Airbnb refused the total), `409 managed_by_pms`, `403 listing_not_api_connected` (Read only or Messaging &amp; reviews connection), `409 invalid_state` (units from another source), `403 forbidden` (not open to the workspace yet).

@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions.Store;
+using Repull.SDK.Models;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -51,6 +52,22 @@ namespace Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_dataFreshness>("dataFreshness"); }
             set { BackingStore?.Set("dataFreshness", value); }
+        }
+#endif
+        /// <summary>Added to the body of every data read (reservations, conversations and messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries — unified and per channel) while an import of a connected account in scope is still running: the first import after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an item not imported yet is missing, not absent. A per-channel read is in scope of that channel&apos;s imports, and `?account_id=` narrows it to that account. The same response&apos;s `dataFreshness` says `reason: &quot;importing&quot;`. It disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import is still running; never present missing items as empty or totals as final.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ImportNotice? ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice?>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ImportNotice ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
         }
 #endif
         /// <summary>The languages a translation can be written in (`value` is the `locale`).</summary>
@@ -113,6 +130,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_data>(global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "dataFreshness", n => { DataFreshness = n.GetObjectValue<global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_dataFreshness>(global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_dataFreshness.CreateFromDiscriminatorValue); } },
+                { "importNotice", n => { ImportNotice = n.GetObjectValue<global::Repull.SDK.Models.ImportNotice>(global::Repull.SDK.Models.ImportNotice.CreateFromDiscriminatorValue); } },
                 { "languages", n => { Languages = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_languages>(global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_languages.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "vrboListingNumber", n => { VrboListingNumber = n.GetStringValue(); } },
             };
@@ -126,6 +144,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_data>("data", Data);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_dataFreshness>("dataFreshness", DataFreshness);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ImportNotice>("importNotice", ImportNotice);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Descriptions.DescriptionsGetResponse_languages>("languages", Languages);
             writer.WriteStringValue("vrboListingNumber", VrboListingNumber);
             writer.WriteAdditionalData(AdditionalData);

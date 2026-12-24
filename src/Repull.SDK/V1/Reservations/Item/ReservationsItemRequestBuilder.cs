@@ -78,7 +78,7 @@ namespace Repull.SDK.V1.Reservations.Item
         /// <summary>
         /// Returns the full record for a single reservation, scoped to the authenticated workspace. Response shape is identical to a single row in `GET /v1/reservations` so SDK consumers can use the same type for both, plus `capabilities`: which reservation actions (accept, decline, cancel, report a no-show or an invalid card, change the stay, report misconduct) work on it right now, and the channel&apos;s time window for the window-bound ones. Returns **404** if the id does not exist OR belongs to a different workspace — the API never differentiates the two so caller can&apos;t enumerate other workspaces&apos; ids.Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.Reservation"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.ReservationsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
@@ -88,11 +88,11 @@ namespace Repull.SDK.V1.Reservations.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.Reservation?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.ReservationsGetResponse?> GetAsReservationsGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.Reservation> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.ReservationsGetResponse> GetAsReservationsGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -104,7 +104,39 @@ namespace Repull.SDK.V1.Reservations.Item
                 { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.Reservation>(requestInfo, global::Repull.SDK.Models.Reservation.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Reservations.Item.ReservationsGetResponse>(requestInfo, global::Repull.SDK.V1.Reservations.Item.ReservationsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Returns the full record for a single reservation, scoped to the authenticated workspace. Response shape is identical to a single row in `GET /v1/reservations` so SDK consumers can use the same type for both, plus `capabilities`: which reservation actions (accept, decline, cancel, report a no-show or an invalid card, change the stay, report misconduct) work on it right now, and the channel&apos;s time window for the window-bound ones. Returns **404** if the id does not exist OR belongs to a different workspace — the API never differentiates the two so caller can&apos;t enumerate other workspaces&apos; ids.Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.ReservationsResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 500 status code</exception>
+        [Obsolete("This method is obsolete. Use GetAsReservationsGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Reservations.Item.ReservationsResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Reservations.Item.ReservationsResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder.ReservationsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "500", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Reservations.Item.ReservationsResponse>(requestInfo, global::Repull.SDK.V1.Reservations.Item.ReservationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Changes the dates, the occupancy, or the unit.**A stay managed in a connected PMS is changed in the PMS first**, then Repull&apos;s copy is refreshed from the PMS&apos;s record — changing only Repull&apos;s copy would be reverted by the next sync. On such a stay, `checkIn`, `checkOut` and `guestCount` are changed; moving it to another listing and changing its check-in/check-out times are done in the PMS (`422 pms_write_unsupported`), as is anything the PMS&apos;s API cannot change (for example dates on Smoobu). A channel booking that came in through the PMS (Airbnb, Booking.com, …) is changed on the channel (`409 reservation_owned_by_channel`). The PMS checks availability: taken dates answer `409 pms_unavailable`. The PMS&apos;s outcome comes back as `pms`. `GET /v1/listings/{id}` → `capabilities.reservations.modify` says whether a listing&apos;s PMS supports changes.**Any other stay** drives the same command path the dashboard does, so the side effects come with it: the change audit is appended, bound task due dates re-sync, the old calendar dates unblock and the new ones block, the conversation&apos;s cached listing is invalidated, and `reservation.updated` fires — which is what revokes and re-issues the door code.**A Booking.com booking after check-in** (connected directly on the official Booking.com connection, confirmed, check-in date today or earlier in the property&apos;s time zone): `checkOut` and/or `total` — and nothing else — change the stay **on Booking.com** (a stay change: the guest leaves earlier or later, at a new total for the whole stay). Booking.com does not recount availability for it, so Repull reprices and recounts the nights and pushes them to your channels; the response carries `stayChange` with Booking.com&apos;s answer. Booking.com refuses it for properties on Booking.com payments (Repull cannot see which those are): that comes back as `422 channel_rejected` with Booking.com&apos;s text, as does any other refusal. A property connected only through the Booking.com Extranet login answers `422 not_available_on_extranet`. Any other change to a Booking.com booking, and every change before check-in, is the channel&apos;s (`409 reservation_owned_by_channel`). `total` on any other reservation is refused by name (`422 unsupported_field`). `GET /v1/reservations/{id}` → `capabilities.canChangeStay` says whether it applies.Supply at least one field; an empty body returns 422 rather than a 200 that changed nothing.**Moving and re-dating in one call is one operation.** Send `listingId` together with `checkIn`/`checkOut` and it is applied as a single move, so the access code is re-issued once rather than twice.### Fields this endpoint deliberately does NOT acceptEach is rejected by name with the reason, never accepted and ignored:| Field | Why ||---|---|| `guest` / `guestDetails` | Guest name, email and phone live on the guest record. The underlying command has no branch for them, so accepting them would return a success that changed nothing. || `pricing` / `totalPrice` / `currency` | Repricing writes the price breakdown, the pricing row and a pricing-history entry. It belongs to its own endpoint. (The one exception is `total` in a Booking.com stay change, above.) || `status` | Not a field. Cancelling, confirming and checking out are separate operations with materially different side effects — cancellation issues a credit refund and revokes access codes. || `platform` | Immutable: it records where the booking actually originated. || `notes` | `internal_notes` is an append-only audit trail the system writes on every change. |**Availability is NOT checked for stays outside a PMS.** A date change that overlaps another booking will be written. Call `GET /v1/availability/{propertyId}` first if that matters.`X-Account-Id` restricts the reservation (and a listing it is moved to) to one connected account. Returns `403 listing_inactive` when the reservation is on an inactive listing, or when a `listingId` move targets one; nothing is changed.

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Vrbo.Listings.Item.Photos.Cover
 {
-    /// <summary>`refreshing`: the copy is over 24 h old and is being refreshed now — the next read has the new one. `reconnect_required`: Vrbo signed the account out; reconnect it (`fixUrl`).</summary>
+    /// <summary>`refreshing`: the copy is over 24 h old and is being refreshed now — the next read has the new one. `reconnect_required`: Vrbo signed the account out; reconnect it (`fixUrl`). `importing`: the account is still being imported (see `importNotice`).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CoverPutResponse_dataFreshness_reason
     {
@@ -18,6 +18,10 @@ namespace Repull.SDK.V1.Channels.Vrbo.Listings.Item.Photos.Cover
         [EnumMember(Value = "reconnect_required")]
         #pragma warning disable CS1591
         Reconnect_required,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "importing")]
+        #pragma warning disable CS1591
+        Importing,
         #pragma warning restore CS1591
     }
 }

@@ -86,6 +86,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("hotelId", value); }
         }
 #endif
+        /// <summary>Added to the body of every data read (reservations, conversations and messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries — unified and per channel) while an import of a connected account in scope is still running: the first import after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an item not imported yet is missing, not absent. A per-channel read is in scope of that channel&apos;s imports, and `?account_id=` narrows it to that account. The same response&apos;s `dataFreshness` says `reason: &quot;importing&quot;`. It disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import is still running; never present missing items as empty or totals as final.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ImportNotice? ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice?>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ImportNotice ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#endif
         /// <summary>The listingId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -196,6 +212,7 @@ namespace Repull.SDK.Models
                 { "changed", n => { Changed = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.BookingRoomSettingsResponse_changed>()?.AsList(); } },
                 { "errors", n => { Errors = n.GetObjectValue<global::Repull.SDK.Models.BookingRoomSettingsResponse_errors>(global::Repull.SDK.Models.BookingRoomSettingsResponse_errors.CreateFromDiscriminatorValue); } },
                 { "hotelId", n => { HotelId = n.GetStringValue(); } },
+                { "importNotice", n => { ImportNotice = n.GetObjectValue<global::Repull.SDK.Models.ImportNotice>(global::Repull.SDK.Models.ImportNotice.CreateFromDiscriminatorValue); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "occupancy", n => { Occupancy = n.GetObjectValue<global::Repull.SDK.Models.BookingRoomSettingsResponse_occupancy>(global::Repull.SDK.Models.BookingRoomSettingsResponse_occupancy.CreateFromDiscriminatorValue); } },
                 { "previous", n => { Previous = n.GetObjectValue<global::Repull.SDK.Models.BookingRoomSettingsResponse_previous>(global::Repull.SDK.Models.BookingRoomSettingsResponse_previous.CreateFromDiscriminatorValue); } },
@@ -214,6 +231,7 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.BookingRoomSettingsResponse_changed>("changed", Changed);
             writer.WriteObjectValue<global::Repull.SDK.Models.BookingRoomSettingsResponse_errors>("errors", Errors);
             writer.WriteStringValue("hotelId", HotelId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ImportNotice>("importNotice", ImportNotice);
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteObjectValue<global::Repull.SDK.Models.BookingRoomSettingsResponse_occupancy>("occupancy", Occupancy);
             writer.WriteObjectValue<global::Repull.SDK.Models.BookingRoomSettingsResponse_previous>("previous", Previous);

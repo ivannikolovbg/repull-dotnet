@@ -2,7 +2,11 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Repull.SDK.V1.Channels.Booking.Listings.Item.Details;
+using Repull.SDK.V1.Channels.Booking.Listings.Item.Photos;
 using Repull.SDK.V1.Channels.Booking.Listings.Item.Pricing;
+using Repull.SDK.V1.Channels.Booking.Listings.Item.Quality;
+using Repull.SDK.V1.Channels.Booking.Listings.Item.Rooms;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -15,10 +19,30 @@ namespace Repull.SDK.V1.Channels.Booking.Listings.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ListingsItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The details property</summary>
+        public global::Repull.SDK.V1.Channels.Booking.Listings.Item.Details.DetailsRequestBuilder Details
+        {
+            get => new global::Repull.SDK.V1.Channels.Booking.Listings.Item.Details.DetailsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The photos property</summary>
+        public global::Repull.SDK.V1.Channels.Booking.Listings.Item.Photos.PhotosRequestBuilder Photos
+        {
+            get => new global::Repull.SDK.V1.Channels.Booking.Listings.Item.Photos.PhotosRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The pricing property</summary>
         public global::Repull.SDK.V1.Channels.Booking.Listings.Item.Pricing.PricingRequestBuilder Pricing
         {
             get => new global::Repull.SDK.V1.Channels.Booking.Listings.Item.Pricing.PricingRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The quality property</summary>
+        public global::Repull.SDK.V1.Channels.Booking.Listings.Item.Quality.QualityRequestBuilder Quality
+        {
+            get => new global::Repull.SDK.V1.Channels.Booking.Listings.Item.Quality.QualityRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The rooms property</summary>
+        public global::Repull.SDK.V1.Channels.Booking.Listings.Item.Rooms.RoomsRequestBuilder Rooms
+        {
+            get => new global::Repull.SDK.V1.Channels.Booking.Listings.Item.Rooms.RoomsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Booking.Listings.Item.ListingsItemRequestBuilder"/> and sets the default values.

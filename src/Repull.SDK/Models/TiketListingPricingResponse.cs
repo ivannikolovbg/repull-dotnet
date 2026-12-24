@@ -61,6 +61,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<Date?>("end"); }
             set { BackingStore?.Set("end", value); }
         }
+        /// <summary>Added to the body of every data read (reservations, conversations and messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries — unified and per channel) while an import of a connected account in scope is still running: the first import after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an item not imported yet is missing, not absent. A per-channel read is in scope of that channel&apos;s imports, and `?account_id=` narrows it to that account. The same response&apos;s `dataFreshness` says `reason: &quot;importing&quot;`. It disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import is still running; never present missing items as empty or totals as final.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ImportNotice? ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice?>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ImportNotice ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#endif
         /// <summary>The listingId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -160,6 +176,7 @@ namespace Repull.SDK.Models
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "days", n => { Days = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.TiketAriDay>(global::Repull.SDK.Models.TiketAriDay.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "end", n => { End = n.GetDateValue(); } },
+                { "importNotice", n => { ImportNotice = n.GetObjectValue<global::Repull.SDK.Models.ImportNotice>(global::Repull.SDK.Models.ImportNotice.CreateFromDiscriminatorValue); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "priceModel", n => { PriceModel = n.GetStringValue(); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
@@ -177,6 +194,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("currency", Currency);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.TiketAriDay>("days", Days);
             writer.WriteDateValue("end", End);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ImportNotice>("importNotice", ImportNotice);
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteStringValue("priceModel", PriceModel);
             writer.WriteStringValue("propertyId", PropertyId);

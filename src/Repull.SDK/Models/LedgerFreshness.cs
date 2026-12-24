@@ -44,7 +44,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("lastSyncedAt"); }
             set { BackingStore?.Set("lastSyncedAt", value); }
         }
-        /// <summary>`ok`, `partial_account_staleness`, `no_accounts`, or the reason of the stale accounts (`never_synced`, `refreshing`, `reconnect_required`, `sync_lag_&gt;_24h`, …).</summary>
+        /// <summary>`ok`, `partial_account_staleness`, `no_accounts`, `importing` (an account is still being imported; see `importNotice`), or the reason of the stale accounts (`never_synced`, `refreshing`, `reconnect_required`, `sync_lag_&gt;_24h`, …).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason

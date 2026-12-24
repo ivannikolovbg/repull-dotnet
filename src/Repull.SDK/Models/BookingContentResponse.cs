@@ -70,7 +70,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("facilities", value); }
         }
 #endif
-        /// <summary>`type=photos`.</summary>
+        /// <summary>`type=photos`: every photo of the property (or of the room with `room_id`), across all of Booking.com&apos;s pages.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.Models.BookingContentResponse_photos>? Photos
@@ -178,6 +178,28 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.BookingContentResponse_source?>("source"); }
             set { BackingStore?.Set("source", value); }
         }
+        /// <summary>`type=photos`: present only when Repull could not read every page of the photo list; `photos` then holds the pages read so far and `truncatedReason` says why.</summary>
+        public bool? Truncated
+        {
+            get { return BackingStore?.Get<bool?>("truncated"); }
+            set { BackingStore?.Set("truncated", value); }
+        }
+        /// <summary>`type=photos`, with `truncated`: why the list stopped early (page limit reached, a page Booking.com failed to serve, or a next-page link Repull would not follow).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TruncatedReason
+        {
+            get { return BackingStore?.Get<string?>("truncatedReason"); }
+            set { BackingStore?.Set("truncatedReason", value); }
+        }
+#nullable restore
+#else
+        public string TruncatedReason
+        {
+            get { return BackingStore?.Get<string>("truncatedReason"); }
+            set { BackingStore?.Set("truncatedReason", value); }
+        }
+#endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -231,6 +253,8 @@ namespace Repull.SDK.Models
                 { "rules", n => { Rules = n.GetObjectValue<global::Repull.SDK.Models.BookingContentRules>(global::Repull.SDK.Models.BookingContentRules.CreateFromDiscriminatorValue); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Repull.SDK.Models.BookingContentResponse_settings>(global::Repull.SDK.Models.BookingContentResponse_settings.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetEnumValue<global::Repull.SDK.Models.BookingContentResponse_source>(); } },
+                { "truncated", n => { Truncated = n.GetBoolValue(); } },
+                { "truncatedReason", n => { TruncatedReason = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -252,6 +276,8 @@ namespace Repull.SDK.Models
             writer.WriteObjectValue<global::Repull.SDK.Models.BookingContentRules>("rules", Rules);
             writer.WriteObjectValue<global::Repull.SDK.Models.BookingContentResponse_settings>("settings", Settings);
             writer.WriteEnumValue<global::Repull.SDK.Models.BookingContentResponse_source>("source", Source);
+            writer.WriteBoolValue("truncated", Truncated);
+            writer.WriteStringValue("truncatedReason", TruncatedReason);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

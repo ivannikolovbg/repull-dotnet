@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions.Store;
+using Repull.SDK.Models;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -107,6 +108,22 @@ namespace Repull.SDK.V1.Listings.Item.CalendarSettings
             get { return BackingStore?.Get<int?>("defaultMinNights"); }
             set { BackingStore?.Set("defaultMinNights", value); }
         }
+        /// <summary>Added to the body of every data read (reservations, conversations and messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries — unified and per channel) while an import of a connected account in scope is still running: the first import after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an item not imported yet is missing, not absent. A per-channel read is in scope of that channel&apos;s imports, and `?account_id=` narrows it to that account. The same response&apos;s `dataFreshness` says `reason: &quot;importing&quot;`. It disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import is still running; never present missing items as empty or totals as final.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ImportNotice? ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice?>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ImportNotice ImportNotice
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ImportNotice>("importNotice"); }
+            set { BackingStore?.Set("importNotice", value); }
+        }
+#endif
         /// <summary>The listingId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -188,6 +205,7 @@ namespace Repull.SDK.V1.Listings.Item.CalendarSettings
                 { "checkOutDays", n => { CheckOutDays = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "defaultMaxNights", n => { DefaultMaxNights = n.GetIntValue(); } },
                 { "defaultMinNights", n => { DefaultMinNights = n.GetIntValue(); } },
+                { "importNotice", n => { ImportNotice = n.GetObjectValue<global::Repull.SDK.Models.ImportNotice>(global::Repull.SDK.Models.ImportNotice.CreateFromDiscriminatorValue); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "minNightsByWeekday", n => { MinNightsByWeekday = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.CalendarSettings.CalendarSettingsGetResponse_minNightsByWeekday>(global::Repull.SDK.V1.Listings.Item.CalendarSettings.CalendarSettingsGetResponse_minNightsByWeekday.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "preparationNights", n => { PreparationNights = n.GetIntValue(); } },
@@ -212,6 +230,7 @@ namespace Repull.SDK.V1.Listings.Item.CalendarSettings
             writer.WriteCollectionOfPrimitiveValues<int?>("checkOutDays", CheckOutDays);
             writer.WriteIntValue("defaultMaxNights", DefaultMaxNights);
             writer.WriteIntValue("defaultMinNights", DefaultMinNights);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ImportNotice>("importNotice", ImportNotice);
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.CalendarSettings.CalendarSettingsGetResponse_minNightsByWeekday>("minNightsByWeekday", MinNightsByWeekday);
             writer.WriteIntValue("preparationNights", PreparationNights);

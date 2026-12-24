@@ -24,5 +24,9 @@ namespace Repull.SDK.V1.Channels.Vrbo.Transactions
         #pragma warning disable CS1591
         Reconnect_required,
         #pragma warning restore CS1591
+        [EnumMember(Value = "importing")]
+        #pragma warning disable CS1591
+        Importing,
+        #pragma warning restore CS1591
     }
 }

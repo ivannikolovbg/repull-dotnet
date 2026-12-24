@@ -59,7 +59,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Listings.Item.Videos
             get { return BackingStore?.Get<DateTimeOffset?>("lastSyncedAt"); }
             set { BackingStore?.Set("lastSyncedAt", value); }
         }
-        /// <summary>`refreshing`: the copy is over 24 h old and is being refreshed now — the next read has the new one. `reconnect_required`: Vrbo signed the account out; reconnect it (`fixUrl`).</summary>
+        /// <summary>`refreshing`: the copy is over 24 h old and is being refreshed now — the next read has the new one. `reconnect_required`: Vrbo signed the account out; reconnect it (`fixUrl`). `importing`: the account is still being imported (see `importNotice`).</summary>
         public global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Videos.VideosPostResponse_dataFreshness_reason? Reason
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Vrbo.Listings.Item.Videos.VideosPostResponse_dataFreshness_reason?>("reason"); }

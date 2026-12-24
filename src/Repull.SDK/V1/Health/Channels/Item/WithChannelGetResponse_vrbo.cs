@@ -52,7 +52,7 @@ namespace Repull.SDK.V1.Health.Channels.Item
             get { return BackingStore?.Get<int?>("connector_errors"); }
             set { BackingStore?.Set("connector_errors", value); }
         }
-        /// <summary>Accounts whose last full inbox sync is older than 30 minutes (it runs every 5).</summary>
+        /// <summary>Accounts whose last full inbox sync is older than 7 hours (it runs every 6; new messages arrive in between).</summary>
         public int? InboxSyncLate
         {
             get { return BackingStore?.Get<int?>("inbox_sync_late"); }

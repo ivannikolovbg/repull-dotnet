@@ -60,6 +60,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("lockedFields", value); }
         }
 #endif
+        /// <summary>What the publish did to the channel&apos;s photos. Present only when the publish pushed photos.The channel is brought in line with the listing&apos;s own photos (`PUT /v1/listings/{id}/content`): new photos are uploaded, photos the listing no longer has are deleted, and the listing&apos;s order is applied with its cover first (the cover is the listing&apos;s thumbnail, else its first photo).**Deletion rule:** only photos Repull put on the channel, or matched to one of the listing&apos;s photos in a publish, are ever deleted. A photo the host added directly on the channel and that matches no listing photo is never deleted — it stays, after the listing&apos;s photos (`keptChannelPhotos`). Nothing is deleted when the listing has no photos, or when an upload of the same publish failed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.PublishPhotoSync? Photos
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PublishPhotoSync?>("photos"); }
+            set { BackingStore?.Set("photos", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.PublishPhotoSync Photos
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PublishPhotoSync>("photos"); }
+            set { BackingStore?.Set("photos", value); }
+        }
+#endif
         /// <summary>True only when EVERY attempted section reached Airbnb.</summary>
         public bool? Published
         {
@@ -143,6 +159,7 @@ namespace Repull.SDK.Models
                 { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.PublishSectionError>(global::Repull.SDK.Models.PublishSectionError.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "live", n => { Live = n.GetBoolValue(); } },
                 { "lockedFields", n => { LockedFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "photos", n => { Photos = n.GetObjectValue<global::Repull.SDK.Models.PublishPhotoSync>(global::Repull.SDK.Models.PublishPhotoSync.CreateFromDiscriminatorValue); } },
                 { "published", n => { Published = n.GetBoolValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "sections", n => { Sections = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -159,6 +176,7 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.PublishSectionError>("errors", Errors);
             writer.WriteBoolValue("live", Live);
             writer.WriteCollectionOfPrimitiveValues<string>("lockedFields", LockedFields);
+            writer.WriteObjectValue<global::Repull.SDK.Models.PublishPhotoSync>("photos", Photos);
             writer.WriteBoolValue("published", Published);
             writer.WriteStringValue("reason", Reason);
             writer.WriteCollectionOfPrimitiveValues<string>("sections", Sections);

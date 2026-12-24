@@ -42,7 +42,7 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile
         /// <summary>
         /// Read the host profile Booking.com shows on the property page, live from Booking.com: the host or company name, whether it is a company, whether the host lives on site, the built / renovated / renting-since dates, the host photo or logo, the languages spoken, and the host messages per language.`messages` is keyed by message type, then by Booking.com language code: `aboutHost` (Booking.com&apos;s `owner_info`, &quot;about the host&quot; or &quot;about the company&quot;), `neighbourhood` (`neighborhood_info`), `welcome` (`welcome_message`) and `familyTips` (Booking.com family tips). The shape is the same as the `PUT` body, so a read can be edited and sent back.A property with no host profile yet answers with `profileExists: false` and empty fields, not an error.The trader (professional host) declaration is not part of any Booking.com connectivity API; it is set in the Booking.com Extranet.Refusals: `403 listing_inactive`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property).
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.BookingHostProfile"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
@@ -52,11 +52,11 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.BookingHostProfile?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileRequestBuilder.HostProfileRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileGetResponse?> GetAsHostProfileGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileRequestBuilder.HostProfileRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.BookingHostProfile> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileRequestBuilder.HostProfileRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileGetResponse> GetAsHostProfileGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileRequestBuilder.HostProfileRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -68,7 +68,39 @@ namespace Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile
                 { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.BookingHostProfile>(requestInfo, global::Repull.SDK.Models.BookingHostProfile.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Read the host profile Booking.com shows on the property page, live from Booking.com: the host or company name, whether it is a company, whether the host lives on site, the built / renovated / renting-since dates, the host photo or logo, the languages spoken, and the host messages per language.`messages` is keyed by message type, then by Booking.com language code: `aboutHost` (Booking.com&apos;s `owner_info`, &quot;about the host&quot; or &quot;about the company&quot;), `neighbourhood` (`neighborhood_info`), `welcome` (`welcome_message`) and `familyTips` (Booking.com family tips). The shape is the same as the `PUT` body, so a read can be edited and sent back.A property with no host profile yet answers with `profileExists: false` and empty fields, not an error.The trader (professional host) declaration is not part of any Booking.com connectivity API; it is set in the Booking.com Extranet.Refusals: `403 listing_inactive`, `422 not_available_on_extranet` (property connected through the Extranet login), `403 insufficient_access` (Booking.com refused Repull access to the property).
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        [Obsolete("This method is obsolete. Use GetAsHostProfileGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileRequestBuilder.HostProfileRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileRequestBuilder.HostProfileRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileResponse>(requestInfo, global::Repull.SDK.V1.Channels.Booking.Properties.Item.HostProfile.HostProfileResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Change the host profile of one Booking.com property. Every field is optional: **fields you leave out stay as they are** on Booking.com, and so do message languages you leave out.- `nameOrCompany`, `isCompanyProfile`, `hostLocation` (`onsite` / `offsite`), `builtDate`, `renovatedDate`, `rentingSince` (dates as `YYYY-MM-DD`; Booking.com cannot clear a date once set).- `languagesSpoken`: Booking.com language codes, e.g. `[&quot;en-gb&quot;, &quot;sv&quot;]`. Replaces the list; `[]` clears it.- `photoUrl`: an image URL Repull downloads and uploads as the host photo or company logo; `null` removes the photo.- `messages`: `{ &quot;aboutHost&quot;: { &quot;en-gb&quot;: &quot;…&quot;, &quot;sv&quot;: &quot;…&quot; }, &quot;neighbourhood&quot;: { … } }`. Types: `aboutHost` (Booking.com `owner_info`), `neighbourhood` (`neighborhood_info`), `welcome` (`welcome_message`), `familyTips` (Booking.com family tips). One message per type and language, at most 2,000 characters. A language set to `null` or `&quot;&quot;` removes that message; a type set to `null` removes it in every language. Languages are Booking.com codes: `en-gb` or `en-us`, not `en`.Only what differs from Booking.com&apos;s current profile is sent, so repeating a request changes nothing (`changed: []`). The answer is the profile as Booking.com holds it afterwards, plus `changed`, the parts that were written.To apply the same profile to many properties, or all of them, use `PUT /v1/channels/booking/host-profile`.Refusals: `422 invalid_params` (checked before anything is sent; `valid_values` lists the accepted language codes), `422 photo_fetch_failed` (the photo URL could not be downloaded), `422 booking_rejected` (Booking.com refused; `message` is its reason, `booking_ruid` its request id, `changed` what did land and `errors` each refused part), `403 listing_inactive`, `403 insufficient_access`, `409 ambiguous_booking_mapping` (pass `?hotel_id=`), `422 not_available_on_extranet`.

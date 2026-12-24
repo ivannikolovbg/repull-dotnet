@@ -72,17 +72,17 @@ namespace Repull.SDK.V1.Channels.Expedia.Properties.Item
         /// <summary>
         /// The property with its room types, rate plans, unit counts and the listings mapped to each room type.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.ExpediaPropertyDetail"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.ExpediaPropertyDetail?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyGetResponse?> GetAsWithPropertyGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.ExpediaPropertyDetail> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyGetResponse> GetAsWithPropertyGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -90,7 +90,31 @@ namespace Repull.SDK.V1.Channels.Expedia.Properties.Item
             {
                 { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.ExpediaPropertyDetail>(requestInfo, global::Repull.SDK.Models.ExpediaPropertyDetail.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// The property with its room types, rate plans, unit counts and the listings mapped to each room type.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use GetAsWithPropertyGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Properties.Item.WithPropertyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Edit the property&apos;s policies and compliance in Partner Central. Send only what changes. Async: returns a `jobId`.
