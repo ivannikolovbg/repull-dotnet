@@ -169,6 +169,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("checkOutTime", value); }
         }
 #endif
+        /// <summary>Why the place is not suitable for children or infants. Airbnb requires it when `allowsChildren` or `allowsInfants` is false, and the Airbnb publish sends it with that setting. `null` clears it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChildrenNotAllowedDetails
+        {
+            get { return BackingStore?.Get<string?>("childrenNotAllowedDetails"); }
+            set { BackingStore?.Set("childrenNotAllowedDetails", value); }
+        }
+#nullable restore
+#else
+        public string ChildrenNotAllowedDetails
+        {
+            get { return BackingStore?.Get<string>("childrenNotAllowedDetails"); }
+            set { BackingStore?.Set("childrenNotAllowedDetails", value); }
+        }
+#endif
         /// <summary>Damage deposit, sent to Booking.com as its damage policy (Booking.com takes at most 300). The Airbnb security deposit is `pricing.securityDeposit`.</summary>
         public double? DamageDeposit
         {
@@ -284,6 +300,7 @@ namespace Repull.SDK.Models
                 { "checkInTimeEnd", n => { CheckInTimeEnd = n.GetStringValue(); } },
                 { "checkInTimeStart", n => { CheckInTimeStart = n.GetStringValue(); } },
                 { "checkOutTime", n => { CheckOutTime = n.GetStringValue(); } },
+                { "childrenNotAllowedDetails", n => { ChildrenNotAllowedDetails = n.GetStringValue(); } },
                 { "damageDeposit", n => { DamageDeposit = n.GetDoubleValue(); } },
                 { "guestSafetyDisclosures", n => { GuestSafetyDisclosures = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbSafetyDisclosure>(global::Repull.SDK.Models.AirbnbSafetyDisclosure.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "houseRules", n => { HouseRules = n.GetStringValue(); } },
@@ -312,6 +329,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("checkInTimeEnd", CheckInTimeEnd);
             writer.WriteStringValue("checkInTimeStart", CheckInTimeStart);
             writer.WriteStringValue("checkOutTime", CheckOutTime);
+            writer.WriteStringValue("childrenNotAllowedDetails", ChildrenNotAllowedDetails);
             writer.WriteDoubleValue("damageDeposit", DamageDeposit);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbSafetyDisclosure>("guestSafetyDisclosures", GuestSafetyDisclosures);
             writer.WriteStringValue("houseRules", HouseRules);
