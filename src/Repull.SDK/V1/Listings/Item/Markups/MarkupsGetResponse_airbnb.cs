@@ -37,6 +37,38 @@ namespace Repull.SDK.V1.Listings.Item.Markups
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The channel&apos;s currency — every price is read in it. `null` when not known (e.g. Vrbo).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChannelCurrency
+        {
+            get { return BackingStore?.Get<string?>("channelCurrency"); }
+            set { BackingStore?.Set("channelCurrency", value); }
+        }
+#nullable restore
+#else
+        public string ChannelCurrency
+        {
+            get { return BackingStore?.Get<string>("channelCurrency"); }
+            set { BackingStore?.Set("channelCurrency", value); }
+        }
+#endif
+        /// <summary>FX conversion for this listing on this channel. Off unless `enabled`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb_fx? Fx
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb_fx?>("fx"); }
+            set { BackingStore?.Set("fx", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb_fx Fx
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb_fx>("fx"); }
+            set { BackingStore?.Set("fx", value); }
+        }
+#endif
         /// <summary>Percent added to the listing&apos;s price on Airbnb. 35 = +35%; negative = below the listing&apos;s price. `null` = none.</summary>
         public double? MarkupPercent
         {
@@ -70,6 +102,8 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "airbnbId", n => { AirbnbId = n.GetStringValue(); } },
+                { "channelCurrency", n => { ChannelCurrency = n.GetStringValue(); } },
+                { "fx", n => { Fx = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb_fx>(global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb_fx.CreateFromDiscriminatorValue); } },
                 { "markupPercent", n => { MarkupPercent = n.GetDoubleValue(); } },
             };
         }
@@ -81,6 +115,8 @@ namespace Repull.SDK.V1.Listings.Item.Markups
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("airbnbId", AirbnbId);
+            writer.WriteStringValue("channelCurrency", ChannelCurrency);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_airbnb_fx>("fx", Fx);
             writer.WriteDoubleValue("markupPercent", MarkupPercent);
             writer.WriteAdditionalData(AdditionalData);
         }

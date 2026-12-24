@@ -21,6 +21,38 @@ namespace Repull.SDK.V1.Listings.Item.Markups
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The channel&apos;s currency — every price is read in it. `null` when not known (e.g. Vrbo).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChannelCurrency
+        {
+            get { return BackingStore?.Get<string?>("channelCurrency"); }
+            set { BackingStore?.Set("channelCurrency", value); }
+        }
+#nullable restore
+#else
+        public string ChannelCurrency
+        {
+            get { return BackingStore?.Get<string>("channelCurrency"); }
+            set { BackingStore?.Set("channelCurrency", value); }
+        }
+#endif
+        /// <summary>FX conversion for this listing on this channel. Off unless `enabled`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking_fx? Fx
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking_fx?>("fx"); }
+            set { BackingStore?.Set("fx", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking_fx Fx
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking_fx>("fx"); }
+            set { BackingStore?.Set("fx", value); }
+        }
+#endif
         /// <summary>Booking.com property id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,6 +117,8 @@ namespace Repull.SDK.V1.Listings.Item.Markups
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "channelCurrency", n => { ChannelCurrency = n.GetStringValue(); } },
+                { "fx", n => { Fx = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking_fx>(global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking_fx.CreateFromDiscriminatorValue); } },
                 { "hotelId", n => { HotelId = n.GetStringValue(); } },
                 { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "markupPercent", n => { MarkupPercent = n.GetDoubleValue(); } },
@@ -97,6 +131,8 @@ namespace Repull.SDK.V1.Listings.Item.Markups
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("channelCurrency", ChannelCurrency);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsGetResponse_booking_fx>("fx", Fx);
             writer.WriteStringValue("hotelId", HotelId);
             writer.WriteCollectionOfPrimitiveValues<string>("listingIds", ListingIds);
             writer.WriteDoubleValue("markupPercent", MarkupPercent);

@@ -44,6 +44,22 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>`GET /v1/listings/{id}` only. The channel&apos;s currency — the channel reads every price in it. When it differs from the listing&apos;s `currency`, prices reach this channel only with `fx.enabled` (otherwise `422 currency_mismatch`). `null` when the channel&apos;s currency is not known (e.g. Vrbo, PMS links). See https://repull.dev/docs/currencies.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChannelCurrency
+        {
+            get { return BackingStore?.Get<string?>("channelCurrency"); }
+            set { BackingStore?.Set("channelCurrency", value); }
+        }
+#nullable restore
+#else
+        public string ChannelCurrency
+        {
+            get { return BackingStore?.Get<string>("channelCurrency"); }
+            set { BackingStore?.Set("channelCurrency", value); }
+        }
+#endif
         /// <summary>ID in the platform (Airbnb listing id, Booking room id, etc.)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +74,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("externalId"); }
             set { BackingStore?.Set("externalId", value); }
+        }
+#endif
+        /// <summary>`GET /v1/listings/{id}` only. FX conversion for this listing on this channel. Change it with `PUT /v1/listings/{id}/markups` `fx`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ListingChannel_fx? Fx
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingChannel_fx?>("fx"); }
+            set { BackingStore?.Set("fx", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ListingChannel_fx Fx
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ListingChannel_fx>("fx"); }
+            set { BackingStore?.Set("fx", value); }
         }
 #endif
         /// <summary>The platform property</summary>
@@ -110,7 +142,9 @@ namespace Repull.SDK.Models
             {
                 { "account", n => { Account = n.GetObjectValue<global::Repull.SDK.Models.RecordAccount>(global::Repull.SDK.Models.RecordAccount.CreateFromDiscriminatorValue); } },
                 { "active", n => { Active = n.GetBoolValue(); } },
+                { "channelCurrency", n => { ChannelCurrency = n.GetStringValue(); } },
                 { "externalId", n => { ExternalId = n.GetStringValue(); } },
+                { "fx", n => { Fx = n.GetObjectValue<global::Repull.SDK.Models.ListingChannel_fx>(global::Repull.SDK.Models.ListingChannel_fx.CreateFromDiscriminatorValue); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "syncEnabled", n => { SyncEnabled = n.GetBoolValue(); } },
             };
@@ -124,7 +158,9 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.Models.RecordAccount>("account", Account);
             writer.WriteBoolValue("active", Active);
+            writer.WriteStringValue("channelCurrency", ChannelCurrency);
             writer.WriteStringValue("externalId", ExternalId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ListingChannel_fx>("fx", Fx);
             writer.WriteStringValue("platform", Platform);
             writer.WriteBoolValue("syncEnabled", SyncEnabled);
             writer.WriteAdditionalData(AdditionalData);

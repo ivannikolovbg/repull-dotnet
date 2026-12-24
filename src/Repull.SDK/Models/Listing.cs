@@ -124,6 +124,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("createdAt"); }
             set { BackingStore?.Set("createdAt", value); }
         }
+        /// <summary>`GET /v1/listings/{id}` only. The listing&apos;s currency — what its calendar prices are in. Each channel reads prices in its own `channels[].channelCurrency`; when they differ, prices reach that channel only with FX conversion on (`channels[].fx`). See https://repull.dev/docs/currencies.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Currency
+        {
+            get { return BackingStore?.Get<string?>("currency"); }
+            set { BackingStore?.Set("currency", value); }
+        }
+#nullable restore
+#else
+        public string Currency
+        {
+            get { return BackingStore?.Get<string>("currency"); }
+            set { BackingStore?.Set("currency", value); }
+        }
+#endif
         /// <summary>**Only present when the caller passes `?include=details`.** Sourced from `listings_details`. `null` when the listing has no details row stored (vs the field being absent — that signals the caller did not opt into the expansion).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -453,6 +469,7 @@ namespace Repull.SDK.Models
                 { "channels", n => { Channels = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingChannel>(global::Repull.SDK.Models.ListingChannel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "content", n => { Content = n.GetObjectValue<global::Repull.SDK.Models.ListingContent>(global::Repull.SDK.Models.ListingContent.CreateFromDiscriminatorValue); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "currency", n => { Currency = n.GetStringValue(); } },
                 { "details", n => { Details = n.GetObjectValue<global::Repull.SDK.Models.ListingDetails>(global::Repull.SDK.Models.ListingDetails.CreateFromDiscriminatorValue); } },
                 { "fees", n => { Fees = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingFee>(global::Repull.SDK.Models.ListingFee.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "hotel", n => { Hotel = n.GetObjectValue<global::Repull.SDK.Models.Listing_hotel>(global::Repull.SDK.Models.Listing_hotel.CreateFromDiscriminatorValue); } },
@@ -490,6 +507,7 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingChannel>("channels", Channels);
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingContent>("content", Content);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
+            writer.WriteStringValue("currency", Currency);
             writer.WriteObjectValue<global::Repull.SDK.Models.ListingDetails>("details", Details);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingFee>("fees", Fees);
             writer.WriteObjectValue<global::Repull.SDK.Models.Listing_hotel>("hotel", Hotel);

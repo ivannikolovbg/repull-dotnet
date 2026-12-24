@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions.Store;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -59,6 +60,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("channelListingId", value); }
         }
 #endif
+        /// <summary>FX conversion on: the channel&apos;s currency the price was sent in. Absent when no conversion happened.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Currency
+        {
+            get { return BackingStore?.Get<string?>("currency"); }
+            set { BackingStore?.Set("currency", value); }
+        }
+#nullable restore
+#else
+        public string Currency
+        {
+            get { return BackingStore?.Get<string>("currency"); }
+            set { BackingStore?.Set("currency", value); }
+        }
+#endif
         /// <summary>The error property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -75,6 +92,24 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("error", value); }
         }
 #endif
+        /// <summary>Percent added on top of the converted price (`fx.markupPct`).</summary>
+        public double? FxMarkupPct
+        {
+            get { return BackingStore?.Get<double?>("fxMarkupPct"); }
+            set { BackingStore?.Set("fxMarkupPct", value); }
+        }
+        /// <summary>Units of `currency` per 1 `sourceCurrency` — the ECB euro reference rate used, before the markup.</summary>
+        public double? FxRate
+        {
+            get { return BackingStore?.Get<double?>("fxRate"); }
+            set { BackingStore?.Set("fxRate", value); }
+        }
+        /// <summary>The ECB reference date of `fxRate`.</summary>
+        public Date? FxRateDate
+        {
+            get { return BackingStore?.Get<Date?>("fxRateDate"); }
+            set { BackingStore?.Set("fxRateDate", value); }
+        }
         /// <summary>The listingId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,6 +124,38 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
+        }
+#endif
+        /// <summary>The price was NOT sent to this channel because the channel&apos;s currency differs from the listing&apos;s; availability and restrictions were. The response is then `422 currency_mismatch` / `currency_conversion_unavailable`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused? PriceRefused
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused?>("priceRefused"); }
+            set { BackingStore?.Set("priceRefused", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused PriceRefused
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused>("priceRefused"); }
+            set { BackingStore?.Set("priceRefused", value); }
+        }
+#endif
+        /// <summary>FX conversion on: the listing&apos;s currency the price was set in.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SourceCurrency
+        {
+            get { return BackingStore?.Get<string?>("sourceCurrency"); }
+            set { BackingStore?.Set("sourceCurrency", value); }
+        }
+#nullable restore
+#else
+        public string SourceCurrency
+        {
+            get { return BackingStore?.Get<string>("sourceCurrency"); }
+            set { BackingStore?.Set("sourceCurrency", value); }
         }
 #endif
         /// <summary>`accepted`: the channel took the write in this request. `queued` (Vrbo): sent within minutes and read back; `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused it; see `error`.</summary>
@@ -126,8 +193,14 @@ namespace Repull.SDK.Models
                 { "authError", n => { AuthError = n.GetBoolValue(); } },
                 { "channel", n => { Channel = n.GetStringValue(); } },
                 { "channelListingId", n => { ChannelListingId = n.GetStringValue(); } },
+                { "currency", n => { Currency = n.GetStringValue(); } },
                 { "error", n => { Error = n.GetStringValue(); } },
+                { "fxMarkupPct", n => { FxMarkupPct = n.GetDoubleValue(); } },
+                { "fxRate", n => { FxRate = n.GetDoubleValue(); } },
+                { "fxRateDate", n => { FxRateDate = n.GetDateValue(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
+                { "priceRefused", n => { PriceRefused = n.GetObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused>(global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused.CreateFromDiscriminatorValue); } },
+                { "sourceCurrency", n => { SourceCurrency = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_status>(); } },
             };
         }
@@ -141,8 +214,14 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("authError", AuthError);
             writer.WriteStringValue("channel", Channel);
             writer.WriteStringValue("channelListingId", ChannelListingId);
+            writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("error", Error);
+            writer.WriteDoubleValue("fxMarkupPct", FxMarkupPct);
+            writer.WriteDoubleValue("fxRate", FxRate);
+            writer.WriteDateValue("fxRateDate", FxRateDate);
             writer.WriteStringValue("listingId", ListingId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused>("priceRefused", PriceRefused);
+            writer.WriteStringValue("sourceCurrency", SourceCurrency);
             writer.WriteEnumValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }

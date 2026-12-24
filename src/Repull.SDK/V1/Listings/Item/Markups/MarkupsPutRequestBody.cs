@@ -44,6 +44,22 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
+        /// <summary>FX conversion for this listing on this channel: `{ &quot;enabled&quot;: true, &quot;markupPct&quot;: 2 }`. `markupPct` 0-20; omitted, the stored value is kept (0 the first time).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_fx? Fx
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_fx?>("fx"); }
+            set { BackingStore?.Set("fx", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_fx Fx
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_fx>("fx"); }
+            set { BackingStore?.Set("fx", value); }
+        }
+#endif
         /// <summary>Booking.com property — required when the listing is on more than one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -60,7 +76,7 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             set { BackingStore?.Set("hotelId", value); }
         }
 #endif
-        /// <summary>15 = +15%; -2 = 2% below the listing&apos;s price. Above -100 and below 100. `null` removes the markup.</summary>
+        /// <summary>15 = +15%; -2 = 2% below the listing&apos;s price. Above -100 and below 100. `null` removes the markup. Required unless `fx` is sent.</summary>
         public double? MarkupPercent
         {
             get { return BackingStore?.Get<double?>("markupPercent"); }
@@ -110,6 +126,7 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             {
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_channel>(); } },
+                { "fx", n => { Fx = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_fx>(global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_fx.CreateFromDiscriminatorValue); } },
                 { "hotelId", n => { HotelId = n.GetStringValue(); } },
                 { "markupPercent", n => { MarkupPercent = n.GetDoubleValue(); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
@@ -124,6 +141,7 @@ namespace Repull.SDK.V1.Listings.Item.Markups
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("accountId", AccountId);
             writer.WriteEnumValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_channel>("channel", Channel);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Markups.MarkupsPutRequestBody_fx>("fx", Fx);
             writer.WriteStringValue("hotelId", HotelId);
             writer.WriteDoubleValue("markupPercent", MarkupPercent);
             writer.WriteStringValue("propertyId", PropertyId);

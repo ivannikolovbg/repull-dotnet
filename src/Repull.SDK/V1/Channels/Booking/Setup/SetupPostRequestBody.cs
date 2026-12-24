@@ -81,6 +81,22 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             get { return BackingStore?.Get<bool?>("copy_fees"); }
             set { BackingStore?.Set("copy_fees", value); }
         }
+        /// <summary>`create-property` only. The currency the Booking.com property runs in (ISO 4217, e.g. `EUR`). Default: the listing&apos;s currency — never chosen for you. Booking.com allows only its listed currencies for the property&apos;s country (one, or two in its dual-currency countries, e.g. Tunisia: EUR or TND) and the currency can&apos;t be changed after the property is created, so it is checked before anything is created: one Booking.com doesn&apos;t allow is refused with `422 currency_not_allowed` naming the ones it does (`valid_values`). When it differs from the listing&apos;s currency, prices reach Booking.com only once FX conversion is on for this listing (`PUT /v1/listings/{id}/markups` with `fx`); see `nextSteps`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Currency
+        {
+            get { return BackingStore?.Get<string?>("currency"); }
+            set { BackingStore?.Set("currency", value); }
+        }
+#nullable restore
+#else
+        public string Currency
+        {
+            get { return BackingStore?.Get<string>("currency"); }
+            set { BackingStore?.Set("currency", value); }
+        }
+#endif
         /// <summary>Used by `create-property` ONLY when this workspace has no legal entity yet — one is registered with Booking.com from these details and used for the property. Ignored when the workspace already has one, so a second is never registered.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -234,6 +250,7 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
                 { "advance_booking", n => { AdvanceBooking = n.GetObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking.CreateFromDiscriminatorValue); } },
                 { "contacts", n => { Contacts = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "copy_fees", n => { CopyFees = n.GetBoolValue(); } },
+                { "currency", n => { Currency = n.GetStringValue(); } },
                 { "legal_entity", n => { LegalEntity = n.GetObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity>(global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity.CreateFromDiscriminatorValue); } },
                 { "legal_entity_id", n => { LegalEntityId = n.GetIntValue(); } },
                 { "leid", n => { Leid = n.GetIntValue(); } },
@@ -260,6 +277,7 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_advance_booking>("advance_booking", AdvanceBooking);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_contacts>("contacts", Contacts);
             writer.WriteBoolValue("copy_fees", CopyFees);
+            writer.WriteStringValue("currency", Currency);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Booking.Setup.SetupPostRequestBody_legal_entity>("legal_entity", LegalEntity);
             writer.WriteIntValue("legal_entity_id", LegalEntityId);
             writer.WriteIntValue("leid", Leid);
