@@ -37,12 +37,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("beds", value); }
         }
 #endif
-        /// <summary>Keep this existing room (`rooms[].id` from a read) and the photos assigned to it. A room sent without `id` keeps the id of an existing room with the same `roomType` and `roomNumber`; any other room is new. A room left out is deleted and its photos lose their `roomId`. An id that is not one of the listing&apos;s rooms is refused with `422 invalid_params` naming `rooms[i].id`.</summary>
-        public int? Id
+        /// <summary>A string, like every Repull id (a number is accepted too). Keep this existing room (`rooms[].id` from a read) and the photos assigned to it. A room sent without `id` keeps the id of an existing room with the same `roomType` and `roomNumber`; any other room is new. A room left out is deleted and its photos lose their `roomId`. An id that is not one of the listing&apos;s rooms is refused with `422 invalid_params` naming `rooms[i].id`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Id
         {
-            get { return BackingStore?.Get<int?>("id"); }
+            get { return BackingStore?.Get<string?>("id"); }
             set { BackingStore?.Set("id", value); }
         }
+#nullable restore
+#else
+        public string Id
+        {
+            get { return BackingStore?.Get<string>("id"); }
+            set { BackingStore?.Set("id", value); }
+        }
+#endif
         /// <summary>Whether the room is private to the guest.</summary>
         public bool? IsPrivate
         {
@@ -114,7 +124,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "beds", n => { Beds = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_rooms_beds>(global::Repull.SDK.Models.ListingContentUpdateRequest_rooms_beds.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
+                { "id", n => { Id = n.GetStringValue(); } },
                 { "isPrivate", n => { IsPrivate = n.GetBoolValue(); } },
                 { "roomName", n => { RoomName = n.GetStringValue(); } },
                 { "roomNumber", n => { RoomNumber = n.GetIntValue(); } },
@@ -129,7 +139,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingContentUpdateRequest_rooms_beds>("beds", Beds);
-            writer.WriteIntValue("id", Id);
+            writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isPrivate", IsPrivate);
             writer.WriteStringValue("roomName", RoomName);
             writer.WriteIntValue("roomNumber", RoomNumber);

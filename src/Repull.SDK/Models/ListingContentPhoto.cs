@@ -60,11 +60,21 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("height", value); }
         }
         /// <summary>The listing room the photo is in (`rooms[].id`), or `null`.</summary>
-        public int? RoomId
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RoomId
         {
-            get { return BackingStore?.Get<int?>("roomId"); }
+            get { return BackingStore?.Get<string?>("roomId"); }
             set { BackingStore?.Set("roomId", value); }
         }
+#nullable restore
+#else
+        public string RoomId
+        {
+            get { return BackingStore?.Get<string>("roomId"); }
+            set { BackingStore?.Set("roomId", value); }
+        }
+#endif
         /// <summary>The sortOrder property</summary>
         public int? SortOrder
         {
@@ -154,7 +164,7 @@ namespace Repull.SDK.Models
                 { "caption", n => { Caption = n.GetStringValue(); } },
                 { "category", n => { Category = n.GetStringValue(); } },
                 { "height", n => { Height = n.GetIntValue(); } },
-                { "roomId", n => { RoomId = n.GetIntValue(); } },
+                { "roomId", n => { RoomId = n.GetStringValue(); } },
                 { "sortOrder", n => { SortOrder = n.GetIntValue(); } },
                 { "tags", n => { Tags = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.ListingContentPhoto_tags>()?.AsList(); } },
                 { "thumbnailUrl", n => { ThumbnailUrl = n.GetStringValue(); } },
@@ -172,7 +182,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("caption", Caption);
             writer.WriteStringValue("category", Category);
             writer.WriteIntValue("height", Height);
-            writer.WriteIntValue("roomId", RoomId);
+            writer.WriteStringValue("roomId", RoomId);
             writer.WriteIntValue("sortOrder", SortOrder);
             writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.ListingContentPhoto_tags>("tags", Tags);
             writer.WriteStringValue("thumbnailUrl", ThumbnailUrl);

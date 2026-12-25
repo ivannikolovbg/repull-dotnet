@@ -44,11 +44,21 @@ namespace Repull.SDK.Models
         }
 #endif
         /// <summary>The listing room this photo is in, when the file is one of the listing&apos;s photos (`PUT /v1/listings/{id}/content` `photos`); else `null`.</summary>
-        public int? RoomId
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RoomId
         {
-            get { return BackingStore?.Get<int?>("roomId"); }
+            get { return BackingStore?.Get<string?>("roomId"); }
             set { BackingStore?.Set("roomId", value); }
         }
+#nullable restore
+#else
+        public string RoomId
+        {
+            get { return BackingStore?.Get<string>("roomId"); }
+            set { BackingStore?.Set("roomId", value); }
+        }
+#endif
         /// <summary>File size in bytes.</summary>
         public int? Size
         {
@@ -115,7 +125,7 @@ namespace Repull.SDK.Models
             {
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
-                { "roomId", n => { RoomId = n.GetIntValue(); } },
+                { "roomId", n => { RoomId = n.GetStringValue(); } },
                 { "size", n => { Size = n.GetIntValue(); } },
                 { "tags", n => { Tags = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.ListingPhoto_tags>()?.AsList(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
@@ -130,7 +140,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("path", Path);
-            writer.WriteIntValue("roomId", RoomId);
+            writer.WriteStringValue("roomId", RoomId);
             writer.WriteIntValue("size", Size);
             writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.ListingPhoto_tags>("tags", Tags);
             writer.WriteStringValue("url", Url);

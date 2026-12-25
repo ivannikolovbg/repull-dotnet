@@ -38,11 +38,21 @@ namespace Repull.SDK.Models
         }
 #endif
         /// <summary>The room&apos;s id: what a photo&apos;s `roomId` refers to.</summary>
-        public int? Id
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Id
         {
-            get { return BackingStore?.Get<int?>("id"); }
+            get { return BackingStore?.Get<string?>("id"); }
             set { BackingStore?.Set("id", value); }
         }
+#nullable restore
+#else
+        public string Id
+        {
+            get { return BackingStore?.Get<string>("id"); }
+            set { BackingStore?.Set("id", value); }
+        }
+#endif
         /// <summary>The isPrivate property</summary>
         public bool? IsPrivate
         {
@@ -114,7 +124,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "beds", n => { Beds = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingRoom_beds>(global::Repull.SDK.Models.ListingRoom_beds.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
+                { "id", n => { Id = n.GetStringValue(); } },
                 { "isPrivate", n => { IsPrivate = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetIntValue(); } },
@@ -129,7 +139,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingRoom_beds>("beds", Beds);
-            writer.WriteIntValue("id", Id);
+            writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isPrivate", IsPrivate);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("number", Number);
