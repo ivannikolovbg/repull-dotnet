@@ -27,6 +27,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("exclusiveForAirbnb"); }
             set { BackingStore?.Set("exclusiveForAirbnb", value); }
         }
+        /// <summary>Airbnb Seamless Entry for this stay: whether Repull sent the stay&apos;s door-code access window to Airbnb, so Airbnb shows the guest their code. `null` when Seamless Entry was not used for the stay. Never contains a code. See https://repull.dev/docs/channels/airbnb-seamless-entry.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationAirbnbSeamlessEntry? SeamlessEntry
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationAirbnbSeamlessEntry?>("seamlessEntry"); }
+            set { BackingStore?.Set("seamlessEntry", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationAirbnbSeamlessEntry SeamlessEntry
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationAirbnbSeamlessEntry>("seamlessEntry"); }
+            set { BackingStore?.Set("seamlessEntry", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.Reservation_channelDetails_airbnb"/> and sets the default values.
         /// </summary>
@@ -54,6 +70,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "exclusiveForAirbnb", n => { ExclusiveForAirbnb = n.GetBoolValue(); } },
+                { "seamlessEntry", n => { SeamlessEntry = n.GetObjectValue<global::Repull.SDK.Models.ReservationAirbnbSeamlessEntry>(global::Repull.SDK.Models.ReservationAirbnbSeamlessEntry.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -64,6 +81,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("exclusiveForAirbnb", ExclusiveForAirbnb);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationAirbnbSeamlessEntry>("seamlessEntry", SeamlessEntry);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

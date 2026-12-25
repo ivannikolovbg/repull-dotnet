@@ -25,6 +25,7 @@ using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Pricing;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.SafetyDisclosures;
+using Repull.SDK.V1.Channels.Airbnb.Listings.Item.SeamlessEntry;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Settings;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes;
 using System.Collections.Generic;
@@ -139,6 +140,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.SafetyDisclosures.SafetyDisclosuresRequestBuilder SafetyDisclosures
         {
             get => new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.SafetyDisclosures.SafetyDisclosuresRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The seamlessEntry property</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.SeamlessEntry.SeamlessEntryRequestBuilder SeamlessEntry
+        {
+            get => new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.SeamlessEntry.SeamlessEntryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The settings property</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Settings.SettingsRequestBuilder Settings

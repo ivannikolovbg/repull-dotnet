@@ -131,6 +131,10 @@ namespace Repull.SDK.Models
         #pragma warning disable CS1591
         AirbnbOptimizeWindow_ended,
         #pragma warning restore CS1591
+        [EnumMember(Value = "airbnb.seamless_entry.disconnected")]
+        #pragma warning disable CS1591
+        AirbnbSeamless_entryDisconnected,
+        #pragma warning restore CS1591
         [EnumMember(Value = "account.created")]
         #pragma warning disable CS1591
         AccountCreated,
