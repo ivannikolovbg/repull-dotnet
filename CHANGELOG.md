@@ -5,6 +5,16 @@ All notable changes to `Repull.SDK` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.109 — 2026-12-25
+
+- New: `GET /v1/channels/airbnb/listings/{id}/optimize`
+- New: `GET /v1/channels/airbnb/optimize`
+- New: `POST /v1/channels/airbnb/listings/{id}/optimize/{opportunityId}`
+- New: `POST /v1/channels/airbnb/optimize/bulk`
+- Optimize for Airbnb: `client.V1.Channels.Airbnb.Listings[id].Optimize` (get, and `[opportunityId]` to opt in or out), `client.V1.Channels.Airbnb.Optimize` (list) and `.Optimize.Bulk`, plus the `AirbnbOptimize*` models; webhook events `airbnb.optimize.opportunities_refreshed`, `airbnb.optimize.window_started`, `airbnb.optimize.window_ended`.
+- New fields: `ChannelClosures` (`ChannelClosure`) on availability days, `ChannelDetails.Airbnb.ExclusiveForAirbnb` on reservations, new `KeptClosed` reasons, `Host` on the Airbnb and unified listing quality responses.
+- Regenerated from the live spec.
+
 ## 0.2.108 — 2026-12-25
 
 - New: `DELETE /v1/channels/booking/listings/{id}/photos`
