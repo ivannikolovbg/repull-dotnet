@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.V1.Listings.Item.Quality
 {
     /// <summary>
-    /// Airbnb&apos;s quality statistics for the HOST ACCOUNT the listing is connected through (across all of that host&apos;s listings), month by month for up to the last 12 months, newest first. Returned with `type=stats` and `type=all`. `monthly` is empty until Repull&apos;s monthly sync has read the host; `host` is `null` when the listing&apos;s Airbnb connection has no host account.
+    /// Quality statistics for the Airbnb HOST ACCOUNT the listing is connected through, month by month, newest first. Returned with `type=stats` and `type=all`. `source` says where the months come from: `airbnb` = Airbnb&apos;s own numbers for the host account (used whenever Repull has them); `listings_aggregate` = summed by Repull from the stats of that host&apos;s listings in your workspace that your API key can read (inactive listings and listings in other workspaces are left out). Airbnb&apos;s quality statistics API currently returns listing rows only, so `listings_aggregate` is what you get today: the two counts are summed, the two rates are `null`, and `listingsCovered` gives the basis of each month. `monthly` is empty when no month is stored yet; `host` is `null` when the listing&apos;s Airbnb connection has no host account.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class QualityGetResponse_channels_airbnb_host : IAdditionalDataHolder, IBackedModel, IParsable
@@ -54,6 +54,12 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             set { BackingStore?.Set("monthly", value); }
         }
 #endif
+        /// <summary>`airbnb`: Airbnb&apos;s own host-account numbers. `listings_aggregate`: summed by Repull from the host&apos;s listings in your workspace (counts summed, rates `null`).</summary>
+        public global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host_source? Source
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host_source?>("source"); }
+            set { BackingStore?.Set("source", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host"/> and sets the default values.
         /// </summary>
@@ -82,6 +88,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             {
                 { "airbnbHostId", n => { AirbnbHostId = n.GetStringValue(); } },
                 { "monthly", n => { Monthly = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host_monthly>(global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host_monthly.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "source", n => { Source = n.GetEnumValue<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host_source>(); } },
             };
         }
         /// <summary>
@@ -93,6 +100,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("airbnbHostId", AirbnbHostId);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host_monthly>("monthly", Monthly);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host_source>("source", Source);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

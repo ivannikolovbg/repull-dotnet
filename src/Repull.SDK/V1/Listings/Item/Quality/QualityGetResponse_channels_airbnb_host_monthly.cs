@@ -22,13 +22,13 @@ namespace Repull.SDK.V1.Listings.Item.Quality
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Number of reservations the host cancelled that month.</summary>
+        /// <summary>Number of reservations the host cancelled that month. With `listings_aggregate`, the sum over the covered listings; `null` when none of them has a count that month.</summary>
         public int? CancellationsByHost
         {
             get { return BackingStore?.Get<int?>("cancellationsByHost"); }
             set { BackingStore?.Set("cancellationsByHost", value); }
         }
-        /// <summary>Share of the host&apos;s reservations the host cancelled that month. Fraction 0–1 as a decimal string.</summary>
+        /// <summary>Share of the host&apos;s reservations the host cancelled that month. Fraction 0–1 as a decimal string. Always `null` when `source` is `listings_aggregate`, for the same reason.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? HostCancellationRate
@@ -44,13 +44,19 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             set { BackingStore?.Set("hostCancellationRate", value); }
         }
 #endif
+        /// <summary>With `listings_aggregate`: how many of the host&apos;s listings in your workspace had stats for that month (the basis of the sums). `null` when `source` is `airbnb`.</summary>
+        public int? ListingsCovered
+        {
+            get { return BackingStore?.Get<int?>("listingsCovered"); }
+            set { BackingStore?.Set("listingsCovered", value); }
+        }
         /// <summary>First day of the month the numbers cover.</summary>
         public Date? Month
         {
             get { return BackingStore?.Get<Date?>("month"); }
             set { BackingStore?.Set("month", value); }
         }
-        /// <summary>Share of the host&apos;s trips that had an issue (reservation issue, low rating or customer-service report) that month. Fraction 0–1 as a decimal string.</summary>
+        /// <summary>Share of the host&apos;s trips that had an issue (reservation issue, low rating or customer-service report) that month. Fraction 0–1 as a decimal string. Always `null` when `source` is `listings_aggregate`: rates cannot be combined across listings without each listing&apos;s trip count, which Airbnb does not return.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OverallIssueTripRate
@@ -66,13 +72,13 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             set { BackingStore?.Set("overallIssueTripRate", value); }
         }
 #endif
-        /// <summary>When Repull last read this month from Airbnb.</summary>
+        /// <summary>When Repull last read this month from Airbnb (with `listings_aggregate`, the newest read among the covered listings).</summary>
         public DateTimeOffset? SyncedAt
         {
             get { return BackingStore?.Get<DateTimeOffset?>("syncedAt"); }
             set { BackingStore?.Set("syncedAt", value); }
         }
-        /// <summary>Number of the host&apos;s trips with a high-severity customer-service report that month.</summary>
+        /// <summary>Number of the host&apos;s trips with a high-severity customer-service report that month. With `listings_aggregate`, the sum over the covered listings; `null` when none of them has a count that month.</summary>
         public int? TripsCsReportHighSeverity
         {
             get { return BackingStore?.Get<int?>("tripsCsReportHighSeverity"); }
@@ -106,6 +112,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             {
                 { "cancellationsByHost", n => { CancellationsByHost = n.GetIntValue(); } },
                 { "hostCancellationRate", n => { HostCancellationRate = n.GetStringValue(); } },
+                { "listingsCovered", n => { ListingsCovered = n.GetIntValue(); } },
                 { "month", n => { Month = n.GetDateValue(); } },
                 { "overallIssueTripRate", n => { OverallIssueTripRate = n.GetStringValue(); } },
                 { "syncedAt", n => { SyncedAt = n.GetDateTimeOffsetValue(); } },
@@ -121,6 +128,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("cancellationsByHost", CancellationsByHost);
             writer.WriteStringValue("hostCancellationRate", HostCancellationRate);
+            writer.WriteIntValue("listingsCovered", ListingsCovered);
             writer.WriteDateValue("month", Month);
             writer.WriteStringValue("overallIssueTripRate", OverallIssueTripRate);
             writer.WriteDateTimeOffsetValue("syncedAt", SyncedAt);

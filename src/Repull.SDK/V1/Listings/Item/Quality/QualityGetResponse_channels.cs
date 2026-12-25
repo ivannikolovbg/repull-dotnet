@@ -20,7 +20,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>Airbnb: the answer of `GET /v1/channels/airbnb/listings/{id}/quality` (quality standards, reservation issues and monthly quality stats, from Repull&apos;s copy). With `type=stats|all` it carries `host`, the host account&apos;s monthly quality stats.</summary>
+        /// <summary>Airbnb: the answer of `GET /v1/channels/airbnb/listings/{id}/quality` (quality standards, reservation issues and monthly quality stats, from Repull&apos;s copy). With `type=stats|all` it carries `host`, the host account&apos;s monthly quality stats (`source` says whether they are Airbnb&apos;s own numbers or summed from the host&apos;s listings in your workspace).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb? Airbnb

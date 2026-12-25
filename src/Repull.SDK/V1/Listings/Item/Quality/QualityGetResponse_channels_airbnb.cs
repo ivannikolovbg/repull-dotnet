@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.V1.Listings.Item.Quality
 {
     /// <summary>
-    /// Airbnb: the answer of `GET /v1/channels/airbnb/listings/{id}/quality` (quality standards, reservation issues and monthly quality stats, from Repull&apos;s copy). With `type=stats|all` it carries `host`, the host account&apos;s monthly quality stats.
+    /// Airbnb: the answer of `GET /v1/channels/airbnb/listings/{id}/quality` (quality standards, reservation issues and monthly quality stats, from Repull&apos;s copy). With `type=stats|all` it carries `host`, the host account&apos;s monthly quality stats (`source` says whether they are Airbnb&apos;s own numbers or summed from the host&apos;s listings in your workspace).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class QualityGetResponse_channels_airbnb : IAdditionalDataHolder, IBackedModel, IParsable
@@ -71,7 +71,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             set { BackingStore?.Set("error", value); }
         }
 #endif
-        /// <summary>Airbnb&apos;s quality statistics for the HOST ACCOUNT the listing is connected through (across all of that host&apos;s listings), month by month for up to the last 12 months, newest first. Returned with `type=stats` and `type=all`. `monthly` is empty until Repull&apos;s monthly sync has read the host; `host` is `null` when the listing&apos;s Airbnb connection has no host account.</summary>
+        /// <summary>Quality statistics for the Airbnb HOST ACCOUNT the listing is connected through, month by month, newest first. Returned with `type=stats` and `type=all`. `source` says where the months come from: `airbnb` = Airbnb&apos;s own numbers for the host account (used whenever Repull has them); `listings_aggregate` = summed by Repull from the stats of that host&apos;s listings in your workspace that your API key can read (inactive listings and listings in other workspaces are left out). Airbnb&apos;s quality statistics API currently returns listing rows only, so `listings_aggregate` is what you get today: the two counts are summed, the two rates are `null`, and `listingsCovered` gives the basis of each month. `monthly` is empty when no month is stored yet; `host` is `null` when the listing&apos;s Airbnb connection has no host account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host? Host

@@ -54,7 +54,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
             set { BackingStore?.Set("dataFreshness", value); }
         }
 #endif
-        /// <summary>Airbnb&apos;s quality statistics for the HOST ACCOUNT the listing is connected through (across all of that host&apos;s listings), month by month for up to the last 12 months, newest first. Returned with `type=stats` and `type=all`. `monthly` is empty until Repull&apos;s monthly sync has read the host; `host` is `null` when the listing&apos;s Airbnb connection has no host account.</summary>
+        /// <summary>Quality statistics for the Airbnb HOST ACCOUNT the listing is connected through, month by month, newest first. Returned with `type=stats` and `type=all`. `source` says where the months come from: `airbnb` = Airbnb&apos;s own numbers for the host account (used whenever Repull has them); `listings_aggregate` = summed by Repull from the stats of that host&apos;s listings in your workspace that your API key can read (inactive listings and listings in other workspaces are left out). Airbnb&apos;s quality statistics API currently returns listing rows only, so `listings_aggregate` is what you get today: the two counts are summed, the two rates are `null`, and `listingsCovered` gives the basis of each month. `monthly` is empty when no month is stored yet; `host` is `null` when the listing&apos;s Airbnb connection has no host account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse_host? Host
