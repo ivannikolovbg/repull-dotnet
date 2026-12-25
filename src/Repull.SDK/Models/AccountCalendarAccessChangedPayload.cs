@@ -13,7 +13,7 @@ namespace Repull.SDK.Models
     public partial class AccountCalendarAccessChangedPayload : IAdditionalDataHolder, IBackedModel, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Vrbo&apos;s account number (`accounts[].externalAccountId` on `GET /v1/connect/vrbo-login`).</summary>
+        /// <summary>Vrbo&apos;s account number (`accounts[].externalAccountId` on `GET /v1/connect/vrbo-login`). Expedia: the account id in the connection handle `expedia:&lt;accountId&gt;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountId
@@ -65,6 +65,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("connectionId"); }
             set { BackingStore?.Set("connectionId", value); }
         }
+        /// <summary>Expedia only: each property whose own state changed, with that state. Expedia reports it per property, so `calendar` is the account&apos;s summary (managed while at least one property is) and this says which properties changed. Absent for Vrbo.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_properties>? Properties
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_properties>?>("properties"); }
+            set { BackingStore?.Set("properties", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_properties> Properties
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_properties>>("properties"); }
+            set { BackingStore?.Set("properties", value); }
+        }
+#endif
         /// <summary>The provider property</summary>
         public global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_provider? Provider
         {
@@ -107,6 +123,7 @@ namespace Repull.SDK.Models
                 { "calendar", n => { Calendar = n.GetObjectValue<global::Repull.SDK.Models.VrboCalendarAccess>(global::Repull.SDK.Models.VrboCalendarAccess.CreateFromDiscriminatorValue); } },
                 { "changedAt", n => { ChangedAt = n.GetDateTimeOffsetValue(); } },
                 { "connectionId", n => { ConnectionId = n.GetIntValue(); } },
+                { "properties", n => { Properties = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_properties>(global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_properties.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "provider", n => { Provider = n.GetEnumValue<global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_provider>(); } },
                 { "workspaceId", n => { WorkspaceId = n.GetIntValue(); } },
             };
@@ -122,6 +139,7 @@ namespace Repull.SDK.Models
             writer.WriteObjectValue<global::Repull.SDK.Models.VrboCalendarAccess>("calendar", Calendar);
             writer.WriteDateTimeOffsetValue("changedAt", ChangedAt);
             writer.WriteIntValue("connectionId", ConnectionId);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_properties>("properties", Properties);
             writer.WriteEnumValue<global::Repull.SDK.Models.AccountCalendarAccessChangedPayload_provider>("provider", Provider);
             writer.WriteIntValue("workspaceId", WorkspaceId);
             writer.WriteAdditionalData(AdditionalData);

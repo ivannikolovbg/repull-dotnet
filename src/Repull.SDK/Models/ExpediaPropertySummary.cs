@@ -37,6 +37,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("businessModel", value); }
         }
 #endif
+        /// <summary>Whether another channel manager holds one Expedia property&apos;s Availability and Rates. Expedia reports it per property, so one property can sync with Repull while the account&apos;s other properties stay on another channel manager. Repull asks when the account connects and once a day. While `managedBy` is set, calendar sync is off for that property&apos;s units and turning it on returns `409 calendar_managed_elsewhere`; bookings and messages keep working. A property Expedia has not answered for yet (`checkedAt: null`) shows its account&apos;s state.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ExpediaPropertyCalendarAccess? Calendar
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ExpediaPropertyCalendarAccess?>("calendar"); }
+            set { BackingStore?.Set("calendar", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ExpediaPropertyCalendarAccess Calendar
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ExpediaPropertyCalendarAccess>("calendar"); }
+            set { BackingStore?.Set("calendar", value); }
+        }
+#endif
         /// <summary>The city property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -188,6 +204,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "businessModel", n => { BusinessModel = n.GetStringValue(); } },
+                { "calendar", n => { Calendar = n.GetObjectValue<global::Repull.SDK.Models.ExpediaPropertyCalendarAccess>(global::Repull.SDK.Models.ExpediaPropertyCalendarAccess.CreateFromDiscriminatorValue); } },
                 { "city", n => { City = n.GetStringValue(); } },
                 { "connectionId", n => { ConnectionId = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
@@ -207,6 +224,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("businessModel", BusinessModel);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ExpediaPropertyCalendarAccess>("calendar", Calendar);
             writer.WriteStringValue("city", City);
             writer.WriteStringValue("connectionId", ConnectionId);
             writer.WriteStringValue("country", Country);

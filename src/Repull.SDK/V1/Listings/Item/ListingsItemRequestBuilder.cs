@@ -23,6 +23,7 @@ using Repull.SDK.V1.Listings.Item.Pull;
 using Repull.SDK.V1.Listings.Item.Quality;
 using Repull.SDK.V1.Listings.Item.RatePlans;
 using Repull.SDK.V1.Listings.Item.Segments;
+using Repull.SDK.V1.Listings.Item.Settings;
 using Repull.SDK.V1.Listings.Item.Units;
 using System.Collections.Generic;
 using System.IO;
@@ -131,6 +132,11 @@ namespace Repull.SDK.V1.Listings.Item
         public global::Repull.SDK.V1.Listings.Item.Segments.SegmentsRequestBuilder Segments
         {
             get => new global::Repull.SDK.V1.Listings.Item.Segments.SegmentsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The settings property</summary>
+        public global::Repull.SDK.V1.Listings.Item.Settings.SettingsRequestBuilder Settings
+        {
+            get => new global::Repull.SDK.V1.Listings.Item.Settings.SettingsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The units property</summary>
         public global::Repull.SDK.V1.Listings.Item.Units.UnitsRequestBuilder Units

@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Another tool (such as a PMS) started or stopped managing a Vrbo account&apos;s calendar. Started: calendar sync is now off for every unit of the account. Stopped: nothing is switched back on; turn it on with `POST /v1/connections/{id}/mappings` (`calendarSync: true`).
+    /// Another tool (such as a PMS) started or stopped managing a Vrbo account&apos;s calendar, or another channel manager started or stopped holding an Expedia property&apos;s Availability and Rates. Started: calendar sync is now off for every unit of the Vrbo account, or of that Expedia property only (`data.properties` names it). Stopped: nothing is switched back on; turn it on with `POST /v1/connections/{id}/mappings` (`calendarSync: true`).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AccountCalendarAccessChangedEvent : IAdditionalDataHolder, IBackedModel, IParsable
