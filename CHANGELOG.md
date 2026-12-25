@@ -5,6 +5,15 @@ All notable changes to `Repull.SDK` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.111 — 2026-12-25
+
+- New: `GET /v1/listings/{id}/settings`
+- New: `PATCH /v1/listings/{id}/settings`
+- Listing settings: `client.V1.Listings[id].Settings` (`GetAsync`, `PatchAsync`) with `SettingsPatchRequestBody` and the `SettingsGetResponse*` / `SettingsPatchResponse*` models.
+- Expedia: `Calendar` on Expedia property summaries (`ExpediaPropertyCalendarAccess`) and per-property `Properties` on the `account.calendar_access_changed` payload.
+- Updated description of `policies.booking.advanceBooking` on `PUT /v1/listings/{id}/content`.
+- Regenerated from the live spec.
+
 ## 0.2.110 — 2026-12-25
 
 - New: `DELETE /v1/channels/airbnb/listings/{id}/seamless-entry`
