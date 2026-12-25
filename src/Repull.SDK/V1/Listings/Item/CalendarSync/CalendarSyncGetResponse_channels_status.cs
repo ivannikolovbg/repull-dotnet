@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Listings.Item.CalendarSync
 {
-    /// <summary>`in_sync` — no future night has a problem; `problems` — see `problems`; `off` — calendar sync is off for this channel.</summary>
+    /// <summary>`in_sync` — no future night has a problem; `problems` — see `problems`; `off` — calendar sync is off for this channel; `never_synced` — Airbnb only: this listing&apos;s calendar was never imported from Airbnb (for example, it was connected while unlisted on Airbnb), so Repull holds only the nights written since and `lastSyncAt` is null. Activating the listing, or `POST /v1/connections/{id}/imports` with `scope: &quot;listings&quot;`, imports the missing nights.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CalendarSyncGetResponse_channels_status
     {
@@ -18,6 +18,10 @@ namespace Repull.SDK.V1.Listings.Item.CalendarSync
         [EnumMember(Value = "off")]
         #pragma warning disable CS1591
         Off,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "never_synced")]
+        #pragma warning disable CS1591
+        Never_synced,
         #pragma warning restore CS1591
     }
 }

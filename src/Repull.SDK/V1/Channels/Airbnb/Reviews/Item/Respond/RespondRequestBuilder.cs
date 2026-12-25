@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Reviews.Item.Respond
         {
         }
         /// <summary>
-        /// **Deprecated — use `POST /v1/reviews/{id}/reply`**, which replies to a review from any channel. This route keeps working unchanged.Post a public host response to a guest review. Airbnb allows one response per review — repeated POSTs return 409. Response text is capped at 1000 characters.Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// **Deprecated — use `POST /v1/reviews/{id}/reply`**, which replies to a review from any channel. This route keeps working unchanged.Post a public host response to a guest review. Airbnb allows one response per review — repeated POSTs return 409. Response text is capped at 1000 characters.Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.AirbnbReview"/></returns>
         /// <param name="body">The request body</param>
@@ -72,7 +72,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Reviews.Item.Respond
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.AirbnbReview>(requestInfo, global::Repull.SDK.Models.AirbnbReview.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Deprecated — use `POST /v1/reviews/{id}/reply`**, which replies to a review from any channel. This route keeps working unchanged.Post a public host response to a guest review. Airbnb allows one response per review — repeated POSTs return 409. Response text is capped at 1000 characters.Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// **Deprecated — use `POST /v1/reviews/{id}/reply`**, which replies to a review from any channel. This route keeps working unchanged.Post a public host response to a guest review. Airbnb allows one response per review — repeated POSTs return 409. Response text is capped at 1000 characters.Returns `403 listing_inactive` when the listing this resolves to is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

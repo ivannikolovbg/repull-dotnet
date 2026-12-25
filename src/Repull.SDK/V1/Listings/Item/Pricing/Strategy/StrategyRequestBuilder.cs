@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.Strategy
         {
         }
         /// <summary>
-        /// Returns the strategy that constrains how the Atlas pricing model behaves for this listing. If no strategy row exists yet, returns sane defaults flagged with `isDefault: true`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Returns the strategy that constrains how the Atlas pricing model behaves for this listing. If no strategy row exists yet, returns sane defaults flagged with `isDefault: true`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.ListingPricingStrategy"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.Strategy
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.ListingPricingStrategy>(requestInfo, global::Repull.SDK.Models.ListingPricingStrategy.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the fields you want to change; omitted fields take server-side defaults.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the fields you want to change; omitted fields take server-side defaults.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.Strategy.StrategyPutResponse"/></returns>
         /// <param name="body">Same shape as `ListingPricingStrategy` minus the read-only fields. Send only fields you want to change.</param>
@@ -84,7 +84,7 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.Strategy
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.Strategy.StrategyPutResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.Strategy.StrategyPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the fields you want to change; omitted fields take server-side defaults.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the fields you want to change; omitted fields take server-side defaults.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.Strategy.StrategyResponse"/></returns>
         /// <param name="body">Same shape as `ListingPricingStrategy` minus the read-only fields. Send only fields you want to change.</param>
@@ -110,7 +110,7 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.Strategy
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.Strategy.StrategyResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.Strategy.StrategyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the strategy that constrains how the Atlas pricing model behaves for this listing. If no strategy row exists yet, returns sane defaults flagged with `isDefault: true`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Returns the strategy that constrains how the Atlas pricing model behaves for this listing. If no strategy row exists yet, returns sane defaults flagged with `isDefault: true`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -129,7 +129,7 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.Strategy
             return requestInfo;
         }
         /// <summary>
-        /// Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the fields you want to change; omitted fields take server-side defaults.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Upserts the strategy on `(listing_id, customer_id)` — repeated PUTs are idempotent. Send only the fields you want to change; omitted fields take server-side defaults.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Same shape as `ListingPricingStrategy` minus the read-only fields. Send only fields you want to change.</param>

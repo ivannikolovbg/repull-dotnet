@@ -54,7 +54,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("currency", value); }
         }
 #endif
-        /// <summary>How recently the Airbnb calendar was synced into Repull&apos;s copy, as on every Airbnb read. `null` when the property is not on Airbnb.</summary>
+        /// <summary>How recently the Airbnb calendar was synced into Repull&apos;s copy, as on every Airbnb read. `null` when the property is not on Airbnb. When this listing&apos;s calendar was never imported from Airbnb (for example, it was connected while unlisted on Airbnb), it reads `stale: true`, `reason: &apos;never_synced&apos;` and `lastSyncedAt: null` whatever the account&apos;s own last sync — Repull holds only the nights written since. Activating the listing, or `POST /v1/connections/{id}/imports` with `scope: &quot;listings&quot;`, imports the missing nights.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.AirbnbDataFreshness? DataFreshness

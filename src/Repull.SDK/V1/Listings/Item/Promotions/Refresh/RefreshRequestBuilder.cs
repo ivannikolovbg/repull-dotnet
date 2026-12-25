@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Refresh
         {
         }
         /// <summary>
-        /// Reads the listing&apos;s promotions from Airbnb and Booking.com and returns them. Booking.com promotions belong to the property, so the property&apos;s other listings are refreshed too. `errors` lists any channel that could not be read.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Reads the listing&apos;s promotions from Airbnb and Booking.com and returns them. Booking.com promotions belong to the property, so the property&apos;s other listings are refreshed too. `errors` lists any channel that could not be read.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.PromotionRefreshResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Refresh
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.PromotionRefreshResponse>(requestInfo, global::Repull.SDK.Models.PromotionRefreshResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Reads the listing&apos;s promotions from Airbnb and Booking.com and returns them. Booking.com promotions belong to the property, so the property&apos;s other listings are refreshed too. `errors` lists any channel that could not be read.Returns `403 listing_inactive` when the listing is inactive. An inactive listing keeps syncing, but cannot be read or changed through the API until it is activated.
+        /// Reads the listing&apos;s promotions from Airbnb and Booking.com and returns them. Booking.com promotions belong to the property, so the property&apos;s other listings are refreshed too. `errors` lists any channel that could not be read.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

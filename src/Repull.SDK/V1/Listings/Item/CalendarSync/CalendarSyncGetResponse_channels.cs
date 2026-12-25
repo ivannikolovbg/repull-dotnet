@@ -119,7 +119,7 @@ namespace Repull.SDK.V1.Listings.Item.CalendarSync
             set { BackingStore?.Set("queue", value); }
         }
 #endif
-        /// <summary>`in_sync` — no future night has a problem; `problems` — see `problems`; `off` — calendar sync is off for this channel.</summary>
+        /// <summary>`in_sync` — no future night has a problem; `problems` — see `problems`; `off` — calendar sync is off for this channel; `never_synced` — Airbnb only: this listing&apos;s calendar was never imported from Airbnb (for example, it was connected while unlisted on Airbnb), so Repull holds only the nights written since and `lastSyncAt` is null. Activating the listing, or `POST /v1/connections/{id}/imports` with `scope: &quot;listings&quot;`, imports the missing nights.</summary>
         public global::Repull.SDK.V1.Listings.Item.CalendarSync.CalendarSyncGetResponse_channels_status? Status
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.CalendarSync.CalendarSyncGetResponse_channels_status?>("status"); }
