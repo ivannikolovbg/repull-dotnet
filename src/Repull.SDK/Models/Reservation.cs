@@ -109,6 +109,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("channelDataError", value); }
         }
 #endif
+        /// <summary>Airbnb reservations only: what Airbnb-specific programs applied to the booking. Omitted on every other reservation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.Reservation_channelDetails? ChannelDetails
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Reservation_channelDetails?>("channelDetails"); }
+            set { BackingStore?.Set("channelDetails", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.Reservation_channelDetails ChannelDetails
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.Reservation_channelDetails>("channelDetails"); }
+            set { BackingStore?.Set("channelDetails", value); }
+        }
+#endif
         /// <summary>The checkIn property</summary>
         public Date? CheckIn
         {
@@ -638,6 +654,7 @@ namespace Repull.SDK.Models
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::Repull.SDK.Models.ReservationActionCapabilities>(global::Repull.SDK.Models.ReservationActionCapabilities.CreateFromDiscriminatorValue); } },
                 { "channelData", n => { ChannelData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "channelDataError", n => { ChannelDataError = n.GetObjectValue<global::Repull.SDK.Models.Reservation_channelDataError>(global::Repull.SDK.Models.Reservation_channelDataError.CreateFromDiscriminatorValue); } },
+                { "channelDetails", n => { ChannelDetails = n.GetObjectValue<global::Repull.SDK.Models.Reservation_channelDetails>(global::Repull.SDK.Models.Reservation_channelDetails.CreateFromDiscriminatorValue); } },
                 { "checkIn", n => { CheckIn = n.GetDateValue(); } },
                 { "checkInTime", n => { CheckInTime = n.GetStringValue(); } },
                 { "checkOut", n => { CheckOut = n.GetDateValue(); } },
@@ -690,6 +707,7 @@ namespace Repull.SDK.Models
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationActionCapabilities>("capabilities", Capabilities);
             writer.WriteObjectValue<UntypedNode>("channelData", ChannelData);
             writer.WriteObjectValue<global::Repull.SDK.Models.Reservation_channelDataError>("channelDataError", ChannelDataError);
+            writer.WriteObjectValue<global::Repull.SDK.Models.Reservation_channelDetails>("channelDetails", ChannelDetails);
             writer.WriteDateValue("checkIn", CheckIn);
             writer.WriteStringValue("checkInTime", CheckInTime);
             writer.WriteDateValue("checkOut", CheckOut);

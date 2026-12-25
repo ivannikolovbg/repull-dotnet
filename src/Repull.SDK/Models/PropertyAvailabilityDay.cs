@@ -51,6 +51,22 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Only on nights closed on some channels while staying open on others: one entry per channel the night is closed on. Today: the night is held for Airbnb by Optimize for Airbnb (`reason: airbnb_exclusive`) — it sells on Airbnb only, and is closed on every other connected channel until `until`, the last day of the booking period. After that the night reopens there if it is still free. Absent on every other night. See https://repull.dev/docs/channels/airbnb-optimize.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ChannelClosure>? ChannelClosures
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ChannelClosure>?>("channelClosures"); }
+            set { BackingStore?.Set("channelClosures", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ChannelClosure> ChannelClosures
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ChannelClosure>>("channelClosures"); }
+            set { BackingStore?.Set("channelClosures", value); }
+        }
+#endif
         /// <summary>No arrival on this date.</summary>
         public bool? ClosedToArrival
         {
@@ -154,6 +170,7 @@ namespace Repull.SDK.Models
                 { "availabilityType", n => { AvailabilityType = n.GetStringValue(); } },
                 { "available", n => { Available = n.GetBoolValue(); } },
                 { "availableUnits", n => { AvailableUnits = n.GetIntValue(); } },
+                { "channelClosures", n => { ChannelClosures = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ChannelClosure>(global::Repull.SDK.Models.ChannelClosure.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "closedToArrival", n => { ClosedToArrival = n.GetBoolValue(); } },
                 { "closedToDeparture", n => { ClosedToDeparture = n.GetBoolValue(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
@@ -175,6 +192,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("availabilityType", AvailabilityType);
             writer.WriteBoolValue("available", Available);
             writer.WriteIntValue("availableUnits", AvailableUnits);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ChannelClosure>("channelClosures", ChannelClosures);
             writer.WriteBoolValue("closedToArrival", ClosedToArrival);
             writer.WriteBoolValue("closedToDeparture", ClosedToDeparture);
             writer.WriteDateValue("date", Date);

@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AccountCalendarAccessChangedEvent"/>, <see cref="global::Repull.SDK.Models.AccountCreatedEvent"/>, <see cref="global::Repull.SDK.Models.AccountDisconnectedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportCompletedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportFailedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportStartedEvent"/>, <see cref="global::Repull.SDK.Models.AccountNotificationsMissingEvent"/>, <see cref="global::Repull.SDK.Models.AccountUnitsAddedEvent"/>, <see cref="global::Repull.SDK.Models.AiOperationCompletedEvent"/>, <see cref="global::Repull.SDK.Models.AiOperationFailedEvent"/>, <see cref="global::Repull.SDK.Models.BookingUnacknowledgedEvent"/>, <see cref="global::Repull.SDK.Models.ChannelDegradedEvent"/>, <see cref="global::Repull.SDK.Models.ChannelSyncFailedEvent"/>, <see cref="global::Repull.SDK.Models.ConnectSessionAbandonedEvent"/>, <see cref="global::Repull.SDK.Models.ConnectSessionCompletedEvent"/>, <see cref="global::Repull.SDK.Models.ConversationMessageStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.InquiryCreatedEvent"/>, <see cref="global::Repull.SDK.Models.InquiryUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingContractStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingDeletedEvent"/>, <see cref="global::Repull.SDK.Models.ListingIcalFeedChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingReactivatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingSuspendedEvent"/>, <see cref="global::Repull.SDK.Models.ListingUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.MigrationCompletedEvent"/>, <see cref="global::Repull.SDK.Models.MigrationFailedEvent"/>, <see cref="global::Repull.SDK.Models.PaymentCompletedEvent"/>, <see cref="global::Repull.SDK.Models.PaymentRefundedEvent"/>, <see cref="global::Repull.SDK.Models.PayoutCompletedEvent"/>, <see cref="global::Repull.SDK.Models.RepullPingEvent"/>, <see cref="global::Repull.SDK.Models.ReservationAlterationCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationAlterationRespondedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCancelledEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCardStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReactionEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReadEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReceivedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageSentEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationRequestCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationRequestUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationThreadAssignedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReviewCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReviewRespondedEvent"/>, <see cref="global::Repull.SDK.Models.UsageQuotaWarningEvent"/>
+    /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AccountCalendarAccessChangedEvent"/>, <see cref="global::Repull.SDK.Models.AccountCreatedEvent"/>, <see cref="global::Repull.SDK.Models.AccountDisconnectedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportCompletedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportFailedEvent"/>, <see cref="global::Repull.SDK.Models.AccountImportStartedEvent"/>, <see cref="global::Repull.SDK.Models.AccountNotificationsMissingEvent"/>, <see cref="global::Repull.SDK.Models.AccountUnitsAddedEvent"/>, <see cref="global::Repull.SDK.Models.AiOperationCompletedEvent"/>, <see cref="global::Repull.SDK.Models.AiOperationFailedEvent"/>, <see cref="global::Repull.SDK.Models.AirbnbOptimizeOpportunitiesRefreshedEvent"/>, <see cref="global::Repull.SDK.Models.AirbnbOptimizeWindowEndedEvent"/>, <see cref="global::Repull.SDK.Models.AirbnbOptimizeWindowStartedEvent"/>, <see cref="global::Repull.SDK.Models.BookingUnacknowledgedEvent"/>, <see cref="global::Repull.SDK.Models.ChannelDegradedEvent"/>, <see cref="global::Repull.SDK.Models.ChannelSyncFailedEvent"/>, <see cref="global::Repull.SDK.Models.ConnectSessionAbandonedEvent"/>, <see cref="global::Repull.SDK.Models.ConnectSessionCompletedEvent"/>, <see cref="global::Repull.SDK.Models.ConversationMessageStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.InquiryCreatedEvent"/>, <see cref="global::Repull.SDK.Models.InquiryUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingContentReviewStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingContractStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingDeletedEvent"/>, <see cref="global::Repull.SDK.Models.ListingIcalFeedChangedEvent"/>, <see cref="global::Repull.SDK.Models.ListingReactivatedEvent"/>, <see cref="global::Repull.SDK.Models.ListingSuspendedEvent"/>, <see cref="global::Repull.SDK.Models.ListingUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.MigrationCompletedEvent"/>, <see cref="global::Repull.SDK.Models.MigrationFailedEvent"/>, <see cref="global::Repull.SDK.Models.PaymentCompletedEvent"/>, <see cref="global::Repull.SDK.Models.PaymentRefundedEvent"/>, <see cref="global::Repull.SDK.Models.PayoutCompletedEvent"/>, <see cref="global::Repull.SDK.Models.RepullPingEvent"/>, <see cref="global::Repull.SDK.Models.ReservationAlterationCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationAlterationRespondedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCancelledEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCardStatusChangedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReactionEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReadEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageReceivedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageSentEvent"/>, <see cref="global::Repull.SDK.Models.ReservationMessageUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationRequestCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationRequestUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationThreadAssignedEvent"/>, <see cref="global::Repull.SDK.Models.ReservationUpdatedEvent"/>, <see cref="global::Repull.SDK.Models.ReviewCreatedEvent"/>, <see cref="global::Repull.SDK.Models.ReviewRespondedEvent"/>, <see cref="global::Repull.SDK.Models.UsageQuotaWarningEvent"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WebhookEvent : IBackedModel, IComposedTypeWrapper, IParsable
@@ -172,6 +172,54 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.AiOperationFailedEvent>("AiOperationFailedEvent"); }
             set { BackingStore?.Set("AiOperationFailedEvent", value); }
+        }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AirbnbOptimizeOpportunitiesRefreshedEvent"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AirbnbOptimizeOpportunitiesRefreshedEvent? AirbnbOptimizeOpportunitiesRefreshedEvent
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbOptimizeOpportunitiesRefreshedEvent?>("AirbnbOptimizeOpportunitiesRefreshedEvent"); }
+            set { BackingStore?.Set("AirbnbOptimizeOpportunitiesRefreshedEvent", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AirbnbOptimizeOpportunitiesRefreshedEvent AirbnbOptimizeOpportunitiesRefreshedEvent
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbOptimizeOpportunitiesRefreshedEvent>("AirbnbOptimizeOpportunitiesRefreshedEvent"); }
+            set { BackingStore?.Set("AirbnbOptimizeOpportunitiesRefreshedEvent", value); }
+        }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AirbnbOptimizeWindowEndedEvent"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AirbnbOptimizeWindowEndedEvent? AirbnbOptimizeWindowEndedEvent
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbOptimizeWindowEndedEvent?>("AirbnbOptimizeWindowEndedEvent"); }
+            set { BackingStore?.Set("AirbnbOptimizeWindowEndedEvent", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AirbnbOptimizeWindowEndedEvent AirbnbOptimizeWindowEndedEvent
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbOptimizeWindowEndedEvent>("AirbnbOptimizeWindowEndedEvent"); }
+            set { BackingStore?.Set("AirbnbOptimizeWindowEndedEvent", value); }
+        }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AirbnbOptimizeWindowStartedEvent"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AirbnbOptimizeWindowStartedEvent? AirbnbOptimizeWindowStartedEvent
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbOptimizeWindowStartedEvent?>("AirbnbOptimizeWindowStartedEvent"); }
+            set { BackingStore?.Set("AirbnbOptimizeWindowStartedEvent", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AirbnbOptimizeWindowStartedEvent AirbnbOptimizeWindowStartedEvent
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbOptimizeWindowStartedEvent>("AirbnbOptimizeWindowStartedEvent"); }
+            set { BackingStore?.Set("AirbnbOptimizeWindowStartedEvent", value); }
         }
 #endif
         /// <summary>Stores model information.</summary>
@@ -857,6 +905,18 @@ namespace Repull.SDK.Models
             {
                 result.AiOperationFailedEvent = new global::Repull.SDK.Models.AiOperationFailedEvent();
             }
+            else if("airbnb.optimize.opportunities_refreshed".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.AirbnbOptimizeOpportunitiesRefreshedEvent = new global::Repull.SDK.Models.AirbnbOptimizeOpportunitiesRefreshedEvent();
+            }
+            else if("airbnb.optimize.window_ended".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.AirbnbOptimizeWindowEndedEvent = new global::Repull.SDK.Models.AirbnbOptimizeWindowEndedEvent();
+            }
+            else if("airbnb.optimize.window_started".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.AirbnbOptimizeWindowStartedEvent = new global::Repull.SDK.Models.AirbnbOptimizeWindowStartedEvent();
+            }
             else if("booking.unacknowledged".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.BookingUnacknowledgedEvent = new global::Repull.SDK.Models.BookingUnacknowledgedEvent();
@@ -1060,6 +1120,18 @@ namespace Repull.SDK.Models
             else if(AiOperationFailedEvent != null)
             {
                 return AiOperationFailedEvent.GetFieldDeserializers();
+            }
+            else if(AirbnbOptimizeOpportunitiesRefreshedEvent != null)
+            {
+                return AirbnbOptimizeOpportunitiesRefreshedEvent.GetFieldDeserializers();
+            }
+            else if(AirbnbOptimizeWindowEndedEvent != null)
+            {
+                return AirbnbOptimizeWindowEndedEvent.GetFieldDeserializers();
+            }
+            else if(AirbnbOptimizeWindowStartedEvent != null)
+            {
+                return AirbnbOptimizeWindowStartedEvent.GetFieldDeserializers();
             }
             else if(BookingUnacknowledgedEvent != null)
             {
@@ -1265,6 +1337,18 @@ namespace Repull.SDK.Models
             else if(AiOperationFailedEvent != null)
             {
                 writer.WriteObjectValue<global::Repull.SDK.Models.AiOperationFailedEvent>(null, AiOperationFailedEvent);
+            }
+            else if(AirbnbOptimizeOpportunitiesRefreshedEvent != null)
+            {
+                writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbOptimizeOpportunitiesRefreshedEvent>(null, AirbnbOptimizeOpportunitiesRefreshedEvent);
+            }
+            else if(AirbnbOptimizeWindowEndedEvent != null)
+            {
+                writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbOptimizeWindowEndedEvent>(null, AirbnbOptimizeWindowEndedEvent);
+            }
+            else if(AirbnbOptimizeWindowStartedEvent != null)
+            {
+                writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbOptimizeWindowStartedEvent>(null, AirbnbOptimizeWindowStartedEvent);
             }
             else if(BookingUnacknowledgedEvent != null)
             {

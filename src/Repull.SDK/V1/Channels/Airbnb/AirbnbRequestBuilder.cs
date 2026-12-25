@@ -7,6 +7,7 @@ using Repull.SDK.V1.Channels.Airbnb.Connection;
 using Repull.SDK.V1.Channels.Airbnb.Listings;
 using Repull.SDK.V1.Channels.Airbnb.Messaging;
 using Repull.SDK.V1.Channels.Airbnb.Offers;
+using Repull.SDK.V1.Channels.Airbnb.Optimize;
 using Repull.SDK.V1.Channels.Airbnb.Properties;
 using Repull.SDK.V1.Channels.Airbnb.Reservations;
 using Repull.SDK.V1.Channels.Airbnb.Resolutions;
@@ -49,6 +50,11 @@ namespace Repull.SDK.V1.Channels.Airbnb
         public global::Repull.SDK.V1.Channels.Airbnb.Offers.OffersRequestBuilder Offers
         {
             get => new global::Repull.SDK.V1.Channels.Airbnb.Offers.OffersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The optimize property</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Optimize.OptimizeRequestBuilder Optimize
+        {
+            get => new global::Repull.SDK.V1.Channels.Airbnb.Optimize.OptimizeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The properties property</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Properties.PropertiesRequestBuilder Properties

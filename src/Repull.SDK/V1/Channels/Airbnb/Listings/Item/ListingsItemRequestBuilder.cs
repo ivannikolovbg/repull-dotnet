@@ -18,6 +18,7 @@ using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Details;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.HouseRules;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location;
+using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Optimize;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Permits;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos;
 using Repull.SDK.V1.Channels.Airbnb.Listings.Item.Pricing;
@@ -103,6 +104,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location.LocationRequestBuilder Location
         {
             get => new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Location.LocationRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The optimize property</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Optimize.OptimizeRequestBuilder Optimize
+        {
+            get => new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Optimize.OptimizeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The permits property</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Permits.PermitsRequestBuilder Permits

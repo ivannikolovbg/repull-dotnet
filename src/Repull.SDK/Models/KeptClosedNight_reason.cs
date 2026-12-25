@@ -3,13 +3,21 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
-    /// <summary>`reservation_holds_night`: a reservation sits on this night (its check-out day is not held).</summary>
+    /// <summary>`reservation_holds_night`: a reservation sits on this night (its check-out day is not held). `airbnb_exclusive`: held for Airbnb by Optimize for Airbnb, so closed on `channel`. `channel_close_out`: closed on `channel` by a close-out for that channel.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum KeptClosedNight_reason
     {
         [EnumMember(Value = "reservation_holds_night")]
         #pragma warning disable CS1591
         Reservation_holds_night,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "airbnb_exclusive")]
+        #pragma warning disable CS1591
+        Airbnb_exclusive,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "channel_close_out")]
+        #pragma warning disable CS1591
+        Channel_close_out,
         #pragma warning restore CS1591
     }
 }

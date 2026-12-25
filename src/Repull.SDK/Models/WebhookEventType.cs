@@ -119,6 +119,18 @@ namespace Repull.SDK.Models
         #pragma warning disable CS1591
         ListingContractStatus_changed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "airbnb.optimize.opportunities_refreshed")]
+        #pragma warning disable CS1591
+        AirbnbOptimizeOpportunities_refreshed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "airbnb.optimize.window_started")]
+        #pragma warning disable CS1591
+        AirbnbOptimizeWindow_started,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "airbnb.optimize.window_ended")]
+        #pragma warning disable CS1591
+        AirbnbOptimizeWindow_ended,
+        #pragma warning restore CS1591
         [EnumMember(Value = "account.created")]
         #pragma warning disable CS1591
         AccountCreated,

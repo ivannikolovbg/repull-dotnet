@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// A night an availability write asked to open that Repull&apos;s calendar keeps closed, because a reservation holds it — opening it could let a second guest book the same night. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking).
+    /// A night a write asked to open that stays closed. `reservation_holds_night`: Repull&apos;s calendar keeps it closed because a reservation holds it — opening it could let a second guest book the same night. To release a booked night, cancel the reservation: `POST /v1/reservations/{id}/cancel` (with `scope: &quot;repull&quot;` for a channel booking). `airbnb_exclusive`: the night opened in Repull&apos;s calendar and on Airbnb, but it is held for Airbnb by Optimize for Airbnb, so it was sent closed to `channel` until the booking period ends (https://repull.dev/docs/channels/airbnb-optimize). `channel_close_out`: the night opened, but `channel` keeps it closed by a close-out set for that channel.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class KeptClosedNight : IAdditionalDataHolder, IBackedModel, IParsable
@@ -23,6 +23,22 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>On `airbnb_exclusive` and `channel_close_out`: the channel the night was sent closed to. Absent on `reservation_holds_night` (closed everywhere).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Channel
+        {
+            get { return BackingStore?.Get<string?>("channel"); }
+            set { BackingStore?.Set("channel", value); }
+        }
+#nullable restore
+#else
+        public string Channel
+        {
+            get { return BackingStore?.Get<string>("channel"); }
+            set { BackingStore?.Set("channel", value); }
+        }
+#endif
         /// <summary>The date property</summary>
         public Date? Date
         {
@@ -45,7 +61,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingId", value); }
         }
 #endif
-        /// <summary>`reservation_holds_night`: a reservation sits on this night (its check-out day is not held).</summary>
+        /// <summary>`reservation_holds_night`: a reservation sits on this night (its check-out day is not held). `airbnb_exclusive`: held for Airbnb by Optimize for Airbnb, so closed on `channel`. `channel_close_out`: closed on `channel` by a close-out for that channel.</summary>
         public global::Repull.SDK.Models.KeptClosedNight_reason? Reason
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.KeptClosedNight_reason?>("reason"); }
@@ -93,6 +109,7 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "channel", n => { Channel = n.GetStringValue(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetEnumValue<global::Repull.SDK.Models.KeptClosedNight_reason>(); } },
@@ -106,6 +123,7 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("channel", Channel);
             writer.WriteDateValue("date", Date);
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteEnumValue<global::Repull.SDK.Models.KeptClosedNight_reason>("reason", Reason);
