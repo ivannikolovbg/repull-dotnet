@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.V1.Listings.Item.Quality
 {
     /// <summary>
-    /// Airbnb: the answer of `GET /v1/channels/airbnb/listings/{id}/quality` (quality standards and reservation issues, from Repull&apos;s copy).
+    /// Airbnb: the answer of `GET /v1/channels/airbnb/listings/{id}/quality` (quality standards, reservation issues and monthly quality stats, from Repull&apos;s copy). With `type=stats|all` it carries `host`, the host account&apos;s monthly quality stats.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class QualityGetResponse_channels_airbnb : IAdditionalDataHolder, IBackedModel, IParsable
@@ -71,6 +71,22 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             set { BackingStore?.Set("error", value); }
         }
 #endif
+        /// <summary>Airbnb&apos;s quality statistics for the HOST ACCOUNT the listing is connected through (across all of that host&apos;s listings), month by month for up to the last 12 months, newest first. Returned with `type=stats` and `type=all`. `monthly` is empty until Repull&apos;s monthly sync has read the host; `host` is `null` when the listing&apos;s Airbnb connection has no host account.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host? Host
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host?>("host"); }
+            set { BackingStore?.Set("host", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host Host
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host>("host"); }
+            set { BackingStore?.Set("host", value); }
+        }
+#endif
         /// <summary>`unavailable` only: the status the channel&apos;s own route answered with.</summary>
         public int? HttpStatus
         {
@@ -112,6 +128,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
                 { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "dataFreshness", n => { DataFreshness = n.GetObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>(global::Repull.SDK.Models.AirbnbDataFreshness.CreateFromDiscriminatorValue); } },
                 { "error", n => { Error = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_error>(global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_error.CreateFromDiscriminatorValue); } },
+                { "host", n => { Host = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host>(global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host.CreateFromDiscriminatorValue); } },
                 { "httpStatus", n => { HttpStatus = n.GetIntValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_status>(); } },
             };
@@ -126,6 +143,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             writer.WriteObjectValue<UntypedNode>("data", Data);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>("dataFreshness", DataFreshness);
             writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_error>("error", Error);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_host>("host", Host);
             writer.WriteIntValue("httpStatus", HttpStatus);
             writer.WriteEnumValue<global::Repull.SDK.V1.Listings.Item.Quality.QualityGetResponse_channels_airbnb_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);

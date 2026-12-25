@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
         {
         }
         /// <summary>
-        /// Return an Airbnb listing&apos;s quality signals — standards, reservation issues, and monthly quality stats. **Pure DB read** from the local quality mirrors. Scope the response with `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). Returns `404` when the listing has no Airbnb connection in this workspace.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Return an Airbnb listing&apos;s quality signals — standards, reservation issues, and monthly quality stats. **Pure DB read** from the local quality mirrors. Scope the response with `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). With `type=stats` and `type=all` the answer also carries `host`: Airbnb&apos;s monthly quality statistics for the host account the listing is connected through (`airbnbHostId` + `monthly`). Returns `404` when the listing has no Airbnb connection in this workspace.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Return an Airbnb listing&apos;s quality signals — standards, reservation issues, and monthly quality stats. **Pure DB read** from the local quality mirrors. Scope the response with `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). Returns `404` when the listing has no Airbnb connection in this workspace.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Return an Airbnb listing&apos;s quality signals — standards, reservation issues, and monthly quality stats. **Pure DB read** from the local quality mirrors. Scope the response with `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). With `type=stats` and `type=all` the answer also carries `host`: Airbnb&apos;s monthly quality statistics for the host account the listing is connected through (`airbnbHostId` + `monthly`). Returns `404` when the listing has no Airbnb connection in this workspace.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -97,7 +97,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Return an Airbnb listing&apos;s quality signals — standards, reservation issues, and monthly quality stats. **Pure DB read** from the local quality mirrors. Scope the response with `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). Returns `404` when the listing has no Airbnb connection in this workspace.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Return an Airbnb listing&apos;s quality signals — standards, reservation issues, and monthly quality stats. **Pure DB read** from the local quality mirrors. Scope the response with `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). With `type=stats` and `type=all` the answer also carries `host`: Airbnb&apos;s monthly quality statistics for the host account the listing is connected through (`airbnbHostId` + `monthly`). Returns `404` when the listing has no Airbnb connection in this workspace.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -125,12 +125,12 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
             return new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Return an Airbnb listing&apos;s quality signals — standards, reservation issues, and monthly quality stats. **Pure DB read** from the local quality mirrors. Scope the response with `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). Returns `404` when the listing has no Airbnb connection in this workspace.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Return an Airbnb listing&apos;s quality signals — standards, reservation issues, and monthly quality stats. **Pure DB read** from the local quality mirrors. Scope the response with `?type=all|standards|issues|stats` (default `all`, which returns `{ standards, issues }`). With `type=stats` and `type=all` the answer also carries `host`: Airbnb&apos;s monthly quality statistics for the host account the listing is connected through (`airbnbHostId` + `monthly`). Returns `404` when the listing has no Airbnb connection in this workspace.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class QualityRequestBuilderGetQueryParameters 
         {
-            /// <summary>Which quality slice to return. `all` returns `{ standards, issues }`.</summary>
+            /// <summary>Which quality slice to return. `all` returns `{ standards, issues }` plus `host`; `stats` returns the listing&apos;s monthly stats plus `host`.</summary>
             [Obsolete("This property is deprecated, use TypeAsGetTypeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,7 +141,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
             [QueryParameter("type")]
             public string Type { get; set; }
 #endif
-            /// <summary>Which quality slice to return. `all` returns `{ standards, issues }`.</summary>
+            /// <summary>Which quality slice to return. `all` returns `{ standards, issues }` plus `host`; `stats` returns the listing&apos;s monthly stats plus `host`.</summary>
             [QueryParameter("type")]
             public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.GetTypeQueryParameterType? TypeAsGetTypeQueryParameterType { get; set; }
         }

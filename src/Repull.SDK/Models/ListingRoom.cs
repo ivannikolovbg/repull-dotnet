@@ -37,6 +37,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("beds", value); }
         }
 #endif
+        /// <summary>The room&apos;s id: what a photo&apos;s `roomId` refers to.</summary>
+        public int? Id
+        {
+            get { return BackingStore?.Get<int?>("id"); }
+            set { BackingStore?.Set("id", value); }
+        }
         /// <summary>The isPrivate property</summary>
         public bool? IsPrivate
         {
@@ -108,6 +114,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "beds", n => { Beds = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingRoom_beds>(global::Repull.SDK.Models.ListingRoom_beds.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "isPrivate", n => { IsPrivate = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetIntValue(); } },
@@ -122,6 +129,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingRoom_beds>("beds", Beds);
+            writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isPrivate", IsPrivate);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("number", Number);

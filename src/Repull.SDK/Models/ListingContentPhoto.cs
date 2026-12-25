@@ -59,12 +59,34 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("height"); }
             set { BackingStore?.Set("height", value); }
         }
+        /// <summary>The listing room the photo is in (`rooms[].id`), or `null`.</summary>
+        public int? RoomId
+        {
+            get { return BackingStore?.Get<int?>("roomId"); }
+            set { BackingStore?.Set("roomId", value); }
+        }
         /// <summary>The sortOrder property</summary>
         public int? SortOrder
         {
             get { return BackingStore?.Get<int?>("sortOrder"); }
             set { BackingStore?.Set("sortOrder", value); }
         }
+        /// <summary>The photo&apos;s channel-neutral tags, or `null` when none were set.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ListingContentPhoto_tags?>? Tags
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ListingContentPhoto_tags?>?>("tags"); }
+            set { BackingStore?.Set("tags", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ListingContentPhoto_tags?> Tags
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ListingContentPhoto_tags?>>("tags"); }
+            set { BackingStore?.Set("tags", value); }
+        }
+#endif
         /// <summary>The thumbnailUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -132,7 +154,9 @@ namespace Repull.SDK.Models
                 { "caption", n => { Caption = n.GetStringValue(); } },
                 { "category", n => { Category = n.GetStringValue(); } },
                 { "height", n => { Height = n.GetIntValue(); } },
+                { "roomId", n => { RoomId = n.GetIntValue(); } },
                 { "sortOrder", n => { SortOrder = n.GetIntValue(); } },
+                { "tags", n => { Tags = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.ListingContentPhoto_tags>()?.AsList(); } },
                 { "thumbnailUrl", n => { ThumbnailUrl = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
                 { "width", n => { Width = n.GetIntValue(); } },
@@ -148,7 +172,9 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("caption", Caption);
             writer.WriteStringValue("category", Category);
             writer.WriteIntValue("height", Height);
+            writer.WriteIntValue("roomId", RoomId);
             writer.WriteIntValue("sortOrder", SortOrder);
+            writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.ListingContentPhoto_tags>("tags", Tags);
             writer.WriteStringValue("thumbnailUrl", ThumbnailUrl);
             writer.WriteStringValue("url", Url);
             writer.WriteIntValue("width", Width);

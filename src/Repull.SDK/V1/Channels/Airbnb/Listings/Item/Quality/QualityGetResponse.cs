@@ -54,6 +54,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
             set { BackingStore?.Set("dataFreshness", value); }
         }
 #endif
+        /// <summary>Airbnb&apos;s quality statistics for the HOST ACCOUNT the listing is connected through (across all of that host&apos;s listings), month by month for up to the last 12 months, newest first. Returned with `type=stats` and `type=all`. `monthly` is empty until Repull&apos;s monthly sync has read the host; `host` is `null` when the listing&apos;s Airbnb connection has no host account.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse_host? Host
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse_host?>("host"); }
+            set { BackingStore?.Set("host", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse_host Host
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse_host>("host"); }
+            set { BackingStore?.Set("host", value); }
+        }
+#endif
         /// <summary>Added to the body of every data read (reservations, conversations and messages, listings and properties, calendar, transactions and payouts, reviews, guests, inquiries, summaries — unified and per channel) while an import of a connected account in scope is still running: the first import after connecting, a room mapping or a reconnect. Lists, totals and counts in that response are not final — an item not imported yet is missing, not absent. A per-channel read is in scope of that channel&apos;s imports, and `?account_id=` narrows it to that account. The same response&apos;s `dataFreshness` says `reason: &quot;importing&quot;`. It disappears once the import completes (the `account.import.completed` webhook) or fails. Tell the user the import is still running; never present missing items as empty or totals as final.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,6 +114,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
             {
                 { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "dataFreshness", n => { DataFreshness = n.GetObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>(global::Repull.SDK.Models.AirbnbDataFreshness.CreateFromDiscriminatorValue); } },
+                { "host", n => { Host = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse_host>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse_host.CreateFromDiscriminatorValue); } },
                 { "importNotice", n => { ImportNotice = n.GetObjectValue<global::Repull.SDK.Models.ImportNotice>(global::Repull.SDK.Models.ImportNotice.CreateFromDiscriminatorValue); } },
             };
         }
@@ -110,6 +127,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<UntypedNode>("data", Data);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbDataFreshness>("dataFreshness", DataFreshness);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Quality.QualityGetResponse_host>("host", Host);
             writer.WriteObjectValue<global::Repull.SDK.Models.ImportNotice>("importNotice", ImportNotice);
             writer.WriteAdditionalData(AdditionalData);
         }

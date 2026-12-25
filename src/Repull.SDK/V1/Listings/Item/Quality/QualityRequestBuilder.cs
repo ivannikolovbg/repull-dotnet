@@ -132,7 +132,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             [QueryParameter("hotel_id")]
             public string HotelId { get; set; }
 #endif
-            /// <summary>Airbnb&apos;s slice, as on `GET /v1/channels/airbnb/listings/{id}/quality`.</summary>
+            /// <summary>Airbnb&apos;s slice, as on `GET /v1/channels/airbnb/listings/{id}/quality`. `stats` and `all` add the Airbnb entry&apos;s `host` (host-account monthly quality stats).</summary>
             [Obsolete("This property is deprecated, use TypeAsGetTypeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -143,7 +143,7 @@ namespace Repull.SDK.V1.Listings.Item.Quality
             [QueryParameter("type")]
             public string Type { get; set; }
 #endif
-            /// <summary>Airbnb&apos;s slice, as on `GET /v1/channels/airbnb/listings/{id}/quality`.</summary>
+            /// <summary>Airbnb&apos;s slice, as on `GET /v1/channels/airbnb/listings/{id}/quality`. `stats` and `all` add the Airbnb entry&apos;s `host` (host-account monthly quality stats).</summary>
             [QueryParameter("type")]
             public global::Repull.SDK.V1.Listings.Item.Quality.GetTypeQueryParameterType? TypeAsGetTypeQueryParameterType { get; set; }
             /// <summary>`false`: queue Expedia&apos;s Partner Central read and answer at once (its entry is then `pending`).</summary>

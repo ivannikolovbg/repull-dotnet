@@ -43,12 +43,34 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("path", value); }
         }
 #endif
+        /// <summary>The listing room this photo is in, when the file is one of the listing&apos;s photos (`PUT /v1/listings/{id}/content` `photos`); else `null`.</summary>
+        public int? RoomId
+        {
+            get { return BackingStore?.Get<int?>("roomId"); }
+            set { BackingStore?.Set("roomId", value); }
+        }
         /// <summary>File size in bytes.</summary>
         public int? Size
         {
             get { return BackingStore?.Get<int?>("size"); }
             set { BackingStore?.Set("size", value); }
         }
+        /// <summary>The photo&apos;s channel-neutral tags, when the file is one of the listing&apos;s photos and has tags; else `null`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ListingPhoto_tags?>? Tags
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ListingPhoto_tags?>?>("tags"); }
+            set { BackingStore?.Set("tags", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ListingPhoto_tags?> Tags
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ListingPhoto_tags?>>("tags"); }
+            set { BackingStore?.Set("tags", value); }
+        }
+#endif
         /// <summary>Public URL for the photo.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,7 +115,9 @@ namespace Repull.SDK.Models
             {
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
+                { "roomId", n => { RoomId = n.GetIntValue(); } },
                 { "size", n => { Size = n.GetIntValue(); } },
+                { "tags", n => { Tags = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.ListingPhoto_tags>()?.AsList(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
         }
@@ -106,7 +130,9 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("path", Path);
+            writer.WriteIntValue("roomId", RoomId);
             writer.WriteIntValue("size", Size);
+            writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.ListingPhoto_tags>("tags", Tags);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);
         }

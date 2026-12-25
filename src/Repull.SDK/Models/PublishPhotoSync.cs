@@ -104,6 +104,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("skipped", value); }
         }
 #endif
+        /// <summary>Photos already on the channel whose room (Airbnb), tags (Booking.com) or caption (Airbnb) were changed in place to follow the listing — not uploaded again. A photo&apos;s room or tags a channel cannot take are listed in the publish result&apos;s `warnings`.</summary>
+        public int? Updated
+        {
+            get { return BackingStore?.Get<int?>("updated"); }
+            set { BackingStore?.Set("updated", value); }
+        }
         /// <summary>Listing photos uploaded in this publish.</summary>
         public int? Uploaded
         {
@@ -143,6 +149,7 @@ namespace Repull.SDK.Models
                 { "pending", n => { Pending = n.GetIntValue(); } },
                 { "reordered", n => { Reordered = n.GetBoolValue(); } },
                 { "skipped", n => { Skipped = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "updated", n => { Updated = n.GetIntValue(); } },
                 { "uploaded", n => { Uploaded = n.GetIntValue(); } },
             };
         }
@@ -160,6 +167,7 @@ namespace Repull.SDK.Models
             writer.WriteIntValue("pending", Pending);
             writer.WriteBoolValue("reordered", Reordered);
             writer.WriteCollectionOfPrimitiveValues<string>("skipped", Skipped);
+            writer.WriteIntValue("updated", Updated);
             writer.WriteIntValue("uploaded", Uploaded);
             writer.WriteAdditionalData(AdditionalData);
         }
