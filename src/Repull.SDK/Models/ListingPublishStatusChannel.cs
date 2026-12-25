@@ -38,6 +38,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("dirtyFields", value); }
         }
 #endif
+        /// <summary>Booking.com only: the last publish section by section. Null before the first publish that recorded one. A publish that did not finish within its time limit shows `pushStatus: &quot;error&quot;` with a `pushError` saying so.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.BookingLastPublish? LastPublish
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.BookingLastPublish?>("lastPublish"); }
+            set { BackingStore?.Set("lastPublish", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.BookingLastPublish LastPublish
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.BookingLastPublish>("lastPublish"); }
+            set { BackingStore?.Set("lastPublish", value); }
+        }
+#endif
         /// <summary>The lastPulledAt property</summary>
         public DateTimeOffset? LastPulledAt
         {
@@ -71,6 +87,28 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<bool?>("platformHasChanges"); }
             set { BackingStore?.Set("platformHasChanges", value); }
+        }
+        /// <summary>Booking.com only: the publish running now (while `pushStatus` is `pushing`) or run last.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PublishId
+        {
+            get { return BackingStore?.Get<string?>("publishId"); }
+            set { BackingStore?.Set("publishId", value); }
+        }
+#nullable restore
+#else
+        public string PublishId
+        {
+            get { return BackingStore?.Get<string>("publishId"); }
+            set { BackingStore?.Set("publishId", value); }
+        }
+#endif
+        /// <summary>Booking.com only: when that publish started.</summary>
+        public DateTimeOffset? PublishStartedAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("publishStartedAt"); }
+            set { BackingStore?.Set("publishStartedAt", value); }
         }
         /// <summary>Why the last push failed — the channel&apos;s own reason, verbatim, sanitised for display.This is the field to render when `pushStatus` is `error`. It carries what Airbnb or Booking.com actually objected to, which is almost always something the operator can fix in the listing content: `&quot;Airbnb error (400): We can&apos;t save your info yet. Links and contact info can&apos;t be shared.&quot;`, `&quot;Check-in start time must be before end time&quot;`, `&quot;property_type_group must be one of [apartments, houses, …]&quot;`, `&quot;Rate limited by provider&quot;`.**Free text, not an enum.** It is written by the channel and changes without notice: show it to a human, log it, put it next to the retry button — but never parse it or branch on its contents. When a push fails for several reasons at once the reasons are joined with `; `.`null` when the last push succeeded, and when no push has run yet — the two are told apart by `pushStatus` and `lastPushedAt`, not by this field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,10 +159,13 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "dirtyFields", n => { DirtyFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "lastPublish", n => { LastPublish = n.GetObjectValue<global::Repull.SDK.Models.BookingLastPublish>(global::Repull.SDK.Models.BookingLastPublish.CreateFromDiscriminatorValue); } },
                 { "lastPulledAt", n => { LastPulledAt = n.GetDateTimeOffsetValue(); } },
                 { "lastPushedAt", n => { LastPushedAt = n.GetDateTimeOffsetValue(); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "platformHasChanges", n => { PlatformHasChanges = n.GetBoolValue(); } },
+                { "publishId", n => { PublishId = n.GetStringValue(); } },
+                { "publishStartedAt", n => { PublishStartedAt = n.GetDateTimeOffsetValue(); } },
                 { "pushError", n => { PushError = n.GetStringValue(); } },
                 { "pushStatus", n => { PushStatus = n.GetEnumValue<global::Repull.SDK.Models.ListingPublishStatusChannel_pushStatus>(); } },
             };
@@ -137,10 +178,13 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("dirtyFields", DirtyFields);
+            writer.WriteObjectValue<global::Repull.SDK.Models.BookingLastPublish>("lastPublish", LastPublish);
             writer.WriteDateTimeOffsetValue("lastPulledAt", LastPulledAt);
             writer.WriteDateTimeOffsetValue("lastPushedAt", LastPushedAt);
             writer.WriteStringValue("platform", Platform);
             writer.WriteBoolValue("platformHasChanges", PlatformHasChanges);
+            writer.WriteStringValue("publishId", PublishId);
+            writer.WriteDateTimeOffsetValue("publishStartedAt", PublishStartedAt);
             writer.WriteStringValue("pushError", PushError);
             writer.WriteEnumValue<global::Repull.SDK.Models.ListingPublishStatusChannel_pushStatus>("pushStatus", PushStatus);
             writer.WriteAdditionalData(AdditionalData);

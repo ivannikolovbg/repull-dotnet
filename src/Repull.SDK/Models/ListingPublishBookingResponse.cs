@@ -43,6 +43,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingId", value); }
         }
 #endif
+        /// <summary>This publish&apos;s id — the same id `GET /v1/listings/{id}/publish-status` shows on the booking channel&apos;s `lastPublish`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PublishId
+        {
+            get { return BackingStore?.Get<string?>("publishId"); }
+            set { BackingStore?.Set("publishId", value); }
+        }
+#nullable restore
+#else
+        public string PublishId
+        {
+            get { return BackingStore?.Get<string>("publishId"); }
+            set { BackingStore?.Set("publishId", value); }
+        }
+#endif
         /// <summary>A publish is not one call to Booking.com: it is several independent Content API calls (details, description, amenities, rooms, photos, pricing), each of which can fail on its own. A PARTIAL publish is normal — what succeeded stays applied; there is no rollback. Fix the failing sections and publish again; re-publishing an unchanged section is harmless.A property whose Content API credentials do not cover a section answers 403 for that section alone — the rest still land, and the failure is reported here rather than swallowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -87,6 +103,7 @@ namespace Repull.SDK.Models
             {
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.ListingPublishBookingResponse_channel>(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
+                { "publishId", n => { PublishId = n.GetStringValue(); } },
                 { "result", n => { Result = n.GetObjectValue<global::Repull.SDK.Models.BookingPublishResult>(global::Repull.SDK.Models.BookingPublishResult.CreateFromDiscriminatorValue); } },
             };
         }
@@ -99,6 +116,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Repull.SDK.Models.ListingPublishBookingResponse_channel>("channel", Channel);
             writer.WriteStringValue("listingId", ListingId);
+            writer.WriteStringValue("publishId", PublishId);
             writer.WriteObjectValue<global::Repull.SDK.Models.BookingPublishResult>("result", Result);
             writer.WriteAdditionalData(AdditionalData);
         }

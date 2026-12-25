@@ -108,6 +108,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("sections", value); }
         }
 #endif
+        /// <summary>Sections the publish deliberately left as Booking.com has them, with the reason — neither landed nor failed. E.g. a property description the host set in the Extranet, kept because the listing&apos;s description was not changed since the last publish; the facilities Booking.com holds, kept because the listing&apos;s amenities were not changed; a derived rate plan&apos;s cancellation policy. Change the content through `PUT /v1/listings/{id}/content` and publish again to send it. Empty when nothing was left alone.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.BookingPublishResult_skipped>? Skipped
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.BookingPublishResult_skipped>?>("skipped"); }
+            set { BackingStore?.Set("skipped", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.BookingPublishResult_skipped> Skipped
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.BookingPublishResult_skipped>>("skipped"); }
+            set { BackingStore?.Set("skipped", value); }
+        }
+#endif
         /// <summary>Steps that did not fail the publish but need your attention — e.g. photos Booking.com is still processing: their position and the main photo follow on the next publish.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -156,6 +172,7 @@ namespace Repull.SDK.Models
                 { "published", n => { Published = n.GetBoolValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "sections", n => { Sections = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "skipped", n => { Skipped = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.BookingPublishResult_skipped>(global::Repull.SDK.Models.BookingPublishResult_skipped.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "warnings", n => { Warnings = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -172,6 +189,7 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("published", Published);
             writer.WriteStringValue("reason", Reason);
             writer.WriteCollectionOfPrimitiveValues<string>("sections", Sections);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.BookingPublishResult_skipped>("skipped", Skipped);
             writer.WriteCollectionOfPrimitiveValues<string>("warnings", Warnings);
             writer.WriteAdditionalData(AdditionalData);
         }

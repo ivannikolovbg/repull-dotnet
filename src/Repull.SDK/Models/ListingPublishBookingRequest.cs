@@ -38,6 +38,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("hotelId", value); }
         }
 #endif
+        /// <summary>`false` answers `202` with `publishId` as soon as the publish has started. By default the call waits about 12 seconds and answers `200` with the result when the publish finished by then, `202` otherwise.</summary>
+        public bool? Wait
+        {
+            get { return BackingStore?.Get<bool?>("wait"); }
+            set { BackingStore?.Set("wait", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ListingPublishBookingRequest"/> and sets the default values.
         /// </summary>
@@ -45,6 +51,7 @@ namespace Repull.SDK.Models
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
             AdditionalData = new Dictionary<string, object>();
+            Wait = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -65,6 +72,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "hotelId", n => { HotelId = n.GetStringValue(); } },
+                { "wait", n => { Wait = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -75,6 +83,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("hotelId", HotelId);
+            writer.WriteBoolValue("wait", Wait);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
