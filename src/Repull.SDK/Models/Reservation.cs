@@ -418,7 +418,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("occupancy", value); }
         }
 #endif
-        /// <summary>Who collects the guest&apos;s payment, and the virtual card the channel pays with. Filled for Booking.com reservations (Payments by Booking.com or a virtual card → `channel`; paid to the property → `property`; Booking.com does not share the card&apos;s details, so a virtual card&apos;s fields are `null`). `null` when the channel did not state it.</summary>
+        /// <summary>Who collects the guest&apos;s payment, and the virtual card the channel pays with. Filled for Expedia reservations paid by an Expedia virtual card (Expedia Collect → `channel` with the card&apos;s summary; the full card is at `virtualCard.detailsUrl`) and Booking.com reservations (Payments by Booking.com or a virtual card → `channel`; paid to the property → `property`; a virtual card&apos;s fields are `null` when Booking.com did not share its details). `null` when the channel did not state it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.ReservationPaymentCollection? PaymentCollection

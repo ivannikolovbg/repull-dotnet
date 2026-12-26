@@ -59,7 +59,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingIds", value); }
         }
 #endif
-        /// <summary>Per-channel push outcome. A partial failure is surfaced, not swallowed: &quot;saved locally but the channel rejected it&quot; is precisely the state a caller must know about.</summary>
+        /// <summary>Per-channel push outcome, always present. The counts cover only the channels the write was sent to. A partial failure is surfaced, not swallowed: &quot;saved locally but the channel rejected it&quot; is precisely the state a caller must know about. A channel with sync off is not listed; `attempted: 0` with an empty `channels` list means the change was saved in Repull but not sent to any channel.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.AvailabilityWriteResult_synced? Synced

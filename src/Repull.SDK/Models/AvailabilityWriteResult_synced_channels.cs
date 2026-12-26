@@ -158,7 +158,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("sourceCurrency", value); }
         }
 #endif
-        /// <summary>`accepted`: the channel took the write in this request. `queued` (Vrbo): sent within minutes and read back; `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused it; see `error`.</summary>
+        /// <summary>`accepted`: the channel took the write in this request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see `error`.</summary>
         public global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_status? Status
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_status?>("status"); }

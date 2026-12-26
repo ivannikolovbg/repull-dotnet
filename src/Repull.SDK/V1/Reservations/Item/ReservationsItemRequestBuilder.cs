@@ -11,6 +11,7 @@ using Repull.SDK.V1.Reservations.Item.Decline;
 using Repull.SDK.V1.Reservations.Item.GuestMisconduct;
 using Repull.SDK.V1.Reservations.Item.InvalidCard;
 using Repull.SDK.V1.Reservations.Item.NoShow;
+using Repull.SDK.V1.Reservations.Item.VirtualCard;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -58,6 +59,11 @@ namespace Repull.SDK.V1.Reservations.Item
         public global::Repull.SDK.V1.Reservations.Item.NoShow.NoShowRequestBuilder NoShow
         {
             get => new global::Repull.SDK.V1.Reservations.Item.NoShow.NoShowRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The virtualCard property</summary>
+        public global::Repull.SDK.V1.Reservations.Item.VirtualCard.VirtualCardRequestBuilder VirtualCard
+        {
+            get => new global::Repull.SDK.V1.Reservations.Item.VirtualCard.VirtualCardRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.ReservationsItemRequestBuilder"/> and sets the default values.

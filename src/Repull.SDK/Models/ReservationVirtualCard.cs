@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Summary of the virtual card the channel issued to pay the property. The full card number and security code are never returned. A field is `null` when the channel did not share it — a card can be known to exist while its details are not.
+    /// Summary of the virtual card the channel issued to pay the property. The reservation never carries the full card number or security code: when Repull holds them, `detailsAvailable` is `true` and `GET /v1/reservations/{id}/virtual-card` (`detailsUrl`) returns the full card. A field is `null` when the channel did not share it — a card can be known to exist while its details are not.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReservationVirtualCard : IAdditionalDataHolder, IBackedModel, IParsable
@@ -43,6 +43,28 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("brand"); }
             set { BackingStore?.Set("brand", value); }
+        }
+#endif
+        /// <summary>`true` when the full card (number, expiry, security code) can be read with `GET /v1/reservations/{id}/virtual-card`.</summary>
+        public bool? DetailsAvailable
+        {
+            get { return BackingStore?.Get<bool?>("detailsAvailable"); }
+            set { BackingStore?.Set("detailsAvailable", value); }
+        }
+        /// <summary>The path that returns the full card, when `detailsAvailable`. `null` otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DetailsUrl
+        {
+            get { return BackingStore?.Get<string?>("detailsUrl"); }
+            set { BackingStore?.Set("detailsUrl", value); }
+        }
+#nullable restore
+#else
+        public string DetailsUrl
+        {
+            get { return BackingStore?.Get<string>("detailsUrl"); }
+            set { BackingStore?.Set("detailsUrl", value); }
         }
 #endif
         /// <summary>Last day the card can be charged (YYYY-MM-DD).</summary>
@@ -95,6 +117,8 @@ namespace Repull.SDK.Models
             {
                 { "activatesOn", n => { ActivatesOn = n.GetDateValue(); } },
                 { "brand", n => { Brand = n.GetStringValue(); } },
+                { "detailsAvailable", n => { DetailsAvailable = n.GetBoolValue(); } },
+                { "detailsUrl", n => { DetailsUrl = n.GetStringValue(); } },
                 { "expiresOn", n => { ExpiresOn = n.GetDateValue(); } },
                 { "last4", n => { Last4 = n.GetStringValue(); } },
             };
@@ -108,6 +132,8 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateValue("activatesOn", ActivatesOn);
             writer.WriteStringValue("brand", Brand);
+            writer.WriteBoolValue("detailsAvailable", DetailsAvailable);
+            writer.WriteStringValue("detailsUrl", DetailsUrl);
             writer.WriteDateValue("expiresOn", ExpiresOn);
             writer.WriteStringValue("last4", Last4);
             writer.WriteAdditionalData(AdditionalData);

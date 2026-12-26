@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Per-channel push outcome. A partial failure is surfaced, not swallowed: &quot;saved locally but the channel rejected it&quot; is precisely the state a caller must know about.
+    /// Per-channel push outcome, always present. The counts cover only the channels the write was sent to. A partial failure is surfaced, not swallowed: &quot;saved locally but the channel rejected it&quot; is precisely the state a caller must know about. A channel with sync off is not listed; `attempted: 0` with an empty `channels` list means the change was saved in Repull but not sent to any channel.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AvailabilityWriteResult_synced : IAdditionalDataHolder, IBackedModel, IParsable
@@ -34,7 +34,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>One entry per listing per connected channel: which channel took the write and which refused it.</summary>
+        /// <summary>One entry per listing per channel the write was sent to: which channel took the write and which refused it. A channel whose sync is off is not listed, and neither is an Expedia property whose availability and rates another channel manager holds.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels>? Channels
