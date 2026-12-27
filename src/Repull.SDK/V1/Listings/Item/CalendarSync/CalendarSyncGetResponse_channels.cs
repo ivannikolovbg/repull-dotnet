@@ -65,7 +65,7 @@ namespace Repull.SDK.V1.Listings.Item.CalendarSync
             get { return BackingStore?.Get<int?>("nightsWithProblems"); }
             set { BackingStore?.Set("nightsWithProblems", value); }
         }
-        /// <summary>Vrbo only, when Repull turned calendar sync off: Vrbo says another tool (such as a PMS) manages the account&apos;s calendar. Absent when the host turned it off.</summary>
+        /// <summary>Why the channel is `off` when the host did not switch it off. `calendar_managed_elsewhere` (Vrbo): Vrbo says another tool (such as a PMS) manages the account&apos;s calendar. For a connected PMS (Guesty, Hostaway, …), Repull sends it no calendar changes: `pms_write_policy_off` — every calendar switch of the connection&apos;s write policy is off (turn them on with `PATCH /v1/connect/{provider}/write-policy`); `pms_calendar_write_unsupported` — the PMS&apos;s API takes no calendar changes; `pms_link_inactive` — the listing is inactive (archived or unlisted) in the PMS. Absent when the host turned sync off.</summary>
         public global::Repull.SDK.V1.Listings.Item.CalendarSync.CalendarSyncGetResponse_channels_offReason? OffReason
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.CalendarSync.CalendarSyncGetResponse_channels_offReason?>("offReason"); }

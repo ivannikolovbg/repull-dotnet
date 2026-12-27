@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
-    /// <summary>`accepted`: the channel took the write in this request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see `error`.</summary>
+    /// <summary>`accepted`: the channel took the write in this request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see `error`. `skipped`: a connected PMS (Guesty, Hostaway, …) the write was not sent to; `skipReason` and `error` say why. Not counted in `attempted` or `failed`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AvailabilityWriteResult_synced_channels_status
     {
@@ -18,6 +18,10 @@ namespace Repull.SDK.Models
         [EnumMember(Value = "failed")]
         #pragma warning disable CS1591
         Failed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "skipped")]
+        #pragma warning disable CS1591
+        Skipped,
         #pragma warning restore CS1591
     }
 }

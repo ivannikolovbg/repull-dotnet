@@ -142,6 +142,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("priceRefused", value); }
         }
 #endif
+        /// <summary>`skipped` only. `pms_write_policy_off`: the PMS connection&apos;s calendar write policy is off for what the write set (turn it on with `PATCH /v1/connect/{provider}/write-policy`). `pms_calendar_write_unsupported`: the PMS&apos;s API takes no calendar changes. `pms_link_inactive`: the listing is inactive (archived or unlisted) in the PMS.</summary>
+        public global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_skipReason? SkipReason
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_skipReason?>("skipReason"); }
+            set { BackingStore?.Set("skipReason", value); }
+        }
         /// <summary>FX conversion on: the listing&apos;s currency the price was set in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -158,7 +164,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("sourceCurrency", value); }
         }
 #endif
-        /// <summary>`accepted`: the channel took the write in this request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see `error`.</summary>
+        /// <summary>`accepted`: the channel took the write in this request. `queued` (Vrbo and Expedia): the change is on its way and is read back or pushed shortly after; for Vrbo, `GET /v1/listings/{id}/calendar-sync` shows the outcome. `failed`: the channel refused the push; see `error`. `skipped`: a connected PMS (Guesty, Hostaway, …) the write was not sent to; `skipReason` and `error` say why. Not counted in `attempted` or `failed`.</summary>
         public global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_status? Status
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_status?>("status"); }
@@ -200,6 +206,7 @@ namespace Repull.SDK.Models
                 { "fxRateDate", n => { FxRateDate = n.GetDateValue(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "priceRefused", n => { PriceRefused = n.GetObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused>(global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused.CreateFromDiscriminatorValue); } },
+                { "skipReason", n => { SkipReason = n.GetEnumValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_skipReason>(); } },
                 { "sourceCurrency", n => { SourceCurrency = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_status>(); } },
             };
@@ -221,6 +228,7 @@ namespace Repull.SDK.Models
             writer.WriteDateValue("fxRateDate", FxRateDate);
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_priceRefused>("priceRefused", PriceRefused);
+            writer.WriteEnumValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_skipReason>("skipReason", SkipReason);
             writer.WriteStringValue("sourceCurrency", SourceCurrency);
             writer.WriteEnumValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);

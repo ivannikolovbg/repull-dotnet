@@ -3,13 +3,25 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Listings.Item.CalendarSync
 {
-    /// <summary>Vrbo only, when Repull turned calendar sync off: Vrbo says another tool (such as a PMS) manages the account&apos;s calendar. Absent when the host turned it off.</summary>
+    /// <summary>Why the channel is `off` when the host did not switch it off. `calendar_managed_elsewhere` (Vrbo): Vrbo says another tool (such as a PMS) manages the account&apos;s calendar. For a connected PMS (Guesty, Hostaway, …), Repull sends it no calendar changes: `pms_write_policy_off` — every calendar switch of the connection&apos;s write policy is off (turn them on with `PATCH /v1/connect/{provider}/write-policy`); `pms_calendar_write_unsupported` — the PMS&apos;s API takes no calendar changes; `pms_link_inactive` — the listing is inactive (archived or unlisted) in the PMS. Absent when the host turned sync off.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CalendarSyncGetResponse_channels_offReason
     {
         [EnumMember(Value = "calendar_managed_elsewhere")]
         #pragma warning disable CS1591
         Calendar_managed_elsewhere,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "pms_write_policy_off")]
+        #pragma warning disable CS1591
+        Pms_write_policy_off,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "pms_calendar_write_unsupported")]
+        #pragma warning disable CS1591
+        Pms_calendar_write_unsupported,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "pms_link_inactive")]
+        #pragma warning disable CS1591
+        Pms_link_inactive,
         #pragma warning restore CS1591
     }
 }

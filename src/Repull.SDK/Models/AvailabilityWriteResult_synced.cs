@@ -34,7 +34,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>One entry per listing per channel the write was sent to: which channel took the write and which refused it. A channel whose sync is off is not listed, and neither is an Expedia property whose availability and rates another channel manager holds.</summary>
+        /// <summary>One entry per listing per channel the write was sent to: which channel took the write and which refused it — plus each connected PMS the write was not sent to, as `skipped` with the reason. A channel whose sync is off is not listed, and neither is an Expedia property whose availability and rates another channel manager holds.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels>? Channels
@@ -55,6 +55,12 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<int?>("failed"); }
             set { BackingStore?.Set("failed", value); }
+        }
+        /// <summary>Connected PMSs the write was not sent to (listed in `channels` with `status: &quot;skipped&quot;` and the reason).</summary>
+        public int? Skipped
+        {
+            get { return BackingStore?.Get<int?>("skipped"); }
+            set { BackingStore?.Set("skipped", value); }
         }
         /// <summary>The succeeded property</summary>
         public int? Succeeded
@@ -92,6 +98,7 @@ namespace Repull.SDK.Models
                 { "authErrors", n => { AuthErrors = n.GetIntValue(); } },
                 { "channels", n => { Channels = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels>(global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "failed", n => { Failed = n.GetIntValue(); } },
+                { "skipped", n => { Skipped = n.GetIntValue(); } },
                 { "succeeded", n => { Succeeded = n.GetIntValue(); } },
             };
         }
@@ -106,6 +113,7 @@ namespace Repull.SDK.Models
             writer.WriteIntValue("authErrors", AuthErrors);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AvailabilityWriteResult_synced_channels>("channels", Channels);
             writer.WriteIntValue("failed", Failed);
+            writer.WriteIntValue("skipped", Skipped);
             writer.WriteIntValue("succeeded", Succeeded);
             writer.WriteAdditionalData(AdditionalData);
         }
