@@ -47,7 +47,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Properties
         {
         }
         /// <summary>
-        /// The workspace&apos;s Expedia properties, across every connected Partner Central login, each with its units: `units` (the total) and `roomTypes` (each room type with its units, the same counts `GET /v1/channels/expedia/properties/{propertyId}` gives). Read from what Repull holds, with no Partner Central call.
+        /// The workspace&apos;s Expedia properties, across every connected Partner Central login, each with its units: `units` (the total) and `roomTypes` (each room type with its units, the same counts `GET /v1/channels/expedia/properties/{propertyId}` gives). A room type&apos;s units are Partner Central&apos;s count for it, or, when Partner Central gives none, the listings mapped as its units. Read from what Repull holds, with no Partner Central call.
         /// </summary>
         /// <returns>A List&lt;global::Repull.SDK.Models.ExpediaPropertyListItem&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -91,7 +91,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Properties
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.ExpediaJobAccepted>(requestInfo, global::Repull.SDK.Models.ExpediaJobAccepted.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The workspace&apos;s Expedia properties, across every connected Partner Central login, each with its units: `units` (the total) and `roomTypes` (each room type with its units, the same counts `GET /v1/channels/expedia/properties/{propertyId}` gives). Read from what Repull holds, with no Partner Central call.
+        /// The workspace&apos;s Expedia properties, across every connected Partner Central login, each with its units: `units` (the total) and `roomTypes` (each room type with its units, the same counts `GET /v1/channels/expedia/properties/{propertyId}` gives). A room type&apos;s units are Partner Central&apos;s count for it, or, when Partner Central gives none, the listings mapped as its units. Read from what Repull holds, with no Partner Central call.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -53,7 +53,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("roomTypeId", value); }
         }
 #endif
-        /// <summary>The units property</summary>
+        /// <summary>Partner Central&apos;s count for the room type, else the listings mapped as its units. `null` only when neither is known.</summary>
         public int? Units
         {
             get { return BackingStore?.Get<int?>("units"); }

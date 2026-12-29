@@ -21,7 +21,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The code property</summary>
+        /// <summary>E.g. `not_found` (no running promotion of that type), `shared_promotion` (send `confirmShared: true`), `ambiguous_promotion` (several of that type — name one with `promotion.name`), or the channel’s refusal.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Code
@@ -69,6 +69,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("message", value); }
         }
 #endif
+        /// <summary>`ambiguous_promotion`: the promotions it could be.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? PromotionIds
+        {
+            get { return BackingStore?.Get<List<string>?>("promotionIds"); }
+            set { BackingStore?.Set("promotionIds", value); }
+        }
+#nullable restore
+#else
+        public List<string> PromotionIds
+        {
+            get { return BackingStore?.Get<List<string>>("promotionIds"); }
+            set { BackingStore?.Set("promotionIds", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.PromotionBulkResponse_data_error"/> and sets the default values.
         /// </summary>
@@ -98,6 +114,7 @@ namespace Repull.SDK.Models
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "field", n => { Field = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
+                { "promotionIds", n => { PromotionIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -110,6 +127,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("code", Code);
             writer.WriteStringValue("field", Field);
             writer.WriteStringValue("message", Message);
+            writer.WriteCollectionOfPrimitiveValues<string>("promotionIds", PromotionIds);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

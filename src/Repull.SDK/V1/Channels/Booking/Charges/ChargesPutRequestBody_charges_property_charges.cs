@@ -21,6 +21,38 @@ namespace Repull.SDK.V1.Channels.Booking.Charges
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The charge_key property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_key? ChargeKey
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_key?>("charge_key"); }
+            set { BackingStore?.Set("charge_key", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_key ChargeKey
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_key>("charge_key"); }
+            set { BackingStore?.Set("charge_key", value); }
+        }
+#endif
+        /// <summary>`{ applicable: { from }, configuration: { amount: { value, mode, base }, excluded } | null }` — `configuration: null` removes the charge for that period.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_periods>? ChargePeriods
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_periods>?>("charge_periods"); }
+            set { BackingStore?.Set("charge_periods", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_periods> ChargePeriods
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_periods>>("charge_periods"); }
+            set { BackingStore?.Set("charge_periods", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges"/> and sets the default values.
         /// </summary>
@@ -47,6 +79,8 @@ namespace Repull.SDK.V1.Channels.Booking.Charges
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "charge_key", n => { ChargeKey = n.GetObjectValue<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_key>(global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_key.CreateFromDiscriminatorValue); } },
+                { "charge_periods", n => { ChargePeriods = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_periods>(global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_periods.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -56,6 +90,8 @@ namespace Repull.SDK.V1.Channels.Booking.Charges
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_key>("charge_key", ChargeKey);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Booking.Charges.ChargesPutRequestBody_charges_property_charges_charge_periods>("charge_periods", ChargePeriods);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

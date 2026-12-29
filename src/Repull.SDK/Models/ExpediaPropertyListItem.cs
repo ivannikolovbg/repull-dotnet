@@ -28,7 +28,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("roomTypes", value); }
         }
 #endif
-        /// <summary>Units Expedia sells of the property: the sum of its room types&apos; units. `null` while any room type&apos;s count has not been read from Partner Central yet.</summary>
+        /// <summary>Units Expedia sells of the property: the sum of its room types&apos; units. `null` while any room type&apos;s count is unknown (no count from Partner Central and no listing mapped as its units).</summary>
         public int? Units
         {
             get { return BackingStore?.Get<int?>("units"); }

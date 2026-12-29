@@ -123,7 +123,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("roomTypeId", value); }
         }
 #endif
-        /// <summary>How many units this room type sells, when known.</summary>
+        /// <summary>How many units this room type sells: Partner Central&apos;s count for it, or, when Partner Central gives none (a room type made in the onboarding wizard shows 0 of its own), the listings mapped as its units — what every rates &amp; availability push sells it with. `null` only when neither is known.</summary>
         public int? Units
         {
             get { return BackingStore?.Get<int?>("units"); }

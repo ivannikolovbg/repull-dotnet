@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions.Store;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using System.Collections.Generic;
@@ -34,13 +35,14 @@ namespace Repull.SDK.V1.Connect.Booking.Verify
         {
         }
         /// <summary>
-        /// Manual-paste fallback that closes the Booking.com claim flow. Call this after the customer completes Stage 1 designation in their Booking Extranet (selecting our connectivity provider, named on the hosted Connect page) and pastes their Hotel ID into the hosted picker.Validates the hotel against Booking&apos;s property API, persists the `pms_connections` row, kicks off the room import, and transitions the Connect session to `awaiting_room_mapping`.No API key required — the `sessionId` is the capability token. Sessions in any terminal state are rejected.
+        /// Two ways to call it.**One Hotel ID in a Connect session** (`{ sessionId, hotelId }`, no API key): the manual-paste fallback that closes the hosted Booking.com claim flow. Call this after the customer completes Stage 1 designation in their Booking Extranet (selecting our connectivity provider, named on the hosted Connect page) and pastes their Hotel ID into the hosted picker. Validates the hotel against Booking&apos;s property API, persists the connection, kicks off the room import, and transitions the Connect session to `awaiting_room_mapping`. The `sessionId` is the capability token. Sessions in any terminal state are rejected.**Many Hotel IDs with an API key** (`{ hotelIds: [...] }`, up to 25 per call): claims each property for the API key&apos;s workspace and answers `200` with one result per Hotel ID: `claimed`, `awaiting_designation`, `property_already_connected`, `not_found`, `invalid_format` or `error`. Each Hotel ID goes through the same two checks as the hosted claim: Booking.com has authorised us for the property, and no other workspace holds it. A property this workspace already holds answers `claimed` again (its rooms are re-imported). Each Hotel ID runs under its own Connect session (`sessionId` in its result), so its rooms are read and mapped with `GET /v1/connect/booking/rooms?sessionId=` and `POST /v1/connect/booking/map-rooms` exactly like a hosted claim. A Hotel ID still `awaiting_designation` is kept for 48 hours and connected automatically once Booking.com approves it.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.BookingVerifyHotelResponse"/></returns>
-        /// <param name="body">Body for `POST /v1/connect/booking/verify`. Manual-paste fallback that closes a Booking.com Connect session after the customer completes Stage 1 designation in the Extranet.</param>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 410 status code</exception>
@@ -49,11 +51,11 @@ namespace Repull.SDK.V1.Connect.Booking.Verify
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.BookingVerifyHotelResponse?> PostAsync(global::Repull.SDK.Models.BookingVerifyHotelRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse?> PostAsVerifyPostResponseAsync(global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.BookingVerifyHotelResponse> PostAsync(global::Repull.SDK.Models.BookingVerifyHotelRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse> PostAsVerifyPostResponseAsync(global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -61,6 +63,7 @@ namespace Repull.SDK.V1.Connect.Booking.Verify
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "410", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
@@ -68,21 +71,61 @@ namespace Repull.SDK.V1.Connect.Booking.Verify
                 { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "503", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.BookingVerifyHotelResponse>(requestInfo, global::Repull.SDK.Models.BookingVerifyHotelResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse>(requestInfo, global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Manual-paste fallback that closes the Booking.com claim flow. Call this after the customer completes Stage 1 designation in their Booking Extranet (selecting our connectivity provider, named on the hosted Connect page) and pastes their Hotel ID into the hosted picker.Validates the hotel against Booking&apos;s property API, persists the `pms_connections` row, kicks off the room import, and transitions the Connect session to `awaiting_room_mapping`.No API key required — the `sessionId` is the capability token. Sessions in any terminal state are rejected.
+        /// Two ways to call it.**One Hotel ID in a Connect session** (`{ sessionId, hotelId }`, no API key): the manual-paste fallback that closes the hosted Booking.com claim flow. Call this after the customer completes Stage 1 designation in their Booking Extranet (selecting our connectivity provider, named on the hosted Connect page) and pastes their Hotel ID into the hosted picker. Validates the hotel against Booking&apos;s property API, persists the connection, kicks off the room import, and transitions the Connect session to `awaiting_room_mapping`. The `sessionId` is the capability token. Sessions in any terminal state are rejected.**Many Hotel IDs with an API key** (`{ hotelIds: [...] }`, up to 25 per call): claims each property for the API key&apos;s workspace and answers `200` with one result per Hotel ID: `claimed`, `awaiting_designation`, `property_already_connected`, `not_found`, `invalid_format` or `error`. Each Hotel ID goes through the same two checks as the hosted claim: Booking.com has authorised us for the property, and no other workspace holds it. A property this workspace already holds answers `claimed` again (its rooms are re-imported). Each Hotel ID runs under its own Connect session (`sessionId` in its result), so its rooms are read and mapped with `GET /v1/connect/booking/rooms?sessionId=` and `POST /v1/connect/booking/map-rooms` exactly like a hosted claim. A Hotel ID still `awaiting_designation` is kept for 48 hours and connected automatically once Booking.com approves it.
         /// </summary>
-        /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Body for `POST /v1/connect/booking/verify`. Manual-paste fallback that closes a Booking.com Connect session after the customer completes Stage 1 designation in the Extranet.</param>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 410 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 412 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 503 status code</exception>
+        [Obsolete("This method is obsolete. Use PostAsVerifyPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Repull.SDK.Models.BookingVerifyHotelRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public async Task<global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse?> PostAsync(global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Repull.SDK.Models.BookingVerifyHotelRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public async Task<global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse> PostAsync(global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "410", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "412", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "503", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse>(requestInfo, global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Two ways to call it.**One Hotel ID in a Connect session** (`{ sessionId, hotelId }`, no API key): the manual-paste fallback that closes the hosted Booking.com claim flow. Call this after the customer completes Stage 1 designation in their Booking Extranet (selecting our connectivity provider, named on the hosted Connect page) and pastes their Hotel ID into the hosted picker. Validates the hotel against Booking&apos;s property API, persists the connection, kicks off the room import, and transitions the Connect session to `awaiting_room_mapping`. The `sessionId` is the capability token. Sessions in any terminal state are rejected.**Many Hotel IDs with an API key** (`{ hotelIds: [...] }`, up to 25 per call): claims each property for the API key&apos;s workspace and answers `200` with one result per Hotel ID: `claimed`, `awaiting_designation`, `property_already_connected`, `not_found`, `invalid_format` or `error`. Each Hotel ID goes through the same two checks as the hosted claim: Booking.com has authorised us for the property, and no other workspace holds it. A property this workspace already holds answers `claimed` again (its rooms are re-imported). Each Hotel ID runs under its own Connect session (`sessionId` in its result), so its rooms are read and mapped with `GET /v1/connect/booking/rooms?sessionId=` and `POST /v1/connect/booking/map-rooms` exactly like a hosted claim. A Hotel ID still `awaiting_designation` is kept for 48 hours and connected automatically once Booking.com approves it.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -102,12 +145,312 @@ namespace Repull.SDK.V1.Connect.Booking.Verify
             return new global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.BookingBulkVerifyHotelsRequest"/>, <see cref="global::Repull.SDK.Models.BookingVerifyHotelRequest"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class VerifyPostRequestBody : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingBulkVerifyHotelsRequest"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingBulkVerifyHotelsRequest? BookingBulkVerifyHotelsRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingBulkVerifyHotelsRequest?>("BookingBulkVerifyHotelsRequest"); }
+                set { BackingStore?.Set("BookingBulkVerifyHotelsRequest", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingBulkVerifyHotelsRequest BookingBulkVerifyHotelsRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingBulkVerifyHotelsRequest>("BookingBulkVerifyHotelsRequest"); }
+                set { BackingStore?.Set("BookingBulkVerifyHotelsRequest", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingVerifyHotelRequest"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingVerifyHotelRequest? BookingVerifyHotelRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingVerifyHotelRequest?>("BookingVerifyHotelRequest"); }
+                set { BackingStore?.Set("BookingVerifyHotelRequest", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingVerifyHotelRequest BookingVerifyHotelRequest
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingVerifyHotelRequest>("BookingVerifyHotelRequest"); }
+                set { BackingStore?.Set("BookingVerifyHotelRequest", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody"/> and sets the default values.
+            /// </summary>
+            public VerifyPostRequestBody()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostRequestBody();
+                if("BookingBulkVerifyHotelsRequest".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingBulkVerifyHotelsRequest = new global::Repull.SDK.Models.BookingBulkVerifyHotelsRequest();
+                }
+                else if("BookingVerifyHotelRequest".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingVerifyHotelRequest = new global::Repull.SDK.Models.BookingVerifyHotelRequest();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BookingBulkVerifyHotelsRequest != null)
+                {
+                    return BookingBulkVerifyHotelsRequest.GetFieldDeserializers();
+                }
+                else if(BookingVerifyHotelRequest != null)
+                {
+                    return BookingVerifyHotelRequest.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(BookingBulkVerifyHotelsRequest != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingBulkVerifyHotelsRequest>(null, BookingBulkVerifyHotelsRequest);
+                }
+                else if(BookingVerifyHotelRequest != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingVerifyHotelRequest>(null, BookingVerifyHotelRequest);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse"/>, <see cref="global::Repull.SDK.Models.BookingVerifyHotelResponse"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class VerifyPostResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse? BookingBulkVerifyHotelsResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse?>("BookingBulkVerifyHotelsResponse"); }
+                set { BackingStore?.Set("BookingBulkVerifyHotelsResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse BookingBulkVerifyHotelsResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse>("BookingBulkVerifyHotelsResponse"); }
+                set { BackingStore?.Set("BookingBulkVerifyHotelsResponse", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingVerifyHotelResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingVerifyHotelResponse? BookingVerifyHotelResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingVerifyHotelResponse?>("BookingVerifyHotelResponse"); }
+                set { BackingStore?.Set("BookingVerifyHotelResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingVerifyHotelResponse BookingVerifyHotelResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingVerifyHotelResponse>("BookingVerifyHotelResponse"); }
+                set { BackingStore?.Set("BookingVerifyHotelResponse", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse"/> and sets the default values.
+            /// </summary>
+            public VerifyPostResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyPostResponse();
+                if("BookingBulkVerifyHotelsResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingBulkVerifyHotelsResponse = new global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse();
+                }
+                else if("BookingVerifyHotelResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingVerifyHotelResponse = new global::Repull.SDK.Models.BookingVerifyHotelResponse();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BookingBulkVerifyHotelsResponse != null)
+                {
+                    return BookingBulkVerifyHotelsResponse.GetFieldDeserializers();
+                }
+                else if(BookingVerifyHotelResponse != null)
+                {
+                    return BookingVerifyHotelResponse.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(BookingBulkVerifyHotelsResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse>(null, BookingBulkVerifyHotelsResponse);
+                }
+                else if(BookingVerifyHotelResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingVerifyHotelResponse>(null, BookingVerifyHotelResponse);
+                }
+            }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class VerifyRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse"/>, <see cref="global::Repull.SDK.Models.BookingVerifyHotelResponse"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class VerifyResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse? BookingBulkVerifyHotelsResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse?>("BookingBulkVerifyHotelsResponse"); }
+                set { BackingStore?.Set("BookingBulkVerifyHotelsResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse BookingBulkVerifyHotelsResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse>("BookingBulkVerifyHotelsResponse"); }
+                set { BackingStore?.Set("BookingBulkVerifyHotelsResponse", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.BookingVerifyHotelResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.BookingVerifyHotelResponse? BookingVerifyHotelResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingVerifyHotelResponse?>("BookingVerifyHotelResponse"); }
+                set { BackingStore?.Set("BookingVerifyHotelResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.BookingVerifyHotelResponse BookingVerifyHotelResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.BookingVerifyHotelResponse>("BookingVerifyHotelResponse"); }
+                set { BackingStore?.Set("BookingVerifyHotelResponse", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse"/> and sets the default values.
+            /// </summary>
+            public VerifyResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Connect.Booking.Verify.VerifyRequestBuilder.VerifyResponse();
+                if("BookingBulkVerifyHotelsResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingBulkVerifyHotelsResponse = new global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse();
+                }
+                else if("BookingVerifyHotelResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.BookingVerifyHotelResponse = new global::Repull.SDK.Models.BookingVerifyHotelResponse();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(BookingBulkVerifyHotelsResponse != null)
+                {
+                    return BookingBulkVerifyHotelsResponse.GetFieldDeserializers();
+                }
+                else if(BookingVerifyHotelResponse != null)
+                {
+                    return BookingVerifyHotelResponse.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(BookingBulkVerifyHotelsResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingBulkVerifyHotelsResponse>(null, BookingBulkVerifyHotelsResponse);
+                }
+                else if(BookingVerifyHotelResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.BookingVerifyHotelResponse>(null, BookingVerifyHotelResponse);
+                }
+            }
         }
     }
 }

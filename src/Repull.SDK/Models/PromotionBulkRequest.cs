@@ -13,7 +13,7 @@ namespace Repull.SDK.Models
     public partial class PromotionBulkRequest : IAdditionalDataHolder, IBackedModel, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>`update`: set `blackoutDates` on each listing’s running promotion of that channel and type (Airbnb top-rated guests or mobile-only). Expedia: `add` creates the promotion once per Expedia property (it belongs to the property) and answers it for each of that property’s listings; `remove` pauses the property’s running promotions of that type and audience.</summary>
+        /// <summary>`update`: change each listing’s running promotion of that channel and type — with `changes` (the fields of `PATCH /v1/listings/{id}/promotions/{promotionId}`, e.g. a Booking.com deal’s `discountPercent` or `rules`), or with `blackoutDates` (Airbnb top-rated guests or mobile-only). Expedia: `add` creates the promotion once per Expedia property (it belongs to the property) and answers it for each of that property’s listings; `remove` pauses the property’s running promotions of that type and audience.</summary>
         public global::Repull.SDK.Models.PromotionBulkRequest_action? Action
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionBulkRequest_action?>("action"); }
@@ -43,7 +43,23 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("blackoutDates", value); }
         }
 #endif
-        /// <summary>The listingIds property</summary>
+        /// <summary>`update` only: the same fields as updating one promotion, applied to each listing’s promotion of `promotion.channel` and `promotion.type` (narrowed by `promotion.name` when the listing has several). `rules`, when sent, replace the old rules whole. A Booking.com promotion that also covers other listings’ rooms needs `confirmShared: true`, and is changed once even when several of those listings are in `listingIds`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.PromotionUpdateRequest? Changes
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionUpdateRequest?>("changes"); }
+            set { BackingStore?.Set("changes", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.PromotionUpdateRequest Changes
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionUpdateRequest>("changes"); }
+            set { BackingStore?.Set("changes", value); }
+        }
+#endif
+        /// <summary>Repull listing ids. The ids as reads return them (strings such as `&quot;4118&quot;`) are accepted too.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? ListingIds
@@ -103,6 +119,7 @@ namespace Repull.SDK.Models
             {
                 { "action", n => { Action = n.GetEnumValue<global::Repull.SDK.Models.PromotionBulkRequest_action>(); } },
                 { "blackoutDates", n => { BlackoutDates = n.GetObjectValue<global::Repull.SDK.Models.PromotionBlackoutDatesChange>(global::Repull.SDK.Models.PromotionBlackoutDatesChange.CreateFromDiscriminatorValue); } },
+                { "changes", n => { Changes = n.GetObjectValue<global::Repull.SDK.Models.PromotionUpdateRequest>(global::Repull.SDK.Models.PromotionUpdateRequest.CreateFromDiscriminatorValue); } },
                 { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "promotion", n => { Promotion = n.GetObjectValue<global::Repull.SDK.Models.PromotionInput>(global::Repull.SDK.Models.PromotionInput.CreateFromDiscriminatorValue); } },
             };
@@ -116,6 +133,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Repull.SDK.Models.PromotionBulkRequest_action>("action", Action);
             writer.WriteObjectValue<global::Repull.SDK.Models.PromotionBlackoutDatesChange>("blackoutDates", BlackoutDates);
+            writer.WriteObjectValue<global::Repull.SDK.Models.PromotionUpdateRequest>("changes", Changes);
             writer.WriteCollectionOfPrimitiveValues<int?>("listingIds", ListingIds);
             writer.WriteObjectValue<global::Repull.SDK.Models.PromotionInput>("promotion", Promotion);
             writer.WriteAdditionalData(AdditionalData);

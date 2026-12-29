@@ -34,7 +34,58 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices
         {
         }
         /// <summary>
-        /// Whole-stay prices per check-in date and number of nights, for listings a channel prices by length of stay:- **Booking.com**: room-rates already on length-of-stay pricing. Booking.com switches a room-rate to it (through its Connectivity Support; this clears the room-rate&apos;s prices). Repull never switches it. Without `ratePlanId`, every length-of-stay room-rate of the listing&apos;s room is written.- **Airbnb**: listings on Airbnb&apos;s length-of-stay records.- **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these prices back, so a write the channel accepted is reported as `applied: &quot;unverified&quot;`.Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel, use `PUT /v1/listings/{id}/pricing/length-of-stay`.
+        /// Repull’s own copy of the length-of-stay prices it sent for this listing — NOT read from the channel. Neither Booking.com nor Airbnb can read length-of-stay prices back, so this is the only record of them: every write the channels answered (`PUT` on this path returning 200) is kept, and returned here newest first (the last 20), each with `sentAt`, the `rates` as sent, and each channel’s answer at the time. `source` is always `repull_copy`. A price changed since in the channel’s own extranet does not show here.Prices are as sent to Repull, in the listing currency; a channel in another currency received them converted.Beta: enabled per workspace (`403 feature_not_enabled` otherwise).
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesGetResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesGetResponse?> GetAsPricesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesGetResponse> GetAsPricesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesGetResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Repull’s own copy of the length-of-stay prices it sent for this listing — NOT read from the channel. Neither Booking.com nor Airbnb can read length-of-stay prices back, so this is the only record of them: every write the channels answered (`PUT` on this path returning 200) is kept, and returned here newest first (the last 20), each with `sentAt`, the `rates` as sent, and each channel’s answer at the time. `source` is always `repull_copy`. A price changed since in the channel’s own extranet does not show here.Prices are as sent to Repull, in the listing currency; a channel in another currency received them converted.Beta: enabled per workspace (`403 feature_not_enabled` otherwise).
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use GetAsPricesGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Whole-stay prices per check-in date and number of nights, for listings a channel prices by length of stay:- **Booking.com**: room-rates already on length-of-stay pricing. Booking.com switches a room-rate to it (through its Connectivity Support; this clears the room-rate&apos;s prices). Repull never switches it. Without `ratePlanId`, every length-of-stay room-rate of the listing&apos;s room is written.- **Airbnb**: listings on Airbnb&apos;s length-of-stay records.- **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these prices back, so a write the channel accepted is reported as `applied: &quot;unverified&quot;`; `GET` on this path returns Repull’s copy of what it sent, with `sentAt`.Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel, use `PUT /v1/listings/{id}/pricing/length-of-stay`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -65,7 +116,7 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesPutResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Whole-stay prices per check-in date and number of nights, for listings a channel prices by length of stay:- **Booking.com**: room-rates already on length-of-stay pricing. Booking.com switches a room-rate to it (through its Connectivity Support; this clears the room-rate&apos;s prices). Repull never switches it. Without `ratePlanId`, every length-of-stay room-rate of the listing&apos;s room is written.- **Airbnb**: listings on Airbnb&apos;s length-of-stay records.- **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these prices back, so a write the channel accepted is reported as `applied: &quot;unverified&quot;`.Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel, use `PUT /v1/listings/{id}/pricing/length-of-stay`.
+        /// Whole-stay prices per check-in date and number of nights, for listings a channel prices by length of stay:- **Booking.com**: room-rates already on length-of-stay pricing. Booking.com switches a room-rate to it (through its Connectivity Support; this clears the room-rate&apos;s prices). Repull never switches it. Without `ratePlanId`, every length-of-stay room-rate of the listing&apos;s room is written.- **Airbnb**: listings on Airbnb&apos;s length-of-stay records.- **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these prices back, so a write the channel accepted is reported as `applied: &quot;unverified&quot;`; `GET` on this path returns Repull’s copy of what it sent, with `sentAt`.Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel, use `PUT /v1/listings/{id}/pricing/length-of-stay`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -97,7 +148,26 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Whole-stay prices per check-in date and number of nights, for listings a channel prices by length of stay:- **Booking.com**: room-rates already on length-of-stay pricing. Booking.com switches a room-rate to it (through its Connectivity Support; this clears the room-rate&apos;s prices). Repull never switches it. Without `ratePlanId`, every length-of-stay room-rate of the listing&apos;s room is written.- **Airbnb**: listings on Airbnb&apos;s length-of-stay records.- **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these prices back, so a write the channel accepted is reported as `applied: &quot;unverified&quot;`.Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel, use `PUT /v1/listings/{id}/pricing/length-of-stay`.
+        /// Repull’s own copy of the length-of-stay prices it sent for this listing — NOT read from the channel. Neither Booking.com nor Airbnb can read length-of-stay prices back, so this is the only record of them: every write the channels answered (`PUT` on this path returning 200) is kept, and returned here newest first (the last 20), each with `sentAt`, the `rates` as sent, and each channel’s answer at the time. `source` is always `repull_copy`. A price changed since in the channel’s own extranet does not show here.Prices are as sent to Repull, in the listing currency; a channel in another currency received them converted.Beta: enabled per workspace (`403 feature_not_enabled` otherwise).
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Whole-stay prices per check-in date and number of nights, for listings a channel prices by length of stay:- **Booking.com**: room-rates already on length-of-stay pricing. Booking.com switches a room-rate to it (through its Connectivity Support; this clears the room-rate&apos;s prices). Repull never switches it. Without `ratePlanId`, every length-of-stay room-rate of the listing&apos;s room is written.- **Airbnb**: listings on Airbnb&apos;s length-of-stay records.- **Vrbo** has no length-of-stay prices (`422 los_prices_not_supported`).Every targeted channel is checked first; a refusal sends nothing. Neither channel can read these prices back, so a write the channel accepted is reported as `applied: &quot;unverified&quot;`; `GET` on this path returns Repull’s copy of what it sent, with `sentAt`.Beta: enabled per workspace (`403 feature_not_enabled` otherwise). For discounts on every channel, use `PUT /v1/listings/{id}/pricing/length-of-stay`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -126,6 +196,14 @@ namespace Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices
         public global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PricesRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        {
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

@@ -7,10 +7,10 @@ using System.IO;
 using System;
 namespace Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices
 {
-    [Obsolete("This class is obsolete. Use PricesPutResponse instead.")]
+    [Obsolete("This class is obsolete. Use PricesGetResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class PricesResponse : global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesPutResponse, IParsable
+    public partial class PricesResponse : global::Repull.SDK.V1.Listings.Item.Pricing.LengthOfStay.Prices.PricesGetResponse, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>

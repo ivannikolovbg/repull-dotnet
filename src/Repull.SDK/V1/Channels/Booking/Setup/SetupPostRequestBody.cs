@@ -119,7 +119,7 @@ namespace Repull.SDK.V1.Channels.Booking.Setup
             get { return BackingStore?.Get<int?>("legal_entity_id"); }
             set { BackingStore?.Set("legal_entity_id", value); }
         }
-        /// <summary>Legal entity id — required for `check-legal-status`, which always answers 404.</summary>
+        /// <summary>Legal entity id — required for `check-legal-status`. Only this workspace&apos;s own legal entities answer; any other id is `404`.</summary>
         public int? Leid
         {
             get { return BackingStore?.Get<int?>("leid"); }

@@ -38,7 +38,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("city", value); }
         }
 #endif
-        /// <summary>Repull-side `pms_connections.id` for the linked Booking account.</summary>
+        /// <summary>Repull id of the workspace&apos;s Booking.com connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ConnectionId

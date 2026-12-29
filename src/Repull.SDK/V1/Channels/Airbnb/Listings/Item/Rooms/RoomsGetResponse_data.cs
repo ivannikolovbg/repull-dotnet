@@ -81,7 +81,23 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
             set { BackingStore?.Set("listingAirbnbId", value); }
         }
 #endif
-        /// <summary>The room&apos;s fixtures, exactly as Airbnb returns them. `null` until the listing is next synced after this field shipped (Dec 2026); `[]` when the room has none.</summary>
+        /// <summary>The room&apos;s accessibility features, exactly as Airbnb returns them on its rooms read. `[]` when the room has none; `null` until the listing is next synced after this field shipped (Dec 2026).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? RoomAccessibilityFeatures
+        {
+            get { return BackingStore?.Get<UntypedNode?>("roomAccessibilityFeatures"); }
+            set { BackingStore?.Set("roomAccessibilityFeatures", value); }
+        }
+#nullable restore
+#else
+        public UntypedNode RoomAccessibilityFeatures
+        {
+            get { return BackingStore?.Get<UntypedNode>("roomAccessibilityFeatures"); }
+            set { BackingStore?.Set("roomAccessibilityFeatures", value); }
+        }
+#endif
+        /// <summary>The room&apos;s fixtures as last written through `POST`/`PUT …/rooms` (`room_amenities`). Airbnb accepts them on a write but does not return them when rooms are read, so Repull keeps what it wrote, and a sync does not erase it. `null` when no fixtures were written through Repull.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities>? RoomAmenities
@@ -172,6 +188,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isPrivate", n => { IsPrivate = n.GetBoolValue(); } },
                 { "listingAirbnbId", n => { ListingAirbnbId = n.GetStringValue(); } },
+                { "roomAccessibilityFeatures", n => { RoomAccessibilityFeatures = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "roomAmenities", n => { RoomAmenities = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "roomId", n => { RoomId = n.GetStringValue(); } },
                 { "roomNumber", n => { RoomNumber = n.GetIntValue(); } },
@@ -191,6 +208,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isPrivate", IsPrivate);
             writer.WriteStringValue("listingAirbnbId", ListingAirbnbId);
+            writer.WriteObjectValue<UntypedNode>("roomAccessibilityFeatures", RoomAccessibilityFeatures);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities>("roomAmenities", RoomAmenities);
             writer.WriteStringValue("roomId", RoomId);
             writer.WriteIntValue("roomNumber", RoomNumber);
