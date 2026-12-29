@@ -15,7 +15,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
     {
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The longStayPolicy property</summary>
+        /// <summary>Airbnb&apos;s long-stay (28+ nights) policy id: CANCEL_LONG_TERM_FAIR or CANCEL_LONG_TERM_WITH_GRACE_PERIOD.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LongStayPolicy
@@ -47,7 +47,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
             set { BackingStore?.Set("nonRefundable", value); }
         }
 #endif
-        /// <summary>The shortStayPolicy property</summary>
+        /// <summary>A short name or Airbnb&apos;s id: `limited` = CANCEL_FIRM_14, `firm` = CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD. Only a policy in the listing&apos;s `cancellation.eligiblePolicies` is accepted; any other is `422 invalid_params` with `valid_values` and nothing is written. Ids are accepted in any case.</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutRequestBody_shortStayPolicy? ShortStayPolicy
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutRequestBody_shortStayPolicy?>("shortStayPolicy"); }

@@ -3,14 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Reservations.Item.Cancel
 {
+    /// <summary>`cancelled`, or — on a host cancellation on Airbnb (`cancelledIn: &quot;airbnb&quot;`) — `cancellation_requested`: Airbnb took it and the reservation reads `cancelled` once Airbnb&apos;s notification lands.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum CancelPostResponse_status
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "cancelled")]
         #pragma warning disable CS1591
         Cancelled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "cancellation_requested")]
+        #pragma warning disable CS1591
+        Cancellation_requested,
         #pragma warning restore CS1591
     }
 }

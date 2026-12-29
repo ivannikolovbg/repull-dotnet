@@ -107,6 +107,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             set { BackingStore?.Set("checkOut", value); }
         }
 #endif
+        /// <summary>Airbnb&apos;s guest controls. Write them with `guestControls` on `PUT …/booking-settings`. `null` for a switch Airbnb has not reported.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_guestControls? GuestControls
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_guestControls?>("guestControls"); }
+            set { BackingStore?.Set("guestControls", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_guestControls GuestControls
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_guestControls>("guestControls"); }
+            set { BackingStore?.Set("guestControls", value); }
+        }
+#endif
         /// <summary>Instant Book state. All three fields describe ONE Airbnb value, `instant_booking_allowed_category`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -171,6 +187,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
                 { "cancellation", n => { Cancellation = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_cancellation>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_cancellation.CreateFromDiscriminatorValue); } },
                 { "checkIn", n => { CheckIn = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_checkIn>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_checkIn.CreateFromDiscriminatorValue); } },
                 { "checkOut", n => { CheckOut = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_checkOut>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_checkOut.CreateFromDiscriminatorValue); } },
+                { "guestControls", n => { GuestControls = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_guestControls>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_guestControls.CreateFromDiscriminatorValue); } },
                 { "instantBook", n => { InstantBook = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_instantBook>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_instantBook.CreateFromDiscriminatorValue); } },
                 { "preparationTime", n => { PreparationTime = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_preparationTime>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_preparationTime.CreateFromDiscriminatorValue); } },
             };
@@ -188,6 +205,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_cancellation>("cancellation", Cancellation);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_checkIn>("checkIn", CheckIn);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_checkOut>("checkOut", CheckOut);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_guestControls>("guestControls", GuestControls);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_instantBook>("instantBook", InstantBook);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_preparationTime>("preparationTime", PreparationTime);
             writer.WriteAdditionalData(AdditionalData);

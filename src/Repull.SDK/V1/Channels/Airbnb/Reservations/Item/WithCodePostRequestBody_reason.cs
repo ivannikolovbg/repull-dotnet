@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Reservations.Item
 {
-    /// <summary>Required for `decline` and `cancel`; not accepted for `accept`. `decline` takes `dates_not_available`, `not_comfortable`, `listing_not_ready`, `different_dates_needed`, `spam` or `other`. `cancel` takes `calendar_conflict`, `maintenance_issue`, `unable_to_host` or `other`.</summary>
+    /// <summary>Required for `decline` and `cancel`; not accepted for `accept`. `decline` takes Airbnb&apos;s `dates_not_available`, `not_a_good_fit`, `waiting_for_better_reservation` or `not_comfortable`, or the older `listing_not_ready`, `different_dates_needed`, `spam` or `other` (sent as the nearest of Airbnb&apos;s). `cancel` takes `calendar_conflict`, `maintenance_issue`, `unable_to_host` or `other`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WithCodePostRequestBody_reason
     {
@@ -26,6 +26,14 @@ namespace Repull.SDK.V1.Channels.Airbnb.Reservations.Item
         [EnumMember(Value = "spam")]
         #pragma warning disable CS1591
         Spam,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "not_a_good_fit")]
+        #pragma warning disable CS1591
+        Not_a_good_fit,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "waiting_for_better_reservation")]
+        #pragma warning disable CS1591
+        Waiting_for_better_reservation,
         #pragma warning restore CS1591
         [EnumMember(Value = "calendar_conflict")]
         #pragma warning disable CS1591

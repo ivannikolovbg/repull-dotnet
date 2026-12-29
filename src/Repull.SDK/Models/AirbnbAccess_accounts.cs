@@ -43,6 +43,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("disconnectedAt"); }
             set { BackingStore?.Set("disconnectedAt", value); }
         }
+        /// <summary>Whether Airbnb lists this host as a Superhost on the listing. `null` when Airbnb did not say. Kept current on import, refresh and the listing webhook.</summary>
+        public bool? IsSuperhost
+        {
+            get { return BackingStore?.Get<bool?>("isSuperhost"); }
+            set { BackingStore?.Set("isSuperhost", value); }
+        }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,6 +105,7 @@ namespace Repull.SDK.Models
             {
                 { "account", n => { Account = n.GetStringValue(); } },
                 { "disconnectedAt", n => { DisconnectedAt = n.GetDateTimeOffsetValue(); } },
+                { "isSuperhost", n => { IsSuperhost = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "role", n => { Role = n.GetEnumValue<global::Repull.SDK.Models.AirbnbAccess_accounts_role>(); } },
                 { "state", n => { State = n.GetEnumValue<global::Repull.SDK.Models.AirbnbAccess_accounts_state>(); } },
@@ -113,6 +120,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("account", Account);
             writer.WriteDateTimeOffsetValue("disconnectedAt", DisconnectedAt);
+            writer.WriteBoolValue("isSuperhost", IsSuperhost);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Repull.SDK.Models.AirbnbAccess_accounts_role>("role", Role);
             writer.WriteEnumValue<global::Repull.SDK.Models.AirbnbAccess_accounts_state>("state", State);

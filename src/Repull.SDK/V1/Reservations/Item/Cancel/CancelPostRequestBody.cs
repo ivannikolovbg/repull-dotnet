@@ -21,6 +21,12 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>`true`: change nothing anywhere and answer what would happen — where it would be cancelled (or the refusal it would get), the policy and the payout at stake. `hostPenalty` is always `null` (Airbnb does not preview the host penalty).</summary>
+        public bool? DryRun
+        {
+            get { return BackingStore?.Get<bool?>("dryRun"); }
+            set { BackingStore?.Set("dryRun", value); }
+        }
         /// <summary>Why it was cancelled; recorded on the reservation (and in the PMS&apos;s notes).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -37,7 +43,13 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             set { BackingStore?.Set("reason", value); }
         }
 #endif
-        /// <summary>`repull`: cancel a channel booking (any channel connected directly: Airbnb, Booking.com, Vrbo, tiket.com and every other channel) in Repull only, while the channel processes the guest&apos;s cancellation. Its nights reopen on your other channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`).</summary>
+        /// <summary>Airbnb only: cancel this confirmed Airbnb booking **on Airbnb, as the host**, with Airbnb’s own reason. Airbnb’s host cancellation penalties apply — preview with `dryRun` first. Without it an Airbnb booking is refused with `409 reservation_owned_by_channel`, as before. Other channels: `422 channel_not_supported`. On a PMS or direct booking it is recorded as the reason.</summary>
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_reasonCode? ReasonCode
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_reasonCode?>("reasonCode"); }
+            set { BackingStore?.Set("reasonCode", value); }
+        }
+        /// <summary>`repull`: cancel a channel booking (any channel connected directly: Airbnb, Booking.com, Vrbo, tiket.com and every other channel) in Repull only, while the channel processes the guest&apos;s cancellation. Its nights reopen on your other channels; the booking stays on its channel until the channel cancels it. Leave it out to cancel where the booking lives (a channel booking is then refused with `409 reservation_owned_by_channel`). Not with `reasonCode`.</summary>
         public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope? Scope
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope?>("scope"); }
@@ -69,7 +81,9 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "dryRun", n => { DryRun = n.GetBoolValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
+                { "reasonCode", n => { ReasonCode = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_reasonCode>(); } },
                 { "scope", n => { Scope = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope>(); } },
             };
         }
@@ -80,7 +94,9 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("dryRun", DryRun);
             writer.WriteStringValue("reason", Reason);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_reasonCode>("reasonCode", ReasonCode);
             writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostRequestBody_scope>("scope", Scope);
             writer.WriteAdditionalData(AdditionalData);
         }

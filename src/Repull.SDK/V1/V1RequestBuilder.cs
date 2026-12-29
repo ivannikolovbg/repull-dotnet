@@ -17,6 +17,7 @@ using Repull.SDK.V1.Kv;
 using Repull.SDK.V1.Listings;
 using Repull.SDK.V1.Markets;
 using Repull.SDK.V1.Migrations;
+using Repull.SDK.V1.Pricing;
 using Repull.SDK.V1.Properties;
 using Repull.SDK.V1.Quotes;
 using Repull.SDK.V1.Reservations;
@@ -114,6 +115,11 @@ namespace Repull.SDK.V1
         public global::Repull.SDK.V1.Migrations.MigrationsRequestBuilder Migrations
         {
             get => new global::Repull.SDK.V1.Migrations.MigrationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The pricing property</summary>
+        public global::Repull.SDK.V1.Pricing.PricingRequestBuilder Pricing
+        {
+            get => new global::Repull.SDK.V1.Pricing.PricingRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The properties property</summary>
         public global::Repull.SDK.V1.Properties.PropertiesRequestBuilder Properties

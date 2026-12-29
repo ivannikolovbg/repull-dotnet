@@ -9,13 +9,31 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Update what kind of property this is, when the quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the host-only listing nickname. At least one field required. These are among the attributes Airbnb locks on established listings — see `blockedFields` on the response.
+    /// Update what kind of property this is, how many guests it sleeps and its bedrooms, beds and bathrooms, when the quiet hours are, how the guest gets in, the house manual, directions, Wi-Fi details or the host-only listing nickname. At least one field required. These are among the attributes Airbnb locks on established listings — see `blockedFields` on the response.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AirbnbListingDetailsWriteRequest : IBackedModel, IParsable
     {
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Number of bathrooms, in halves (1.5 = one full and one half bathroom). Read back as `bathrooms` (a string, e.g. `&quot;2.5&quot;`).</summary>
+        public double? Bathrooms
+        {
+            get { return BackingStore?.Get<double?>("bathrooms"); }
+            set { BackingStore?.Set("bathrooms", value); }
+        }
+        /// <summary>Number of bedrooms (0 for a studio). Read back as `bedrooms`.</summary>
+        public int? Bedrooms
+        {
+            get { return BackingStore?.Get<int?>("bedrooms"); }
+            set { BackingStore?.Set("bedrooms", value); }
+        }
+        /// <summary>Number of beds. Read back as `beds`.</summary>
+        public int? Beds
+        {
+            get { return BackingStore?.Get<int?>("beds"); }
+            set { BackingStore?.Set("beds", value); }
+        }
         /// <summary>How the guest lets themselves in — Airbnb&apos;s `check_in_option`. `instruction` is the arrival instructions the guest sees.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,6 +98,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listing_nickname", value); }
         }
 #endif
+        /// <summary>The most guests the place sleeps. Read back as `personCapacity`.</summary>
+        public int? PersonCapacity
+        {
+            get { return BackingStore?.Get<int?>("person_capacity"); }
+            set { BackingStore?.Set("person_capacity", value); }
+        }
         /// <summary>The specific type inside the group, e.g. `apartment`, `condominium`, `townhouse`, `guesthouse`. Airbnb validates it against the group, so send both when you are changing the kind of property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -181,10 +205,14 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "bathrooms", n => { Bathrooms = n.GetDoubleValue(); } },
+                { "bedrooms", n => { Bedrooms = n.GetIntValue(); } },
+                { "beds", n => { Beds = n.GetIntValue(); } },
                 { "check_in_option", n => { CheckInOption = n.GetObjectValue<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_check_in_option>(global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_check_in_option.CreateFromDiscriminatorValue); } },
                 { "directions", n => { Directions = n.GetStringValue(); } },
                 { "house_manual", n => { HouseManual = n.GetStringValue(); } },
                 { "listing_nickname", n => { ListingNickname = n.GetStringValue(); } },
+                { "person_capacity", n => { PersonCapacity = n.GetIntValue(); } },
                 { "property_type_category", n => { PropertyTypeCategory = n.GetStringValue(); } },
                 { "property_type_group", n => { PropertyTypeGroup = n.GetEnumValue<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_property_type_group>(); } },
                 { "quiet_hours", n => { QuietHours = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_quiet_hours>(global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_quiet_hours.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -200,10 +228,14 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("bathrooms", Bathrooms);
+            writer.WriteIntValue("bedrooms", Bedrooms);
+            writer.WriteIntValue("beds", Beds);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_check_in_option>("check_in_option", CheckInOption);
             writer.WriteStringValue("directions", Directions);
             writer.WriteStringValue("house_manual", HouseManual);
             writer.WriteStringValue("listing_nickname", ListingNickname);
+            writer.WriteIntValue("person_capacity", PersonCapacity);
             writer.WriteStringValue("property_type_category", PropertyTypeCategory);
             writer.WriteEnumValue<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_property_type_group>("property_type_group", PropertyTypeGroup);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbListingDetailsWriteRequest_quiet_hours>("quiet_hours", QuietHours);

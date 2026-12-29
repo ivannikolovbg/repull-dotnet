@@ -85,13 +85,13 @@ namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
             set { BackingStore?.Set("nonRefundable", value); }
         }
 #endif
-        /// <summary>The shortStayPolicy property</summary>
+        /// <summary>`limited` is CANCEL_FIRM_14 (Airbnb&apos;s Limited), `firm` CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD (Airbnb&apos;s Firm).</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Properties.Item.PropertiesPutResponse_property_attributes_cancellation_shortStayPolicy? ShortStayPolicy
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Properties.Item.PropertiesPutResponse_property_attributes_cancellation_shortStayPolicy?>("shortStayPolicy"); }
             set { BackingStore?.Set("shortStayPolicy", value); }
         }
-        /// <summary>Airbnb&apos;s own id, e.g. `CANCEL_FIRM_14`.</summary>
+        /// <summary>Airbnb&apos;s own id, e.g. `CANCEL_FIRM_14` (Limited).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ShortStayPolicyId

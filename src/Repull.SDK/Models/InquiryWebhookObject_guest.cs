@@ -54,6 +54,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("id", value); }
         }
 #endif
+        /// <summary>Airbnb inquiries only: the guest&apos;s Airbnb reputation. Airbnb gives it on a guest&apos;s reservations, not on inquiries, so it is known only for a guest who has booked (or requested to book) one of your listings before; otherwise `null`. Absent on other channels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.GuestReputation? Reputation
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation?>("reputation"); }
+            set { BackingStore?.Set("reputation", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.GuestReputation Reputation
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation>("reputation"); }
+            set { BackingStore?.Set("reputation", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.InquiryWebhookObject_guest"/> and sets the default values.
         /// </summary>
@@ -82,6 +98,7 @@ namespace Repull.SDK.Models
             {
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "reputation", n => { Reputation = n.GetObjectValue<global::Repull.SDK.Models.GuestReputation>(global::Repull.SDK.Models.GuestReputation.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -93,6 +110,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteStringValue("id", Id);
+            writer.WriteObjectValue<global::Repull.SDK.Models.GuestReputation>("reputation", Reputation);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

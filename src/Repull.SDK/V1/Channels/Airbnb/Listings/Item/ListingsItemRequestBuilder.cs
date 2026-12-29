@@ -220,7 +220,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.**`delete` here never touches Airbnb. Read this before you call it.**| | `action: &quot;delete&quot;` (this endpoint) | `action: &quot;unlist&quot;` (this endpoint) ||---|---|---|| What it changes | The Repull record | The live Airbnb listing || Calls Airbnb | **No. Never.** | Yes || The guest-facing listing | Stays live and keeps taking bookings | **Goes down** and stops taking bookings || Billing and plan limits | No longer billed, no longer counts toward the cap | Unchanged || API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still read and write it || Reverse it with | `PATCH /v1/listings/{id}` `{ &quot;active&quot;: true }` | `action: &quot;relist&quot;` || Data kept | Yes; activating imports anything missing, including the calendar | Yes |Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb listing** — the word `delete` on this route means &quot;deactivate the Repull record&quot; and nothing else.`delete` is idempotent. To take a listing off the market on every channel at once — Airbnb and Booking.com together — use `POST /v1/listings/{id}/offline`.`unlist` calls Airbnb and **takes the live listing down**: it is deactivated with a valid deactivation reason and then READ BACK, so &quot;Airbnb accepted the call but the listing is still live&quot; is reported as a failure rather than a success. Requires `airbnbConnectionId` — a listing can be connected to more than one Airbnb listing, and taking down the wrong one is not undoable through this API. `relist` puts it back up (re-enables sync and makes the listing available again); it does not push content.`relist` goes through the channel-publish billing gate and `unlist` does not, so on a workspace whose subscription has lapsed a listing can be taken down and not put back until billing is sorted out. That refusal comes back as `402` with the action that fixes it — never as an Airbnb error, because retrying and reconnecting Airbnb do nothing for it.`push` / `publish` push the listing&apos;s content to Airbnb via the same host-side sync orchestrator as `POST /v1/listings/{id}/publish/airbnb` — pass `airbnbConnectionId` to update an already-mapped Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist` when the listing is inactive. `delete` (deactivation) is always accepted.
+        /// Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.**`delete` here never touches Airbnb. Read this before you call it.**| | `action: &quot;delete&quot;` (this endpoint) | `action: &quot;unlist&quot;` (this endpoint) ||---|---|---|| What it changes | The Repull record | The live Airbnb listing || Calls Airbnb | **No. Never.** | Yes || The guest-facing listing | Stays live and keeps taking bookings | **Goes down** and stops taking bookings || Billing and plan limits | No longer billed, no longer counts toward the cap | Unchanged || API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still read and write it || Reverse it with | `PATCH /v1/listings/{id}` `{ &quot;active&quot;: true }` | `action: &quot;relist&quot;` || Data kept | Yes; activating imports anything missing, including the calendar | Yes |Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb listing** — the word `delete` on this route means &quot;deactivate the Repull record&quot; and nothing else.`delete` is idempotent. To take a listing off the market on every channel at once — Airbnb and Booking.com together — use `POST /v1/listings/{id}/offline`.`unlist` calls Airbnb and **takes the live listing down**: it is deactivated with a valid deactivation reason and then READ BACK, so &quot;Airbnb accepted the call but the listing is still live&quot; is reported as a failure rather than a success. Requires `airbnbConnectionId` — a listing can be connected to more than one Airbnb listing, and taking down the wrong one is not undoable through this API. `relist` puts it back up (re-enables sync and makes the listing available again); it does not push content.`relist` goes through the channel-publish billing gate and `unlist` does not, so on a workspace whose subscription has lapsed a listing can be taken down and not put back until billing is sorted out. That refusal comes back as `402` with the action that fixes it — never as an Airbnb error, because retrying and reconnecting Airbnb do nothing for it.`push` / `publish` push the listing&apos;s content to Airbnb via the same host-side sync orchestrator as `POST /v1/listings/{id}/publish/airbnb` — pass `airbnbConnectionId` to update an already-mapped Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.`set_sync_category` switches what Airbnb lets Repull manage on the listing: `{ &quot;action&quot;: &quot;set_sync_category&quot;, &quot;syncCategory&quot;: &quot;sync_all&quot; }` (content, rates and availability) or `&quot;sync_rates_and_availability&quot;` (rates and availability only; the host edits content on Airbnb). Airbnb may refuse `sync_rates_and_availability`: on a tested listing it answered `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and the listing kept its category; `sync_all` is the switch that works. `none` is not offered: it would stop API management of the listing. Repull sends the switch to Airbnb, reads the listing back, and returns and stores the category Airbnb reports, so `GET /v1/channels/airbnb/listings/{id}` shows it right away. If Airbnb accepts the call but the read-back still shows the old category, the answer is `422 airbnb_rejected`. `none` (disconnect) is not offered: a listing in `none` refuses every API write. `airbnbConnectionId` is optional (defaults to the primary connection). Needs a Full access Airbnb connection: Read only and Messaging &amp; reviews connections get `403 insufficient_access` and nothing is sent. Some listings accept only `sync_all`; Airbnb refusing the value is `422 airbnb_rejected` with its reason, and the listing keeps its category.Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist`/`set_sync_category` when the listing is inactive. `delete` (deactivation) is always accepted.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsItemRequestBuilder.ListingsPostResponse"/></returns>
         /// <param name="body">Body for `POST /v1/channels/airbnb/listings/{id}`.</param>
@@ -255,7 +255,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsItemRequestBuilder.ListingsPostResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsItemRequestBuilder.ListingsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.**`delete` here never touches Airbnb. Read this before you call it.**| | `action: &quot;delete&quot;` (this endpoint) | `action: &quot;unlist&quot;` (this endpoint) ||---|---|---|| What it changes | The Repull record | The live Airbnb listing || Calls Airbnb | **No. Never.** | Yes || The guest-facing listing | Stays live and keeps taking bookings | **Goes down** and stops taking bookings || Billing and plan limits | No longer billed, no longer counts toward the cap | Unchanged || API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still read and write it || Reverse it with | `PATCH /v1/listings/{id}` `{ &quot;active&quot;: true }` | `action: &quot;relist&quot;` || Data kept | Yes; activating imports anything missing, including the calendar | Yes |Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb listing** — the word `delete` on this route means &quot;deactivate the Repull record&quot; and nothing else.`delete` is idempotent. To take a listing off the market on every channel at once — Airbnb and Booking.com together — use `POST /v1/listings/{id}/offline`.`unlist` calls Airbnb and **takes the live listing down**: it is deactivated with a valid deactivation reason and then READ BACK, so &quot;Airbnb accepted the call but the listing is still live&quot; is reported as a failure rather than a success. Requires `airbnbConnectionId` — a listing can be connected to more than one Airbnb listing, and taking down the wrong one is not undoable through this API. `relist` puts it back up (re-enables sync and makes the listing available again); it does not push content.`relist` goes through the channel-publish billing gate and `unlist` does not, so on a workspace whose subscription has lapsed a listing can be taken down and not put back until billing is sorted out. That refusal comes back as `402` with the action that fixes it — never as an Airbnb error, because retrying and reconnecting Airbnb do nothing for it.`push` / `publish` push the listing&apos;s content to Airbnb via the same host-side sync orchestrator as `POST /v1/listings/{id}/publish/airbnb` — pass `airbnbConnectionId` to update an already-mapped Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist` when the listing is inactive. `delete` (deactivation) is always accepted.
+        /// Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.**`delete` here never touches Airbnb. Read this before you call it.**| | `action: &quot;delete&quot;` (this endpoint) | `action: &quot;unlist&quot;` (this endpoint) ||---|---|---|| What it changes | The Repull record | The live Airbnb listing || Calls Airbnb | **No. Never.** | Yes || The guest-facing listing | Stays live and keeps taking bookings | **Goes down** and stops taking bookings || Billing and plan limits | No longer billed, no longer counts toward the cap | Unchanged || API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still read and write it || Reverse it with | `PATCH /v1/listings/{id}` `{ &quot;active&quot;: true }` | `action: &quot;relist&quot;` || Data kept | Yes; activating imports anything missing, including the calendar | Yes |Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb listing** — the word `delete` on this route means &quot;deactivate the Repull record&quot; and nothing else.`delete` is idempotent. To take a listing off the market on every channel at once — Airbnb and Booking.com together — use `POST /v1/listings/{id}/offline`.`unlist` calls Airbnb and **takes the live listing down**: it is deactivated with a valid deactivation reason and then READ BACK, so &quot;Airbnb accepted the call but the listing is still live&quot; is reported as a failure rather than a success. Requires `airbnbConnectionId` — a listing can be connected to more than one Airbnb listing, and taking down the wrong one is not undoable through this API. `relist` puts it back up (re-enables sync and makes the listing available again); it does not push content.`relist` goes through the channel-publish billing gate and `unlist` does not, so on a workspace whose subscription has lapsed a listing can be taken down and not put back until billing is sorted out. That refusal comes back as `402` with the action that fixes it — never as an Airbnb error, because retrying and reconnecting Airbnb do nothing for it.`push` / `publish` push the listing&apos;s content to Airbnb via the same host-side sync orchestrator as `POST /v1/listings/{id}/publish/airbnb` — pass `airbnbConnectionId` to update an already-mapped Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.`set_sync_category` switches what Airbnb lets Repull manage on the listing: `{ &quot;action&quot;: &quot;set_sync_category&quot;, &quot;syncCategory&quot;: &quot;sync_all&quot; }` (content, rates and availability) or `&quot;sync_rates_and_availability&quot;` (rates and availability only; the host edits content on Airbnb). Airbnb may refuse `sync_rates_and_availability`: on a tested listing it answered `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and the listing kept its category; `sync_all` is the switch that works. `none` is not offered: it would stop API management of the listing. Repull sends the switch to Airbnb, reads the listing back, and returns and stores the category Airbnb reports, so `GET /v1/channels/airbnb/listings/{id}` shows it right away. If Airbnb accepts the call but the read-back still shows the old category, the answer is `422 airbnb_rejected`. `none` (disconnect) is not offered: a listing in `none` refuses every API write. `airbnbConnectionId` is optional (defaults to the primary connection). Needs a Full access Airbnb connection: Read only and Messaging &amp; reviews connections get `403 insufficient_access` and nothing is sent. Some listings accept only `sync_all`; Airbnb refusing the value is `422 airbnb_rejected` with its reason, and the listing keeps its category.Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist`/`set_sync_category` when the listing is inactive. `delete` (deactivation) is always accepted.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsItemRequestBuilder.ListingsResponse"/></returns>
         /// <param name="body">Body for `POST /v1/channels/airbnb/listings/{id}`.</param>
@@ -310,7 +310,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
             return requestInfo;
         }
         /// <summary>
-        /// Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.**`delete` here never touches Airbnb. Read this before you call it.**| | `action: &quot;delete&quot;` (this endpoint) | `action: &quot;unlist&quot;` (this endpoint) ||---|---|---|| What it changes | The Repull record | The live Airbnb listing || Calls Airbnb | **No. Never.** | Yes || The guest-facing listing | Stays live and keeps taking bookings | **Goes down** and stops taking bookings || Billing and plan limits | No longer billed, no longer counts toward the cap | Unchanged || API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still read and write it || Reverse it with | `PATCH /v1/listings/{id}` `{ &quot;active&quot;: true }` | `action: &quot;relist&quot;` || Data kept | Yes; activating imports anything missing, including the calendar | Yes |Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb listing** — the word `delete` on this route means &quot;deactivate the Repull record&quot; and nothing else.`delete` is idempotent. To take a listing off the market on every channel at once — Airbnb and Booking.com together — use `POST /v1/listings/{id}/offline`.`unlist` calls Airbnb and **takes the live listing down**: it is deactivated with a valid deactivation reason and then READ BACK, so &quot;Airbnb accepted the call but the listing is still live&quot; is reported as a failure rather than a success. Requires `airbnbConnectionId` — a listing can be connected to more than one Airbnb listing, and taking down the wrong one is not undoable through this API. `relist` puts it back up (re-enables sync and makes the listing available again); it does not push content.`relist` goes through the channel-publish billing gate and `unlist` does not, so on a workspace whose subscription has lapsed a listing can be taken down and not put back until billing is sorted out. That refusal comes back as `402` with the action that fixes it — never as an Airbnb error, because retrying and reconnecting Airbnb do nothing for it.`push` / `publish` push the listing&apos;s content to Airbnb via the same host-side sync orchestrator as `POST /v1/listings/{id}/publish/airbnb` — pass `airbnbConnectionId` to update an already-mapped Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist` when the listing is inactive. `delete` (deactivation) is always accepted.
+        /// Apply a state action to a listing by id. The path `id` is the canonical Repull listing id.**`delete` here never touches Airbnb. Read this before you call it.**| | `action: &quot;delete&quot;` (this endpoint) | `action: &quot;unlist&quot;` (this endpoint) ||---|---|---|| What it changes | The Repull record | The live Airbnb listing || Calls Airbnb | **No. Never.** | Yes || The guest-facing listing | Stays live and keeps taking bookings | **Goes down** and stops taking bookings || Billing and plan limits | No longer billed, no longer counts toward the cap | Unchanged || API access to the listing | `403 listing_inactive` until reactivated | Unchanged — you can still read and write it || Reverse it with | `PATCH /v1/listings/{id}` `{ &quot;active&quot;: true }` | `action: &quot;relist&quot;` || Data kept | Yes; activating imports anything missing, including the calendar | Yes |Neither one deletes anything on Airbnb. **There is no endpoint on this API that deletes an Airbnb listing** — the word `delete` on this route means &quot;deactivate the Repull record&quot; and nothing else.`delete` is idempotent. To take a listing off the market on every channel at once — Airbnb and Booking.com together — use `POST /v1/listings/{id}/offline`.`unlist` calls Airbnb and **takes the live listing down**: it is deactivated with a valid deactivation reason and then READ BACK, so &quot;Airbnb accepted the call but the listing is still live&quot; is reported as a failure rather than a success. Requires `airbnbConnectionId` — a listing can be connected to more than one Airbnb listing, and taking down the wrong one is not undoable through this API. `relist` puts it back up (re-enables sync and makes the listing available again); it does not push content.`relist` goes through the channel-publish billing gate and `unlist` does not, so on a workspace whose subscription has lapsed a listing can be taken down and not put back until billing is sorted out. That refusal comes back as `402` with the action that fixes it — never as an Airbnb error, because retrying and reconnecting Airbnb do nothing for it.`push` / `publish` push the listing&apos;s content to Airbnb via the same host-side sync orchestrator as `POST /v1/listings/{id}/publish/airbnb` — pass `airbnbConnectionId` to update an already-mapped Airbnb listing, or `hostId` to create + publish a new one under that host. `force` re-pushes every field, ignoring dirty-field tracking. The result is per-section: see `AirbnbPublishResult`.`set_sync_category` switches what Airbnb lets Repull manage on the listing: `{ &quot;action&quot;: &quot;set_sync_category&quot;, &quot;syncCategory&quot;: &quot;sync_all&quot; }` (content, rates and availability) or `&quot;sync_rates_and_availability&quot;` (rates and availability only; the host edits content on Airbnb). Airbnb may refuse `sync_rates_and_availability`: on a tested listing it answered `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and the listing kept its category; `sync_all` is the switch that works. `none` is not offered: it would stop API management of the listing. Repull sends the switch to Airbnb, reads the listing back, and returns and stores the category Airbnb reports, so `GET /v1/channels/airbnb/listings/{id}` shows it right away. If Airbnb accepts the call but the read-back still shows the old category, the answer is `422 airbnb_rejected`. `none` (disconnect) is not offered: a listing in `none` refuses every API write. `airbnbConnectionId` is optional (defaults to the primary connection). Needs a Full access Airbnb connection: Read only and Messaging &amp; reviews connections get `403 insufficient_access` and nothing is sent. Some listings accept only `sync_all`; Airbnb refusing the value is `422 airbnb_rejected` with its reason, and the listing keeps its category.Any other action (e.g. `pull`) returns a structured 422 naming the supported actions.Returns `403 listing_inactive` for `push`/`publish`/`unlist`/`relist`/`set_sync_category` when the listing is inactive. `delete` (deactivation) is always accepted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Body for `POST /v1/channels/airbnb/listings/{id}`.</param>
@@ -374,7 +374,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
         {
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AirbnbListingLifecycleResponse"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember1"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember2"/>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AirbnbListingLifecycleResponse"/>, <see cref="global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember1"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember2"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ListingsPostResponse : IBackedModel, IComposedTypeWrapper, IParsable
@@ -393,6 +393,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
             {
                 get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbListingLifecycleResponse>("AirbnbListingLifecycleResponse"); }
                 set { BackingStore?.Set("AirbnbListingLifecycleResponse", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse? AirbnbSyncCategorySwitchResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse?>("AirbnbSyncCategorySwitchResponse"); }
+                set { BackingStore?.Set("AirbnbSyncCategorySwitchResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse AirbnbSyncCategorySwitchResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse>("AirbnbSyncCategorySwitchResponse"); }
+                set { BackingStore?.Set("AirbnbSyncCategorySwitchResponse", value); }
             }
 #endif
             /// <summary>Stores model information.</summary>
@@ -450,6 +466,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
                 {
                     result.AirbnbListingLifecycleResponse = new global::Repull.SDK.Models.AirbnbListingLifecycleResponse();
                 }
+                else if("AirbnbSyncCategorySwitchResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.AirbnbSyncCategorySwitchResponse = new global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse();
+                }
                 return result;
             }
             /// <summary>
@@ -461,6 +481,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
                 if(AirbnbListingLifecycleResponse != null)
                 {
                     return AirbnbListingLifecycleResponse.GetFieldDeserializers();
+                }
+                else if(AirbnbSyncCategorySwitchResponse != null)
+                {
+                    return AirbnbSyncCategorySwitchResponse.GetFieldDeserializers();
                 }
                 else if(ListingsPostResponseMember1 != null)
                 {
@@ -483,6 +507,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
                 {
                     writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbListingLifecycleResponse>(null, AirbnbListingLifecycleResponse);
                 }
+                else if(AirbnbSyncCategorySwitchResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse>(null, AirbnbSyncCategorySwitchResponse);
+                }
                 else if(ListingsPostResponseMember1 != null)
                 {
                     writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember1>(null, ListingsPostResponseMember1);
@@ -494,7 +522,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
             }
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AirbnbListingLifecycleResponse"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember1"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember2"/>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.AirbnbListingLifecycleResponse"/>, <see cref="global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember1"/>, <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.ListingsPostResponseMember2"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ListingsResponse : IBackedModel, IComposedTypeWrapper, IParsable
@@ -513,6 +541,22 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
             {
                 get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbListingLifecycleResponse>("AirbnbListingLifecycleResponse"); }
                 set { BackingStore?.Set("AirbnbListingLifecycleResponse", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse? AirbnbSyncCategorySwitchResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse?>("AirbnbSyncCategorySwitchResponse"); }
+                set { BackingStore?.Set("AirbnbSyncCategorySwitchResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse AirbnbSyncCategorySwitchResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse>("AirbnbSyncCategorySwitchResponse"); }
+                set { BackingStore?.Set("AirbnbSyncCategorySwitchResponse", value); }
             }
 #endif
             /// <summary>Stores model information.</summary>
@@ -570,6 +614,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
                 {
                     result.AirbnbListingLifecycleResponse = new global::Repull.SDK.Models.AirbnbListingLifecycleResponse();
                 }
+                else if("AirbnbSyncCategorySwitchResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.AirbnbSyncCategorySwitchResponse = new global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse();
+                }
                 return result;
             }
             /// <summary>
@@ -581,6 +629,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
                 if(AirbnbListingLifecycleResponse != null)
                 {
                     return AirbnbListingLifecycleResponse.GetFieldDeserializers();
+                }
+                else if(AirbnbSyncCategorySwitchResponse != null)
+                {
+                    return AirbnbSyncCategorySwitchResponse.GetFieldDeserializers();
                 }
                 else if(ListingsPostResponseMember1 != null)
                 {
@@ -602,6 +654,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item
                 if(AirbnbListingLifecycleResponse != null)
                 {
                     writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbListingLifecycleResponse>(null, AirbnbListingLifecycleResponse);
+                }
+                else if(AirbnbSyncCategorySwitchResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbSyncCategorySwitchResponse>(null, AirbnbSyncCategorySwitchResponse);
                 }
                 else if(ListingsPostResponseMember1 != null)
                 {

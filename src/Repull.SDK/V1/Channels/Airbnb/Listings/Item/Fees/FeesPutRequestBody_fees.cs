@@ -10,22 +10,16 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class FeesPutRequestBody_fees : IAdditionalDataHolder, IBackedModel, IParsable
+    public partial class FeesPutRequestBody_fees : IBackedModel, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData
-        {
-            get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
-            set { BackingStore.Set("AdditionalData", value); }
-        }
-        /// <summary>The amount property</summary>
+        /// <summary>Airbnb&apos;s units, unchanged by Repull: with `amountType` / `amount_type` `flat` the amount is in **micro-units of the listing currency** (amount × 1,000,000, so `180000000` is 180.00 in `listingCurrency`); with `percent` it is a whole percent (`10` = 10%). `null` removes the fee.</summary>
         public double? Amount
         {
             get { return BackingStore?.Get<double?>("amount"); }
             set { BackingStore?.Set("amount", value); }
         }
-        /// <summary>The amount_type property</summary>
+        /// <summary>Kept from the stored fee when left out; `flat` for a new one.</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutRequestBody_fees_amount_type? AmountType
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutRequestBody_fees_amount_type?>("amount_type"); }
@@ -73,7 +67,6 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
         public FeesPutRequestBody_fees()
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
-            AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -114,7 +107,6 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
             writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutRequestBody_fees_charge_type>("charge_type", ChargeType);
             writer.WriteStringValue("fee_type", FeeType);
             writer.WriteBoolValue("offline", Offline);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

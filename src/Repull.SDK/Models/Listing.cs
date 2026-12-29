@@ -52,6 +52,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("airbnbAccess", value); }
         }
 #endif
+        /// <summary>Airbnb listings: Guest Favorite, quality score and Superhost. Absent on a listing with no Airbnb connection.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AirbnbListingStanding? AirbnbStanding
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbListingStanding?>("airbnbStanding"); }
+            set { BackingStore?.Set("airbnbStanding", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AirbnbListingStanding AirbnbStanding
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbListingStanding>("airbnbStanding"); }
+            set { BackingStore?.Set("airbnbStanding", value); }
+        }
+#endif
         /// <summary>Amenity rows for the listing. **Only present when the caller passes `?include=amenities`.** Empty array (`[]`) when the listing has no amenity rows.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -464,6 +480,7 @@ namespace Repull.SDK.Models
             {
                 { "address", n => { Address = n.GetObjectValue<global::Repull.SDK.Models.Listing_address>(global::Repull.SDK.Models.Listing_address.CreateFromDiscriminatorValue); } },
                 { "airbnbAccess", n => { AirbnbAccess = n.GetObjectValue<global::Repull.SDK.Models.AirbnbAccess>(global::Repull.SDK.Models.AirbnbAccess.CreateFromDiscriminatorValue); } },
+                { "airbnbStanding", n => { AirbnbStanding = n.GetObjectValue<global::Repull.SDK.Models.AirbnbListingStanding>(global::Repull.SDK.Models.AirbnbListingStanding.CreateFromDiscriminatorValue); } },
                 { "amenities", n => { Amenities = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingAmenity>(global::Repull.SDK.Models.ListingAmenity.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::Repull.SDK.Models.Listing_capabilities>(global::Repull.SDK.Models.Listing_capabilities.CreateFromDiscriminatorValue); } },
                 { "channels", n => { Channels = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ListingChannel>(global::Repull.SDK.Models.ListingChannel.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -502,6 +519,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Repull.SDK.Models.Listing_address>("address", Address);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbAccess>("airbnbAccess", AirbnbAccess);
+            writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbListingStanding>("airbnbStanding", AirbnbStanding);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingAmenity>("amenities", Amenities);
             writer.WriteObjectValue<global::Repull.SDK.Models.Listing_capabilities>("capabilities", Capabilities);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ListingChannel>("channels", Channels);

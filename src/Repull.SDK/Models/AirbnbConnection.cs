@@ -106,6 +106,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("airbnbPropertyId", value); }
         }
 #endif
+        /// <summary>This Airbnb listing&apos;s Guest Favorite badge, quality score and Superhost flag. `null` when the listing has not synced yet.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.AirbnbListingStanding? AirbnbStanding
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbListingStanding?>("airbnbStanding"); }
+            set { BackingStore?.Set("airbnbStanding", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.AirbnbListingStanding AirbnbStanding
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbListingStanding>("airbnbStanding"); }
+            set { BackingStore?.Set("airbnbStanding", value); }
+        }
+#endif
         /// <summary>Present only when `?include=amenities` is passed. Sourced from the local `listings_airbnb_amenities` cache (populated by the Airbnb sync worker). Returns `null` when the cache is empty for this connection — see the top-level `dataFreshness` envelope to disambiguate &quot;never synced&quot; vs &quot;host disconnected&quot; vs &quot;fresh and genuinely empty&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -266,6 +282,7 @@ namespace Repull.SDK.Models
                 { "active", n => { Active = n.GetBoolValue(); } },
                 { "airbnbId", n => { AirbnbId = n.GetStringValue(); } },
                 { "airbnbPropertyId", n => { AirbnbPropertyId = n.GetStringValue(); } },
+                { "airbnbStanding", n => { AirbnbStanding = n.GetObjectValue<global::Repull.SDK.Models.AirbnbListingStanding>(global::Repull.SDK.Models.AirbnbListingStanding.CreateFromDiscriminatorValue); } },
                 { "amenities", n => { Amenities = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbConnection_amenities>(global::Repull.SDK.Models.AirbnbConnection_amenities.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "hostId", n => { HostId = n.GetStringValue(); } },
@@ -292,6 +309,7 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("active", Active);
             writer.WriteStringValue("airbnbId", AirbnbId);
             writer.WriteStringValue("airbnbPropertyId", AirbnbPropertyId);
+            writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbListingStanding>("airbnbStanding", AirbnbStanding);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.AirbnbConnection_amenities>("amenities", Amenities);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("hostId", HostId);

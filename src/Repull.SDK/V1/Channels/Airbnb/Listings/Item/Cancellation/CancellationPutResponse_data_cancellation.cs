@@ -21,7 +21,23 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Airbnb&apos;s long-term-stay policy id (28+ nights).</summary>
+        /// <summary>The policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with `422`. `null` until the listing is next synced after this field shipped (Dec 2026); the write still checks with Airbnb live.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_eligiblePolicies>? EligiblePolicies
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_eligiblePolicies>?>("eligiblePolicies"); }
+            set { BackingStore?.Set("eligiblePolicies", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_eligiblePolicies> EligiblePolicies
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_eligiblePolicies>>("eligiblePolicies"); }
+            set { BackingStore?.Set("eligiblePolicies", value); }
+        }
+#endif
+        /// <summary>Airbnb&apos;s long-term-stay policy id, for stays of 28+ nights: `CANCEL_LONG_TERM_FAIR` or `CANCEL_LONG_TERM_WITH_GRACE_PERIOD`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LongStayPolicy
@@ -53,12 +69,28 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
             set { BackingStore?.Set("nonRefundable", value); }
         }
 #endif
-        /// <summary>Policy for stays under 28 nights.</summary>
+        /// <summary>Policy for stays under 28 nights, by Repull&apos;s short name: `flexible` (CANCEL_FLEXIBLE), `moderate` (CANCEL_MODERATE), `limited` (CANCEL_FIRM_14, Airbnb&apos;s Limited), `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD, Airbnb&apos;s Firm), `strict` (CANCEL_STRICT_14_WITH_GRACE_PERIOD) and `super_strict` (CANCEL_SUPER_STRICT_30/60) — the last two only where already in use. `null` for an id Repull has no name for; `shortStayPolicyId` still carries it.</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_shortStayPolicy? ShortStayPolicy
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_shortStayPolicy?>("shortStayPolicy"); }
             set { BackingStore?.Set("shortStayPolicy", value); }
         }
+        /// <summary>Airbnb&apos;s id for the short-stay policy.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ShortStayPolicyId
+        {
+            get { return BackingStore?.Get<string?>("shortStayPolicyId"); }
+            set { BackingStore?.Set("shortStayPolicyId", value); }
+        }
+#nullable restore
+#else
+        public string ShortStayPolicyId
+        {
+            get { return BackingStore?.Get<string>("shortStayPolicyId"); }
+            set { BackingStore?.Set("shortStayPolicyId", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation"/> and sets the default values.
         /// </summary>
@@ -85,9 +117,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "eligiblePolicies", n => { EligiblePolicies = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_eligiblePolicies>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_eligiblePolicies.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "longStayPolicy", n => { LongStayPolicy = n.GetStringValue(); } },
                 { "nonRefundable", n => { NonRefundable = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_nonRefundable>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_nonRefundable.CreateFromDiscriminatorValue); } },
                 { "shortStayPolicy", n => { ShortStayPolicy = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_shortStayPolicy>(); } },
+                { "shortStayPolicyId", n => { ShortStayPolicyId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -97,9 +131,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_eligiblePolicies>("eligiblePolicies", EligiblePolicies);
             writer.WriteStringValue("longStayPolicy", LongStayPolicy);
             writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_nonRefundable>("nonRefundable", NonRefundable);
             writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation.CancellationPutResponse_data_cancellation_shortStayPolicy>("shortStayPolicy", ShortStayPolicy);
+            writer.WriteStringValue("shortStayPolicyId", ShortStayPolicyId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

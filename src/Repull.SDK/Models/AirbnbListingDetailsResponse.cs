@@ -72,6 +72,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("hasAvailability"); }
             set { BackingStore?.Set("hasAvailability", value); }
         }
+        /// <summary>The house manual guests get after booking. Set it with `PUT …/details` and `house_manual`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? HouseManual
+        {
+            get { return BackingStore?.Get<string?>("houseManual"); }
+            set { BackingStore?.Set("houseManual", value); }
+        }
+#nullable restore
+#else
+        public string HouseManual
+        {
+            get { return BackingStore?.Get<string>("houseManual"); }
+            set { BackingStore?.Set("houseManual", value); }
+        }
+#endif
         /// <summary>The listingAirbnbId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -196,6 +212,38 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("updatedAt"); }
             set { BackingStore?.Set("updatedAt", value); }
         }
+        /// <summary>The Wi-Fi network name guests see. Set it with `PUT …/details` and `wifi_network`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WifiNetwork
+        {
+            get { return BackingStore?.Get<string?>("wifiNetwork"); }
+            set { BackingStore?.Set("wifiNetwork", value); }
+        }
+#nullable restore
+#else
+        public string WifiNetwork
+        {
+            get { return BackingStore?.Get<string>("wifiNetwork"); }
+            set { BackingStore?.Set("wifiNetwork", value); }
+        }
+#endif
+        /// <summary>The Wi-Fi password guests see. Set it with `PUT …/details` and `wifi_password`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WifiPassword
+        {
+            get { return BackingStore?.Get<string?>("wifiPassword"); }
+            set { BackingStore?.Set("wifiPassword", value); }
+        }
+#nullable restore
+#else
+        public string WifiPassword
+        {
+            get { return BackingStore?.Get<string>("wifiPassword"); }
+            set { BackingStore?.Set("wifiPassword", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.AirbnbListingDetailsResponse"/> and sets the default values.
         /// </summary>
@@ -227,6 +275,7 @@ namespace Repull.SDK.Models
                 { "beds", n => { Beds = n.GetIntValue(); } },
                 { "checkInOption", n => { CheckInOption = n.GetObjectValue<global::Repull.SDK.Models.AirbnbListingDetailsResponse_checkInOption>(global::Repull.SDK.Models.AirbnbListingDetailsResponse_checkInOption.CreateFromDiscriminatorValue); } },
                 { "hasAvailability", n => { HasAvailability = n.GetBoolValue(); } },
+                { "houseManual", n => { HouseManual = n.GetStringValue(); } },
                 { "listingAirbnbId", n => { ListingAirbnbId = n.GetStringValue(); } },
                 { "listingNickname", n => { ListingNickname = n.GetStringValue(); } },
                 { "lockedFields", n => { LockedFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -236,6 +285,8 @@ namespace Repull.SDK.Models
                 { "propertyTypeGroup", n => { PropertyTypeGroup = n.GetStringValue(); } },
                 { "roomTypeCategory", n => { RoomTypeCategory = n.GetStringValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
+                { "wifiNetwork", n => { WifiNetwork = n.GetStringValue(); } },
+                { "wifiPassword", n => { WifiPassword = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -250,6 +301,7 @@ namespace Repull.SDK.Models
             writer.WriteIntValue("beds", Beds);
             writer.WriteObjectValue<global::Repull.SDK.Models.AirbnbListingDetailsResponse_checkInOption>("checkInOption", CheckInOption);
             writer.WriteBoolValue("hasAvailability", HasAvailability);
+            writer.WriteStringValue("houseManual", HouseManual);
             writer.WriteStringValue("listingAirbnbId", ListingAirbnbId);
             writer.WriteStringValue("listingNickname", ListingNickname);
             writer.WriteCollectionOfPrimitiveValues<string>("lockedFields", LockedFields);
@@ -259,6 +311,8 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("propertyTypeGroup", PropertyTypeGroup);
             writer.WriteStringValue("roomTypeCategory", RoomTypeCategory);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
+            writer.WriteStringValue("wifiNetwork", WifiNetwork);
+            writer.WriteStringValue("wifiPassword", WifiPassword);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

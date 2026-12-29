@@ -3,13 +3,21 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Reservations.Item.Decline
 {
-    /// <summary>Airbnb’s decline reason, verbatim. `dates_not_available` — the dates are taken; `not_comfortable` — you are not comfortable with the booking; `listing_not_ready` — the listing cannot be booked right now; `different_dates_needed` — you want different dates; `spam` — the request is spam; `other` — anything else (explain in `message`).On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.</summary>
+    /// <summary>Why you decline. Airbnb’s own reasons: `dates_not_available` — the dates are taken; `not_a_good_fit` — the booking is not a good fit; `waiting_for_better_reservation` — you are holding the dates for a better booking; `not_comfortable` — you are not comfortable with the booking.Older values, still accepted: on Airbnb each is sent as the nearest of Airbnb’s reasons — `listing_not_ready` and `different_dates_needed` → `dates_not_available`; `spam` → `not_comfortable`; `other` → `not_a_good_fit`.On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `not_a_good_fit`, `waiting_for_better_reservation` and `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.On Vrbo only `dates_not_available` has a counterpart (Vrbo’s “dates unavailable”).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum DeclinePostRequestBody_reason
     {
         [EnumMember(Value = "dates_not_available")]
         #pragma warning disable CS1591
         Dates_not_available,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "not_a_good_fit")]
+        #pragma warning disable CS1591
+        Not_a_good_fit,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "waiting_for_better_reservation")]
+        #pragma warning disable CS1591
+        Waiting_for_better_reservation,
         #pragma warning restore CS1591
         [EnumMember(Value = "not_comfortable")]
         #pragma warning disable CS1591

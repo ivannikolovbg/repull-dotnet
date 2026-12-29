@@ -21,20 +21,36 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Airbnb&apos;s pricing settings after the write.</summary>
+        /// <summary>The listing&apos;s fees as Airbnb holds them after the write (read back from Airbnb).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data? Data
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_fees>? Fees
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data?>("data"); }
-            set { BackingStore?.Set("data", value); }
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_fees>?>("fees"); }
+            set { BackingStore?.Set("fees", value); }
         }
 #nullable restore
 #else
-        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data Data
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_fees> Fees
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data>("data"); }
-            set { BackingStore?.Set("data", value); }
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_fees>>("fees"); }
+            set { BackingStore?.Set("fees", value); }
+        }
+#endif
+        /// <summary>The listingId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ListingId
+        {
+            get { return BackingStore?.Get<string?>("listingId"); }
+            set { BackingStore?.Set("listingId", value); }
+        }
+#nullable restore
+#else
+        public string ListingId
+        {
+            get { return BackingStore?.Get<string>("listingId"); }
+            set { BackingStore?.Set("listingId", value); }
         }
 #endif
         /// <summary>
@@ -63,7 +79,8 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data.CreateFromDiscriminatorValue); } },
+                { "fees", n => { Fees = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_fees>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_fees.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "listingId", n => { ListingId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -73,7 +90,8 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_fees>("fees", Fees);
+            writer.WriteStringValue("listingId", ListingId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

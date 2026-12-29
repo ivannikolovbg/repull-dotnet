@@ -6,13 +6,13 @@ using Microsoft.Kiota.Abstractions.Store;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
+namespace Repull.SDK.V1.Pricing.SeasonalRuleGroups.Item
 {
     /// <summary>
-    /// Airbnb&apos;s pricing settings after the write.
+    /// Airbnb&apos;s answer as Airbnb returns it, keys camelCased.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class FeesPutResponse_data : IAdditionalDataHolder, IBackedModel, IParsable
+    public partial class SeasonalRuleGroupsGetResponse_data : IAdditionalDataHolder, IBackedModel, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
@@ -23,9 +23,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Repull.SDK.V1.Pricing.SeasonalRuleGroups.Item.SeasonalRuleGroupsGetResponse_data"/> and sets the default values.
         /// </summary>
-        public FeesPutResponse_data()
+        public SeasonalRuleGroupsGetResponse_data()
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
             AdditionalData = new Dictionary<string, object>();
@@ -33,12 +33,12 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Pricing.SeasonalRuleGroups.Item.SeasonalRuleGroupsGetResponse_data"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Repull.SDK.V1.Pricing.SeasonalRuleGroups.Item.SeasonalRuleGroupsGetResponse_data CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesPutResponse_data();
+            return new global::Repull.SDK.V1.Pricing.SeasonalRuleGroups.Item.SeasonalRuleGroupsGetResponse_data();
         }
         /// <summary>
         /// The deserialization information for the current model

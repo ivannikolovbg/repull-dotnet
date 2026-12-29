@@ -142,6 +142,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("newGuestCount"); }
             set { BackingStore?.Set("newGuestCount", value); }
         }
+        /// <summary>Your payout if you accept, in the listing&apos;s currency — from Airbnb&apos;s pricing snapshot of this alteration (an ALTERATION snapshot without a version: not applied yet). Set while the alteration is pending; `null` once Airbnb has settled it, or when Airbnb states none. Compare it with `originalHostPayout` before accepting.</summary>
+        public double? NewHostPayout
+        {
+            get { return BackingStore?.Get<double?>("newHostPayout"); }
+            set { BackingStore?.Set("newHostPayout", value); }
+        }
         /// <summary>Repull listing id the alteration moves the reservation to — a **listing transfer**. `null` when the alteration does not change the listing, which is the usual case. Compare it with the reservation&apos;s current `listingId` to render the move. Like every id on this API it is a string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -207,6 +213,12 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<int?>("originalGuestCount"); }
             set { BackingStore?.Set("originalGuestCount", value); }
+        }
+        /// <summary>Your payout on the reservation as it stands, in the listing&apos;s currency — from Airbnb&apos;s pricing snapshot of the booking (the highest version). Set on a pending alteration; `null` when Airbnb&apos;s snapshots do not state it.</summary>
+        public double? OriginalHostPayout
+        {
+            get { return BackingStore?.Get<double?>("originalHostPayout"); }
+            set { BackingStore?.Set("originalHostPayout", value); }
         }
         /// <summary>Total price (decimal string) BEFORE the proposed change.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -330,12 +342,14 @@ namespace Repull.SDK.Models
                 { "newCheckIn", n => { NewCheckIn = n.GetDateTimeOffsetValue(); } },
                 { "newCheckOut", n => { NewCheckOut = n.GetDateTimeOffsetValue(); } },
                 { "newGuestCount", n => { NewGuestCount = n.GetIntValue(); } },
+                { "newHostPayout", n => { NewHostPayout = n.GetDoubleValue(); } },
                 { "newListingId", n => { NewListingId = n.GetStringValue(); } },
                 { "newTotalPrice", n => { NewTotalPrice = n.GetStringValue(); } },
                 { "notes", n => { Notes = n.GetStringValue(); } },
                 { "originalCheckIn", n => { OriginalCheckIn = n.GetDateTimeOffsetValue(); } },
                 { "originalCheckOut", n => { OriginalCheckOut = n.GetDateTimeOffsetValue(); } },
                 { "originalGuestCount", n => { OriginalGuestCount = n.GetIntValue(); } },
+                { "originalHostPayout", n => { OriginalHostPayout = n.GetDoubleValue(); } },
                 { "originalTotalPrice", n => { OriginalTotalPrice = n.GetStringValue(); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
@@ -361,12 +375,14 @@ namespace Repull.SDK.Models
             writer.WriteDateTimeOffsetValue("newCheckIn", NewCheckIn);
             writer.WriteDateTimeOffsetValue("newCheckOut", NewCheckOut);
             writer.WriteIntValue("newGuestCount", NewGuestCount);
+            writer.WriteDoubleValue("newHostPayout", NewHostPayout);
             writer.WriteStringValue("newListingId", NewListingId);
             writer.WriteStringValue("newTotalPrice", NewTotalPrice);
             writer.WriteStringValue("notes", Notes);
             writer.WriteDateTimeOffsetValue("originalCheckIn", OriginalCheckIn);
             writer.WriteDateTimeOffsetValue("originalCheckOut", OriginalCheckOut);
             writer.WriteIntValue("originalGuestCount", OriginalGuestCount);
+            writer.WriteDoubleValue("originalHostPayout", OriginalHostPayout);
             writer.WriteStringValue("originalTotalPrice", OriginalTotalPrice);
             writer.WriteStringValue("platform", Platform);
             writer.WriteStringValue("reason", Reason);

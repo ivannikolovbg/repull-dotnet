@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
 {
+    /// <summary>A short name or Airbnb&apos;s id: `limited` = CANCEL_FIRM_14, `firm` = CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD. Only a policy in the property&apos;s `attributes.cancellation.eligibleShortStayPolicies` is accepted; any other is `422 invalid_params` with `valid_values`, and nothing is written.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum PropertiesPutRequestBody_cancellation_shortStayPolicy
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "flexible")]
         #pragma warning disable CS1591
@@ -15,6 +14,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
         [EnumMember(Value = "moderate")]
         #pragma warning disable CS1591
         Moderate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "limited")]
+        #pragma warning disable CS1591
+        Limited,
         #pragma warning restore CS1591
         [EnumMember(Value = "firm")]
         #pragma warning disable CS1591
@@ -27,6 +30,34 @@ namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
         [EnumMember(Value = "super_strict")]
         #pragma warning disable CS1591
         Super_strict,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CANCEL_FLEXIBLE")]
+        #pragma warning disable CS1591
+        CANCEL_FLEXIBLE,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CANCEL_MODERATE")]
+        #pragma warning disable CS1591
+        CANCEL_MODERATE,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CANCEL_FIRM_14")]
+        #pragma warning disable CS1591
+        CANCEL_FIRM_14,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD")]
+        #pragma warning disable CS1591
+        CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CANCEL_STRICT_14_WITH_GRACE_PERIOD")]
+        #pragma warning disable CS1591
+        CANCEL_STRICT_14_WITH_GRACE_PERIOD,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CANCEL_SUPER_STRICT_30")]
+        #pragma warning disable CS1591
+        CANCEL_SUPER_STRICT_30,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CANCEL_SUPER_STRICT_60")]
+        #pragma warning disable CS1591
+        CANCEL_SUPER_STRICT_60,
         #pragma warning restore CS1591
     }
 }

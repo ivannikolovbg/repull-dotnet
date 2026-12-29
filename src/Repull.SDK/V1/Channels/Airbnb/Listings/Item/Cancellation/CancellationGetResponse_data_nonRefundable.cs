@@ -21,7 +21,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The discountPercent property</summary>
+        /// <summary>Whole-percent discount a guest gets for giving up refundability.</summary>
         public int? DiscountPercent
         {
             get { return BackingStore?.Get<int?>("discountPercent"); }
@@ -33,7 +33,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
             get { return BackingStore?.Get<bool?>("enabled"); }
             set { BackingStore?.Set("enabled", value); }
         }
-        /// <summary>The priceFactor property</summary>
+        /// <summary>Airbnb&apos;s own representation: `1 - discountPercent/100`.</summary>
         public double? PriceFactor
         {
             get { return BackingStore?.Get<double?>("priceFactor"); }

@@ -31,7 +31,23 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
             set { BackingStore?.Set("message", value); }
         }
 #endif
-        /// <summary>Airbnb’s decline reason, verbatim. `dates_not_available` — the dates are taken; `not_comfortable` — you are not comfortable with the booking; `listing_not_ready` — the listing cannot be booked right now; `different_dates_needed` — you want different dates; `spam` — the request is spam; `other` — anything else (explain in `message`).On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.</summary>
+        /// <summary>Airbnb only, optional: a private note to Airbnb with the decline (Airbnb’s `decline_message_to_airbnb`). The guest never sees it. Refused with `422 invalid_params` on other channels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageToAirbnb
+        {
+            get { return BackingStore?.Get<string?>("messageToAirbnb"); }
+            set { BackingStore?.Set("messageToAirbnb", value); }
+        }
+#nullable restore
+#else
+        public string MessageToAirbnb
+        {
+            get { return BackingStore?.Get<string>("messageToAirbnb"); }
+            set { BackingStore?.Set("messageToAirbnb", value); }
+        }
+#endif
+        /// <summary>Why you decline. Airbnb’s own reasons: `dates_not_available` — the dates are taken; `not_a_good_fit` — the booking is not a good fit; `waiting_for_better_reservation` — you are holding the dates for a better booking; `not_comfortable` — you are not comfortable with the booking.Older values, still accepted: on Airbnb each is sent as the nearest of Airbnb’s reasons — `listing_not_ready` and `different_dates_needed` → `dates_not_available`; `spam` → `not_comfortable`; `other` → `not_a_good_fit`.On Booking.com each is sent as Booking’s own rejection reason: `dates_not_available` and `different_dates_needed` → `DATES_NOT_AVAILABLE`; `not_a_good_fit`, `waiting_for_better_reservation` and `listing_not_ready` → `POLICY_DONT_FIT_NEEDS`; `not_comfortable` and `spam` → `NOT_COMFORTABLE`; `other` → `MISSING_INFORMATION`.On Vrbo only `dates_not_available` has a counterpart (Vrbo’s “dates unavailable”).</summary>
         public global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostRequestBody_reason? Reason
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostRequestBody_reason?>("reason"); }
@@ -63,6 +79,7 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "message", n => { Message = n.GetStringValue(); } },
+                { "messageToAirbnb", n => { MessageToAirbnb = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostRequestBody_reason>(); } },
             };
         }
@@ -74,6 +91,7 @@ namespace Repull.SDK.V1.Reservations.Item.Decline
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("message", Message);
+            writer.WriteStringValue("messageToAirbnb", MessageToAirbnb);
             writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Decline.DeclinePostRequestBody_reason>("reason", Reason);
         }
     }

@@ -3,13 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Reservations.Item.Cancel
 {
-    /// <summary>Present when the booking was cancelled in Repull (a direct, website or owner booking, or a channel booking with `scope: &quot;repull&quot;`). Absent when it was cancelled in a PMS (`pms`).</summary>
+    /// <summary>`repull`: cancelled in Repull (a direct, website or owner booking, or a channel booking with `scope: &quot;repull&quot;`). `airbnb`: cancelled on Airbnb as the host (`reasonCode`); the reservation reads `cancelled` once Airbnb&apos;s notification lands. Absent when it was cancelled in a PMS (`pms`).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CancelPostResponse_cancelledIn
     {
         [EnumMember(Value = "repull")]
         #pragma warning disable CS1591
         Repull,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "airbnb")]
+        #pragma warning disable CS1591
+        Airbnb,
         #pragma warning restore CS1591
     }
 }

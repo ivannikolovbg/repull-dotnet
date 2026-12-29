@@ -29,12 +29,44 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Present when the booking was cancelled in Repull (a direct, website or owner booking, or a channel booking with `scope: &quot;repull&quot;`). Absent when it was cancelled in a PMS (`pms`).</summary>
+        /// <summary>Dry run: the booking&apos;s cancellation policy as the channel stated it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CancellationPolicy
+        {
+            get { return BackingStore?.Get<string?>("cancellationPolicy"); }
+            set { BackingStore?.Set("cancellationPolicy", value); }
+        }
+#nullable restore
+#else
+        public string CancellationPolicy
+        {
+            get { return BackingStore?.Get<string>("cancellationPolicy"); }
+            set { BackingStore?.Set("cancellationPolicy", value); }
+        }
+#endif
+        /// <summary>`repull`: cancelled in Repull (a direct, website or owner booking, or a channel booking with `scope: &quot;repull&quot;`). `airbnb`: cancelled on Airbnb as the host (`reasonCode`); the reservation reads `cancelled` once Airbnb&apos;s notification lands. Absent when it was cancelled in a PMS (`pms`).</summary>
         public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_cancelledIn? CancelledIn
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_cancelledIn?>("cancelledIn"); }
             set { BackingStore?.Set("cancelledIn", value); }
         }
+        /// <summary>Dry run: the reservation&apos;s channel (`airbnb`, `booking`, `vrbo`, `direct`, …).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Channel
+        {
+            get { return BackingStore?.Get<string?>("channel"); }
+            set { BackingStore?.Set("channel", value); }
+        }
+#nullable restore
+#else
+        public string Channel
+        {
+            get { return BackingStore?.Get<string>("channel"); }
+            set { BackingStore?.Set("channel", value); }
+        }
+#endif
         /// <summary>Only with `scope: &quot;repull&quot;` on a channel booking: what happened on the channels.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,6 +81,28 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking>("channelBooking"); }
             set { BackingStore?.Set("channelBooking", value); }
+        }
+#endif
+        /// <summary>With `cancelledIn: &quot;airbnb&quot;`: the channel accepted the cancellation.</summary>
+        public bool? ChannelCancelled
+        {
+            get { return BackingStore?.Get<bool?>("channelCancelled"); }
+            set { BackingStore?.Set("channelCancelled", value); }
+        }
+        /// <summary>With `cancelledIn: &quot;airbnb&quot;`: the status Airbnb gave in its answer (e.g. `cancelled_by_host`), or null when it gave none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChannelStatus
+        {
+            get { return BackingStore?.Get<string?>("channelStatus"); }
+            set { BackingStore?.Set("channelStatus", value); }
+        }
+#nullable restore
+#else
+        public string ChannelStatus
+        {
+            get { return BackingStore?.Get<string>("channelStatus"); }
+            set { BackingStore?.Set("channelStatus", value); }
         }
 #endif
         /// <summary>The checkIn property</summary>
@@ -77,6 +131,28 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         {
             get { return BackingStore?.Get<string>("confirmationCode"); }
             set { BackingStore?.Set("confirmationCode", value); }
+        }
+#endif
+        /// <summary>Present (true) on a dry run: nothing was changed. The fields below then describe what would happen; `status`, `listingId`, `checkIn`, `checkOut` and `updatedAt` are absent.</summary>
+        public bool? DryRun
+        {
+            get { return BackingStore?.Get<bool?>("dryRun"); }
+            set { BackingStore?.Set("dryRun", value); }
+        }
+        /// <summary>Dry run: always null. Airbnb does not preview the host cancellation penalty.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_hostPenalty? HostPenalty
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_hostPenalty?>("hostPenalty"); }
+            set { BackingStore?.Set("hostPenalty", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_hostPenalty HostPenalty
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_hostPenalty>("hostPenalty"); }
+            set { BackingStore?.Set("hostPenalty", value); }
         }
 #endif
         /// <summary>The id property</summary>
@@ -111,6 +187,38 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             set { BackingStore?.Set("listingId", value); }
         }
 #endif
+        /// <summary>Dry run: what the preview means, in words.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Note
+        {
+            get { return BackingStore?.Get<string?>("note"); }
+            set { BackingStore?.Set("note", value); }
+        }
+#nullable restore
+#else
+        public string Note
+        {
+            get { return BackingStore?.Get<string>("note"); }
+            set { BackingStore?.Set("note", value); }
+        }
+#endif
+        /// <summary>Dry run: what this booking pays you now. Airbnb: from Airbnb&apos;s current pricing snapshot (the highest version — never a pending alteration&apos;s).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_payoutAtStake? PayoutAtStake
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_payoutAtStake?>("payoutAtStake"); }
+            set { BackingStore?.Set("payoutAtStake", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_payoutAtStake PayoutAtStake
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_payoutAtStake>("payoutAtStake"); }
+            set { BackingStore?.Set("payoutAtStake", value); }
+        }
+#endif
         /// <summary>Present when the write was made in a PMS: what the PMS applied. `partial: true` means the booking exists in the PMS but the steps in `failedSections` (e.g. notes, a tentative state) did not apply — do not create it again.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,7 +235,29 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             set { BackingStore?.Set("pms", value); }
         }
 #endif
-        /// <summary>The status property</summary>
+        /// <summary>With `cancelledIn: &quot;airbnb&quot;`, and on a dry run that sent one: the reason sent to Airbnb.</summary>
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_reasonCode? ReasonCode
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_reasonCode?>("reasonCode"); }
+            set { BackingStore?.Set("reasonCode", value); }
+        }
+        /// <summary>Dry run: the error the real call would answer, or null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_refusal? Refusal
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_refusal?>("refusal"); }
+            set { BackingStore?.Set("refusal", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_refusal Refusal
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_refusal>("refusal"); }
+            set { BackingStore?.Set("refusal", value); }
+        }
+#endif
+        /// <summary>`cancelled`, or — on a host cancellation on Airbnb (`cancelledIn: &quot;airbnb&quot;`) — `cancellation_requested`: Airbnb took it and the reservation reads `cancelled` once Airbnb&apos;s notification lands.</summary>
         public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_status? Status
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_status?>("status"); }
@@ -149,6 +279,12 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             set { BackingStore?.Set("updatedAt", value); }
         }
 #endif
+        /// <summary>Dry run: where it would be cancelled; null when it would be refused (`refusal`) or is already cancelled.</summary>
+        public global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_wouldCancelIn? WouldCancelIn
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_wouldCancelIn?>("wouldCancelIn"); }
+            set { BackingStore?.Set("wouldCancelIn", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse"/> and sets the default values.
         /// </summary>
@@ -176,16 +312,27 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "alreadyCancelled", n => { AlreadyCancelled = n.GetBoolValue(); } },
+                { "cancellationPolicy", n => { CancellationPolicy = n.GetStringValue(); } },
                 { "cancelledIn", n => { CancelledIn = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_cancelledIn>(); } },
+                { "channel", n => { Channel = n.GetStringValue(); } },
                 { "channelBooking", n => { ChannelBooking = n.GetObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking>(global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking.CreateFromDiscriminatorValue); } },
+                { "channelCancelled", n => { ChannelCancelled = n.GetBoolValue(); } },
+                { "channelStatus", n => { ChannelStatus = n.GetStringValue(); } },
                 { "checkIn", n => { CheckIn = n.GetDateValue(); } },
                 { "checkOut", n => { CheckOut = n.GetDateValue(); } },
                 { "confirmationCode", n => { ConfirmationCode = n.GetStringValue(); } },
+                { "dryRun", n => { DryRun = n.GetBoolValue(); } },
+                { "hostPenalty", n => { HostPenalty = n.GetObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_hostPenalty>(global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_hostPenalty.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
+                { "note", n => { Note = n.GetStringValue(); } },
+                { "payoutAtStake", n => { PayoutAtStake = n.GetObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_payoutAtStake>(global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_payoutAtStake.CreateFromDiscriminatorValue); } },
                 { "pms", n => { Pms = n.GetObjectValue<global::Repull.SDK.Models.ReservationPmsOutcome>(global::Repull.SDK.Models.ReservationPmsOutcome.CreateFromDiscriminatorValue); } },
+                { "reasonCode", n => { ReasonCode = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_reasonCode>(); } },
+                { "refusal", n => { Refusal = n.GetObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_refusal>(global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_refusal.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_status>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetStringValue(); } },
+                { "wouldCancelIn", n => { WouldCancelIn = n.GetEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_wouldCancelIn>(); } },
             };
         }
         /// <summary>
@@ -196,16 +343,27 @@ namespace Repull.SDK.V1.Reservations.Item.Cancel
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("alreadyCancelled", AlreadyCancelled);
+            writer.WriteStringValue("cancellationPolicy", CancellationPolicy);
             writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_cancelledIn>("cancelledIn", CancelledIn);
+            writer.WriteStringValue("channel", Channel);
             writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_channelBooking>("channelBooking", ChannelBooking);
+            writer.WriteBoolValue("channelCancelled", ChannelCancelled);
+            writer.WriteStringValue("channelStatus", ChannelStatus);
             writer.WriteDateValue("checkIn", CheckIn);
             writer.WriteDateValue("checkOut", CheckOut);
             writer.WriteStringValue("confirmationCode", ConfirmationCode);
+            writer.WriteBoolValue("dryRun", DryRun);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_hostPenalty>("hostPenalty", HostPenalty);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("listingId", ListingId);
+            writer.WriteStringValue("note", Note);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_payoutAtStake>("payoutAtStake", PayoutAtStake);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationPmsOutcome>("pms", Pms);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_reasonCode>("reasonCode", ReasonCode);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_refusal>("refusal", Refusal);
             writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_status>("status", Status);
             writer.WriteStringValue("updatedAt", UpdatedAt);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Reservations.Item.Cancel.CancelPostResponse_wouldCancelIn>("wouldCancelIn", WouldCancelIn);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

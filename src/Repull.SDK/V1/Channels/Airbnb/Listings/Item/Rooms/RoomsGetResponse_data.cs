@@ -21,6 +21,126 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The beds property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_beds>? Beds
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_beds>?>("beds"); }
+            set { BackingStore?.Set("beds", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_beds> Beds
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_beds>>("beds"); }
+            set { BackingStore?.Set("beds", value); }
+        }
+#endif
+        /// <summary>The createdAt property</summary>
+        public DateTimeOffset? CreatedAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("createdAt"); }
+            set { BackingStore?.Set("createdAt", value); }
+        }
+        /// <summary>Repull&apos;s id for the stored room.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Id
+        {
+            get { return BackingStore?.Get<string?>("id"); }
+            set { BackingStore?.Set("id", value); }
+        }
+#nullable restore
+#else
+        public string Id
+        {
+            get { return BackingStore?.Get<string>("id"); }
+            set { BackingStore?.Set("id", value); }
+        }
+#endif
+        /// <summary>The isPrivate property</summary>
+        public bool? IsPrivate
+        {
+            get { return BackingStore?.Get<bool?>("isPrivate"); }
+            set { BackingStore?.Set("isPrivate", value); }
+        }
+        /// <summary>Repull&apos;s id for the Airbnb connection of the listing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ListingAirbnbId
+        {
+            get { return BackingStore?.Get<string?>("listingAirbnbId"); }
+            set { BackingStore?.Set("listingAirbnbId", value); }
+        }
+#nullable restore
+#else
+        public string ListingAirbnbId
+        {
+            get { return BackingStore?.Get<string>("listingAirbnbId"); }
+            set { BackingStore?.Set("listingAirbnbId", value); }
+        }
+#endif
+        /// <summary>The room&apos;s fixtures, exactly as Airbnb returns them. `null` until the listing is next synced after this field shipped (Dec 2026); `[]` when the room has none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities>? RoomAmenities
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities>?>("roomAmenities"); }
+            set { BackingStore?.Set("roomAmenities", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities> RoomAmenities
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities>>("roomAmenities"); }
+            set { BackingStore?.Set("roomAmenities", value); }
+        }
+#endif
+        /// <summary>Airbnb&apos;s room id — the `?roomId=` of PUT and DELETE.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RoomId
+        {
+            get { return BackingStore?.Get<string?>("roomId"); }
+            set { BackingStore?.Set("roomId", value); }
+        }
+#nullable restore
+#else
+        public string RoomId
+        {
+            get { return BackingStore?.Get<string>("roomId"); }
+            set { BackingStore?.Set("roomId", value); }
+        }
+#endif
+        /// <summary>The roomNumber property</summary>
+        public int? RoomNumber
+        {
+            get { return BackingStore?.Get<int?>("roomNumber"); }
+            set { BackingStore?.Set("roomNumber", value); }
+        }
+        /// <summary>Airbnb&apos;s room type, e.g. `bedroom`, `full_bathroom`, `half_bathroom`, `exterior`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RoomType
+        {
+            get { return BackingStore?.Get<string?>("roomType"); }
+            set { BackingStore?.Set("roomType", value); }
+        }
+#nullable restore
+#else
+        public string RoomType
+        {
+            get { return BackingStore?.Get<string>("roomType"); }
+            set { BackingStore?.Set("roomType", value); }
+        }
+#endif
+        /// <summary>The updatedAt property</summary>
+        public DateTimeOffset? UpdatedAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("updatedAt"); }
+            set { BackingStore?.Set("updatedAt", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -47,6 +167,16 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "beds", n => { Beds = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_beds>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_beds.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "id", n => { Id = n.GetStringValue(); } },
+                { "isPrivate", n => { IsPrivate = n.GetBoolValue(); } },
+                { "listingAirbnbId", n => { ListingAirbnbId = n.GetStringValue(); } },
+                { "roomAmenities", n => { RoomAmenities = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities>(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "roomId", n => { RoomId = n.GetStringValue(); } },
+                { "roomNumber", n => { RoomNumber = n.GetIntValue(); } },
+                { "roomType", n => { RoomType = n.GetStringValue(); } },
+                { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -56,6 +186,16 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_beds>("beds", Beds);
+            writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
+            writer.WriteStringValue("id", Id);
+            writer.WriteBoolValue("isPrivate", IsPrivate);
+            writer.WriteStringValue("listingAirbnbId", ListingAirbnbId);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsGetResponse_data_roomAmenities>("roomAmenities", RoomAmenities);
+            writer.WriteStringValue("roomId", RoomId);
+            writer.WriteIntValue("roomNumber", RoomNumber);
+            writer.WriteStringValue("roomType", RoomType);
+            writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

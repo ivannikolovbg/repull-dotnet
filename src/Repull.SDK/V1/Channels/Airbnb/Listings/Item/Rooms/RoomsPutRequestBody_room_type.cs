@@ -3,18 +3,21 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
 {
+    /// <summary>Airbnb room type. Every type Airbnb returns on synced listings is accepted, e.g. `full_bathroom`, `half_bathroom`, `exterior`, `kitchenette`, `pool`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum RoomsPutRequestBody_room_type
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "bedroom")]
         #pragma warning disable CS1591
         Bedroom,
         #pragma warning restore CS1591
-        [EnumMember(Value = "bathroom")]
+        [EnumMember(Value = "full_bathroom")]
         #pragma warning disable CS1591
-        Bathroom,
+        Full_bathroom,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "half_bathroom")]
+        #pragma warning disable CS1591
+        Half_bathroom,
         #pragma warning restore CS1591
         [EnumMember(Value = "living_room")]
         #pragma warning disable CS1591
@@ -24,29 +27,149 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
         #pragma warning disable CS1591
         Kitchen,
         #pragma warning restore CS1591
-        [EnumMember(Value = "studio")]
+        [EnumMember(Value = "kitchenette")]
         #pragma warning disable CS1591
-        Studio,
+        Kitchenette,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "exterior")]
+        #pragma warning disable CS1591
+        Exterior,
         #pragma warning restore CS1591
         [EnumMember(Value = "dining_room")]
         #pragma warning disable CS1591
         Dining_room,
         #pragma warning restore CS1591
-        [EnumMember(Value = "family_room")]
+        [EnumMember(Value = "laundry_room")]
         #pragma warning disable CS1591
-        Family_room,
+        Laundry_room,
         #pragma warning restore CS1591
-        [EnumMember(Value = "office")]
+        [EnumMember(Value = "balcony")]
         #pragma warning disable CS1591
-        Office,
+        Balcony,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "pool")]
+        #pragma warning disable CS1591
+        Pool,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "patio")]
+        #pragma warning disable CS1591
+        Patio,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "backyard")]
+        #pragma warning disable CS1591
+        Backyard,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "gym")]
+        #pragma warning disable CS1591
+        Gym,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "hot_tub")]
+        #pragma warning disable CS1591
+        Hot_tub,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "common_spaces")]
+        #pragma warning disable CS1591
+        Common_spaces,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "workspace")]
+        #pragma warning disable CS1591
+        Workspace,
         #pragma warning restore CS1591
         [EnumMember(Value = "garage")]
         #pragma warning disable CS1591
         Garage,
         #pragma warning restore CS1591
-        [EnumMember(Value = "laundry_room")]
+        [EnumMember(Value = "studio")]
         #pragma warning disable CS1591
-        Laundry_room,
+        Studio,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "terrace")]
+        #pragma warning disable CS1591
+        Terrace,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "game_room")]
+        #pragma warning disable CS1591
+        Game_room,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "rooftop")]
+        #pragma warning disable CS1591
+        Rooftop,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "office")]
+        #pragma warning disable CS1591
+        Office,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "porch")]
+        #pragma warning disable CS1591
+        Porch,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "deck")]
+        #pragma warning disable CS1591
+        Deck,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "courtyard")]
+        #pragma warning disable CS1591
+        Courtyard,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "garden")]
+        #pragma warning disable CS1591
+        Garden,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "event_room")]
+        #pragma warning disable CS1591
+        Event_room,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "childrens_playroom")]
+        #pragma warning disable CS1591
+        Childrens_playroom,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "movie_theater")]
+        #pragma warning disable CS1591
+        Movie_theater,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "front_yard")]
+        #pragma warning disable CS1591
+        Front_yard,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "sunroom")]
+        #pragma warning disable CS1591
+        Sunroom,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "theme_room")]
+        #pragma warning disable CS1591
+        Theme_room,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "library")]
+        #pragma warning disable CS1591
+        Library,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "wine_cellar")]
+        #pragma warning disable CS1591
+        Wine_cellar,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "workshop")]
+        #pragma warning disable CS1591
+        Workshop,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "music_studio")]
+        #pragma warning disable CS1591
+        Music_studio,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "photography_studio")]
+        #pragma warning disable CS1591
+        Photography_studio,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "bowling_alley")]
+        #pragma warning disable CS1591
+        Bowling_alley,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "bathroom")]
+        #pragma warning disable CS1591
+        Bathroom,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "family_room")]
+        #pragma warning disable CS1591
+        Family_room,
         #pragma warning restore CS1591
         [EnumMember(Value = "entrance_to_home")]
         #pragma warning disable CS1591

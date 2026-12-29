@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
 {
+    /// <summary>`limited` is CANCEL_FIRM_14 (Airbnb&apos;s Limited), `firm` CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD (Airbnb&apos;s Firm).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum PropertiesPutResponse_property_attributes_cancellation_shortStayPolicy
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "flexible")]
         #pragma warning disable CS1591
@@ -15,6 +14,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
         [EnumMember(Value = "moderate")]
         #pragma warning disable CS1591
         Moderate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "limited")]
+        #pragma warning disable CS1591
+        Limited,
         #pragma warning restore CS1591
         [EnumMember(Value = "firm")]
         #pragma warning disable CS1591

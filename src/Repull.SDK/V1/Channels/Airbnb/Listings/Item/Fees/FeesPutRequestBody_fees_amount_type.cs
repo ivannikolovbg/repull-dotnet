@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
 {
+    /// <summary>Kept from the stored fee when left out; `flat` for a new one.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum FeesPutRequestBody_fees_amount_type
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "flat")]
         #pragma warning disable CS1591

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
 {
-    /// <summary>Policy for stays under 28 nights.</summary>
+    /// <summary>Policy for stays under 28 nights, by Repull&apos;s short name: `flexible` (CANCEL_FLEXIBLE), `moderate` (CANCEL_MODERATE), `limited` (CANCEL_FIRM_14, Airbnb&apos;s Limited), `firm` (CANCEL_BETTER_STRICT_WITH_GRACE_PERIOD, Airbnb&apos;s Firm), `strict` (CANCEL_STRICT_14_WITH_GRACE_PERIOD) and `super_strict` (CANCEL_SUPER_STRICT_30/60) — the last two only where already in use. `null` for an id Repull has no name for; `shortStayPolicyId` still carries it.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CancellationPutResponse_data_cancellation_shortStayPolicy
     {
@@ -14,6 +14,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         [EnumMember(Value = "moderate")]
         #pragma warning disable CS1591
         Moderate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "limited")]
+        #pragma warning disable CS1591
+        Limited,
         #pragma warning restore CS1591
         [EnumMember(Value = "firm")]
         #pragma warning disable CS1591
@@ -26,6 +30,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Cancellation
         [EnumMember(Value = "super_strict")]
         #pragma warning disable CS1591
         Super_strict,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464")]
+        #pragma warning disable CS1591
+        OpenapiJsonNullSentinelValue2BF936000FE44250987AE5DDB203E464,
         #pragma warning restore CS1591
     }
 }

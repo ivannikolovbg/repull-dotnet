@@ -162,6 +162,38 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.GuestPhoneType?>("phoneType"); }
             set { BackingStore?.Set("phoneType", value); }
         }
+        /// <summary>Airbnb reservations only: the guest&apos;s Airbnb reputation as Airbnb last reported it — reviews from hosts, verified, joined. `null` when Airbnb has not given it (Airbnb shares guest details only for reservations that end after the host connected). Absent on other channels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.GuestReputation? Reputation
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation?>("reputation"); }
+            set { BackingStore?.Set("reputation", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.GuestReputation Reputation
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation>("reputation"); }
+            set { BackingStore?.Set("reputation", value); }
+        }
+#endif
+        /// <summary>Airbnb reservations only: the same, as it was when this reservation first came in with it (kept, not refreshed). `null` when unknown. Absent on other channels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.GuestReputation? ReputationAtBooking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation?>("reputationAtBooking"); }
+            set { BackingStore?.Set("reputationAtBooking", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.GuestReputation ReputationAtBooking
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation>("reputationAtBooking"); }
+            set { BackingStore?.Set("reputationAtBooking", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.ReservationPrimaryGuest"/> and sets the default values.
         /// </summary>
@@ -198,6 +230,8 @@ namespace Repull.SDK.Models
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "phoneExpiresAt", n => { PhoneExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "phoneType", n => { PhoneType = n.GetEnumValue<global::Repull.SDK.Models.GuestPhoneType>(); } },
+                { "reputation", n => { Reputation = n.GetObjectValue<global::Repull.SDK.Models.GuestReputation>(global::Repull.SDK.Models.GuestReputation.CreateFromDiscriminatorValue); } },
+                { "reputationAtBooking", n => { ReputationAtBooking = n.GetObjectValue<global::Repull.SDK.Models.GuestReputation>(global::Repull.SDK.Models.GuestReputation.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -217,6 +251,8 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("phone", Phone);
             writer.WriteDateTimeOffsetValue("phoneExpiresAt", PhoneExpiresAt);
             writer.WriteEnumValue<global::Repull.SDK.Models.GuestPhoneType>("phoneType", PhoneType);
+            writer.WriteObjectValue<global::Repull.SDK.Models.GuestReputation>("reputation", Reputation);
+            writer.WriteObjectValue<global::Repull.SDK.Models.GuestReputation>("reputationAtBooking", ReputationAtBooking);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

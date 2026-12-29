@@ -54,7 +54,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
             set { BackingStore?.Set("metadata", value); }
         }
 #endif
-        /// <summary>Amenities attached to this room, not to the listing.</summary>
+        /// <summary>Amenities attached to this room, not to the listing. Once Airbnb accepts them they are kept in Repull&apos;s copy and returned as `roomAmenities` on `GET …/rooms`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsPutRequestBody_room_amenities>? RoomAmenities
@@ -76,7 +76,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
             get { return BackingStore?.Get<int?>("room_number"); }
             set { BackingStore?.Set("room_number", value); }
         }
-        /// <summary>The room_type property</summary>
+        /// <summary>Airbnb room type. Every type Airbnb returns on synced listings is accepted, e.g. `full_bathroom`, `half_bathroom`, `exterior`, `kitchenette`, `pool`.</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsPutRequestBody_room_type? RoomType
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms.RoomsPutRequestBody_room_type?>("room_type"); }

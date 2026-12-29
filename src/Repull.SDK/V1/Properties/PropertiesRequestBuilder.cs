@@ -48,7 +48,7 @@ namespace Repull.SDK.V1.Properties
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PropertiesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/properties{?account*,channel*,cursor*,include_total*,lifecycle_status*,limit*,offset*,q*,status*,updated_since*}", pathParameters)
+        public PropertiesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/properties{?account*,channel*,cursor*,guest_favorite*,include_total*,lifecycle_status*,limit*,offset*,q*,status*,updated_since*}", pathParameters)
         {
         }
         /// <summary>
@@ -56,7 +56,7 @@ namespace Repull.SDK.V1.Properties
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PropertiesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/properties{?account*,channel*,cursor*,include_total*,lifecycle_status*,limit*,offset*,q*,status*,updated_since*}", rawUrl)
+        public PropertiesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/properties{?account*,channel*,cursor*,guest_favorite*,include_total*,lifecycle_status*,limit*,offset*,q*,status*,updated_since*}", rawUrl)
         {
         }
         /// <summary>
@@ -152,6 +152,9 @@ namespace Repull.SDK.V1.Properties
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
+            /// <summary>Airbnb Guest Favorite: `true` returns only properties Airbnb marks as a Guest Favorite (`airbnbStanding.isGuestFavorite: true`), `false` only those Airbnb says are not. Properties Airbnb has not rated and properties without Airbnb match neither. `total` counts the filtered set.</summary>
+            [QueryParameter("guest_favorite")]
+            public bool? GuestFavorite { get; set; }
             /// <summary>When `true` (default), the response&apos;s `pagination.total` carries the count of rows matching the current filter, across all pages. Pass `false` to skip the count for very large workspaces where the per-page COUNT(*) cost matters.</summary>
             [QueryParameter("include_total")]
             public bool? IncludeTotal { get; set; }

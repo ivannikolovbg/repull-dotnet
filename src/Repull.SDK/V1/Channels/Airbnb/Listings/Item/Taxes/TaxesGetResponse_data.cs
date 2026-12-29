@@ -19,14 +19,84 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>A percent (`amountType` `percent_*`) or a flat amount in plain currency units (`flat_*`) — unlike fees, not micro-units.</summary>
+        public double? Amount
+        {
+            get { return BackingStore?.Get<double?>("amount"); }
+            set { BackingStore?.Set("amount", value); }
+        }
+        /// <summary>Airbnb&apos;s tax amount type, e.g. `percent_per_reservation`, `flat_per_night`, `flat_per_guest_per_night`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AmountType
+        {
+            get { return BackingStore?.Get<string?>("amountType"); }
+            set { BackingStore?.Set("amountType", value); }
+        }
+#nullable restore
+#else
+        public string AmountType
+        {
+            get { return BackingStore?.Get<string>("amountType"); }
+            set { BackingStore?.Set("amountType", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name
+        {
+            get { return BackingStore?.Get<string?>("name"); }
+            set { BackingStore?.Set("name", value); }
+        }
+#nullable restore
+#else
+        public string Name
+        {
+            get { return BackingStore?.Get<string>("name"); }
+            set { BackingStore?.Set("name", value); }
+        }
+#endif
         /// <summary>The source property</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes.TaxesGetResponse_data_source? Source
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes.TaxesGetResponse_data_source?>("source"); }
             set { BackingStore?.Set("source", value); }
         }
+        /// <summary>Present on pass-through taxes Airbnb returns it for.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? TaxableBase
+        {
+            get { return BackingStore?.Get<List<string>?>("taxableBase"); }
+            set { BackingStore?.Set("taxableBase", value); }
+        }
+#nullable restore
+#else
+        public List<string> TaxableBase
+        {
+            get { return BackingStore?.Get<List<string>>("taxableBase"); }
+            set { BackingStore?.Set("taxableBase", value); }
+        }
+#endif
+        /// <summary>The taxType property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TaxType
+        {
+            get { return BackingStore?.Get<string?>("taxType"); }
+            set { BackingStore?.Set("taxType", value); }
+        }
+#nullable restore
+#else
+        public string TaxType
+        {
+            get { return BackingStore?.Get<string>("taxType"); }
+            set { BackingStore?.Set("taxType", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes.TaxesGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -53,7 +123,12 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "amount", n => { Amount = n.GetDoubleValue(); } },
+                { "amountType", n => { AmountType = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "source", n => { Source = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes.TaxesGetResponse_data_source>(); } },
+                { "taxType", n => { TaxType = n.GetStringValue(); } },
+                { "taxableBase", n => { TaxableBase = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -63,7 +138,12 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("amount", Amount);
+            writer.WriteStringValue("amountType", AmountType);
+            writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Taxes.TaxesGetResponse_data_source>("source", Source);
+            writer.WriteCollectionOfPrimitiveValues<string>("taxableBase", TaxableBase);
+            writer.WriteStringValue("taxType", TaxType);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

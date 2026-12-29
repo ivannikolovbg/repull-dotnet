@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions.Store;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using Repull.SDK.V1.Listings.Item.Pricing.History;
@@ -40,7 +41,7 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PricingRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/pricing{?endDate*,startDate*}", pathParameters)
+        public PricingRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/pricing{?endDate*,startDate*,type*}", pathParameters)
         {
         }
         /// <summary>
@@ -48,13 +49,13 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PricingRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/pricing{?endDate*,startDate*}", rawUrl)
+        public PricingRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/pricing{?endDate*,startDate*,type*}", rawUrl)
         {
         }
         /// <summary>
         /// Returns date-by-date pricing recommendations for a listing&apos;s upcoming calendar window, plus the listing&apos;s base-price context and a 5km comp summary. Recommendations come from the Atlas pricing model — pre-computed nightly and stored in `pricing_recommendations`. Use POST to apply or decline pending recommendations.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.Models.ListingPricingResponse"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
@@ -62,11 +63,11 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.ListingPricingResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse?> GetAsPricingGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.ListingPricingResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse> GetAsPricingGetResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -76,7 +77,35 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
                 { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Repull.SDK.Models.ListingPricingResponse>(requestInfo, global::Repull.SDK.Models.ListingPricingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Returns date-by-date pricing recommendations for a listing&apos;s upcoming calendar window, plus the listing&apos;s base-price context and a 5km comp summary. Recommendations come from the Atlas pricing model — pre-computed nightly and stored in `pricing_recommendations`. Use POST to apply or decline pending recommendations.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        [Obsolete("This method is obsolete. Use GetAsPricingGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Apply: writes the recommended price to the listing&apos;s calendar for the given dates and triggers the platform fan-out (Airbnb / Booking.com / VRBO). Decline: marks the recommendation as `declined` so it stops surfacing — the model can re-recommend on the next training cycle.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
@@ -104,6 +133,77 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
                 { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.ListingPricingApplyResponse>(requestInfo, global::Repull.SDK.Models.ListingPricingApplyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Apply Airbnb seasonal rule groups to the listing over date ranges, or remove them. `type` is `seasonal_rules`, the only type this method writes.- `assignments`: `[{ ruleGroupId, startDate, endDate }]` — the group applies on those dates (inclusive).- `removals`: `[{ startDate, endDate }]` — no group on those dates. This is also how an assignment is shortened.Airbnb keeps one group per listing per date: a group applied over dates that already have one replaces it. Assignments are sent first, then removals, in the order given. Standard or LOS groups are picked from the listing&apos;s Airbnb pricing model; a listing on rate plans is `422`. The answer is the timeline read back from Airbnb. If Airbnb refuses an entry, the entries before it stay applied and the error says how many (`applied` and `total` on the error).Live: read from and written to Airbnb, nothing stored in Repull. Airbnb recommends at most 366 groups and 3,000 rules per host.**Errors:** `422 invalid_params` (a field failed validation, named in `field`; nothing sent to Airbnb). `422 airbnb_rejected` (Airbnb refused the call; `message` is Airbnb&apos;s). `403 insufficient_access` (the account is connected Read only or with Messaging &amp; reviews; writes need Full access; nothing sent). `403 connection_reauth_required` (Airbnb no longer accepts the connection: reconnect the account; retrying will not help). `404 not_found` (`account` is not a connected Airbnb account of the workspace, or the listing has no Airbnb connection). `404 no_connection` (the account&apos;s Airbnb connection is gone: reconnect it). `429 airbnb_rate_limited`, `502 airbnb_error` (retry). Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 429 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutResponse?> PutAsPricingPutResponseAsync(global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutResponse> PutAsPricingPutResponseAsync(global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "429", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Apply Airbnb seasonal rule groups to the listing over date ranges, or remove them. `type` is `seasonal_rules`, the only type this method writes.- `assignments`: `[{ ruleGroupId, startDate, endDate }]` — the group applies on those dates (inclusive).- `removals`: `[{ startDate, endDate }]` — no group on those dates. This is also how an assignment is shortened.Airbnb keeps one group per listing per date: a group applied over dates that already have one replaces it. Assignments are sent first, then removals, in the order given. Standard or LOS groups are picked from the listing&apos;s Airbnb pricing model; a listing on rate plans is `422`. The answer is the timeline read back from Airbnb. If Airbnb refuses an entry, the entries before it stay applied and the error says how many (`applied` and `total` on the error).Live: read from and written to Airbnb, nothing stored in Repull. Airbnb recommends at most 366 groups and 3,000 rules per host.**Errors:** `422 invalid_params` (a field failed validation, named in `field`; nothing sent to Airbnb). `422 airbnb_rejected` (Airbnb refused the call; `message` is Airbnb&apos;s). `403 insufficient_access` (the account is connected Read only or with Messaging &amp; reviews; writes need Full access; nothing sent). `403 connection_reauth_required` (Airbnb no longer accepts the connection: reconnect the account; retrying will not help). `404 not_found` (`account` is not a connected Airbnb account of the workspace, or the listing has no Airbnb connection). `404 no_connection` (the account&apos;s Airbnb connection is gone: reconnect it). `429 airbnb_rate_limited`, `502 airbnb_error` (retry). Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 429 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("This method is obsolete. Use PutAsPricingPutResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.PricingResponse?> PutAsync(global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Listings.Item.Pricing.PricingResponse> PutAsync(global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "429", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Listings.Item.Pricing.PricingResponse>(requestInfo, global::Repull.SDK.V1.Listings.Item.Pricing.PricingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns date-by-date pricing recommendations for a listing&apos;s upcoming calendar window, plus the listing&apos;s base-price context and a 5km comp summary. Recommendations come from the Atlas pricing model — pre-computed nightly and stored in `pricing_recommendations`. Use POST to apply or decline pending recommendations.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
@@ -147,6 +247,28 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
             return requestInfo;
         }
         /// <summary>
+        /// Apply Airbnb seasonal rule groups to the listing over date ranges, or remove them. `type` is `seasonal_rules`, the only type this method writes.- `assignments`: `[{ ruleGroupId, startDate, endDate }]` — the group applies on those dates (inclusive).- `removals`: `[{ startDate, endDate }]` — no group on those dates. This is also how an assignment is shortened.Airbnb keeps one group per listing per date: a group applied over dates that already have one replaces it. Assignments are sent first, then removals, in the order given. Standard or LOS groups are picked from the listing&apos;s Airbnb pricing model; a listing on rate plans is `422`. The answer is the timeline read back from Airbnb. If Airbnb refuses an entry, the entries before it stay applied and the error says how many (`applied` and `total` on the error).Live: read from and written to Airbnb, nothing stored in Repull. Airbnb recommends at most 366 groups and 3,000 rules per host.**Errors:** `422 invalid_params` (a field failed validation, named in `field`; nothing sent to Airbnb). `422 airbnb_rejected` (Airbnb refused the call; `message` is Airbnb&apos;s). `403 insufficient_access` (the account is connected Read only or with Messaging &amp; reviews; writes need Full access; nothing sent). `403 connection_reauth_required` (Airbnb no longer accepts the connection: reconnect the account; retrying will not help). `404 not_found` (`account` is not a connected Airbnb account of the workspace, or the listing has no Airbnb connection). `404 no_connection` (the account&apos;s Airbnb connection is gone: reconnect it). `429 airbnb_rate_limited`, `502 airbnb_error` (retry). Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Listings.Item.Pricing.PricingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder"/></returns>
@@ -154,6 +276,102 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
         public global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.ListingPricingResponse"/>, <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PricingGetResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.ListingPricingResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.ListingPricingResponse? ListingPricingResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.ListingPricingResponse?>("ListingPricingResponse"); }
+                set { BackingStore?.Set("ListingPricingResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.ListingPricingResponse ListingPricingResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.ListingPricingResponse>("ListingPricingResponse"); }
+                set { BackingStore?.Set("ListingPricingResponse", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1? PricingGetResponseMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1?>("pricingGetResponseMember1"); }
+                set { BackingStore?.Set("pricingGetResponseMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1 PricingGetResponseMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1>("pricingGetResponseMember1"); }
+                set { BackingStore?.Set("pricingGetResponseMember1", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse"/> and sets the default values.
+            /// </summary>
+            public PricingGetResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingGetResponse();
+                if("ListingPricingResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.ListingPricingResponse = new global::Repull.SDK.Models.ListingPricingResponse();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(ListingPricingResponse != null)
+                {
+                    return ListingPricingResponse.GetFieldDeserializers();
+                }
+                else if(PricingGetResponseMember1 != null)
+                {
+                    return PricingGetResponseMember1.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(ListingPricingResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.ListingPricingResponse>(null, ListingPricingResponse);
+                }
+                else if(PricingGetResponseMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1>(null, PricingGetResponseMember1);
+                }
+            }
         }
         /// <summary>
         /// Returns date-by-date pricing recommendations for a listing&apos;s upcoming calendar window, plus the listing&apos;s base-price context and a 5km comp summary. Recommendations come from the Atlas pricing model — pre-computed nightly and stored in `pricing_recommendations`. Use POST to apply or decline pending recommendations.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
@@ -167,6 +385,20 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
             /// <summary>Inclusive start of the calendar window. Defaults to today.</summary>
             [QueryParameter("startDate")]
             public Date? StartDate { get; set; }
+            /// <summary>`recommendations` (default): the pricing recommendations below. `seasonal_rules`: the Airbnb seasonal rule groups applied to the listing, read from Airbnb — `{ listingId, type, pricingModel, account, data }` with Airbnb&apos;s timeline in `data`. Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups</summary>
+            [Obsolete("This property is deprecated, use TypeAsGetTypeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("type")]
+            public string? Type { get; set; }
+#nullable restore
+#else
+            [QueryParameter("type")]
+            public string Type { get; set; }
+#endif
+            /// <summary>`recommendations` (default): the pricing recommendations below. `seasonal_rules`: the Airbnb seasonal rule groups applied to the listing, read from Airbnb — `{ listingId, type, pricingModel, account, data }` with Airbnb&apos;s timeline in `data`. Guide: https://repull.dev/docs/channels/airbnb/seasonal-rule-groups</summary>
+            [QueryParameter("type")]
+            public global::Repull.SDK.V1.Listings.Item.Pricing.GetTypeQueryParameterType? TypeAsGetTypeQueryParameterType { get; set; }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
@@ -183,6 +415,110 @@ namespace Repull.SDK.V1.Listings.Item.Pricing
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PricingRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PricingRequestBuilderPutRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.Models.ListingPricingResponse"/>, <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PricingResponse : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.Models.ListingPricingResponse"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.Models.ListingPricingResponse? ListingPricingResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.ListingPricingResponse?>("ListingPricingResponse"); }
+                set { BackingStore?.Set("ListingPricingResponse", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.Models.ListingPricingResponse ListingPricingResponse
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.Models.ListingPricingResponse>("ListingPricingResponse"); }
+                set { BackingStore?.Set("ListingPricingResponse", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1? PricingGetResponseMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1?>("pricingGetResponseMember1"); }
+                set { BackingStore?.Set("pricingGetResponseMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1 PricingGetResponseMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1>("pricingGetResponseMember1"); }
+                set { BackingStore?.Set("pricingGetResponseMember1", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse"/> and sets the default values.
+            /// </summary>
+            public PricingResponse()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Listings.Item.Pricing.PricingRequestBuilder.PricingResponse();
+                if("ListingPricingResponse".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.ListingPricingResponse = new global::Repull.SDK.Models.ListingPricingResponse();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(ListingPricingResponse != null)
+                {
+                    return ListingPricingResponse.GetFieldDeserializers();
+                }
+                else if(PricingGetResponseMember1 != null)
+                {
+                    return PricingGetResponseMember1.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(ListingPricingResponse != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.Models.ListingPricingResponse>(null, ListingPricingResponse);
+                }
+                else if(PricingGetResponseMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Pricing.PricingGetResponseMember1>(null, PricingGetResponseMember1);
+                }
+            }
         }
     }
 }

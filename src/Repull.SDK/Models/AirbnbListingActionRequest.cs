@@ -14,7 +14,7 @@ namespace Repull.SDK.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AirbnbListingActionRequest : IAdditionalDataHolder, IBackedModel, IParsable
     {
-        /// <summary>`delete` deactivates the REPULL RECORD — billing and API visibility — and never calls Airbnb. `push`/`publish` push content to Airbnb. `unlist` takes the LIVE AIRBNB LISTING down so it stops taking bookings; `relist` puts it back up. Deactivating and unlisting are different operations with different blast radii and are deliberately different action names.</summary>
+        /// <summary>`delete` deactivates the REPULL RECORD — billing and API visibility — and never calls Airbnb. `push`/`publish` push content to Airbnb. `unlist` takes the LIVE AIRBNB LISTING down so it stops taking bookings; `relist` puts it back up. Deactivating and unlisting are different operations with different blast radii and are deliberately different action names. `set_sync_category` switches what Airbnb lets Repull manage on the listing (`syncCategory`).</summary>
         public global::Repull.SDK.Models.AirbnbListingActionRequest_action? Action
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbListingActionRequest_action?>("action"); }
@@ -26,7 +26,7 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>For `push`/`publish`: the Airbnb connection to update (from `GET /v1/channels/airbnb/listings/{id}`). Pass this OR `hostId`. REQUIRED for `unlist`/`relist`: a listing can be connected to more than one Airbnb listing and the wrong one cannot be un-taken-down through this API.</summary>
+        /// <summary>For `push`/`publish`: the Airbnb connection to update (from `GET /v1/channels/airbnb/listings/{id}`). Pass this OR `hostId`. REQUIRED for `unlist`/`relist`: a listing can be connected to more than one Airbnb listing and the wrong one cannot be un-taken-down through this API. Optional for `set_sync_category`: defaults to the listing&apos;s primary connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AirbnbConnectionId
@@ -66,6 +66,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("hostId", value); }
         }
 #endif
+        /// <summary>REQUIRED for `set_sync_category`. `sync_all`: Repull manages content, rates and availability. `sync_rates_and_availability`: Repull would manage rates and availability only, with the host editing content on Airbnb. **Airbnb may refuse it**: on a tested listing Airbnb answered `synchronization_category must be one of [sync_all, none]`, returned as `422 airbnb_rejected`, and the listing kept its category. `sync_all` is the switch that works. `none` is not offered: it would stop API management of the listing (Airbnb then refuses every API write).</summary>
+        public global::Repull.SDK.Models.AirbnbListingActionRequest_syncCategory? SyncCategory
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AirbnbListingActionRequest_syncCategory?>("syncCategory"); }
+            set { BackingStore?.Set("syncCategory", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.AirbnbListingActionRequest"/> and sets the default values.
         /// </summary>
@@ -97,6 +103,7 @@ namespace Repull.SDK.Models
                 { "airbnbConnectionId", n => { AirbnbConnectionId = n.GetStringValue(); } },
                 { "force", n => { Force = n.GetBoolValue(); } },
                 { "hostId", n => { HostId = n.GetStringValue(); } },
+                { "syncCategory", n => { SyncCategory = n.GetEnumValue<global::Repull.SDK.Models.AirbnbListingActionRequest_syncCategory>(); } },
             };
         }
         /// <summary>
@@ -110,6 +117,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("airbnbConnectionId", AirbnbConnectionId);
             writer.WriteBoolValue("force", Force);
             writer.WriteStringValue("hostId", HostId);
+            writer.WriteEnumValue<global::Repull.SDK.Models.AirbnbListingActionRequest_syncCategory>("syncCategory", SyncCategory);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

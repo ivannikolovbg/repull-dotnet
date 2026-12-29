@@ -19,49 +19,49 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>The amount property</summary>
+        /// <summary>Airbnb&apos;s units, unchanged by Repull: with `amountType` / `amount_type` `flat` the amount is in **micro-units of the listing currency** (amount × 1,000,000, so `180000000` is 180.00 in `listingCurrency`); with `percent` it is a whole percent (`10` = 10%).</summary>
         public double? Amount
         {
             get { return BackingStore?.Get<double?>("amount"); }
             set { BackingStore?.Set("amount", value); }
         }
-        /// <summary>The amount_type property</summary>
-        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_amount_type? AmountType
+        /// <summary>The amountType property</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_amountType? AmountType
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_amount_type?>("amount_type"); }
-            set { BackingStore?.Set("amount_type", value); }
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_amountType?>("amountType"); }
+            set { BackingStore?.Set("amountType", value); }
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The charge_period property</summary>
-        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_charge_period? ChargePeriod
+        /// <summary>Once per booking, or per night.</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_chargePeriod? ChargePeriod
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_charge_period?>("charge_period"); }
-            set { BackingStore?.Set("charge_period", value); }
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_chargePeriod?>("chargePeriod"); }
+            set { BackingStore?.Set("chargePeriod", value); }
         }
-        /// <summary>The charge_type property</summary>
-        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_charge_type? ChargeType
+        /// <summary>Per stay group, per guest, or per pet.</summary>
+        public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_chargeType? ChargeType
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_charge_type?>("charge_type"); }
-            set { BackingStore?.Set("charge_type", value); }
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_chargeType?>("chargeType"); }
+            set { BackingStore?.Set("chargeType", value); }
         }
-        /// <summary>The fee_type property</summary>
+        /// <summary>Airbnb&apos;s fee type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FeeType
         {
-            get { return BackingStore?.Get<string?>("fee_type"); }
-            set { BackingStore?.Set("fee_type", value); }
+            get { return BackingStore?.Get<string?>("feeType"); }
+            set { BackingStore?.Set("feeType", value); }
         }
 #nullable restore
 #else
         public string FeeType
         {
-            get { return BackingStore?.Get<string>("fee_type"); }
-            set { BackingStore?.Set("fee_type", value); }
+            get { return BackingStore?.Get<string>("feeType"); }
+            set { BackingStore?.Set("feeType", value); }
         }
 #endif
-        /// <summary>The offline property</summary>
+        /// <summary>Collected by the host outside Airbnb (e.g. a security deposit).</summary>
         public bool? Offline
         {
             get { return BackingStore?.Get<bool?>("offline"); }
@@ -94,10 +94,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
-                { "amount_type", n => { AmountType = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_amount_type>(); } },
-                { "charge_period", n => { ChargePeriod = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_charge_period>(); } },
-                { "charge_type", n => { ChargeType = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_charge_type>(); } },
-                { "fee_type", n => { FeeType = n.GetStringValue(); } },
+                { "amountType", n => { AmountType = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_amountType>(); } },
+                { "chargePeriod", n => { ChargePeriod = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_chargePeriod>(); } },
+                { "chargeType", n => { ChargeType = n.GetEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_chargeType>(); } },
+                { "feeType", n => { FeeType = n.GetStringValue(); } },
                 { "offline", n => { Offline = n.GetBoolValue(); } },
             };
         }
@@ -109,10 +109,10 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
-            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_amount_type>("amount_type", AmountType);
-            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_charge_period>("charge_period", ChargePeriod);
-            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_charge_type>("charge_type", ChargeType);
-            writer.WriteStringValue("fee_type", FeeType);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_amountType>("amountType", AmountType);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_chargePeriod>("chargePeriod", ChargePeriod);
+            writer.WriteEnumValue<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Fees.FeesGetResponse_data_chargeType>("chargeType", ChargeType);
+            writer.WriteStringValue("feeType", FeeType);
             writer.WriteBoolValue("offline", Offline);
             writer.WriteAdditionalData(AdditionalData);
         }

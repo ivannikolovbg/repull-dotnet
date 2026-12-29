@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions.Store;
+using Repull.SDK.Models;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -54,6 +55,22 @@ namespace Repull.SDK.V1.Inquiries
             set { BackingStore?.Set("id", value); }
         }
 #endif
+        /// <summary>Airbnb inquiries only: the guest&apos;s Airbnb reputation (reviews from hosts, verified, joined). Airbnb gives it on a guest&apos;s reservations, not on inquiries, so it is known only for a guest who has booked or requested one of your listings before; otherwise `null`. Absent on other channels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.GuestReputation? Reputation
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation?>("reputation"); }
+            set { BackingStore?.Set("reputation", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.GuestReputation Reputation
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation>("reputation"); }
+            set { BackingStore?.Set("reputation", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Inquiries.InquiriesGetResponse_data_guest"/> and sets the default values.
         /// </summary>
@@ -82,6 +99,7 @@ namespace Repull.SDK.V1.Inquiries
             {
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "reputation", n => { Reputation = n.GetObjectValue<global::Repull.SDK.Models.GuestReputation>(global::Repull.SDK.Models.GuestReputation.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -93,6 +111,7 @@ namespace Repull.SDK.V1.Inquiries
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteStringValue("id", Id);
+            writer.WriteObjectValue<global::Repull.SDK.Models.GuestReputation>("reputation", Reputation);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

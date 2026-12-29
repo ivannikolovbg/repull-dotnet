@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
-    /// <summary>`delete` deactivates the REPULL RECORD — billing and API visibility — and never calls Airbnb. `push`/`publish` push content to Airbnb. `unlist` takes the LIVE AIRBNB LISTING down so it stops taking bookings; `relist` puts it back up. Deactivating and unlisting are different operations with different blast radii and are deliberately different action names.</summary>
+    /// <summary>`delete` deactivates the REPULL RECORD — billing and API visibility — and never calls Airbnb. `push`/`publish` push content to Airbnb. `unlist` takes the LIVE AIRBNB LISTING down so it stops taking bookings; `relist` puts it back up. Deactivating and unlisting are different operations with different blast radii and are deliberately different action names. `set_sync_category` switches what Airbnb lets Repull manage on the listing (`syncCategory`).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AirbnbListingActionRequest_action
     {
@@ -26,6 +26,10 @@ namespace Repull.SDK.Models
         [EnumMember(Value = "relist")]
         #pragma warning disable CS1591
         Relist,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "set_sync_category")]
+        #pragma warning disable CS1591
+        Set_sync_category,
         #pragma warning restore CS1591
     }
 }
