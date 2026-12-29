@@ -37,7 +37,7 @@ namespace Repull.SDK.V1.Listings.Item.Settings
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Booking.com: `targets` — each Booking.com property and room the window was written to, with `pushed` and Booking.com&apos;s `reason` when refused — and the values sent (`minAdvanceRes`, `maxAdvanceRes`, e.g. `24H`, `360D`). Airbnb: `groups` written (`bookingSettings`, `availabilityRules`, `propertyAttributes`).</summary>
+        /// <summary>Booking.com: `targets` — each Booking.com property and room the window was written to, with `pushed` and Booking.com&apos;s `reason` when refused — and the values sent (`minAdvanceRes`, `maxAdvanceRes`, e.g. `24H`, `360D`). Airbnb: `groups` written (`bookingSettings`, `availabilityRules`, `propertyAttributes`). Expedia: `propertyId`, `roomTypeId`, `propertyWide: true` and `unitListingIds` (every listing that shares the times), and the Partner Central `jobId`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_channels_expedia_detail? Detail

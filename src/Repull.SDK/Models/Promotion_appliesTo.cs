@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Booking.com only. An empty `rooms` list means every room on the property.
+    /// Booking.com: the rooms (an empty `rooms` list means every room on the property). Expedia: the rate plans in `ratePlans`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Promotion_appliesTo : IAdditionalDataHolder, IBackedModel, IParsable
@@ -22,7 +22,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The ratePlans property</summary>
+        /// <summary>Expedia: the rate plan ids the promotion covers (`GET /v1/listings/{id}/rate-plans`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? RatePlans

@@ -93,7 +93,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`. Open or close nights with `PUT /v1/channels/expedia/listings/{id}/availability`.
+        /// **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.An alias of `PUT /v1/availability/{propertyId}` (the same write and answer, plus `expedia`), which also takes `operations[]` with different values per night. `channels` can only be `[&quot;expedia&quot;]` here (any other is `422 invalid_params` on `channels`); without it the write goes to every channel the listing is on. Writes the listing&apos;s calendar for `dates` and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`. Open or close nights with `PUT /v1/channels/expedia/listings/{id}/availability`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -103,6 +103,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingPutResponse?> PutAsPricingPutResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -124,7 +125,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingPutResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`. Open or close nights with `PUT /v1/channels/expedia/listings/{id}/availability`.
+        /// **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.An alias of `PUT /v1/availability/{propertyId}` (the same write and answer, plus `expedia`), which also takes `operations[]` with different values per night. `channels` can only be `[&quot;expedia&quot;]` here (any other is `422 invalid_params` on `channels`); without it the write goes to every channel the listing is on. Writes the listing&apos;s calendar for `dates` and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`. Open or close nights with `PUT /v1/channels/expedia/listings/{id}/availability`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -175,11 +176,12 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing
             return requestInfo;
         }
         /// <summary>
-        /// Writes the listing&apos;s calendar for `dates` (the same writer as `PUT /v1/availability/{propertyId}`) and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`. Open or close nights with `PUT /v1/channels/expedia/listings/{id}/availability`.
+        /// **Deprecated** — use `PUT /v1/availability/{id}`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-availability). It is removed only once no one calls it.An alias of `PUT /v1/availability/{propertyId}` (the same write and answer, plus `expedia`), which also takes `operations[]` with different values per night. `channels` can only be `[&quot;expedia&quot;]` here (any other is `422 invalid_params` on `channels`); without it the write goes to every channel the listing is on. Writes the listing&apos;s calendar for `dates` and marks its Expedia room type&apos;s nights for the next rates &amp; availability push, which recomputes the room type from all its units. The calendar is the listing&apos;s own: every channel the listing is on gets the change. The `expedia` entry in `synced.channels` is `queued`. Open or close nights with `PUT /v1/channels/expedia/listings/{id}/availability`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Pricing.PricingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)

@@ -12,7 +12,7 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
     /// For the property-damage category: the damage, as the category&apos;s `additionalFields` describe it.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class GuestMisconductPostRequestBody_damage : IBackedModel, IParsable
+    public partial class GuestMisconductPostRequestBodyMember1_damage : IBackedModel, IParsable
     {
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
@@ -35,21 +35,21 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
             set { BackingStore?.Set("unavailable", value); }
         }
         /// <summary>
-        /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage"/> and sets the default values.
         /// </summary>
-        public GuestMisconductPostRequestBody_damage()
+        public GuestMisconductPostRequestBodyMember1_damage()
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage();
+            return new global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage();
         }
         /// <summary>
         /// The deserialization information for the current model

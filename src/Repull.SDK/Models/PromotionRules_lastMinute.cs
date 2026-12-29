@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Repull.SDK.Models
 {
+    /// <summary>
+    /// Bookings made at most `value` days or hours before arrival. Expedia: `{&quot;unit&quot;: &quot;day&quot;, &quot;value&quot;: 1–30}` is its last-minute deal, `{&quot;unit&quot;: &quot;hour&quot;, &quot;value&quot;: 24}` its same-day deal.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PromotionRules_lastMinute : IAdditionalDataHolder, IBackedModel, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData

@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.V1.Listings.Item.Settings
 {
     /// <summary>
-    /// Airbnb only: the check-in window, hours of the day (0-23) or `FLEXIBLE`. `start` must be earlier than `end`.
+    /// Airbnb and Expedia: the check-in window, hours of the day (0-23), or `FLEXIBLE` (Airbnb only). `start` must be earlier than `end`. On Expedia it is the property&apos;s check-in time, shared by every unit.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SettingsPatchRequestBody_checkIn : IBackedModel, IParsable

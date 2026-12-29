@@ -155,7 +155,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("propertyId", value); }
         }
 #endif
-        /// <summary>`in_review` until Expedia approves a new property, then `live`.</summary>
+        /// <summary>`in_review` until Expedia approves a new property, then `active`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status

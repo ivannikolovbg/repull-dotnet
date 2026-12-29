@@ -21,7 +21,7 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>`public`, `subscribers` (members only, at least 10%), `app`, `all` (app and mobile web), or a country id from the catalog (e.g. `united_kingdom_pos`).</summary>
+        /// <summary>`public`, `subscribers` (members only, at least 10%; on Expedia a `deal` with it is the member-only deal), `app`, `all` (app and mobile web), `packages` (Expedia: travellers booking the stay in a package with a flight or car), or a country id from the catalog (e.g. `united_kingdom_pos`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Audience
@@ -103,13 +103,13 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("campaign", value); }
         }
 #endif
-        /// <summary>The earlyBookerDays property</summary>
+        /// <summary>Bookings made at least this many days before arrival. Expedia: 31–500 (1–30 is a `last_minute` deal).</summary>
         public int? EarlyBookerDays
         {
             get { return BackingStore?.Get<int?>("earlyBookerDays"); }
             set { BackingStore?.Set("earlyBookerDays", value); }
         }
-        /// <summary>The lastMinute property</summary>
+        /// <summary>Bookings made at most `value` days or hours before arrival. Expedia: `{&quot;unit&quot;: &quot;day&quot;, &quot;value&quot;: 1–30}` is its last-minute deal, `{&quot;unit&quot;: &quot;hour&quot;, &quot;value&quot;: 24}` its same-day deal.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.PromotionRules_lastMinute? LastMinute
@@ -125,7 +125,29 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("lastMinute", value); }
         }
 #endif
-        /// <summary>The minNights property</summary>
+        /// <summary>Expedia only: maximum nights (1–28). Absent when the promotion has no maximum.</summary>
+        public int? MaxNights
+        {
+            get { return BackingStore?.Get<int?>("maxNights"); }
+            set { BackingStore?.Set("maxNights", value); }
+        }
+        /// <summary>Expedia member-only deal (`type: deal`, `audience: subscribers`): the discount per Expedia Group member tier, whole percents. Blue 10–73 (also `discount.percent`), Silver 11–74, Gold + Platinum 12–75; each tier higher than the one below. Send Blue alone (or `discountPercent`) for one discount for every member. `null` for a tier the deal does not set.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.PromotionRules_memberTiers? MemberTiers
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionRules_memberTiers?>("memberTiers"); }
+            set { BackingStore?.Set("memberTiers", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.PromotionRules_memberTiers MemberTiers
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionRules_memberTiers>("memberTiers"); }
+            set { BackingStore?.Set("memberTiers", value); }
+        }
+#endif
+        /// <summary>Minimum nights. Expedia: 1–28.</summary>
         public int? MinNights
         {
             get { return BackingStore?.Get<int?>("minNights"); }
@@ -186,6 +208,8 @@ namespace Repull.SDK.Models
                 { "campaign", n => { Campaign = n.GetStringValue(); } },
                 { "earlyBookerDays", n => { EarlyBookerDays = n.GetIntValue(); } },
                 { "lastMinute", n => { LastMinute = n.GetObjectValue<global::Repull.SDK.Models.PromotionRules_lastMinute>(global::Repull.SDK.Models.PromotionRules_lastMinute.CreateFromDiscriminatorValue); } },
+                { "maxNights", n => { MaxNights = n.GetIntValue(); } },
+                { "memberTiers", n => { MemberTiers = n.GetObjectValue<global::Repull.SDK.Models.PromotionRules_memberTiers>(global::Repull.SDK.Models.PromotionRules_memberTiers.CreateFromDiscriminatorValue); } },
                 { "minNights", n => { MinNights = n.GetIntValue(); } },
                 { "nonRefundable", n => { NonRefundable = n.GetBoolValue(); } },
                 { "stayWindow", n => { StayWindow = n.GetObjectValue<global::Repull.SDK.Models.PromotionRules_stayWindow>(global::Repull.SDK.Models.PromotionRules_stayWindow.CreateFromDiscriminatorValue); } },
@@ -205,6 +229,8 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("campaign", Campaign);
             writer.WriteIntValue("earlyBookerDays", EarlyBookerDays);
             writer.WriteObjectValue<global::Repull.SDK.Models.PromotionRules_lastMinute>("lastMinute", LastMinute);
+            writer.WriteIntValue("maxNights", MaxNights);
+            writer.WriteObjectValue<global::Repull.SDK.Models.PromotionRules_memberTiers>("memberTiers", MemberTiers);
             writer.WriteIntValue("minNights", MinNights);
             writer.WriteBoolValue("nonRefundable", NonRefundable);
             writer.WriteObjectValue<global::Repull.SDK.Models.PromotionRules_stayWindow>("stayWindow", StayWindow);

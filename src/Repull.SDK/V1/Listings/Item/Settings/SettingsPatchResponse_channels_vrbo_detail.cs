@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.V1.Listings.Item.Settings
 {
     /// <summary>
-    /// Booking.com: `targets` — each Booking.com property and room the window was written to, with `pushed` and Booking.com&apos;s `reason` when refused — and the values sent (`minAdvanceRes`, `maxAdvanceRes`, e.g. `24H`, `360D`). Airbnb: `groups` written (`bookingSettings`, `availabilityRules`, `propertyAttributes`).
+    /// Booking.com: `targets` — each Booking.com property and room the window was written to, with `pushed` and Booking.com&apos;s `reason` when refused — and the values sent (`minAdvanceRes`, `maxAdvanceRes`, e.g. `24H`, `360D`). Airbnb: `groups` written (`bookingSettings`, `availabilityRules`, `propertyAttributes`). Expedia: `propertyId`, `roomTypeId`, `propertyWide: true` and `unitListingIds` (every listing that shares the times), and the Partner Central `jobId`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SettingsPatchResponse_channels_vrbo_detail : IAdditionalDataHolder, IBackedModel, IParsable

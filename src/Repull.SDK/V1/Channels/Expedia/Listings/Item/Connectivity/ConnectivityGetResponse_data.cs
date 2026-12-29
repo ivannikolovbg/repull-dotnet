@@ -21,6 +21,38 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The connectivity property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse_data_connectivity? Connectivity
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse_data_connectivity?>("connectivity"); }
+            set { BackingStore?.Set("connectivity", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse_data_connectivity Connectivity
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse_data_connectivity>("connectivity"); }
+            set { BackingStore?.Set("connectivity", value); }
+        }
+#endif
+        /// <summary>The propertyId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PropertyId
+        {
+            get { return BackingStore?.Get<string?>("propertyId"); }
+            set { BackingStore?.Set("propertyId", value); }
+        }
+#nullable restore
+#else
+        public string PropertyId
+        {
+            get { return BackingStore?.Get<string>("propertyId"); }
+            set { BackingStore?.Set("propertyId", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -47,6 +79,8 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "connectivity", n => { Connectivity = n.GetObjectValue<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse_data_connectivity>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse_data_connectivity.CreateFromDiscriminatorValue); } },
+                { "propertyId", n => { PropertyId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -56,6 +90,8 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse_data_connectivity>("connectivity", Connectivity);
+            writer.WriteStringValue("propertyId", PropertyId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

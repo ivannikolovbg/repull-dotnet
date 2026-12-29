@@ -108,7 +108,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("rule", value); }
         }
 #endif
-        /// <summary>Required for `type: &quot;standard&quot; | &quot;rate-plan&quot;` — the pricing-settings object to PUT. With `type: &quot;fees&quot;` it is the raw alternative to `fees`: `{&quot;standard_fees&quot;: [...]}` **replaces every fee** on the listing (Airbnb does not merge), so send the complete list. Prefer `fees`.</summary>
+        /// <summary>Required for `type: &quot;standard&quot; | &quot;rate-plan&quot;`. With `type: &quot;standard&quot;`, only the fields you send are changed (e.g. `{&quot;guests_included&quot;: 2, &quot;price_per_extra_person&quot;: 10}`); `default_pricing_rules` and `pass_through_taxes` are sent as the whole list. With `type: &quot;rate-plan&quot;`, the whole rate-plan settings object. With `type: &quot;fees&quot;` it is the raw alternative to `fees`: `{&quot;standard_fees&quot;: [...]}` **replaces every fee** on the listing (Airbnb does not merge), so send the complete list. Prefer `fees`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.AirbnbPricingWriteRequest_settings? Settings

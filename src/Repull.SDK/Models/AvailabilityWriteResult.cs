@@ -59,6 +59,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingIds", value); }
         }
 #endif
+        /// <summary>How many operations were applied: the length of `operations[]`, or 1 for a write with one value set.</summary>
+        public int? Operations
+        {
+            get { return BackingStore?.Get<int?>("operations"); }
+            set { BackingStore?.Set("operations", value); }
+        }
         /// <summary>Per-channel push outcome, always present. The counts cover only the channels the write was sent to. A partial failure is surfaced, not swallowed: &quot;saved locally but the channel rejected it&quot; is precisely the state a caller must know about. A channel with sync off is not listed; `attempted: 0` with an empty `channels` list means the change was saved in Repull but not sent to any channel.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -120,6 +126,7 @@ namespace Repull.SDK.Models
                 { "dates", n => { Dates = n.GetIntValue(); } },
                 { "keptClosed", n => { KeptClosed = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.KeptClosedNight>(global::Repull.SDK.Models.KeptClosedNight.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "operations", n => { Operations = n.GetIntValue(); } },
                 { "synced", n => { Synced = n.GetObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced>(global::Repull.SDK.Models.AvailabilityWriteResult_synced.CreateFromDiscriminatorValue); } },
                 { "warning", n => { Warning = n.GetStringValue(); } },
             };
@@ -134,6 +141,7 @@ namespace Repull.SDK.Models
             writer.WriteIntValue("dates", Dates);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.KeptClosedNight>("keptClosed", KeptClosed);
             writer.WriteCollectionOfPrimitiveValues<string>("listingIds", ListingIds);
+            writer.WriteIntValue("operations", Operations);
             writer.WriteObjectValue<global::Repull.SDK.Models.AvailabilityWriteResult_synced>("synced", Synced);
             writer.WriteStringValue("warning", Warning);
             writer.WriteAdditionalData(AdditionalData);

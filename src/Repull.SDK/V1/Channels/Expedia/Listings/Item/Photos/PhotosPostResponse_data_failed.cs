@@ -6,38 +6,39 @@ using Microsoft.Kiota.Abstractions.Store;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Repull.SDK.V1.Reservations.Item.InvalidCard
+namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
 {
+    /// <summary>
+    /// A photo Partner Central did not take, as it reported it (e.g. its `url` and the `error`).
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class InvalidCardPostRequestBody : IBackedModel, IParsable
-    #pragma warning restore CS1591
+    public partial class PhotosPostResponse_data_failed : IAdditionalDataHolder, IBackedModel, IParsable
     {
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData
+        {
+            get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
+            set { BackingStore.Set("AdditionalData", value); }
+        }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>`true`: cancel the booking because the card is invalid, instead of only reporting it.</summary>
-        public bool? Cancel
-        {
-            get { return BackingStore?.Get<bool?>("cancel"); }
-            set { BackingStore?.Set("cancel", value); }
-        }
         /// <summary>
-        /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed"/> and sets the default values.
         /// </summary>
-        public InvalidCardPostRequestBody()
+        public PhotosPostResponse_data_failed()
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
-            Cancel = false;
+            AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody();
+            return new global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -47,7 +48,6 @@ namespace Repull.SDK.V1.Reservations.Item.InvalidCard
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "cancel", n => { Cancel = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace Repull.SDK.V1.Reservations.Item.InvalidCard
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteBoolValue("cancel", Cancel);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

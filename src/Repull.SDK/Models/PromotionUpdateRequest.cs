@@ -13,6 +13,12 @@ namespace Repull.SDK.Models
     public partial class PromotionUpdateRequest : IAdditionalDataHolder, IBackedModel, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>Expedia only: `false` pauses the promotion (how Expedia ends one), `true` resumes it. Can be sent alone, or with the changes.</summary>
+        public bool? Active
+        {
+            get { return BackingStore?.Get<bool?>("active"); }
+            set { BackingStore?.Set("active", value); }
+        }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
         {
@@ -65,6 +71,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("name", value); }
         }
 #endif
+        /// <summary>Expedia only: the rate plans the promotion covers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? RatePlanIds
+        {
+            get { return BackingStore?.Get<List<string>?>("ratePlanIds"); }
+            set { BackingStore?.Set("ratePlanIds", value); }
+        }
+#nullable restore
+#else
+        public List<string> RatePlanIds
+        {
+            get { return BackingStore?.Get<List<string>>("ratePlanIds"); }
+            set { BackingStore?.Set("ratePlanIds", value); }
+        }
+#endif
         /// <summary>Which rules a type supports depends on the channel — see the catalog.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -107,10 +129,12 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "active", n => { Active = n.GetBoolValue(); } },
                 { "blackoutDates", n => { BlackoutDates = n.GetObjectValue<global::Repull.SDK.Models.PromotionBlackoutDatesChange>(global::Repull.SDK.Models.PromotionBlackoutDatesChange.CreateFromDiscriminatorValue); } },
                 { "confirmShared", n => { ConfirmShared = n.GetBoolValue(); } },
                 { "discountPercent", n => { DiscountPercent = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "ratePlanIds", n => { RatePlanIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "rules", n => { Rules = n.GetObjectValue<global::Repull.SDK.Models.PromotionRules>(global::Repull.SDK.Models.PromotionRules.CreateFromDiscriminatorValue); } },
             };
         }
@@ -121,10 +145,12 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("active", Active);
             writer.WriteObjectValue<global::Repull.SDK.Models.PromotionBlackoutDatesChange>("blackoutDates", BlackoutDates);
             writer.WriteBoolValue("confirmShared", ConfirmShared);
             writer.WriteIntValue("discountPercent", DiscountPercent);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfPrimitiveValues<string>("ratePlanIds", RatePlanIds);
             writer.WriteObjectValue<global::Repull.SDK.Models.PromotionRules>("rules", Rules);
             writer.WriteAdditionalData(AdditionalData);
         }

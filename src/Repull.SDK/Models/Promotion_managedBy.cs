@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
-    /// <summary>`channel`: created in the channel’s own tools and read-only here (Airbnb Custom promotions).</summary>
+    /// <summary>`channel`: created in the channel’s own tools and read-only here (Airbnb Custom promotions, Expedia contracted deals).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum Promotion_managedBy
     {

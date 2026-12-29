@@ -159,12 +159,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("isPayout"); }
             set { BackingStore?.Set("isPayout", value); }
         }
-        /// <summary>The listingId property</summary>
-        public int? ListingId
+        /// <summary>The Repull listing id. A string, like every id in API responses. The channel&apos;s own listing id is in `details` (e.g. `details.airbnb.airbnbListingId`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ListingId
         {
-            get { return BackingStore?.Get<int?>("listingId"); }
+            get { return BackingStore?.Get<string?>("listingId"); }
             set { BackingStore?.Set("listingId", value); }
         }
+#nullable restore
+#else
+        public string ListingId
+        {
+            get { return BackingStore?.Get<string>("listingId"); }
+            set { BackingStore?.Set("listingId", value); }
+        }
+#endif
         /// <summary>Deprecated: always `false`. Rows on listings inactive in Repull (not billed) are never served, so no row is on one. Activate the listings to see their rows.</summary>
         [Obsolete("")]
         public bool? OnInactiveListing
@@ -204,12 +214,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("platform", value); }
         }
 #endif
-        /// <summary>The reservationId property</summary>
-        public int? ReservationId
+        /// <summary>The Repull reservation id, when the reservation is in the workspace. A string, like every id in API responses.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReservationId
         {
-            get { return BackingStore?.Get<int?>("reservationId"); }
+            get { return BackingStore?.Get<string?>("reservationId"); }
             set { BackingStore?.Set("reservationId", value); }
         }
+#nullable restore
+#else
+        public string ReservationId
+        {
+            get { return BackingStore?.Get<string>("reservationId"); }
+            set { BackingStore?.Set("reservationId", value); }
+        }
+#endif
         /// <summary>Normalized settlement status: `COMPLETED` (paid out), `RELEASED` (Airbnb released it and has not paid it out yet — the payout is held or accumulating toward the next one; it becomes `COMPLETED` under its payout), `UPCOMING` (not released / scheduled). The stored value passes through when it maps to none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -301,11 +321,11 @@ namespace Repull.SDK.Models
                 { "fees", n => { Fees = n.GetObjectValue<global::Repull.SDK.Models.Transaction_fees>(global::Repull.SDK.Models.Transaction_fees.CreateFromDiscriminatorValue); } },
                 { "grossAmount", n => { GrossAmount = n.GetDoubleValue(); } },
                 { "isPayout", n => { IsPayout = n.GetBoolValue(); } },
-                { "listingId", n => { ListingId = n.GetIntValue(); } },
+                { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "onInactiveListing", n => { OnInactiveListing = n.GetBoolValue(); } },
                 { "payout", n => { Payout = n.GetObjectValue<global::Repull.SDK.Models.Transaction_payout>(global::Repull.SDK.Models.Transaction_payout.CreateFromDiscriminatorValue); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
-                { "reservationId", n => { ReservationId = n.GetIntValue(); } },
+                { "reservationId", n => { ReservationId = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "syncedAt", n => { SyncedAt = n.GetDateTimeOffsetValue(); } },
                 { "transactionId", n => { TransactionId = n.GetStringValue(); } },
@@ -330,11 +350,11 @@ namespace Repull.SDK.Models
             writer.WriteObjectValue<global::Repull.SDK.Models.Transaction_fees>("fees", Fees);
             writer.WriteDoubleValue("grossAmount", GrossAmount);
             writer.WriteBoolValue("isPayout", IsPayout);
-            writer.WriteIntValue("listingId", ListingId);
+            writer.WriteStringValue("listingId", ListingId);
             writer.WriteBoolValue("onInactiveListing", OnInactiveListing);
             writer.WriteObjectValue<global::Repull.SDK.Models.Transaction_payout>("payout", Payout);
             writer.WriteStringValue("platform", Platform);
-            writer.WriteIntValue("reservationId", ReservationId);
+            writer.WriteStringValue("reservationId", ReservationId);
             writer.WriteStringValue("status", Status);
             writer.WriteDateTimeOffsetValue("syncedAt", SyncedAt);
             writer.WriteStringValue("transactionId", TransactionId);

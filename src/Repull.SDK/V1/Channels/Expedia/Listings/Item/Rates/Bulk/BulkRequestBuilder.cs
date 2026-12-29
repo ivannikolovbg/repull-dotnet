@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk
         {
         }
         /// <summary>
-        /// Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges (default: this room type&apos;s plans), read back from Partner Central&apos;s calendar. While sync is on, the next push of the same nights from the listing calendar overwrites these.
+        /// **Deprecated** — use `PUT /v1/availability/{id} with `operations[]` (each with its own dates, price, minNights, maxNights, available, closedToArrival, closedToDeparture)`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates-bulk). It is removed only once no one calls it.Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges (default: this room type&apos;s plans), read back from Partner Central&apos;s calendar. While sync is on, the next push of the same nights from the listing calendar overwrites these.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -45,6 +45,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkPostResponse?> PostAsBulkPostResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkPostRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkRequestBuilder.BulkRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,7 +68,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkPostResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges (default: this room type&apos;s plans), read back from Partner Central&apos;s calendar. While sync is on, the next push of the same nights from the listing calendar overwrites these.
+        /// **Deprecated** — use `PUT /v1/availability/{id} with `operations[]` (each with its own dates, price, minNights, maxNights, available, closedToArrival, closedToDeparture)`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates-bulk). It is removed only once no one calls it.Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges (default: this room type&apos;s plans), read back from Partner Central&apos;s calendar. While sync is on, the next push of the same nights from the listing calendar overwrites these.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -101,11 +102,12 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges (default: this room type&apos;s plans), read back from Partner Central&apos;s calendar. While sync is on, the next push of the same nights from the listing calendar overwrites these.
+        /// **Deprecated** — use `PUT /v1/availability/{id} with `operations[]` (each with its own dates, price, minNights, maxNights, available, closedToArrival, closedToDeparture)`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates-bulk). It is removed only once no one calls it.Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges (default: this room type&apos;s plans), read back from Partner Central&apos;s calendar. While sync is on, the next push of the same nights from the listing calendar overwrites these.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkPostRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkRequestBuilder.BulkRequestBuilderPostQueryParameters>>? requestConfiguration = default)
@@ -127,12 +129,13 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Rates.Bulk.BulkRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges (default: this room type&apos;s plans), read back from Partner Central&apos;s calendar. While sync is on, the next push of the same nights from the listing calendar overwrites these.
+        /// **Deprecated** — use `PUT /v1/availability/{id} with `operations[]` (each with its own dates, price, minNights, maxNights, available, closedToArrival, closedToDeparture)`, which does the same for every channel. This endpoint keeps working; every response carries `Deprecation: true` and a `Link` to the [migration guide](https://repull.dev/docs/channel-endpoints-migration#expedia-rates-bulk). It is removed only once no one calls it.Rates, min/max stay, closed, closed to arrival / departure straight onto rate plans over date ranges (default: this room type&apos;s plans), read back from Partner Central&apos;s calendar. While sync is on, the next push of the same nights from the listing calendar overwrites these.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BulkRequestBuilderPostQueryParameters 

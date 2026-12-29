@@ -13,6 +13,22 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
     public partial class PhotosPostResponse_data : IAdditionalDataHolder, IBackedModel, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>The added property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_added>? Added
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_added>?>("added"); }
+            set { BackingStore?.Set("added", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_added> Added
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_added>>("added"); }
+            set { BackingStore?.Set("added", value); }
+        }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
         {
@@ -21,6 +37,70 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The failed property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed>? Failed
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed>?>("failed"); }
+            set { BackingStore?.Set("failed", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed> Failed
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed>>("failed"); }
+            set { BackingStore?.Set("failed", value); }
+        }
+#endif
+        /// <summary>Present when reported: an older copy of the same photo swapped for the new one (rooms, label and cover carried over, the old copy deleted).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaced>? Replaced
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaced>?>("replaced"); }
+            set { BackingStore?.Set("replaced", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaced> Replaced
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaced>>("replaced"); }
+            set { BackingStore?.Set("replaced", value); }
+        }
+#endif
+        /// <summary>Present when reported: a swap that did not complete; the old copies were kept.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaceErrors>? ReplaceErrors
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaceErrors>?>("replaceErrors"); }
+            set { BackingStore?.Set("replaceErrors", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaceErrors> ReplaceErrors
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaceErrors>>("replaceErrors"); }
+            set { BackingStore?.Set("replaceErrors", value); }
+        }
+#endif
+        /// <summary>Present when reported: photos Expedia already held at the same URL, not added twice.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_skipped>? Skipped
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_skipped>?>("skipped"); }
+            set { BackingStore?.Set("skipped", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_skipped> Skipped
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_skipped>>("skipped"); }
+            set { BackingStore?.Set("skipped", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -47,6 +127,11 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "added", n => { Added = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_added>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_added.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "failed", n => { Failed = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "replaceErrors", n => { ReplaceErrors = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaceErrors>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaceErrors.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "replaced", n => { Replaced = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaced>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaced.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "skipped", n => { Skipped = n.GetCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_skipped>(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_skipped.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -56,6 +141,11 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_added>("added", Added);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_failed>("failed", Failed);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaced>("replaced", Replaced);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_replaceErrors>("replaceErrors", ReplaceErrors);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse_data_skipped>("skipped", Skipped);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

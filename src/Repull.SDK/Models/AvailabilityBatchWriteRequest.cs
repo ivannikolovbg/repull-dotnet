@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -12,6 +13,66 @@ namespace Repull.SDK.Models
     public partial class AvailabilityBatchWriteRequest : global::Repull.SDK.Models.AvailabilityWriteRequest, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>Airbnb: why blocked nights are blocked.</summary>
+        public global::Repull.SDK.Models.AvailabilityBatchWriteRequest_busySubtype? BusySubtype
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_busySubtype?>("busySubtype"); }
+            set { BackingStore?.Set("busySubtype", value); }
+        }
+        /// <summary>Send the change to these channels only; the calendars are written either way. A `price` with `channels` is the price those channels show.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_channels?>? Channels
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_channels?>?>("channels"); }
+            set { BackingStore?.Set("channels", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_channels?> Channels
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_channels?>>("channels"); }
+            set { BackingStore?.Set("channels", value); }
+        }
+#endif
+        /// <summary>The endDate property</summary>
+        public Date? EndDate
+        {
+            get { return BackingStore?.Get<Date?>("endDate"); }
+            set { BackingStore?.Set("endDate", value); }
+        }
+        /// <summary>Airbnb: the nights&apos; note.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Notes
+        {
+            get { return BackingStore?.Get<string?>("notes"); }
+            set { BackingStore?.Set("notes", value); }
+        }
+#nullable restore
+#else
+        public string Notes
+        {
+            get { return BackingStore?.Get<string>("notes"); }
+            set { BackingStore?.Set("notes", value); }
+        }
+#endif
+        /// <summary>Several changes in one write, each with its own nights, applied to every property. Instead of `dates` + values.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.ChannelScopedAvailabilityChange>? Operations
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ChannelScopedAvailabilityChange>?>("operations"); }
+            set { BackingStore?.Set("operations", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.ChannelScopedAvailabilityChange> Operations
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.ChannelScopedAvailabilityChange>>("operations"); }
+            set { BackingStore?.Set("operations", value); }
+        }
+#endif
         /// <summary>The propertyIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -28,6 +89,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("propertyIds", value); }
         }
 #endif
+        /// <summary>With `endDate`, instead of `dates` (inclusive).</summary>
+        public Date? StartDate
+        {
+            get { return BackingStore?.Get<Date?>("startDate"); }
+            set { BackingStore?.Set("startDate", value); }
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -46,7 +113,13 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "busySubtype", n => { BusySubtype = n.GetEnumValue<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_busySubtype>(); } },
+                { "channels", n => { Channels = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_channels>()?.AsList(); } },
+                { "endDate", n => { EndDate = n.GetDateValue(); } },
+                { "notes", n => { Notes = n.GetStringValue(); } },
+                { "operations", n => { Operations = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ChannelScopedAvailabilityChange>(global::Repull.SDK.Models.ChannelScopedAvailabilityChange.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "propertyIds", n => { PropertyIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "startDate", n => { StartDate = n.GetDateValue(); } },
             };
         }
         /// <summary>
@@ -57,7 +130,13 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteEnumValue<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_busySubtype>("busySubtype", BusySubtype);
+            writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.AvailabilityBatchWriteRequest_channels>("channels", Channels);
+            writer.WriteDateValue("endDate", EndDate);
+            writer.WriteStringValue("notes", Notes);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ChannelScopedAvailabilityChange>("operations", Operations);
             writer.WriteCollectionOfPrimitiveValues<int?>("propertyIds", PropertyIds);
+            writer.WriteDateValue("startDate", StartDate);
         }
     }
 }

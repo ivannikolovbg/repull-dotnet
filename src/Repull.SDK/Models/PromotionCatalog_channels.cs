@@ -49,7 +49,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("entries", value); }
         }
 #endif
-        /// <summary>Booking.com properties the listing has a room on.</summary>
+        /// <summary>Booking.com properties the listing has a room on, or the Expedia property it is a unit of.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Properties

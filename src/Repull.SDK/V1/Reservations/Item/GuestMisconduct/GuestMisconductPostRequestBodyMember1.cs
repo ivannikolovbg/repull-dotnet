@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
 {
+    /// <summary>
+    /// A Booking.com booking (official connection).
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class GuestMisconductPostRequestBody : IBackedModel, IParsable
-    #pragma warning restore CS1591
+    public partial class GuestMisconductPostRequestBodyMember1 : IBackedModel, IParsable
     {
         /// <summary>`false`: stop this guest booking your property again.</summary>
         public bool? AllowRebooking
@@ -40,16 +41,16 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
         /// <summary>For the property-damage category: the damage, as the category&apos;s `additionalFields` describe it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage? Damage
+        public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage? Damage
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage?>("damage"); }
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage?>("damage"); }
             set { BackingStore?.Set("damage", value); }
         }
 #nullable restore
 #else
-        public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage Damage
+        public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage Damage
         {
-            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage>("damage"); }
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage>("damage"); }
             set { BackingStore?.Set("damage", value); }
         }
 #endif
@@ -92,21 +93,21 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
         }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1"/> and sets the default values.
         /// </summary>
-        public GuestMisconductPostRequestBody()
+        public GuestMisconductPostRequestBodyMember1()
         {
             BackingStore = global::Repull.SDK.RepullBackingStore.Create();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody"/></returns>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1 CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody();
+            return new global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -118,7 +119,7 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
             {
                 { "allowRebooking", n => { AllowRebooking = n.GetBoolValue(); } },
                 { "categoryId", n => { CategoryId = n.GetStringValue(); } },
-                { "damage", n => { Damage = n.GetObjectValue<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage>(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage.CreateFromDiscriminatorValue); } },
+                { "damage", n => { Damage = n.GetObjectValue<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage>(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage.CreateFromDiscriminatorValue); } },
                 { "details", n => { Details = n.GetStringValue(); } },
                 { "escalate", n => { Escalate = n.GetBoolValue(); } },
                 { "subcategoryId", n => { SubcategoryId = n.GetStringValue(); } },
@@ -133,7 +134,7 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("allowRebooking", AllowRebooking);
             writer.WriteStringValue("categoryId", CategoryId);
-            writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody_damage>("damage", Damage);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1_damage>("damage", Damage);
             writer.WriteStringValue("details", Details);
             writer.WriteBoolValue("escalate", Escalate);
             writer.WriteStringValue("subcategoryId", SubcategoryId);

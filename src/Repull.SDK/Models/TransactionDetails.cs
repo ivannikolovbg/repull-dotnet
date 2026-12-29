@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// The channel&apos;s own fields for this row: exactly one block is set — the row&apos;s `platform` — and the others are `null`. Always present.
+    /// The channel&apos;s own fields for this row: at most one block is set — the row&apos;s `platform` — and the others are `null`. A row with no channel fields of its own (some Expedia rows) has all four `null`. Always present.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TransactionDetails : IAdditionalDataHolder, IBackedModel, IParsable

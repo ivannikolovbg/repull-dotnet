@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.V1.Listings.Item.Settings
 {
     /// <summary>
-    /// Airbnb only: the check-out time, an hour of the day (0-23).
+    /// Airbnb and Expedia: the check-out time, an hour of the day (0-23). On Expedia it is the property&apos;s check-out time, shared by every unit.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SettingsPatchRequestBody_channels_airbnb_checkOut : IBackedModel, IParsable

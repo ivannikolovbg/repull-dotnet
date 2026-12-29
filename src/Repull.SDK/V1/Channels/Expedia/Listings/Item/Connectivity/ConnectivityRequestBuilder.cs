@@ -34,7 +34,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
         {
         }
         /// <summary>
-        /// Which channel manager Partner Central has connected (if any) and whether automatic rate match is offered.
+        /// Which channel manager Partner Central has connected (if any), whether automatic rate match is offered, and Rate Auto-Renewal (`rateAutoRenewal`): whether Expedia extends the property&apos;s rates and availability forward by itself. A part Partner Central could not read comes back as `{error}`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Which channel manager Partner Central has connected (if any) and whether automatic rate match is offered.
+        /// Which channel manager Partner Central has connected (if any), whether automatic rate match is offered, and Rate Auto-Renewal (`rateAutoRenewal`): whether Expedia extends the property&apos;s rates and availability forward by itself. A part Partner Central could not read comes back as `{error}`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -97,7 +97,141 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Which channel manager Partner Central has connected (if any) and whether automatic rate match is offered.
+        /// The same as PUT: `rateAutoRenewal` is the one connectivity setting Repull writes.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchResponse?> PatchAsConnectivityPatchResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchResponse> PatchAsConnectivityPatchResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// The same as PUT: `rateAutoRenewal` is the one connectivity setting Repull writes.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("This method is obsolete. Use PatchAsConnectivityPatchResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse?> PatchAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse> PatchAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Partner Central&apos;s Rates and inventory → Auto renewal for the listing&apos;s Expedia property: `rateAutoRenewal: false` stops Expedia extending the rates and availability by itself (what you want while Repull pushes the calendar), `true` turns it back on. Read back from Partner Central before answering; already at that value → `changed: false` and nothing is sent. Works whether or not Repull manages the property&apos;s rates. The channel manager connection and automatic rate match are read only.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutResponse?> PutAsConnectivityPutResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutResponse> PutAsConnectivityPutResponseAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Partner Central&apos;s Rates and inventory → Auto renewal for the listing&apos;s Expedia property: `rateAutoRenewal: false` stops Expedia extending the rates and availability by itself (what you want while Repull pushes the calendar), `true` turns it back on. Read back from Partner Central before answering; already at that value → `changed: false` and nothing is sent. Works whether or not Repull manages the property&apos;s rates. The channel manager connection and automatic rate match are read only.
+        /// </summary>
+        /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
+        [Obsolete("This method is obsolete. Use PutAsConnectivityPutResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse?> PutAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse> PutAsync(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "409", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+                { "502", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Which channel manager Partner Central has connected (if any), whether automatic rate match is offered, and Rate Auto-Renewal (`rateAutoRenewal`): whether Expedia extends the property&apos;s rates and availability forward by itself. A part Partner Central could not read comes back as `{error}`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -116,6 +250,50 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
             return requestInfo;
         }
         /// <summary>
+        /// The same as PUT: `rateAutoRenewal` is the one connectivity setting Repull writes.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPatchRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPatchQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
+        /// Partner Central&apos;s Rates and inventory → Auto renewal for the listing&apos;s Expedia property: `rateAutoRenewal: false` stops Expedia extending the rates and availability by itself (what you want while Repull pushes the calendar), `true` turns it back on. Read back from Partner Central before answering; already at that value → `changed: false` and nothing is sent. Works whether or not Repull manages the property&apos;s rates. The channel manager connection and automatic rate match are read only.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPutQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPutRequestInformation(global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityPutRequestBody body, Action<RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPutQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder"/></returns>
@@ -125,7 +303,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
             return new global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Which channel manager Partner Central has connected (if any) and whether automatic rate match is offered.
+        /// Which channel manager Partner Central has connected (if any), whether automatic rate match is offered, and Rate Auto-Renewal (`rateAutoRenewal`): whether Expedia extends the property&apos;s rates and availability forward by itself. A part Partner Central could not read comes back as `{error}`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ConnectivityRequestBuilderGetQueryParameters 
@@ -140,6 +318,42 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ConnectivityRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderGetQueryParameters>
+        {
+        }
+        /// <summary>
+        /// The same as PUT: `rateAutoRenewal` is the one connectivity setting Repull writes.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ConnectivityRequestBuilderPatchQueryParameters 
+        {
+            /// <summary>`false`: queue the Partner Central job and answer 202 at once.</summary>
+            [QueryParameter("wait")]
+            public bool? Wait { get; set; }
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ConnectivityRequestBuilderPatchRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPatchQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Partner Central&apos;s Rates and inventory → Auto renewal for the listing&apos;s Expedia property: `rateAutoRenewal: false` stops Expedia extending the rates and availability by itself (what you want while Repull pushes the calendar), `true` turns it back on. Read back from Partner Central before answering; already at that value → `changed: false` and nothing is sent. Works whether or not Repull manages the property&apos;s rates. The channel manager connection and automatic rate match are read only.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ConnectivityRequestBuilderPutQueryParameters 
+        {
+            /// <summary>`false`: queue the Partner Central job and answer 202 at once.</summary>
+            [QueryParameter("wait")]
+            public bool? Wait { get; set; }
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ConnectivityRequestBuilderPutRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Connectivity.ConnectivityRequestBuilder.ConnectivityRequestBuilderPutQueryParameters>
         {
         }
     }

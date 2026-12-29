@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions.Store;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using System.Collections.Generic;
@@ -34,10 +35,10 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
         {
         }
         /// <summary>
-        /// Report a guest&apos;s misconduct — property damage, house rules broken, and the other categories Booking.com lists — to **Booking.com**, on the official Booking.com connection. Pick the category (and subcategory) from `GET /v1/reservations/guest-misconduct-categories`; the property-damage category also takes `damage`. Booking.com takes it from the check-in date until 7 days after the check-out date. The booking itself does not change.Expedia and other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportMisconduct` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
+        /// Report a guest&apos;s misconduct — property damage, house rules broken, and the other categories Booking.com lists — to **Booking.com**, on the official Booking.com connection. Pick the category (and subcategory) from `GET /v1/reservations/guest-misconduct-categories`; the property-damage category also takes `damage`. Booking.com takes it from the check-in date until 7 days after the check-out date. The booking itself does not change.**Expedia** (Partner Central&apos;s &quot;Report this guest&quot;): send `categoryId` — one of `GET /v1/reservations/guest-misconduct-categories?channel=expedia` (`violated_policies`, `drug_activity`, `aggressive_behavior`, `damaged_property`, `fraud`) — and `details` (up to 1000 characters). `subcategoryId`, `escalate`, `allowRebooking` and `damage` are Booking.com only. Expedia records the report at once (it cannot be undone) and takes one per booking: a second answers `409 already_reported`. Its refusal comes back as `422 channel_rejected` with its words.Other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportMisconduct` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Booking.com and Expedia take different reports: send the body of the booking&apos;s channel.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
@@ -50,11 +51,11 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostResponse?> PostAsGuestMisconductPostResponseAsync(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostResponse?> PostAsGuestMisconductPostResponseAsync(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostResponse> PostAsGuestMisconductPostResponseAsync(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostResponse> PostAsGuestMisconductPostResponseAsync(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -73,10 +74,10 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostResponse>(requestInfo, global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Report a guest&apos;s misconduct — property damage, house rules broken, and the other categories Booking.com lists — to **Booking.com**, on the official Booking.com connection. Pick the category (and subcategory) from `GET /v1/reservations/guest-misconduct-categories`; the property-damage category also takes `damage`. Booking.com takes it from the check-in date until 7 days after the check-out date. The booking itself does not change.Expedia and other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportMisconduct` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
+        /// Report a guest&apos;s misconduct — property damage, house rules broken, and the other categories Booking.com lists — to **Booking.com**, on the official Booking.com connection. Pick the category (and subcategory) from `GET /v1/reservations/guest-misconduct-categories`; the property-damage category also takes `damage`. Booking.com takes it from the check-in date until 7 days after the check-out date. The booking itself does not change.**Expedia** (Partner Central&apos;s &quot;Report this guest&quot;): send `categoryId` — one of `GET /v1/reservations/guest-misconduct-categories?channel=expedia` (`violated_policies`, `drug_activity`, `aggressive_behavior`, `damaged_property`, `fraud`) — and `details` (up to 1000 characters). `subcategoryId`, `escalate`, `allowRebooking` and `damage` are Booking.com only. Expedia records the report at once (it cannot be undone) and takes one per booking: a second answers `409 already_reported`. Its refusal comes back as `422 channel_rejected` with its words.Other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportMisconduct` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Booking.com and Expedia take different reports: send the body of the booking&apos;s channel.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
@@ -90,11 +91,11 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
         [Obsolete("This method is obsolete. Use PostAsGuestMisconductPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductResponse?> PostAsync(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductResponse?> PostAsync(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductResponse> PostAsync(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductResponse> PostAsync(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -113,18 +114,18 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductResponse>(requestInfo, global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Report a guest&apos;s misconduct — property damage, house rules broken, and the other categories Booking.com lists — to **Booking.com**, on the official Booking.com connection. Pick the category (and subcategory) from `GET /v1/reservations/guest-misconduct-categories`; the property-damage category also takes `damage`. Booking.com takes it from the check-in date until 7 days after the check-out date. The booking itself does not change.Expedia and other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportMisconduct` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
+        /// Report a guest&apos;s misconduct — property damage, house rules broken, and the other categories Booking.com lists — to **Booking.com**, on the official Booking.com connection. Pick the category (and subcategory) from `GET /v1/reservations/guest-misconduct-categories`; the property-damage category also takes `damage`. Booking.com takes it from the check-in date until 7 days after the check-out date. The booking itself does not change.**Expedia** (Partner Central&apos;s &quot;Report this guest&quot;): send `categoryId` — one of `GET /v1/reservations/guest-misconduct-categories?channel=expedia` (`violated_policies`, `drug_activity`, `aggressive_behavior`, `damaged_property`, `fraud`) — and `details` (up to 1000 characters). `subcategoryId`, `escalate`, `allowRebooking` and `damage` are Booking.com only. Expedia records the report at once (it cannot be undone) and takes one per booking: a second answers `409 already_reported`. Its refusal comes back as `422 channel_rejected` with its words.Other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportMisconduct` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Booking.com and Expedia take different reports: send the body of the booking&apos;s channel.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -142,6 +143,98 @@ namespace Repull.SDK.V1.Reservations.Item.GuestMisconduct
         public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1"/>, <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GuestMisconductPostRequestBody : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1? GuestMisconductPostRequestBodyMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1?>("guestMisconductPostRequestBodyMember1"); }
+                set { BackingStore?.Set("guestMisconductPostRequestBodyMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1 GuestMisconductPostRequestBodyMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1>("guestMisconductPostRequestBodyMember1"); }
+                set { BackingStore?.Set("guestMisconductPostRequestBodyMember1", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember2? GuestMisconductPostRequestBodyMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember2?>("guestMisconductPostRequestBodyMember2"); }
+                set { BackingStore?.Set("guestMisconductPostRequestBodyMember2", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember2 GuestMisconductPostRequestBodyMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember2>("guestMisconductPostRequestBodyMember2"); }
+                set { BackingStore?.Set("guestMisconductPostRequestBodyMember2", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody"/> and sets the default values.
+            /// </summary>
+            public GuestMisconductPostRequestBody()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductRequestBuilder.GuestMisconductPostRequestBody();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(GuestMisconductPostRequestBodyMember1 != null)
+                {
+                    return GuestMisconductPostRequestBodyMember1.GetFieldDeserializers();
+                }
+                else if(GuestMisconductPostRequestBodyMember2 != null)
+                {
+                    return GuestMisconductPostRequestBodyMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(GuestMisconductPostRequestBodyMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember1>(null, GuestMisconductPostRequestBodyMember1);
+                }
+                else if(GuestMisconductPostRequestBodyMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.GuestMisconduct.GuestMisconductPostRequestBodyMember2>(null, GuestMisconductPostRequestBodyMember2);
+                }
+            }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

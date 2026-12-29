@@ -22,7 +22,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPromotionItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/promotions/{promotionId}", pathParameters)
+        public WithPromotionItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/promotions/{promotionId}{?channel*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPromotionItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/promotions/{promotionId}", rawUrl)
+        public WithPromotionItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/listings/{id}/promotions/{promotionId}{?channel*}", rawUrl)
         {
         }
         /// <summary>
-        /// Airbnb: ends the listing&apos;s enrolment. Airbnb disables the promotion rather than deleting it: it keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same type again turns the same promotion (same `id`) back on. Booking.com: takes the listing&apos;s room off the promotion — it keeps running for any other rooms it covers, and is deactivated when none are left. Airbnb Custom promotions can only be ended in Airbnb.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Airbnb: ends the listing&apos;s enrolment. Airbnb disables the promotion rather than deleting it: it keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same type again turns the same promotion (same `id`) back on. Booking.com: takes the listing&apos;s room off the promotion — it keeps running for any other rooms it covers, and is deactivated when none are left. Expedia: pauses the promotion — Expedia has no delete; it lists with `status: inactive` and `PATCH {&quot;active&quot;: true}` resumes it. Airbnb Custom promotions can only be ended in Airbnb.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.PromotionDeleteResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -47,11 +47,11 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.PromotionDeleteResponse?> DeleteAsPromotionDeleteResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.PromotionDeleteResponse?> DeleteAsPromotionDeleteResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.PromotionDeleteResponse> DeleteAsPromotionDeleteResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.PromotionDeleteResponse> DeleteAsPromotionDeleteResponseAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
@@ -67,7 +67,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.PromotionDeleteResponse>(requestInfo, global::Repull.SDK.Models.PromotionDeleteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Airbnb: ends the listing&apos;s enrolment. Airbnb disables the promotion rather than deleting it: it keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same type again turns the same promotion (same `id`) back on. Booking.com: takes the listing&apos;s room off the promotion — it keeps running for any other rooms it covers, and is deactivated when none are left. Airbnb Custom promotions can only be ended in Airbnb.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Airbnb: ends the listing&apos;s enrolment. Airbnb disables the promotion rather than deleting it: it keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same type again turns the same promotion (same `id`) back on. Booking.com: takes the listing&apos;s room off the promotion — it keeps running for any other rooms it covers, and is deactivated when none are left. Expedia: pauses the promotion — Expedia has no delete; it lists with `status: inactive` and `PATCH {&quot;active&quot;: true}` resumes it. Airbnb Custom promotions can only be ended in Airbnb.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.PromotionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -81,11 +81,11 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
         [Obsolete("This method is obsolete. Use DeleteAsPromotionDeleteResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.PromotionResponse?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.PromotionResponse?> DeleteAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.PromotionResponse> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.PromotionResponse> DeleteAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
@@ -101,7 +101,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.PromotionResponse>(requestInfo, global::Repull.SDK.Models.PromotionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// One promotion on the listing.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// One promotion on the listing. An Expedia promotion is read live from Expedia (add `?channel=expedia` to skip the other channels).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.PromotionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -112,11 +112,11 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.PromotionResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.PromotionResponse?> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.PromotionResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.PromotionResponse> GetAsync(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -130,7 +130,7 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.PromotionResponse>(requestInfo, global::Repull.SDK.Models.PromotionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Booking.com promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }` (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates that already have bookings are fine. The answer is the promotion read back from Airbnb, with `blackoutDates` and `blackoutQuota` per year. Over the quota: `422 promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date: `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`. Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions have nothing to change.**Booking.com:** `rules`, when sent, replaces the promotion&apos;s rules whole. A promotion that also covers other listings&apos; rooms changes for them too, so it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come from the listing&apos;s weekly or monthly discount are changed in its pricing settings.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Booking.com and Expedia promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }` (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates that already have bookings are fine. The answer is the promotion read back from Airbnb, with `blackoutDates` and `blackoutQuota` per year. Over the quota: `422 promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date: `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`. Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions have nothing to change.**Booking.com:** `rules`, when sent, replaces the promotion&apos;s rules whole. A promotion that also covers other listings&apos; rooms changes for them too, so it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come from the listing&apos;s weekly or monthly discount are changed in its pricing settings.**Expedia:** send only what changes — `name`, `discountPercent`, `rules` (`stayWindow`, `bookingWindow`, `earlyBookerDays`, `lastMinute`, `minNights`, `maxNights`, `memberTiers`) or `ratePlanIds` — and/or `active: false` to pause it (how Expedia ends a promotion) or `active: true` to resume it. Everything not sent keeps its value; a paused promotion stays paused after an edit. Expedia contracted deals and international deals are read-only (`editable: false`).A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.PromotionResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -144,11 +144,11 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.Models.PromotionResponse?> PatchAsync(global::Repull.SDK.Models.PromotionUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.PromotionResponse?> PatchAsync(global::Repull.SDK.Models.PromotionUpdateRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.Models.PromotionResponse> PatchAsync(global::Repull.SDK.Models.PromotionUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.Models.PromotionResponse> PatchAsync(global::Repull.SDK.Models.PromotionUpdateRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -165,17 +165,17 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.PromotionResponse>(requestInfo, global::Repull.SDK.Models.PromotionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Airbnb: ends the listing&apos;s enrolment. Airbnb disables the promotion rather than deleting it: it keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same type again turns the same promotion (same `id`) back on. Booking.com: takes the listing&apos;s room off the promotion — it keeps running for any other rooms it covers, and is deactivated when none are left. Airbnb Custom promotions can only be ended in Airbnb.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Airbnb: ends the listing&apos;s enrolment. Airbnb disables the promotion rather than deleting it: it keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same type again turns the same promotion (same `id`) back on. Booking.com: takes the listing&apos;s room off the promotion — it keeps running for any other rooms it covers, and is deactivated when none are left. Expedia: pauses the promotion — Expedia has no delete; it lists with `status: inactive` and `PATCH {&quot;active&quot;: true}` resumes it. Airbnb Custom promotions can only be ended in Airbnb.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
@@ -184,17 +184,17 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
             return requestInfo;
         }
         /// <summary>
-        /// One promotion on the listing.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// One promotion on the listing. An Expedia promotion is read live from Expedia (add `?channel=expedia` to skip the other channels).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -203,18 +203,18 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Booking.com promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }` (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates that already have bookings are fine. The answer is the promotion read back from Airbnb, with `blackoutDates` and `blackoutQuota` per year. Over the quota: `422 promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date: `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`. Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions have nothing to change.**Booking.com:** `rules`, when sent, replaces the promotion&apos;s rules whole. A promotion that also covers other listings&apos; rooms changes for them too, so it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come from the listing&apos;s weekly or monthly discount are changed in its pricing settings.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Booking.com and Expedia promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }` (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates that already have bookings are fine. The answer is the promotion read back from Airbnb, with `blackoutDates` and `blackoutQuota` per year. Over the quota: `422 promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date: `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`. Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions have nothing to change.**Booking.com:** `rules`, when sent, replaces the promotion&apos;s rules whole. A promotion that also covers other listings&apos; rooms changes for them too, so it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come from the listing&apos;s weekly or monthly discount are changed in its pricing settings.**Expedia:** send only what changes — `name`, `discountPercent`, `rules` (`stayWindow`, `bookingWindow`, `earlyBookerDays`, `lastMinute`, `minNights`, `maxNights`, `memberTiers`) or `ratePlanIds` — and/or `active: false` to pause it (how Expedia ends a promotion) or `active: true` to resume it. Everything not sent keeps its value; a paused promotion stays paused after an edit. Expedia contracted deals and international deals are read-only (`editable: false`).A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.Models.PromotionUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.Models.PromotionUpdateRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.Models.PromotionUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Repull.SDK.Models.PromotionUpdateRequest body, Action<RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderPatchQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -234,27 +234,90 @@ namespace Repull.SDK.V1.Listings.Item.Promotions.Item
             return new global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// Airbnb: ends the listing&apos;s enrolment. Airbnb disables the promotion rather than deleting it: it keeps its id and blackout dates, lists with `GET …/promotions?status=disabled`, and adding the same type again turns the same promotion (same `id`) back on. Booking.com: takes the listing&apos;s room off the promotion — it keeps running for any other rooms it covers, and is deactivated when none are left. Expedia: pauses the promotion — Expedia has no delete; it lists with `status: inactive` and `PATCH {&quot;active&quot;: true}` resumes it. Airbnb Custom promotions can only be ended in Airbnb.A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
-        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithPromotionItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithPromotionItemRequestBuilderDeleteQueryParameters 
         {
+            /// <summary>`expedia`: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia.</summary>
+            [Obsolete("This property is deprecated, use ChannelAsDeleteChannelQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel")]
+            public string? Channel { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel")]
+            public string Channel { get; set; }
+#endif
+            /// <summary>`expedia`: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia.</summary>
+            [QueryParameter("channel")]
+            public global::Repull.SDK.V1.Listings.Item.Promotions.Item.DeleteChannelQueryParameterType? ChannelAsDeleteChannelQueryParameterType { get; set; }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithPromotionItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithPromotionItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderDeleteQueryParameters>
         {
+        }
+        /// <summary>
+        /// One promotion on the listing. An Expedia promotion is read live from Expedia (add `?channel=expedia` to skip the other channels).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithPromotionItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>`expedia`: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia.</summary>
+            [Obsolete("This property is deprecated, use ChannelAsGetChannelQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel")]
+            public string? Channel { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel")]
+            public string Channel { get; set; }
+#endif
+            /// <summary>`expedia`: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia.</summary>
+            [QueryParameter("channel")]
+            public global::Repull.SDK.V1.Listings.Item.Promotions.Item.GetChannelQueryParameterType? ChannelAsGetChannelQueryParameterType { get; set; }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithPromotionItemRequestBuilderPatchRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithPromotionItemRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderGetQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Booking.com and Expedia promotions, and blackout dates on Airbnb discounts. **Airbnb blackout dates:** on the top-rated guests and mobile-only discounts, send `blackoutDates: { add: [...], remove: [...] }` (YYYY-MM-DD) alone. Airbnb allows 30 blackout dates per discount, listing and calendar year (no rollover; a removed date frees its place); dates must be from today and at most 2 years ahead; dates that already have bookings are fine. The answer is the promotion read back from Airbnb, with `blackoutDates` and `blackoutQuota` per year. Over the quota: `422 promotion_blackout_quota_exceeded` with `remaining` per year, and nothing is changed; a past date: `422 promotion_blackout_date_in_past`; over 2 years ahead: `422 promotion_blackout_date_too_far`. Airbnb Custom promotions are refused with `422 promotion_channel_managed`. Other Airbnb promotions have nothing to change.**Booking.com:** `rules`, when sent, replaces the promotion&apos;s rules whole. A promotion that also covers other listings&apos; rooms changes for them too, so it needs `confirmShared: true` (otherwise `409 promotion_shared_promotion`). Promotions that come from the listing&apos;s weekly or monthly discount are changed in its pricing settings.**Expedia:** send only what changes — `name`, `discountPercent`, `rules` (`stayWindow`, `bookingWindow`, `earlyBookerDays`, `lastMinute`, `minNights`, `maxNights`, `memberTiers`) or `ratePlanIds` — and/or `active: false` to pause it (how Expedia ends a promotion) or `active: true` to resume it. Everything not sent keeps its value; a paused promotion stays paused after an edit. Expedia contracted deals and international deals are read-only (`editable: false`).A request a channel can&apos;t take is refused with `422` and a `promotion_*` code; the message names the channel and the field and says what to do, and `channel` / `field` are set. Booking.com writes return once Booking.com shows the change (it lags its own writes by a few seconds).Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithPromotionItemRequestBuilderPatchQueryParameters 
+        {
+            /// <summary>`expedia`: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia.</summary>
+            [Obsolete("This property is deprecated, use ChannelAsPatchChannelQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel")]
+            public string? Channel { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel")]
+            public string Channel { get; set; }
+#endif
+            /// <summary>`expedia`: the id is an Expedia promotion id; go straight to Expedia. Optional — an id no other channel knows is looked up on Expedia when the listing is on Expedia.</summary>
+            [QueryParameter("channel")]
+            public global::Repull.SDK.V1.Listings.Item.Promotions.Item.PatchChannelQueryParameterType? ChannelAsPatchChannelQueryParameterType { get; set; }
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithPromotionItemRequestBuilderPatchRequestConfiguration : RequestConfiguration<global::Repull.SDK.V1.Listings.Item.Promotions.Item.WithPromotionItemRequestBuilder.WithPromotionItemRequestBuilderPatchQueryParameters>
         {
         }
     }

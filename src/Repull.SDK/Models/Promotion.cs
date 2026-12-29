@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// One promotion on one listing. Airbnb sets the discount for its promotions (`discount.setBy: channel`); Booking.com promotions belong to the property and list the rooms they cover in `appliesTo`.
+    /// One promotion on one listing. Airbnb sets the discount for its promotions (`discount.setBy: channel`); Booking.com promotions belong to the property and list the rooms they cover in `appliesTo`. Expedia promotions belong to the Expedia property the listing is a unit of and list the rate plans they cover in `appliesTo.ratePlans`; their `id` is Expedia’s promotion id (a UUID for a member-only deal with tiers).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Promotion : IAdditionalDataHolder, IBackedModel, IParsable
@@ -21,7 +21,7 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>Booking.com only. An empty `rooms` list means every room on the property.</summary>
+        /// <summary>Booking.com: the rooms (an empty `rooms` list means every room on the property). Expedia: the rate plans in `ratePlans`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.Promotion_appliesTo? AppliesTo
@@ -77,7 +77,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.Promotion_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
-        /// <summary>Airbnb listing id, or the Booking.com property (hotel id) the promotion belongs to.</summary>
+        /// <summary>Airbnb listing id, or the Booking.com property (hotel id) / Expedia property id the promotion belongs to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ChannelPropertyId
@@ -93,7 +93,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("channelPropertyId", value); }
         }
 #endif
-        /// <summary>The channel’s own name, e.g. `HIGH_RATED_GUEST_DISCOUNT`, `basic`, `campaign_getaway`.</summary>
+        /// <summary>The channel’s own name, e.g. `HIGH_RATED_GUEST_DISCOUNT`, `basic`, `campaign_getaway`. Expedia: `basic`, `early_booking`, `last_minute`, `same_day`, `mobile`, `members_only`, `package`, `international`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ChannelType
@@ -185,7 +185,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("listingId", value); }
         }
 #endif
-        /// <summary>`channel`: created in the channel’s own tools and read-only here (Airbnb Custom promotions).</summary>
+        /// <summary>`channel`: created in the channel’s own tools and read-only here (Airbnb Custom promotions, Expedia contracted deals).</summary>
         public global::Repull.SDK.Models.Promotion_managedBy? ManagedBy
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Promotion_managedBy?>("managedBy"); }
@@ -235,7 +235,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("rules", value); }
         }
 #endif
-        /// <summary>`eligible`: the listing qualifies but is not enrolled (Airbnb new listing promotion). `inactive`: switched off; Booking.com keeps deactivated promotions.</summary>
+        /// <summary>`eligible`: the listing qualifies but is not enrolled (Airbnb new listing promotion). `inactive`: switched off; Booking.com keeps deactivated promotions, and an Expedia promotion is paused (Expedia has no delete).</summary>
         public global::Repull.SDK.Models.Promotion_status? Status
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Promotion_status?>("status"); }
@@ -247,7 +247,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<DateTimeOffset?>("syncedAt"); }
             set { BackingStore?.Set("syncedAt", value); }
         }
-        /// <summary>The same idea on both channels shares a type: `mobile` is Airbnb’s mobile-only discount or Booking.com’s mobile rate; `new_listing` is Airbnb’s new listing promotion or Booking.com’s new property deal. `top_rated_guests` is Airbnb only; the deal, last-minute, early-booker, country and campaign types are Booking.com only; `custom` (Airbnb Custom promotion) is read-only.</summary>
+        /// <summary>The same idea on every channel shares a type: `mobile` is Airbnb’s mobile-only discount, Booking.com’s mobile rate or Expedia’s mobile deal; `new_listing` is Airbnb’s new listing promotion or Booking.com’s new property deal. `top_rated_guests` is Airbnb only; `campaign` is Booking.com only; `deal`, `last_minute` and `early_booker` are Booking.com’s basic / last-minute / early booker deals and Expedia’s basic, last-minute (days) or same-day (hours), and early booking deals — on Expedia a `deal` with `rules.audience: subscribers` is its member-only deal and with `packages` its package deal. `country` is Booking.com’s country rate, or an Expedia international deal (read-only). `custom` (Airbnb Custom promotion) is read-only.</summary>
         public global::Repull.SDK.Models.PromotionType? Type
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionType?>("type"); }

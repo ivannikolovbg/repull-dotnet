@@ -243,7 +243,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Uploads photos from https URLs. By default they are put on this listing&apos;s room type; `room_type: false` adds them to the property only. Expedia writes captions itself on processing — set one afterwards with PATCH.
+        /// Uploads photos from https URLs. By default they are put on this listing&apos;s room type; `room_type: false` adds them to the property only. Expedia writes captions itself on processing — set one afterwards with PATCH. The answer lists each photo Partner Central created under `added` with its `id` — the `photo_id` PATCH, DELETE, `…/photos/order` and `…/photos/cover` take — and the photos it did not take under `failed`. A `202` (Partner Central still working) carries the job: its result at `GET /v1/channels/expedia/jobs/{jobId}` has the same `added` and `failed`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -276,7 +276,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Uploads photos from https URLs. By default they are put on this listing&apos;s room type; `room_type: false` adds them to the property only. Expedia writes captions itself on processing — set one afterwards with PATCH.
+        /// Uploads photos from https URLs. By default they are put on this listing&apos;s room type; `room_type: false` adds them to the property only. Expedia writes captions itself on processing — set one afterwards with PATCH. The answer lists each photo Partner Central created under `added` with its `id` — the `photo_id` PATCH, DELETE, `…/photos/order` and `…/photos/cover` take — and the photos it did not take under `failed`. A `202` (Partner Central still working) carries the job: its result at `GET /v1/channels/expedia/jobs/{jobId}` has the same `added` and `failed`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos.PhotosResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -373,7 +373,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
             return requestInfo;
         }
         /// <summary>
-        /// Uploads photos from https URLs. By default they are put on this listing&apos;s room type; `room_type: false` adds them to the property only. Expedia writes captions itself on processing — set one afterwards with PATCH.
+        /// Uploads photos from https URLs. By default they are put on this listing&apos;s room type; `room_type: false` adds them to the property only. Expedia writes captions itself on processing — set one afterwards with PATCH. The answer lists each photo Partner Central created under `added` with its `id` — the `photo_id` PATCH, DELETE, `…/photos/order` and `…/photos/cover` take — and the photos it did not take under `failed`. A `202` (Partner Central still working) carries the job: its result at `GET /v1/channels/expedia/jobs/{jobId}` has the same `added` and `failed`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -458,7 +458,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.Photos
         {
         }
         /// <summary>
-        /// Uploads photos from https URLs. By default they are put on this listing&apos;s room type; `room_type: false` adds them to the property only. Expedia writes captions itself on processing — set one afterwards with PATCH.
+        /// Uploads photos from https URLs. By default they are put on this listing&apos;s room type; `room_type: false` adds them to the property only. Expedia writes captions itself on processing — set one afterwards with PATCH. The answer lists each photo Partner Central created under `added` with its `id` — the `photo_id` PATCH, DELETE, `…/photos/order` and `…/photos/cover` take — and the photos it did not take under `failed`. A `202` (Partner Central still working) carries the job: its result at `GET /v1/channels/expedia/jobs/{jobId}` has the same `added` and `failed`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PhotosRequestBuilderPostQueryParameters 

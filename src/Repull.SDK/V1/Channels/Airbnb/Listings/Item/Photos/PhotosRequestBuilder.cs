@@ -195,8 +195,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.PhotosResponse>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.PhotosResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Upload one or more photos to an Airbnb listing.`image` is base64 image DATA, not a url — a `data:image/jpeg;base64,…` prefix is accepted and stripped, and the decoded image must be under 25 MB. (This operation previously documented public image urls that Airbnb would fetch. It never did: a url arrived at Airbnb as a ~60-byte image.)Airbnb assigns the photo id and CDN urls, so the newly uploaded photos appear in `GET /photos` after the next sync. Caption, order and room assignment can be set straight away with `PATCH /photos`, `PUT /photos/order` and `PUT /photos/cover`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Upload one or more photos to an Airbnb listing.`image` is base64 image DATA, not a url — a `data:image/jpeg;base64,…` prefix is accepted and stripped, and the decoded image must be under 25 MB. (This operation previously documented public image urls that Airbnb would fetch. It never did: a url arrived at Airbnb as a ~60-byte image.)The answer is `201` with one entry per uploaded photo, in the order sent, each carrying the new photo&apos;s `id` — the `photo_id` that `PATCH /photos`, `PUT /photos/order`, `PUT /photos/cover` and `DELETE /photos` take, and the `photoAirbnbId` that `GET /photos` shows. `room_id` (`roomId` from `GET /rooms`) files the photo under that room on upload; the answer shows it as `roomId`. `existing: true` means Airbnb already had this exact image on the listing, so no copy was made and `id` is that photo&apos;s. When a requested `sort_order` could not be set, the photo is still uploaded and its entry carries `sortOrderError` with Airbnb&apos;s reason. The uploaded photos appear in `GET /photos` after the next sync; caption, order and room can be changed straight away with `PATCH /photos`, `PUT /photos/order` and `PUT /photos/cover` using the returned `id`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
+        /// <returns>A List&lt;global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.Photos&gt;</returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -207,11 +208,11 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task PostAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.PhotosPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.Photos>?> PostAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.PhotosPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task PostAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.PhotosPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.Photos>> PostAsync(global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.PhotosPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -224,7 +225,8 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos
                 { "422", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::Repull.SDK.Models.Error.CreateFromDiscriminatorValue },
             };
-            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.Photos>(requestInfo, global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos.Photos.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return collectionResult?.AsList();
         }
         /// <summary>
         /// Remove a single photo from an Airbnb listing. Pass the Airbnb-side photo id as `?photoId=`. **Write-side** — calls Airbnb upstream.The photo is proven to belong to the listing named in the path first; a photo from another listing returns `404`. Airbnb refuses to delete a listing&apos;s last photo. Both stored copies drop the photo on success — `stored` reports whether that succeeded.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
@@ -287,7 +289,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Photos
             return requestInfo;
         }
         /// <summary>
-        /// Upload one or more photos to an Airbnb listing.`image` is base64 image DATA, not a url — a `data:image/jpeg;base64,…` prefix is accepted and stripped, and the decoded image must be under 25 MB. (This operation previously documented public image urls that Airbnb would fetch. It never did: a url arrived at Airbnb as a ~60-byte image.)Airbnb assigns the photo id and CDN urls, so the newly uploaded photos appear in `GET /photos` after the next sync. Caption, order and room assignment can be set straight away with `PATCH /photos`, `PUT /photos/order` and `PUT /photos/cover`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
+        /// Upload one or more photos to an Airbnb listing.`image` is base64 image DATA, not a url — a `data:image/jpeg;base64,…` prefix is accepted and stripped, and the decoded image must be under 25 MB. (This operation previously documented public image urls that Airbnb would fetch. It never did: a url arrived at Airbnb as a ~60-byte image.)The answer is `201` with one entry per uploaded photo, in the order sent, each carrying the new photo&apos;s `id` — the `photo_id` that `PATCH /photos`, `PUT /photos/order`, `PUT /photos/cover` and `DELETE /photos` take, and the `photoAirbnbId` that `GET /photos` shows. `room_id` (`roomId` from `GET /rooms`) files the photo under that room on upload; the answer shows it as `roomId`. `existing: true` means Airbnb already had this exact image on the listing, so no copy was made and `id` is that photo&apos;s. When a requested `sort_order` could not be set, the photo is still uploaded and its entry carries `sortOrderError` with Airbnb&apos;s reason. The uploaded photos appear in `GET /photos` after the next sync; caption, order and room can be changed straight away with `PATCH /photos`, `PUT /photos/order` and `PUT /photos/cover` using the returned `id`.Returns `403 listing_inactive` when the listing is inactive. An inactive listing&apos;s data is kept, but it cannot be read or changed through the API until it is activated. Activating it imports anything it is missing, including its calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

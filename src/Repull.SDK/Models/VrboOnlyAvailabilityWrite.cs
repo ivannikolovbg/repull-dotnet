@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Vrbo only. Either `operations[]`, or one change at the top level.
+    /// The push goes to Vrbo only (a `ChannelScopedAvailabilityWrite` naming Vrbo, answered with the Vrbo calendar job). Either `operations[]`, or one change at the top level.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class VrboOnlyAvailabilityWrite : IAdditionalDataHolder, IBackedModel, IParsable

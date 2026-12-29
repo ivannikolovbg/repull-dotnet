@@ -48,7 +48,7 @@ namespace Repull.SDK.V1.Listings.Item.Settings
             set { BackingStore?.Set("bookingWindow", value); }
         }
 #endif
-        /// <summary>Airbnb only: the check-in window, hours of the day (0-23) or `FLEXIBLE`. `start` must be earlier than `end`.</summary>
+        /// <summary>Airbnb and Expedia: the check-in window, hours of the day (0-23), or `FLEXIBLE` (Airbnb only). `start` must be earlier than `end`. On Expedia it is the property&apos;s check-in time, shared by every unit.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_expedia_checkIn? CheckIn
@@ -64,7 +64,7 @@ namespace Repull.SDK.V1.Listings.Item.Settings
             set { BackingStore?.Set("checkIn", value); }
         }
 #endif
-        /// <summary>Airbnb only: the check-out time, an hour of the day (0-23).</summary>
+        /// <summary>Airbnb and Expedia: the check-out time, an hour of the day (0-23). On Expedia it is the property&apos;s check-out time, shared by every unit.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_expedia_checkOut? CheckOut

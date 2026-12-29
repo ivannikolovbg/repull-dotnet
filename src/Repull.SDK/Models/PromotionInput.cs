@@ -27,13 +27,13 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionInput_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
-        /// <summary>Booking.com only — Airbnb sets its own rates. Limits per type are in the catalog.</summary>
+        /// <summary>Booking.com and Expedia (1–75) — Airbnb sets its own rates. Limits per type are in the catalog. On an Expedia member-only deal it is the Blue tier (`rules.memberTiers`).</summary>
         public int? DiscountPercent
         {
             get { return BackingStore?.Get<int?>("discountPercent"); }
             set { BackingStore?.Set("discountPercent", value); }
         }
-        /// <summary>Booking.com only; only you see it.</summary>
+        /// <summary>Booking.com and Expedia (required there; no &quot;_&quot;); only you see it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name
@@ -47,6 +47,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("name"); }
             set { BackingStore?.Set("name", value); }
+        }
+#endif
+        /// <summary>Expedia only: the rate plans the promotion covers (`GET /v1/listings/{id}/rate-plans`). Omitted: every rate plan of the property.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? RatePlanIds
+        {
+            get { return BackingStore?.Get<List<string>?>("ratePlanIds"); }
+            set { BackingStore?.Set("ratePlanIds", value); }
+        }
+#nullable restore
+#else
+        public List<string> RatePlanIds
+        {
+            get { return BackingStore?.Get<List<string>>("ratePlanIds"); }
+            set { BackingStore?.Set("ratePlanIds", value); }
         }
 #endif
         /// <summary>Which rules a type supports depends on the channel — see the catalog.</summary>
@@ -65,7 +81,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("rules", value); }
         }
 #endif
-        /// <summary>The same idea on both channels shares a type: `mobile` is Airbnb’s mobile-only discount or Booking.com’s mobile rate; `new_listing` is Airbnb’s new listing promotion or Booking.com’s new property deal. `top_rated_guests` is Airbnb only; the deal, last-minute, early-booker, country and campaign types are Booking.com only; `custom` (Airbnb Custom promotion) is read-only.</summary>
+        /// <summary>The same idea on every channel shares a type: `mobile` is Airbnb’s mobile-only discount, Booking.com’s mobile rate or Expedia’s mobile deal; `new_listing` is Airbnb’s new listing promotion or Booking.com’s new property deal. `top_rated_guests` is Airbnb only; `campaign` is Booking.com only; `deal`, `last_minute` and `early_booker` are Booking.com’s basic / last-minute / early booker deals and Expedia’s basic, last-minute (days) or same-day (hours), and early booking deals — on Expedia a `deal` with `rules.audience: subscribers` is its member-only deal and with `packages` its package deal. `country` is Booking.com’s country rate, or an Expedia international deal (read-only). `custom` (Airbnb Custom promotion) is read-only.</summary>
         public global::Repull.SDK.Models.PromotionType? Type
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.PromotionType?>("type"); }
@@ -100,6 +116,7 @@ namespace Repull.SDK.Models
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.PromotionInput_channel>(); } },
                 { "discountPercent", n => { DiscountPercent = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "ratePlanIds", n => { RatePlanIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "rules", n => { Rules = n.GetObjectValue<global::Repull.SDK.Models.PromotionRules>(global::Repull.SDK.Models.PromotionRules.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetEnumValue<global::Repull.SDK.Models.PromotionType>(); } },
             };
@@ -114,6 +131,7 @@ namespace Repull.SDK.Models
             writer.WriteEnumValue<global::Repull.SDK.Models.PromotionInput_channel>("channel", Channel);
             writer.WriteIntValue("discountPercent", DiscountPercent);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfPrimitiveValues<string>("ratePlanIds", RatePlanIds);
             writer.WriteObjectValue<global::Repull.SDK.Models.PromotionRules>("rules", Rules);
             writer.WriteEnumValue<global::Repull.SDK.Models.PromotionType>("type", Type);
             writer.WriteAdditionalData(AdditionalData);

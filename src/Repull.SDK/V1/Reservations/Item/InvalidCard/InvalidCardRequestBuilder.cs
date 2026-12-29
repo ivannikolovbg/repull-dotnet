@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions.Store;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.Models;
 using System.Collections.Generic;
@@ -34,10 +35,10 @@ namespace Repull.SDK.V1.Reservations.Item.InvalidCard
         {
         }
         /// <summary>
-        /// Report that the guest&apos;s card is invalid (expired, wrong number, declined), or cancel the booking because it is. **Booking.com** only, on the official Booking.com connection.- **`{}`** (or `&quot;cancel&quot;: false`): Booking.com emails and texts the guest asking for a new card. Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the whole reservation. `financials.cardStatus` and `reservation.card.status_changed` follow what Booking.com does next.- **`&quot;cancel&quot;: true`**: Booking.com cancels the booking because the card is invalid (usually after the guest did not give a new one). The reservation becomes `status: cancelled` with `statusDetail: cancelled_invalid_card`, its nights reopen on your other channels (`released`), and `reservation.cancelled` fires with `cancelledIn: &quot;channel&quot;`.Expedia and other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportInvalidCard` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
+        /// Report that the guest&apos;s card is invalid (expired, wrong number, declined), or cancel the booking because it is. On **Booking.com** (official Booking.com connection) and **Expedia**.**Expedia** (Partner Central&apos;s &quot;Request updated card&quot;): send `reason` (why the card is invalid: `invalid_card_number`, `invalid_expiration_date`, `invalid_security_code`, `insufficient_funds`, `invalid_account`, `other`) and, optionally, `message` for the guest. Expedia asks the guest for a new card at once; it cannot be undone. Expedia decides per booking whether it takes the report (for example, once per booking); its refusal comes back as `422 channel_rejected` with its words. `cancel` is Booking.com only.**Booking.com**:- **`{}`** (or `&quot;cancel&quot;: false`): Booking.com emails and texts the guest asking for a new card. Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the whole reservation. `financials.cardStatus` and `reservation.card.status_changed` follow what Booking.com does next.- **`&quot;cancel&quot;: true`**: Booking.com cancels the booking because the card is invalid (usually after the guest did not give a new one). The reservation becomes `status: cancelled` with `statusDetail: cancelled_invalid_card`, its nights reopen on your other channels (`released`), and `reservation.cancelled` fires with `cancelledIn: &quot;channel&quot;`.Other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportInvalidCard` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Booking.com and Expedia take different reports: send the body of the booking&apos;s channel.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
@@ -50,11 +51,11 @@ namespace Repull.SDK.V1.Reservations.Item.InvalidCard
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 502 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostResponse?> PostAsInvalidCardPostResponseAsync(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostResponse?> PostAsInvalidCardPostResponseAsync(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostResponse> PostAsInvalidCardPostResponseAsync(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostResponse> PostAsInvalidCardPostResponseAsync(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -73,10 +74,10 @@ namespace Repull.SDK.V1.Reservations.Item.InvalidCard
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostResponse>(requestInfo, global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Report that the guest&apos;s card is invalid (expired, wrong number, declined), or cancel the booking because it is. **Booking.com** only, on the official Booking.com connection.- **`{}`** (or `&quot;cancel&quot;: false`): Booking.com emails and texts the guest asking for a new card. Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the whole reservation. `financials.cardStatus` and `reservation.card.status_changed` follow what Booking.com does next.- **`&quot;cancel&quot;: true`**: Booking.com cancels the booking because the card is invalid (usually after the guest did not give a new one). The reservation becomes `status: cancelled` with `statusDetail: cancelled_invalid_card`, its nights reopen on your other channels (`released`), and `reservation.cancelled` fires with `cancelledIn: &quot;channel&quot;`.Expedia and other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportInvalidCard` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
+        /// Report that the guest&apos;s card is invalid (expired, wrong number, declined), or cancel the booking because it is. On **Booking.com** (official Booking.com connection) and **Expedia**.**Expedia** (Partner Central&apos;s &quot;Request updated card&quot;): send `reason` (why the card is invalid: `invalid_card_number`, `invalid_expiration_date`, `invalid_security_code`, `insufficient_funds`, `invalid_account`, `other`) and, optionally, `message` for the guest. Expedia asks the guest for a new card at once; it cannot be undone. Expedia decides per booking whether it takes the report (for example, once per booking); its refusal comes back as `422 channel_rejected` with its words. `cancel` is Booking.com only.**Booking.com**:- **`{}`** (or `&quot;cancel&quot;: false`): Booking.com emails and texts the guest asking for a new card. Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the whole reservation. `financials.cardStatus` and `reservation.card.status_changed` follow what Booking.com does next.- **`&quot;cancel&quot;: true`**: Booking.com cancels the booking because the card is invalid (usually after the guest did not give a new one). The reservation becomes `status: cancelled` with `statusDetail: cancelled_invalid_card`, its nights reopen on your other channels (`released`), and `reservation.cancelled` fires with `cancelledIn: &quot;channel&quot;`.Other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportInvalidCard` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Booking.com and Expedia take different reports: send the body of the booking&apos;s channel.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Repull.SDK.Models.Error">When receiving a 400 status code</exception>
@@ -90,11 +91,11 @@ namespace Repull.SDK.V1.Reservations.Item.InvalidCard
         [Obsolete("This method is obsolete. Use PostAsInvalidCardPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardResponse?> PostAsync(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardResponse?> PostAsync(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardResponse> PostAsync(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardResponse> PostAsync(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -113,18 +114,18 @@ namespace Repull.SDK.V1.Reservations.Item.InvalidCard
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardResponse>(requestInfo, global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Report that the guest&apos;s card is invalid (expired, wrong number, declined), or cancel the booking because it is. **Booking.com** only, on the official Booking.com connection.- **`{}`** (or `&quot;cancel&quot;: false`): Booking.com emails and texts the guest asking for a new card. Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the whole reservation. `financials.cardStatus` and `reservation.card.status_changed` follow what Booking.com does next.- **`&quot;cancel&quot;: true`**: Booking.com cancels the booking because the card is invalid (usually after the guest did not give a new one). The reservation becomes `status: cancelled` with `statusDetail: cancelled_invalid_card`, its nights reopen on your other channels (`released`), and `reservation.cancelled` fires with `cancelledIn: &quot;channel&quot;`.Expedia and other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportInvalidCard` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
+        /// Report that the guest&apos;s card is invalid (expired, wrong number, declined), or cancel the booking because it is. On **Booking.com** (official Booking.com connection) and **Expedia**.**Expedia** (Partner Central&apos;s &quot;Request updated card&quot;): send `reason` (why the card is invalid: `invalid_card_number`, `invalid_expiration_date`, `invalid_security_code`, `insufficient_funds`, `invalid_account`, `other`) and, optionally, `message` for the guest. Expedia asks the guest for a new card at once; it cannot be undone. Expedia decides per booking whether it takes the report (for example, once per booking); its refusal comes back as `422 channel_rejected` with its words. `cancel` is Booking.com only.**Booking.com**:- **`{}`** (or `&quot;cancel&quot;: false`): Booking.com emails and texts the guest asking for a new card. Booking.com takes it from the booking until 00:00 on the check-in date (property time), for the whole reservation. `financials.cardStatus` and `reservation.card.status_changed` follow what Booking.com does next.- **`&quot;cancel&quot;: true`**: Booking.com cancels the booking because the card is invalid (usually after the guest did not give a new one). The reservation becomes `status: cancelled` with `statusDetail: cancelled_invalid_card`, its nights reopen on your other channels (`released`), and `reservation.cancelled` fires with `cancelledIn: &quot;channel&quot;`.Other channels: `422 channel_not_supported`. A property connected only through the Booking.com Extranet login: `422 not_available_on_extranet`. `GET /v1/reservations/{id}` → `capabilities.canReportInvalidCard` says beforehand whether it applies.Send `Idempotency-Key`: a repeat with the same key replays the first response instead of reporting twice (a `409 idempotency_key_in_use` while the first is still running). A 5xx is not stored — nothing was reported — so retrying with the same key reaches the channel again.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Booking.com and Expedia take different reports: send the body of the booking&apos;s channel.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -142,6 +143,98 @@ namespace Repull.SDK.V1.Reservations.Item.InvalidCard
         public global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember1"/>, <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class InvalidCardPostRequestBody : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember1? InvalidCardPostRequestBodyMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember1?>("invalidCardPostRequestBodyMember1"); }
+                set { BackingStore?.Set("invalidCardPostRequestBodyMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember1 InvalidCardPostRequestBodyMember1
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember1>("invalidCardPostRequestBodyMember1"); }
+                set { BackingStore?.Set("invalidCardPostRequestBodyMember1", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember2? InvalidCardPostRequestBodyMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember2?>("invalidCardPostRequestBodyMember2"); }
+                set { BackingStore?.Set("invalidCardPostRequestBodyMember2", value); }
+            }
+#nullable restore
+#else
+            public global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember2 InvalidCardPostRequestBodyMember2
+            {
+                get { return BackingStore?.Get<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember2>("invalidCardPostRequestBodyMember2"); }
+                set { BackingStore?.Set("invalidCardPostRequestBodyMember2", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody"/> and sets the default values.
+            /// </summary>
+            public InvalidCardPostRequestBody()
+            {
+                BackingStore = global::Repull.SDK.RepullBackingStore.Create();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardRequestBuilder.InvalidCardPostRequestBody();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(InvalidCardPostRequestBodyMember1 != null)
+                {
+                    return InvalidCardPostRequestBodyMember1.GetFieldDeserializers();
+                }
+                else if(InvalidCardPostRequestBodyMember2 != null)
+                {
+                    return InvalidCardPostRequestBodyMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(InvalidCardPostRequestBodyMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember1>(null, InvalidCardPostRequestBodyMember1);
+                }
+                else if(InvalidCardPostRequestBodyMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Repull.SDK.V1.Reservations.Item.InvalidCard.InvalidCardPostRequestBodyMember2>(null, InvalidCardPostRequestBodyMember2);
+                }
+            }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

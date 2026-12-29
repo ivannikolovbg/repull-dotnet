@@ -59,7 +59,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("ok"); }
             set { BackingStore?.Set("ok", value); }
         }
-        /// <summary>One promotion on one listing. Airbnb sets the discount for its promotions (`discount.setBy: channel`); Booking.com promotions belong to the property and list the rooms they cover in `appliesTo`.</summary>
+        /// <summary>One promotion on one listing. Airbnb sets the discount for its promotions (`discount.setBy: channel`); Booking.com promotions belong to the property and list the rooms they cover in `appliesTo`. Expedia promotions belong to the Expedia property the listing is a unit of and list the rate plans they cover in `appliesTo.ratePlans`; their `id` is Expedia’s promotion id (a UUID for a member-only deal with tiers).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.Promotion? Promotion
@@ -73,6 +73,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.Promotion>("promotion"); }
             set { BackingStore?.Set("promotion", value); }
+        }
+#endif
+        /// <summary>Expedia `remove`: every promotion paused on the listing’s property, when it was more than one (`promotion` is the first).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.Promotion>? Promotions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.Promotion>?>("promotions"); }
+            set { BackingStore?.Set("promotions", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.Promotion> Promotions
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.Promotion>>("promotions"); }
+            set { BackingStore?.Set("promotions", value); }
         }
 #endif
         /// <summary>
@@ -105,6 +121,7 @@ namespace Repull.SDK.Models
                 { "listingId", n => { ListingId = n.GetStringValue(); } },
                 { "ok", n => { Ok = n.GetBoolValue(); } },
                 { "promotion", n => { Promotion = n.GetObjectValue<global::Repull.SDK.Models.Promotion>(global::Repull.SDK.Models.Promotion.CreateFromDiscriminatorValue); } },
+                { "promotions", n => { Promotions = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.Promotion>(global::Repull.SDK.Models.Promotion.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -118,6 +135,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("listingId", ListingId);
             writer.WriteBoolValue("ok", Ok);
             writer.WriteObjectValue<global::Repull.SDK.Models.Promotion>("promotion", Promotion);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.Promotion>("promotions", Promotions);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
