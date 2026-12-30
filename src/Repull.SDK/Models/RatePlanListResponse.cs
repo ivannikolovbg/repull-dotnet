@@ -53,6 +53,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("importNotice", value); }
         }
 #endif
+        /// <summary>Expedia, only when Partner Central could not say which plans are derived from which (for example a room type with several standalone plans): the plans are listed, but derived plans may show as `type: standalone`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.RatePlanListResponse_linkErrors>? LinkErrors
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.RatePlanListResponse_linkErrors>?>("linkErrors"); }
+            set { BackingStore?.Set("linkErrors", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.RatePlanListResponse_linkErrors> LinkErrors
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.RatePlanListResponse_linkErrors>>("linkErrors"); }
+            set { BackingStore?.Set("linkErrors", value); }
+        }
+#endif
         /// <summary>A channel that could not be read (the others are listed); null when every channel answered.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,6 +83,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("syncError"); }
             set { BackingStore?.Set("syncError", value); }
+        }
+#endif
+        /// <summary>Set with `linkErrors`: what the caller should know about the list.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Warnings
+        {
+            get { return BackingStore?.Get<List<string>?>("warnings"); }
+            set { BackingStore?.Set("warnings", value); }
+        }
+#nullable restore
+#else
+        public List<string> Warnings
+        {
+            get { return BackingStore?.Get<List<string>>("warnings"); }
+            set { BackingStore?.Set("warnings", value); }
         }
 #endif
         /// <summary>
@@ -97,7 +129,9 @@ namespace Repull.SDK.Models
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlan>(global::Repull.SDK.Models.RatePlan.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "importNotice", n => { ImportNotice = n.GetObjectValue<global::Repull.SDK.Models.ImportNotice>(global::Repull.SDK.Models.ImportNotice.CreateFromDiscriminatorValue); } },
+                { "linkErrors", n => { LinkErrors = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanListResponse_linkErrors>(global::Repull.SDK.Models.RatePlanListResponse_linkErrors.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "syncError", n => { SyncError = n.GetStringValue(); } },
+                { "warnings", n => { Warnings = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -109,7 +143,9 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlan>("data", Data);
             writer.WriteObjectValue<global::Repull.SDK.Models.ImportNotice>("importNotice", ImportNotice);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanListResponse_linkErrors>("linkErrors", LinkErrors);
             writer.WriteStringValue("syncError", SyncError);
+            writer.WriteCollectionOfPrimitiveValues<string>("warnings", Warnings);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
