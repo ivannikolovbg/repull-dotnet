@@ -112,6 +112,22 @@ namespace Repull.SDK.V1.Listings.Item.Settings
             set { BackingStore?.Set("preparationTime", value); }
         }
 #endif
+        /// <summary>The same-day booking cut-off: guests can book a stay starting today until this time. **Expedia**: Partner Central&apos;s same-day booking cut-off (any minute, `same_day` or `next_day`; the property&apos;s, shared by every unit). **Airbnb**: its advance notice, whole hours counted back from midnight ending the check-in day (`20:00` = 4 hours; `next_day` only as midnight). **Booking.com**: the minimum advance reservation, counted back from 24:00 of the stay date (`20:00` = `4H`; whole hours). On Airbnb and Booking.com it is the same setting as `advanceNotice`, so sending both for one channel refuses `sameDayCutoff` there (`conflicting_settings`). A value a channel cannot hold is refused for that channel (`value_not_supported`), never rounded. Vrbo: not supported yet.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_sameDayCutoff? SameDayCutoff
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_sameDayCutoff?>("sameDayCutoff"); }
+            set { BackingStore?.Set("sameDayCutoff", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_sameDayCutoff SameDayCutoff
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_sameDayCutoff>("sameDayCutoff"); }
+            set { BackingStore?.Set("sameDayCutoff", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb"/> and sets the default values.
         /// </summary>
@@ -143,6 +159,7 @@ namespace Repull.SDK.V1.Listings.Item.Settings
                 { "checkOut", n => { CheckOut = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_checkOut>(global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_checkOut.CreateFromDiscriminatorValue); } },
                 { "instantBook", n => { InstantBook = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_instantBook>(global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_instantBook.CreateFromDiscriminatorValue); } },
                 { "preparationTime", n => { PreparationTime = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_preparationTime>(global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_preparationTime.CreateFromDiscriminatorValue); } },
+                { "sameDayCutoff", n => { SameDayCutoff = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_sameDayCutoff>(global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_sameDayCutoff.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -158,6 +175,7 @@ namespace Repull.SDK.V1.Listings.Item.Settings
             writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_checkOut>("checkOut", CheckOut);
             writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_instantBook>("instantBook", InstantBook);
             writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_preparationTime>("preparationTime", PreparationTime);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchRequestBody_channels_airbnb_sameDayCutoff>("sameDayCutoff", SameDayCutoff);
         }
     }
 }

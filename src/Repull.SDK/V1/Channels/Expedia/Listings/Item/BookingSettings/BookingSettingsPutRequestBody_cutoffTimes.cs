@@ -15,13 +15,15 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings
     {
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The bookingCutoffDay property</summary>
+        /// <summary>`SameDay` (default) or `NextDay` (after midnight). Deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`, which sets the same Partner Central cut-off and the Airbnb and Booking.com equivalents in one call. Still works.</summary>
+        [Obsolete("")]
         public global::Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings.BookingSettingsPutRequestBody_cutoffTimes_bookingCutoffDay? BookingCutoffDay
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings.BookingSettingsPutRequestBody_cutoffTimes_bookingCutoffDay?>("bookingCutoffDay"); }
             set { BackingStore?.Set("bookingCutoffDay", value); }
         }
-        /// <summary>The bookingCutoffTime property</summary>
+        /// <summary>The same-day booking cut-off, &quot;HH:MM&quot;. Deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`, which sets the same Partner Central cut-off and the Airbnb and Booking.com equivalents in one call. Still works.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BookingCutoffTime
