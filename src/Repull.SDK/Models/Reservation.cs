@@ -77,6 +77,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("capabilities", value); }
         }
 #endif
+        /// <summary>Only for workspaces with the card vault on (`PATCH /v1/workspace/settings`); absent otherwise. The card stored on the reservation, masked, with its token: show it once with `POST /v1/cards/{token}/reveal`, wipe it with `DELETE /v1/cards/{token}`. Never the number or security code. `null` when the reservation has no stored card.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.VaultCard? Card
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.VaultCard?>("card"); }
+            set { BackingStore?.Set("card", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.VaultCard Card
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.VaultCard>("card"); }
+            set { BackingStore?.Set("card", value); }
+        }
+#endif
         /// <summary>Only with `?include=channel_data`. The booking as its channel describes it, from the same read as the channel&apos;s own endpoint: Airbnb — `GET /v1/channels/airbnb/reservations/{code}` (on the list: a row of `GET /v1/channels/airbnb/reservations`); Booking.com — the reservation as Booking.com returns it (detail only, read live); tiket.com — the rows of `GET /v1/channels/tiket/reservations`; Vrbo / Expedia — their live view (detail only). `null` for a direct booking, a stay that came through a PMS, or (on the list) a channel read live.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -652,6 +668,7 @@ namespace Repull.SDK.Models
                 { "account", n => { Account = n.GetObjectValue<global::Repull.SDK.Models.RecordAccount>(global::Repull.SDK.Models.RecordAccount.CreateFromDiscriminatorValue); } },
                 { "bookedAt", n => { BookedAt = n.GetDateTimeOffsetValue(); } },
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::Repull.SDK.Models.ReservationActionCapabilities>(global::Repull.SDK.Models.ReservationActionCapabilities.CreateFromDiscriminatorValue); } },
+                { "card", n => { Card = n.GetObjectValue<global::Repull.SDK.Models.VaultCard>(global::Repull.SDK.Models.VaultCard.CreateFromDiscriminatorValue); } },
                 { "channelData", n => { ChannelData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "channelDataError", n => { ChannelDataError = n.GetObjectValue<global::Repull.SDK.Models.Reservation_channelDataError>(global::Repull.SDK.Models.Reservation_channelDataError.CreateFromDiscriminatorValue); } },
                 { "channelDetails", n => { ChannelDetails = n.GetObjectValue<global::Repull.SDK.Models.Reservation_channelDetails>(global::Repull.SDK.Models.Reservation_channelDetails.CreateFromDiscriminatorValue); } },
@@ -705,6 +722,7 @@ namespace Repull.SDK.Models
             writer.WriteObjectValue<global::Repull.SDK.Models.RecordAccount>("account", Account);
             writer.WriteDateTimeOffsetValue("bookedAt", BookedAt);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationActionCapabilities>("capabilities", Capabilities);
+            writer.WriteObjectValue<global::Repull.SDK.Models.VaultCard>("card", Card);
             writer.WriteObjectValue<UntypedNode>("channelData", ChannelData);
             writer.WriteObjectValue<global::Repull.SDK.Models.Reservation_channelDataError>("channelDataError", ChannelDataError);
             writer.WriteObjectValue<global::Repull.SDK.Models.Reservation_channelDetails>("channelDetails", ChannelDetails);

@@ -63,6 +63,14 @@ namespace Repull.SDK.Models
         #pragma warning disable CS1591
         ReservationCardStatus_changed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "reservation.card.tokenized")]
+        #pragma warning disable CS1591
+        ReservationCardTokenized,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "reservation.card.deleted")]
+        #pragma warning disable CS1591
+        ReservationCardDeleted,
+        #pragma warning restore CS1591
         [EnumMember(Value = "booking.unacknowledged")]
         #pragma warning disable CS1591
         BookingUnacknowledged,
@@ -174,6 +182,14 @@ namespace Repull.SDK.Models
         [EnumMember(Value = "account.notifications_missing")]
         #pragma warning disable CS1591
         AccountNotifications_missing,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "account.card_vault.suspended")]
+        #pragma warning disable CS1591
+        AccountCard_vaultSuspended,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "account.card_vault.resumed")]
+        #pragma warning disable CS1591
+        AccountCard_vaultResumed,
         #pragma warning restore CS1591
         [EnumMember(Value = "review.created")]
         #pragma warning disable CS1591

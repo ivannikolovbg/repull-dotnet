@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Repull.SDK.V1.Availability;
 using Repull.SDK.V1.Billing;
+using Repull.SDK.V1.Cards;
 using Repull.SDK.V1.Channels;
 using Repull.SDK.V1.Connect;
 using Repull.SDK.V1.Connections;
@@ -28,6 +29,7 @@ using Repull.SDK.V1.Transactions;
 using Repull.SDK.V1.UnitBlocks;
 using Repull.SDK.V1.Usage;
 using Repull.SDK.V1.Webhooks;
+using Repull.SDK.V1.Workspace;
 using Repull.SDK.V1.Workspaces;
 using System.Collections.Generic;
 using System.IO;
@@ -50,6 +52,11 @@ namespace Repull.SDK.V1
         public global::Repull.SDK.V1.Billing.BillingRequestBuilder Billing
         {
             get => new global::Repull.SDK.V1.Billing.BillingRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The cards property</summary>
+        public global::Repull.SDK.V1.Cards.CardsRequestBuilder Cards
+        {
+            get => new global::Repull.SDK.V1.Cards.CardsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The channels property</summary>
         public global::Repull.SDK.V1.Channels.ChannelsRequestBuilder Channels
@@ -170,6 +177,11 @@ namespace Repull.SDK.V1
         public global::Repull.SDK.V1.Webhooks.WebhooksRequestBuilder Webhooks
         {
             get => new global::Repull.SDK.V1.Webhooks.WebhooksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The workspace property</summary>
+        public global::Repull.SDK.V1.Workspace.WorkspaceRequestBuilder Workspace
+        {
+            get => new global::Repull.SDK.V1.Workspace.WorkspaceRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The workspaces property</summary>
         public global::Repull.SDK.V1.Workspaces.WorkspacesRequestBuilder Workspaces
