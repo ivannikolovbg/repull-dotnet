@@ -39,6 +39,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("cancellationPolicy", value); }
         }
 #endif
+        /// <summary>Same as `card` on `GET /v1/reservations/{id}`: only with the card vault on.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.VaultCard? Card
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.VaultCard?>("card"); }
+            set { BackingStore?.Set("card", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.VaultCard Card
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.VaultCard>("card"); }
+            set { BackingStore?.Set("card", value); }
+        }
+#endif
         /// <summary>Source channel — `airbnb`, `booking`, `vrbo`, `direct`, `owner`, `mid_stay_clean`, etc.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -368,6 +384,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "cancellationPolicy", n => { CancellationPolicy = n.GetStringValue(); } },
+                { "card", n => { Card = n.GetObjectValue<global::Repull.SDK.Models.VaultCard>(global::Repull.SDK.Models.VaultCard.CreateFromDiscriminatorValue); } },
                 { "channel", n => { Channel = n.GetStringValue(); } },
                 { "checkInTime", n => { CheckInTime = n.GetStringValue(); } },
                 { "checkOutTime", n => { CheckOutTime = n.GetStringValue(); } },
@@ -400,6 +417,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("cancellationPolicy", CancellationPolicy);
+            writer.WriteObjectValue<global::Repull.SDK.Models.VaultCard>("card", Card);
             writer.WriteStringValue("channel", Channel);
             writer.WriteDateValue("checkinDate", CheckinDate);
             writer.WriteStringValue("checkInTime", CheckInTime);
