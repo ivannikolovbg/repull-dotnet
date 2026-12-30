@@ -53,7 +53,7 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Payload for `listing.updated`. Something about the listing changed on the channel — content, pricing, booking settings, house rules, availability, sync settings or promotions.</summary>
+        /// <summary>Payload for `listing.updated`. Something about the listing changed on the channel — not only content: pricing, availability (open or closed nights), booking settings, house rules, sync settings, promotions or the listing&apos;s status on the channel. `area` says which.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.ListingUpdatedPayload? Data
