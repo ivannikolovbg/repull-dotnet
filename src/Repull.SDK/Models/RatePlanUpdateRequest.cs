@@ -33,13 +33,13 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanUpdateRequest_cancellationPolicy?>("cancellationPolicy"); }
             set { BackingStore?.Set("cancellationPolicy", value); }
         }
-        /// <summary>Required as `true` with a `pricingType` that changes a room-rate: you accept that Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing is sent.</summary>
+        /// <summary>Required as `true` with a `pricingType` that changes a room-rate: you accept that Booking.com removes its prices. Without it the request is refused with `422 confirmation_required` and nothing is sent. Expedia: required as `true` with a derived plan&apos;s new `adjustPercent` while other plans of the same kind on the room type use the old one (Partner Central moves them all).</summary>
         public bool? Confirm
         {
             get { return BackingStore?.Get<bool?>("confirm"); }
             set { BackingStore?.Set("confirm", value); }
         }
-        /// <summary>The derived property</summary>
+        /// <summary>Expedia: `{ adjustPercent }` on a derived plan, sent on its own (with `confirm` at most). Its parent and kind can&apos;t change.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.RatePlanUpdateRequest_derived? Derived

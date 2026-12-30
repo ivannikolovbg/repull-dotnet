@@ -26,6 +26,22 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>Expedia, only on the answer to a derived-plan write that changed the discount: the other plans of the same kind on the room type, which Partner Central moved to the same discount.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AlsoChanged
+        {
+            get { return BackingStore?.Get<List<string>?>("alsoChanged"); }
+            set { BackingStore?.Set("alsoChanged", value); }
+        }
+#nullable restore
+#else
+        public List<string> AlsoChanged
+        {
+            get { return BackingStore?.Get<List<string>>("alsoChanged"); }
+            set { BackingStore?.Set("alsoChanged", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>The cancellationPolicy property</summary>
@@ -257,6 +273,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "active", n => { Active = n.GetBoolValue(); } },
+                { "alsoChanged", n => { AlsoChanged = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "cancellationPolicy", n => { CancellationPolicy = n.GetObjectValue<global::Repull.SDK.Models.RatePlan_cancellationPolicy>(global::Repull.SDK.Models.RatePlan_cancellationPolicy.CreateFromDiscriminatorValue); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_channel>(); } },
                 { "channelRatePlanId", n => { ChannelRatePlanId = n.GetStringValue(); } },
@@ -284,6 +301,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active", Active);
+            writer.WriteCollectionOfPrimitiveValues<string>("alsoChanged", AlsoChanged);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlan_cancellationPolicy>("cancellationPolicy", CancellationPolicy);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_channel>("channel", Channel);
             writer.WriteStringValue("channelRatePlanId", ChannelRatePlanId);

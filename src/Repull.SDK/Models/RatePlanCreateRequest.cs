@@ -39,6 +39,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanCreateRequest_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
+        /// <summary>Expedia derived plans: Partner Central keeps one discount per kind and room type, so a discount that differs from the one the room type&apos;s other plans of that kind use changes them too. Send `true` to go ahead; without it that write is `422 confirmation_required` and nothing is sent.</summary>
+        public bool? Confirm
+        {
+            get { return BackingStore?.Get<bool?>("confirm"); }
+            set { BackingStore?.Set("confirm", value); }
+        }
         /// <summary>The derived property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -109,7 +115,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("propertyId", value); }
         }
 #endif
-        /// <summary>Booking.com. Default: `derived` when `derived` is sent, else `standalone`.</summary>
+        /// <summary>Default: `derived` when `derived` is sent, else `standalone`.</summary>
         public global::Repull.SDK.Models.RatePlanCreateRequest_type? Type
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanCreateRequest_type?>("type"); }
@@ -144,6 +150,7 @@ namespace Repull.SDK.Models
                 { "baseRate", n => { BaseRate = n.GetDoubleValue(); } },
                 { "cancellationPolicy", n => { CancellationPolicy = n.GetEnumValue<global::Repull.SDK.Models.RatePlanCreateRequest_cancellationPolicy>(); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.RatePlanCreateRequest_channel>(); } },
+                { "confirm", n => { Confirm = n.GetBoolValue(); } },
                 { "derived", n => { Derived = n.GetObjectValue<global::Repull.SDK.Models.RatePlanCreateRequest_derived>(global::Repull.SDK.Models.RatePlanCreateRequest_derived.CreateFromDiscriminatorValue); } },
                 { "listingIds", n => { ListingIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "mealPlan", n => { MealPlan = n.GetEnumValue<global::Repull.SDK.Models.RatePlanCreateRequest_mealPlan>(); } },
@@ -162,6 +169,7 @@ namespace Repull.SDK.Models
             writer.WriteDoubleValue("baseRate", BaseRate);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanCreateRequest_cancellationPolicy>("cancellationPolicy", CancellationPolicy);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanCreateRequest_channel>("channel", Channel);
+            writer.WriteBoolValue("confirm", Confirm);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanCreateRequest_derived>("derived", Derived);
             writer.WriteCollectionOfPrimitiveValues<int?>("listingIds", ListingIds);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanCreateRequest_mealPlan>("mealPlan", MealPlan);
