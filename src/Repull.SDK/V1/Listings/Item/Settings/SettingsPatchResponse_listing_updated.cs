@@ -32,9 +32,5 @@ namespace Repull.SDK.V1.Listings.Item.Settings
         #pragma warning disable CS1591
         CheckOut,
         #pragma warning restore CS1591
-        [EnumMember(Value = "sameDayCutoff")]
-        #pragma warning disable CS1591
-        SameDayCutoff,
-        #pragma warning restore CS1591
     }
 }
