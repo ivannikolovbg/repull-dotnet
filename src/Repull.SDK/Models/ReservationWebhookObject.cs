@@ -153,7 +153,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("extraBeds", value); }
         }
 #endif
-        /// <summary>What the guest wrote with the booking — on Booking.com, the estimated arrival time and special requests. Free text. `null` when there were none.</summary>
+        /// <summary>What the guest wrote with the booking — on Booking.com, the estimated arrival time and special requests, or on a Request to Book the message the guest asked with. Free text. `null` when there were none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GuestNotes
@@ -211,6 +211,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationPaymentCollection>("paymentCollection"); }
             set { BackingStore?.Set("paymentCollection", value); }
+        }
+#endif
+        /// <summary>Who booked, as `primaryGuest` on `GET /v1/reservations/{id}` but without the guest&apos;s email or phone. Omitted when the reservation has no guest. On a `reservation.request.*` event it carries what the channel says about the guest, so the host can decide when the request lands.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationWebhookObject_primaryGuest? PrimaryGuest
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationWebhookObject_primaryGuest?>("primaryGuest"); }
+            set { BackingStore?.Set("primaryGuest", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationWebhookObject_primaryGuest PrimaryGuest
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationWebhookObject_primaryGuest>("primaryGuest"); }
+            set { BackingStore?.Set("primaryGuest", value); }
         }
 #endif
         /// <summary>Same as `promotions` on `GET /v1/reservations/{id}`.</summary>
@@ -366,6 +382,7 @@ namespace Repull.SDK.Models
                 { "inquiryId", n => { InquiryId = n.GetStringValue(); } },
                 { "listingId", n => { ListingId = n.GetIntValue(); } },
                 { "paymentCollection", n => { PaymentCollection = n.GetObjectValue<global::Repull.SDK.Models.ReservationPaymentCollection>(global::Repull.SDK.Models.ReservationPaymentCollection.CreateFromDiscriminatorValue); } },
+                { "primaryGuest", n => { PrimaryGuest = n.GetObjectValue<global::Repull.SDK.Models.ReservationWebhookObject_primaryGuest>(global::Repull.SDK.Models.ReservationWebhookObject_primaryGuest.CreateFromDiscriminatorValue); } },
                 { "promotions", n => { Promotions = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.ReservationPromotion>(global::Repull.SDK.Models.ReservationPromotion.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "ratePlan", n => { RatePlan = n.GetObjectValue<global::Repull.SDK.Models.ReservationBookingRatePlan>(global::Repull.SDK.Models.ReservationBookingRatePlan.CreateFromDiscriminatorValue); } },
                 { "salesChannel", n => { SalesChannel = n.GetObjectValue<global::Repull.SDK.Models.ReservationSalesChannel>(global::Repull.SDK.Models.ReservationSalesChannel.CreateFromDiscriminatorValue); } },
@@ -397,6 +414,7 @@ namespace Repull.SDK.Models
             writer.WriteStringValue("inquiryId", InquiryId);
             writer.WriteIntValue("listingId", ListingId);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationPaymentCollection>("paymentCollection", PaymentCollection);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationWebhookObject_primaryGuest>("primaryGuest", PrimaryGuest);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.ReservationPromotion>("promotions", Promotions);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationBookingRatePlan>("ratePlan", RatePlan);
             writer.WriteObjectValue<global::Repull.SDK.Models.ReservationSalesChannel>("salesChannel", SalesChannel);

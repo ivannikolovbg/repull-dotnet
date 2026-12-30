@@ -12,5 +12,9 @@ namespace Repull.SDK.Models
         #pragma warning disable CS1591
         Airbnb,
         #pragma warning restore CS1591
+        [EnumMember(Value = "booking")]
+        #pragma warning disable CS1591
+        Booking,
+        #pragma warning restore CS1591
     }
 }

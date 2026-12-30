@@ -322,7 +322,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("guestName", value); }
         }
 #endif
-        /// <summary>What the guest wrote with the booking, as the channel sent it. Booking.com puts the estimated arrival time and special requests here. Free text, never parsed. `null` when the guest left none.</summary>
+        /// <summary>What the guest wrote with the booking, as the channel sent it. Booking.com puts the estimated arrival time and special requests here; on a Booking.com Request to Book (or inquiry) it is the message the guest asked with. Free text, never parsed. `null` when the guest left none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GuestNotes

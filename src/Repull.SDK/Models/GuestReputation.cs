@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// A guest&apos;s Airbnb reputation, from Airbnb&apos;s reservation data (`guest_reputation`, `guest_joined_at`, `is_guest_verified`).
+    /// What the channel says about the guest. `channel` says which fields apply. **Airbnb** (`channel: &quot;airbnb&quot;`): from Airbnb&apos;s reservation data (`guest_reputation`, `guest_joined_at`, `is_guest_verified`) — `verified`, `reviewScore`, `reviewCount`, `categoryRatings`. **Booking.com** (`channel: &quot;booking&quot;`): from the guest&apos;s Request to Book (`guestInfo`) — `emailVerified`, `phoneVerified`, `completedStays`, `hasNoShow`, `hasPastMisconduct`, `domestic`, `stayedWithHostBefore`; Booking.com sends no reviews. `joinedAt` and `observedAt` apply to both. A signal the channel did not give is `null`. Never contains the guest&apos;s email address or phone number.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GuestReputation : IAdditionalDataHolder, IBackedModel, IParsable
@@ -22,7 +22,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The categoryRatings property</summary>
+        /// <summary>Airbnb only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.Models.GuestReputation_categoryRatings>? CategoryRatings
@@ -44,7 +44,47 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.GuestReputation_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
-        /// <summary>Year and month the guest joined Airbnb.</summary>
+        /// <summary>Booking.com only: completed stays on Booking.com, as Booking.com states it. `&quot;5+&quot;` means at least five; `null` when Booking.com gives no count.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CompletedStays
+        {
+            get { return BackingStore?.Get<string?>("completedStays"); }
+            set { BackingStore?.Set("completedStays", value); }
+        }
+#nullable restore
+#else
+        public string CompletedStays
+        {
+            get { return BackingStore?.Get<string>("completedStays"); }
+            set { BackingStore?.Set("completedStays", value); }
+        }
+#endif
+        /// <summary>Booking.com only: the guest lives in the property&apos;s country.</summary>
+        public bool? Domestic
+        {
+            get { return BackingStore?.Get<bool?>("domestic"); }
+            set { BackingStore?.Set("domestic", value); }
+        }
+        /// <summary>Booking.com only: the guest verified their email address with Booking.com.</summary>
+        public bool? EmailVerified
+        {
+            get { return BackingStore?.Get<bool?>("emailVerified"); }
+            set { BackingStore?.Set("emailVerified", value); }
+        }
+        /// <summary>Booking.com only: the guest has a no-show on record.</summary>
+        public bool? HasNoShow
+        {
+            get { return BackingStore?.Get<bool?>("hasNoShow"); }
+            set { BackingStore?.Set("hasNoShow", value); }
+        }
+        /// <summary>Booking.com only: the guest has past misconduct on record.</summary>
+        public bool? HasPastMisconduct
+        {
+            get { return BackingStore?.Get<bool?>("hasPastMisconduct"); }
+            set { BackingStore?.Set("hasPastMisconduct", value); }
+        }
+        /// <summary>When the guest joined the channel: year and month on Airbnb (`2021-04`), the year on Booking.com (`2018`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? JoinedAt
@@ -60,25 +100,37 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("joinedAt", value); }
         }
 #endif
-        /// <summary>When Repull read it from Airbnb.</summary>
+        /// <summary>When Repull read it from Airbnb; on Booking.com, when Booking.com last updated the request.</summary>
         public DateTimeOffset? ObservedAt
         {
             get { return BackingStore?.Get<DateTimeOffset?>("observedAt"); }
             set { BackingStore?.Set("observedAt", value); }
         }
-        /// <summary>Reviews the guest received as the primary booker. `0` when Airbnb reports none.</summary>
+        /// <summary>Booking.com only: the guest verified their phone number with Booking.com.</summary>
+        public bool? PhoneVerified
+        {
+            get { return BackingStore?.Get<bool?>("phoneVerified"); }
+            set { BackingStore?.Set("phoneVerified", value); }
+        }
+        /// <summary>Airbnb only: reviews the guest received as the primary booker. `0` when Airbnb reports none.</summary>
         public int? ReviewCount
         {
             get { return BackingStore?.Get<int?>("reviewCount"); }
             set { BackingStore?.Set("reviewCount", value); }
         }
-        /// <summary>Average of the category ratings (1–5). `null` when the guest has no ratings.</summary>
+        /// <summary>Airbnb only: average of the category ratings (1–5). `null` when the guest has no ratings.</summary>
         public double? ReviewScore
         {
             get { return BackingStore?.Get<double?>("reviewScore"); }
             set { BackingStore?.Set("reviewScore", value); }
         }
-        /// <summary>Airbnb&apos;s `is_guest_verified`; `null` when Airbnb did not say.</summary>
+        /// <summary>Booking.com only: the guest stayed with you before (Booking.com&apos;s `hasStayWithPartnerBefore`).</summary>
+        public bool? StayedWithHostBefore
+        {
+            get { return BackingStore?.Get<bool?>("stayedWithHostBefore"); }
+            set { BackingStore?.Set("stayedWithHostBefore", value); }
+        }
+        /// <summary>Airbnb only: Airbnb&apos;s `is_guest_verified`; `null` when Airbnb did not say.</summary>
         public bool? Verified
         {
             get { return BackingStore?.Get<bool?>("verified"); }
@@ -112,10 +164,17 @@ namespace Repull.SDK.Models
             {
                 { "categoryRatings", n => { CategoryRatings = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.GuestReputation_categoryRatings>(global::Repull.SDK.Models.GuestReputation_categoryRatings.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.GuestReputation_channel>(); } },
+                { "completedStays", n => { CompletedStays = n.GetStringValue(); } },
+                { "domestic", n => { Domestic = n.GetBoolValue(); } },
+                { "emailVerified", n => { EmailVerified = n.GetBoolValue(); } },
+                { "hasNoShow", n => { HasNoShow = n.GetBoolValue(); } },
+                { "hasPastMisconduct", n => { HasPastMisconduct = n.GetBoolValue(); } },
                 { "joinedAt", n => { JoinedAt = n.GetStringValue(); } },
                 { "observedAt", n => { ObservedAt = n.GetDateTimeOffsetValue(); } },
+                { "phoneVerified", n => { PhoneVerified = n.GetBoolValue(); } },
                 { "reviewCount", n => { ReviewCount = n.GetIntValue(); } },
                 { "reviewScore", n => { ReviewScore = n.GetDoubleValue(); } },
+                { "stayedWithHostBefore", n => { StayedWithHostBefore = n.GetBoolValue(); } },
                 { "verified", n => { Verified = n.GetBoolValue(); } },
             };
         }
@@ -128,10 +187,17 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.GuestReputation_categoryRatings>("categoryRatings", CategoryRatings);
             writer.WriteEnumValue<global::Repull.SDK.Models.GuestReputation_channel>("channel", Channel);
+            writer.WriteStringValue("completedStays", CompletedStays);
+            writer.WriteBoolValue("domestic", Domestic);
+            writer.WriteBoolValue("emailVerified", EmailVerified);
+            writer.WriteBoolValue("hasNoShow", HasNoShow);
+            writer.WriteBoolValue("hasPastMisconduct", HasPastMisconduct);
             writer.WriteStringValue("joinedAt", JoinedAt);
             writer.WriteDateTimeOffsetValue("observedAt", ObservedAt);
+            writer.WriteBoolValue("phoneVerified", PhoneVerified);
             writer.WriteIntValue("reviewCount", ReviewCount);
             writer.WriteDoubleValue("reviewScore", ReviewScore);
+            writer.WriteBoolValue("stayedWithHostBefore", StayedWithHostBefore);
             writer.WriteBoolValue("verified", Verified);
             writer.WriteAdditionalData(AdditionalData);
         }

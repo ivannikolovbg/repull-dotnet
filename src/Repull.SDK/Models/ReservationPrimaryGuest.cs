@@ -162,7 +162,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.GuestPhoneType?>("phoneType"); }
             set { BackingStore?.Set("phoneType", value); }
         }
-        /// <summary>Airbnb reservations only: the guest&apos;s Airbnb reputation as Airbnb last reported it — reviews from hosts, verified, joined. `null` when Airbnb has not given it (Airbnb shares guest details only for reservations that end after the host connected). Absent on other channels.</summary>
+        /// <summary>Airbnb and Booking.com. **Airbnb:** the guest&apos;s Airbnb reputation as Airbnb last reported it — reviews from hosts, verified, joined. `null` when Airbnb has not given it (Airbnb shares guest details only for reservations that end after the host connected). **Booking.com:** on a reservation that came in as a Request to Book (or inquiry), the guest&apos;s trust details Booking.com sent with the request — email and phone verified, completed stays, year joined, no-shows, past misconduct, domestic, stayed with you before (`channel: &quot;booking&quot;`). Absent on a Booking.com reservation booked directly, and on other channels.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.GuestReputation? Reputation
@@ -178,7 +178,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("reputation", value); }
         }
 #endif
-        /// <summary>Airbnb reservations only: the same, as it was when this reservation first came in with it (kept, not refreshed). `null` when unknown. Absent on other channels.</summary>
+        /// <summary>The same, as it was when this reservation first came in with it (kept, not refreshed). `null` when unknown. On a Booking.com request it equals `reputation`: Booking.com gives the details only with the request. Absent where `reputation` is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.GuestReputation? ReputationAtBooking
