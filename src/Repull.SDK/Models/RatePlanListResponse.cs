@@ -21,6 +21,22 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Only when Partner Central does not offer linked plans on the listing&apos;s property right now.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.RatePlanListResponse_capabilities? Capabilities
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanListResponse_capabilities?>("capabilities"); }
+            set { BackingStore?.Set("capabilities", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.RatePlanListResponse_capabilities Capabilities
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanListResponse_capabilities>("capabilities"); }
+            set { BackingStore?.Set("capabilities", value); }
+        }
+#endif
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,6 +143,7 @@ namespace Repull.SDK.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "capabilities", n => { Capabilities = n.GetObjectValue<global::Repull.SDK.Models.RatePlanListResponse_capabilities>(global::Repull.SDK.Models.RatePlanListResponse_capabilities.CreateFromDiscriminatorValue); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlan>(global::Repull.SDK.Models.RatePlan.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "importNotice", n => { ImportNotice = n.GetObjectValue<global::Repull.SDK.Models.ImportNotice>(global::Repull.SDK.Models.ImportNotice.CreateFromDiscriminatorValue); } },
                 { "linkErrors", n => { LinkErrors = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanListResponse_linkErrors>(global::Repull.SDK.Models.RatePlanListResponse_linkErrors.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -141,6 +158,7 @@ namespace Repull.SDK.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanListResponse_capabilities>("capabilities", Capabilities);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlan>("data", Data);
             writer.WriteObjectValue<global::Repull.SDK.Models.ImportNotice>("importNotice", ImportNotice);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanListResponse_linkErrors>("linkErrors", LinkErrors);

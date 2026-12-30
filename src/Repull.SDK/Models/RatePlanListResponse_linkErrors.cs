@@ -27,6 +27,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanListResponse_linkErrors_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
+        /// <summary>Partner Central does not offer linked plans on the property right now.</summary>
+        public global::Repull.SDK.Models.RatePlanListResponse_linkErrors_code? Code
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanListResponse_linkErrors_code?>("code"); }
+            set { BackingStore?.Set("code", value); }
+        }
         /// <summary>The error property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -92,6 +98,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.RatePlanListResponse_linkErrors_channel>(); } },
+                { "code", n => { Code = n.GetEnumValue<global::Repull.SDK.Models.RatePlanListResponse_linkErrors_code>(); } },
                 { "error", n => { Error = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Repull.SDK.Models.RatePlanListResponse_linkErrors_kind>(); } },
                 { "roomTypeId", n => { RoomTypeId = n.GetStringValue(); } },
@@ -105,6 +112,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanListResponse_linkErrors_channel>("channel", Channel);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanListResponse_linkErrors_code>("code", Code);
             writer.WriteStringValue("error", Error);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanListResponse_linkErrors_kind>("kind", Kind);
             writer.WriteStringValue("roomTypeId", RoomTypeId);

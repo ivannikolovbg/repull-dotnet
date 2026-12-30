@@ -42,6 +42,12 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("adjustPercent", value); }
         }
 #endif
+        /// <summary>Whether Partner Central offers linked (derived) plans on this listing&apos;s room type right now; false on properties where it answers its sheet with an error (create is `422 derived_not_available`), null when it could not be checked.</summary>
+        public bool? Available
+        {
+            get { return BackingStore?.Get<bool?>("available"); }
+            set { BackingStore?.Set("available", value); }
+        }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>The followsClosed property</summary>
@@ -70,6 +76,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<List<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived_kinds?>>("kinds"); }
             set { BackingStore?.Set("kinds", value); }
+        }
+#endif
+        /// <summary>Set when `available` is false or null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Reason
+        {
+            get { return BackingStore?.Get<string?>("reason"); }
+            set { BackingStore?.Set("reason", value); }
+        }
+#nullable restore
+#else
+        public string Reason
+        {
+            get { return BackingStore?.Get<string>("reason"); }
+            set { BackingStore?.Set("reason", value); }
         }
 #endif
         /// <summary>The sharedDiscount property</summary>
@@ -116,9 +138,11 @@ namespace Repull.SDK.Models
             {
                 { "adjustAmount", n => { AdjustAmount = n.GetBoolValue(); } },
                 { "adjustPercent", n => { AdjustPercent = n.GetObjectValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived_adjustPercent>(global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived_adjustPercent.CreateFromDiscriminatorValue); } },
+                { "available", n => { Available = n.GetBoolValue(); } },
                 { "followsClosed", n => { FollowsClosed = n.GetBoolValue(); } },
                 { "followsRestrictions", n => { FollowsRestrictions = n.GetBoolValue(); } },
                 { "kinds", n => { Kinds = n.GetCollectionOfEnumValues<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived_kinds>()?.AsList(); } },
+                { "reason", n => { Reason = n.GetStringValue(); } },
                 { "sharedDiscount", n => { SharedDiscount = n.GetStringValue(); } },
             };
         }
@@ -131,9 +155,11 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("adjustAmount", AdjustAmount);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived_adjustPercent>("adjustPercent", AdjustPercent);
+            writer.WriteBoolValue("available", Available);
             writer.WriteBoolValue("followsClosed", FollowsClosed);
             writer.WriteBoolValue("followsRestrictions", FollowsRestrictions);
             writer.WriteCollectionOfEnumValues<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived_kinds>("kinds", Kinds);
+            writer.WriteStringValue("reason", Reason);
             writer.WriteStringValue("sharedDiscount", SharedDiscount);
             writer.WriteAdditionalData(AdditionalData);
         }
