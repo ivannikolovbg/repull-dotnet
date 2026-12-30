@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Payload for `listing.updated`. Something about the listing changed on the channel — content, pricing, booking settings, house rules, availability, sync settings or promotions.
+    /// Payload for `listing.updated`. Something about the listing changed on the channel — not only content: pricing, availability (open or closed nights), booking settings, house rules, sync settings, promotions or the listing&apos;s status on the channel. `area` says which.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ListingUpdatedPayload : IAdditionalDataHolder, IBackedModel, IParsable
@@ -20,7 +20,7 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>Which part moved. Airbnb sends one notification per area rather than a diff, so this is the signal for what to re-read. `promotions`: the listing’s Airbnb or Booking.com promotions changed — re-read `GET /v1/listings/{id}/promotions`.</summary>
+        /// <summary>Which part moved. Airbnb sends one notification per area rather than a diff, so this is the signal for what to re-read. `promotions`: the listing’s Airbnb or Booking.com promotions changed — re-read `GET /v1/listings/{id}/promotions`. `pricing` / `availability`: prices or open/closed nights changed — re-read the calendar. `status`: the listing&apos;s status on the channel changed (`channelStatus` names it).</summary>
         public global::Repull.SDK.Models.ListingUpdatedPayload_area? Area
         {
             get { return BackingStore?.Get<global::Repull.SDK.Models.ListingUpdatedPayload_area?>("area"); }
