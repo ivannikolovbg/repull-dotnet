@@ -21,7 +21,7 @@ namespace Repull.SDK.V1.Listings.Item.Settings
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The listing&apos;s own values that changed.</summary>
+        /// <summary>The listing&apos;s own values that changed. A `sameDayCutoff` that Airbnb or Booking.com took is listed as `advanceNotice`, the listing value it sets.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_listing_updated?>? Updated

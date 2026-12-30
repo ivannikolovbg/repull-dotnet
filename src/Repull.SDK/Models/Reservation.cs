@@ -495,7 +495,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("promotions", value); }
         }
 #endif
-        /// <summary>The rate plan the booking was sold on, with what it includes. `null` when the channel did not state it. Filled for Booking.com reservations that carry their rate plan (`benefits` is then `[]`). `financials.ratePlan` keeps serving the id and name.</summary>
+        /// <summary>The rate plan the booking was sold on, with what it includes. `null` when the channel did not state it. Filled for Booking.com reservations that carry their rate plan (`benefits` is then `[]`), and whenever the channel stated a meal plan (`mealPlan`: Booking.com, Expedia, bookings through Cloudbeds) — then `id` and `name` may be null. `financials.ratePlan` keeps serving the id and name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.ReservationBookingRatePlan? RatePlan

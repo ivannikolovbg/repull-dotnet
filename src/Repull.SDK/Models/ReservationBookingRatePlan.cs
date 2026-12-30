@@ -38,7 +38,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("benefits", value); }
         }
 #endif
-        /// <summary>The channel&apos;s rate plan id.</summary>
+        /// <summary>The rate plan id from the source the booking was read from: the channel&apos;s own rate plan id for a booking read from the channel (Booking.com, Expedia), or the PMS&apos;s rate id for a booking that came through a PMS (Cloudbeds) — see the reservation&apos;s `pmsReservationId` to tell them apart.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id
@@ -54,7 +54,23 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("id", value); }
         }
 #endif
-        /// <summary>Rate plan name as the channel shows it.</summary>
+        /// <summary>The meals the booking includes. `null` when the channel did not state them. Booking.com: the booked room&apos;s meal plan. Expedia: the booked rate plan&apos;s meal value-adds (a plan with none is `none`). Bookings through Cloudbeds: the reservation&apos;s meal plans.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.ReservationMealPlan? MealPlan
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationMealPlan?>("mealPlan"); }
+            set { BackingStore?.Set("mealPlan", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.ReservationMealPlan MealPlan
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.ReservationMealPlan>("mealPlan"); }
+            set { BackingStore?.Set("mealPlan", value); }
+        }
+#endif
+        /// <summary>Rate plan name as that source shows it (for a booking through Cloudbeds, the rate plan&apos;s public name in Cloudbeds).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name
@@ -98,6 +114,7 @@ namespace Repull.SDK.Models
             {
                 { "benefits", n => { Benefits = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "mealPlan", n => { MealPlan = n.GetObjectValue<global::Repull.SDK.Models.ReservationMealPlan>(global::Repull.SDK.Models.ReservationMealPlan.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
             };
         }
@@ -110,6 +127,7 @@ namespace Repull.SDK.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("benefits", Benefits);
             writer.WriteStringValue("id", Id);
+            writer.WriteObjectValue<global::Repull.SDK.Models.ReservationMealPlan>("mealPlan", MealPlan);
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);
         }

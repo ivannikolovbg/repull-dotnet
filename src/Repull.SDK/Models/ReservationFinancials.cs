@@ -114,7 +114,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("paymentStatus", value); }
         }
 #endif
-        /// <summary>The channel rate plan the booking was sold on. `null` when the channel did not state it. Filled for Booking.com Extranet reservations; `id` is the Booking.com rate id, or `null` when the rate plan no longer exists on the property.</summary>
+        /// <summary>The rate plan the booking was sold on. `null` when the source did not state it. Filled for Booking.com Extranet and Expedia reservations, and for bookings through Cloudbeds; `id` is `null` when the rate plan no longer exists on the property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Repull.SDK.Models.ReservationFinancials_ratePlan? RatePlan
