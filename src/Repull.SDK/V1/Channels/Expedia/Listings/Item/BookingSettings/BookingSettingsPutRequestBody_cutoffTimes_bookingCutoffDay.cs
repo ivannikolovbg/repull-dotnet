@@ -3,10 +3,10 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings
 {
+    /// <summary>`SameDay` (default) or `NextDay` (after midnight). Deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`, which sets the same Partner Central cut-off and the Airbnb and Booking.com equivalents in one call. Still works.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
+    [Obsolete("")]
     public enum BookingSettingsPutRequestBody_cutoffTimes_bookingCutoffDay
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "SameDay")]
         #pragma warning disable CS1591

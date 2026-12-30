@@ -97,7 +97,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings.BookingSettingsResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings.BookingSettingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`).
+        /// Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`). The same-day booking cut-off (`cutoffTimes.bookingCutoffTime` / `bookingCutoffDay`) is a deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`: same Partner Central write.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings.BookingSettingsPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -130,7 +130,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings
             return await RequestAdapter.SendAsync<global::Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings.BookingSettingsPutResponse>(requestInfo, global::Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings.BookingSettingsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`).
+        /// Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`). The same-day booking cut-off (`cutoffTimes.bookingCutoffTime` / `bookingCutoffDay`) is a deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`: same Partner Central write.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings.BookingSettingsResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -183,7 +183,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings
             return requestInfo;
         }
         /// <summary>
-        /// Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`).
+        /// Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`). The same-day booking cut-off (`cutoffTimes.bookingCutoffTime` / `bookingCutoffDay`) is a deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`: same Partner Central write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -232,7 +232,7 @@ namespace Repull.SDK.V1.Channels.Expedia.Listings.Item.BookingSettings
         {
         }
         /// <summary>
-        /// Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`).
+        /// Check-in window / check-out time (`checkInOut`) and cutoff times (`cutoffTimes`). The same-day booking cut-off (`cutoffTimes.bookingCutoffTime` / `bookingCutoffDay`) is a deprecated alias of `sameDayCutoff` on `PATCH /v1/listings/{id}/settings`: same Partner Central write.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BookingSettingsRequestBuilderPutQueryParameters 

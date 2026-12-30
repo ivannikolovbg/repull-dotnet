@@ -139,6 +139,22 @@ namespace Repull.SDK.V1.Listings.Item.Settings
             set { BackingStore?.Set("preparationTime", value); }
         }
 #endif
+        /// <summary>The sameDayCutoff property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_sameDayCutoff? SameDayCutoff
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_sameDayCutoff?>("sameDayCutoff"); }
+            set { BackingStore?.Set("sameDayCutoff", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_sameDayCutoff SameDayCutoff
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_sameDayCutoff>("sameDayCutoff"); }
+            set { BackingStore?.Set("sameDayCutoff", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia"/> and sets the default values.
         /// </summary>
@@ -173,6 +189,7 @@ namespace Repull.SDK.V1.Listings.Item.Settings
                 { "lastPushError", n => { LastPushError = n.GetStringValue(); } },
                 { "lastPushedAt", n => { LastPushedAt = n.GetDateTimeOffsetValue(); } },
                 { "preparationTime", n => { PreparationTime = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_preparationTime>(global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_preparationTime.CreateFromDiscriminatorValue); } },
+                { "sameDayCutoff", n => { SameDayCutoff = n.GetObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_sameDayCutoff>(global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_sameDayCutoff.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -190,6 +207,7 @@ namespace Repull.SDK.V1.Listings.Item.Settings
             writer.WriteDateTimeOffsetValue("lastPushedAt", LastPushedAt);
             writer.WriteStringValue("lastPushError", LastPushError);
             writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_preparationTime>("preparationTime", PreparationTime);
+            writer.WriteObjectValue<global::Repull.SDK.V1.Listings.Item.Settings.SettingsPatchResponse_settings_channels_expedia_sameDayCutoff>("sameDayCutoff", SameDayCutoff);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -9,7 +9,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// The channel rate plan the booking was sold on. `null` when the channel did not state it. Filled for Booking.com Extranet reservations; `id` is the Booking.com rate id, or `null` when the rate plan no longer exists on the property.
+    /// The rate plan the booking was sold on. `null` when the source did not state it. Filled for Booking.com Extranet and Expedia reservations, and for bookings through Cloudbeds; `id` is `null` when the rate plan no longer exists on the property.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReservationFinancials_ratePlan : IAdditionalDataHolder, IBackedModel, IParsable
@@ -22,7 +22,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Channel rate plan id (Booking.com rate id).</summary>
+        /// <summary>The rate plan id from the source the booking was read from: the channel&apos;s (the Booking.com rate id, the Expedia rate plan id), or the PMS&apos;s rate id for a booking through a PMS (Cloudbeds) — `pmsReservationId` is set on those.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id

@@ -26,6 +26,12 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>Expedia, only on the answer to a derived-plan create that Partner Central already held at that discount (a retried request): the existing plan is returned with `200` and nothing was written.</summary>
+        public bool? AlreadyExisted
+        {
+            get { return BackingStore?.Get<bool?>("alreadyExisted"); }
+            set { BackingStore?.Set("alreadyExisted", value); }
+        }
         /// <summary>Expedia, only on the answer to a derived-plan write that changed the discount: the other plans of the same kind on the room type, which Partner Central moved to the same discount.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -311,6 +317,7 @@ namespace Repull.SDK.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "active", n => { Active = n.GetBoolValue(); } },
+                { "alreadyExisted", n => { AlreadyExisted = n.GetBoolValue(); } },
                 { "alsoChanged", n => { AlsoChanged = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "alsoCreated", n => { AlsoCreated = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "cancellationPolicy", n => { CancellationPolicy = n.GetObjectValue<global::Repull.SDK.Models.RatePlan_cancellationPolicy>(global::Repull.SDK.Models.RatePlan_cancellationPolicy.CreateFromDiscriminatorValue); } },
@@ -342,6 +349,7 @@ namespace Repull.SDK.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active", Active);
+            writer.WriteBoolValue("alreadyExisted", AlreadyExisted);
             writer.WriteCollectionOfPrimitiveValues<string>("alsoChanged", AlsoChanged);
             writer.WriteCollectionOfPrimitiveValues<string>("alsoCreated", AlsoCreated);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlan_cancellationPolicy>("cancellationPolicy", CancellationPolicy);
