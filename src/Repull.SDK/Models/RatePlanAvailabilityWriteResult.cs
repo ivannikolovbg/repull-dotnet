@@ -71,6 +71,28 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("hotelId", value); }
         }
 #endif
+        /// <summary>Expedia: nights Partner Central reads back differently (`field` is `price`, `occupancyPrices.&lt;guests&gt;`, `minNights`, …; `got: null` = not in the read-back).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_mismatches>? Mismatches
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_mismatches>?>("mismatches"); }
+            set { BackingStore?.Set("mismatches", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_mismatches> Mismatches
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_mismatches>>("mismatches"); }
+            set { BackingStore?.Set("mismatches", value); }
+        }
+#endif
+        /// <summary>Expedia: how the property prices.</summary>
+        public global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_pricingModel? PricingModel
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_pricingModel?>("pricingModel"); }
+            set { BackingStore?.Set("pricingModel", value); }
+        }
         /// <summary>The propertyId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,6 +107,22 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<string>("propertyId"); }
             set { BackingStore?.Set("propertyId", value); }
+        }
+#endif
+        /// <summary>Expedia: each date range sent and whether Partner Central took it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_ranges>? Ranges
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_ranges>?>("ranges"); }
+            set { BackingStore?.Set("ranges", value); }
+        }
+#nullable restore
+#else
+        public List<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_ranges> Ranges
+        {
+            get { return BackingStore?.Get<List<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_ranges>>("ranges"); }
+            set { BackingStore?.Set("ranges", value); }
         }
 #endif
         /// <summary>The ratePlanId property</summary>
@@ -135,6 +173,22 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("roomId", value); }
         }
 #endif
+        /// <summary>Expedia: set while the property&apos;s rates &amp; availability sync is on — the listing calendar is unchanged, so the next push of these nights sends its values.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Warning
+        {
+            get { return BackingStore?.Get<string?>("warning"); }
+            set { BackingStore?.Set("warning", value); }
+        }
+#nullable restore
+#else
+        public string Warning
+        {
+            get { return BackingStore?.Get<string>("warning"); }
+            set { BackingStore?.Set("warning", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Repull.SDK.Models.RatePlanAvailabilityWriteResult"/> and sets the default values.
         /// </summary>
@@ -166,10 +220,14 @@ namespace Repull.SDK.Models
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_channel>(); } },
                 { "dates", n => { Dates = n.GetIntValue(); } },
                 { "hotelId", n => { HotelId = n.GetStringValue(); } },
+                { "mismatches", n => { Mismatches = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_mismatches>(global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_mismatches.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "pricingModel", n => { PricingModel = n.GetEnumValue<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_pricingModel>(); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
+                { "ranges", n => { Ranges = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_ranges>(global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_ranges.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "ratePlanId", n => { RatePlanId = n.GetStringValue(); } },
                 { "rates", n => { Rates = n.GetObjectValue<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_rates>(global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_rates.CreateFromDiscriminatorValue); } },
                 { "roomId", n => { RoomId = n.GetStringValue(); } },
+                { "warning", n => { Warning = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -184,10 +242,14 @@ namespace Repull.SDK.Models
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_channel>("channel", Channel);
             writer.WriteIntValue("dates", Dates);
             writer.WriteStringValue("hotelId", HotelId);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_mismatches>("mismatches", Mismatches);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_pricingModel>("pricingModel", PricingModel);
             writer.WriteStringValue("propertyId", PropertyId);
+            writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_ranges>("ranges", Ranges);
             writer.WriteStringValue("ratePlanId", RatePlanId);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanAvailabilityWriteResult_rates>("rates", Rates);
             writer.WriteStringValue("roomId", RoomId);
+            writer.WriteStringValue("warning", Warning);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

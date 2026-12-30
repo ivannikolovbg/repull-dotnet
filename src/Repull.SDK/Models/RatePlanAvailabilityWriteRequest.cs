@@ -10,7 +10,7 @@ using System;
 namespace Repull.SDK.Models
 {
     /// <summary>
-    /// Write one Booking.com rate plan of this listing&apos;s room, on Booking.com only — the write `PUT /v1/channels/booking/availability` makes. Repull&apos;s stored calendar is not changed, so a later calendar push can set these nights again. Consecutive dates are sent as one range.
+    /// Write one Booking.com or Expedia rate plan of this listing&apos;s room, on that channel only — for Booking.com the write `PUT /v1/channels/booking/availability` makes; for Expedia (`expedia:&lt;id&gt;`) Partner Central&apos;s bulk rates write, read back. Repull&apos;s stored calendar is not changed, so a later calendar push can set these nights again. Consecutive dates are sent as one range.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RatePlanAvailabilityWriteRequest : IAdditionalDataHolder, IBackedModel, IParsable
@@ -35,7 +35,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Optional. A rate-plan write reaches Booking.com only.</summary>
+        /// <summary>Optional. A rate-plan write reaches the plan&apos;s channel only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.Models.RatePlanAvailabilityWriteRequest_channels?>? Channels
@@ -157,7 +157,7 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<int?>("minNightsArrival"); }
             set { BackingStore?.Set("minNightsArrival", value); }
         }
-        /// <summary>Instead of `price`: the price for the rate plan&apos;s full occupancy (the entry with the most guests) and, optionally, a single-guest price (`guests: 1`). Prices for other guest counts come from occupancy rules (`PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` with `occupancyRules`).</summary>
+        /// <summary>Instead of `price`. Booking.com: the price for the rate plan&apos;s full occupancy (the entry with the most guests) and, optionally, a single-guest price (`guests: 1`); prices for other guest counts come from occupancy rules (`PATCH /v1/listings/{id}/rate-plans/{ratePlanId}` with `occupancyRules`). Expedia: a rate for each guest count you send (1 up to the room type&apos;s maximum), on a property with `pricingModel: occupancy_based` only — on a `per_day` property it is `422 pricing_model_not_supported`, naming the model and how to switch.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.Models.OccupancyPrice>? OccupancyPrices
@@ -173,13 +173,13 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("occupancyPrices", value); }
         }
 #endif
-        /// <summary>Nightly price. The guest count is the rate plan&apos;s own (read from Booking.com).</summary>
+        /// <summary>Nightly price. The guest count is the rate plan&apos;s own (read from Booking.com). Expedia: only on a property with `pricingModel: per_day`.</summary>
         public double? Price
         {
             get { return BackingStore?.Get<double?>("price"); }
             set { BackingStore?.Set("price", value); }
         }
-        /// <summary>`booking:&lt;id&gt;` (or the bare Booking.com id): a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or from `GET /v1/listings/{id}/rate-plans`.</summary>
+        /// <summary>`booking:&lt;id&gt;` (or the bare Booking.com id) or `expedia:&lt;id&gt;`: a `ratePlanId` from `rates[]` on `GET /v1/availability/{propertyId}?source=channel`, or an `id` from `GET /v1/listings/{id}/rate-plans`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RatePlanId
