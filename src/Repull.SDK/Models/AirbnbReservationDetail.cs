@@ -520,7 +520,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("priceBreakdown", value); }
         }
 #endif
-        /// <summary>The channel rate plan id the booking was sold on; null when not stated. Same as `financials.ratePlan.id` on `GET /v1/reservations/{id}`.</summary>
+        /// <summary>The rate plan id the booking was sold on, from the source it was read from (the channel, or the PMS for a booking through a PMS); null when not stated. Same as `financials.ratePlan.id` on `GET /v1/reservations/{id}`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RatePlanId
