@@ -22,7 +22,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Booking.com&apos;s own reasons it will not open the property, e.g. &quot;Room 1554900501 does not have kitchen or kitchenette&quot;. Empty unless `outcome` is `refused`.</summary>
+        /// <summary>Booking.com&apos;s own reasons it will not open the property, e.g. &quot;Room 1234000701 does not have kitchen or kitchenette&quot;. Empty unless `outcome` is `refused`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Blockers

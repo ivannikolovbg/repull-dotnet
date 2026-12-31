@@ -25,7 +25,7 @@ namespace Repull.SDK.V1.Listings.Item.RatePlans
             get => new global::Repull.SDK.V1.Listings.Item.RatePlans.Catalog.CatalogRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Repull.SDK.v1.listings.item.ratePlans.item collection</summary>
-        /// <param name="position">The plan&apos;s `id`, e.g. `booking:70596571` or `expedia:123`. A bare number works when the listing is on only one of the two channels.</param>
+        /// <param name="position">The plan&apos;s `id`, e.g. `booking:30000003` or `expedia:123`. A bare number works when the listing is on only one of the two channels.</param>
         /// <returns>A <see cref="global::Repull.SDK.V1.Listings.Item.RatePlans.Item.WithRatePlanItemRequestBuilder"/></returns>
         public global::Repull.SDK.V1.Listings.Item.RatePlans.Item.WithRatePlanItemRequestBuilder this[string position]
         {
@@ -53,7 +53,7 @@ namespace Repull.SDK.V1.Listings.Item.RatePlans
         {
         }
         /// <summary>
-        /// The Booking.com and Expedia rate plans of the listing, in one model. A Booking.com plan belongs to the property (`scope: property`) and is sold on the rooms in `rooms`; `isCalendarPlan` marks the plan the listing calendar prices. Derived plans follow their parent&apos;s price; standalone plans other than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` = `channelRatePlanId`).The id (`booking:70596571`) is the value reservations carry in `financials.ratePlan.id`.Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422 rate_plans_not_supported`.
+        /// The Booking.com and Expedia rate plans of the listing, in one model. A Booking.com plan belongs to the property (`scope: property`) and is sold on the rooms in `rooms`; `isCalendarPlan` marks the plan the listing calendar prices. Derived plans follow their parent&apos;s price; standalone plans other than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` = `channelRatePlanId`).The id (`booking:30000003`) is the value reservations carry in `financials.ratePlan.id`.Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422 rate_plans_not_supported`.
         /// </summary>
         /// <returns>A <see cref="global::Repull.SDK.Models.RatePlanListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -121,7 +121,7 @@ namespace Repull.SDK.V1.Listings.Item.RatePlans
             return await RequestAdapter.SendAsync<global::Repull.SDK.Models.RatePlanResponse>(requestInfo, global::Repull.SDK.Models.RatePlanResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The Booking.com and Expedia rate plans of the listing, in one model. A Booking.com plan belongs to the property (`scope: property`) and is sold on the rooms in `rooms`; `isCalendarPlan` marks the plan the listing calendar prices. Derived plans follow their parent&apos;s price; standalone plans other than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` = `channelRatePlanId`).The id (`booking:70596571`) is the value reservations carry in `financials.ratePlan.id`.Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422 rate_plans_not_supported`.
+        /// The Booking.com and Expedia rate plans of the listing, in one model. A Booking.com plan belongs to the property (`scope: property`) and is sold on the rooms in `rooms`; `isCalendarPlan` marks the plan the listing calendar prices. Derived plans follow their parent&apos;s price; standalone plans other than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` = `channelRatePlanId`).The id (`booking:30000003`) is the value reservations carry in `financials.ratePlan.id`.Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422 rate_plans_not_supported`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,7 +171,7 @@ namespace Repull.SDK.V1.Listings.Item.RatePlans
             return new global::Repull.SDK.V1.Listings.Item.RatePlans.RatePlansRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The Booking.com and Expedia rate plans of the listing, in one model. A Booking.com plan belongs to the property (`scope: property`) and is sold on the rooms in `rooms`; `isCalendarPlan` marks the plan the listing calendar prices. Derived plans follow their parent&apos;s price; standalone plans other than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` = `channelRatePlanId`).The id (`booking:70596571`) is the value reservations carry in `financials.ratePlan.id`.Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422 rate_plans_not_supported`.
+        /// The Booking.com and Expedia rate plans of the listing, in one model. A Booking.com plan belongs to the property (`scope: property`) and is sold on the rooms in `rooms`; `isCalendarPlan` marks the plan the listing calendar prices. Derived plans follow their parent&apos;s price; standalone plans other than the calendar plan are priced with `PUT /v1/channels/booking/availability` (`rateId` = `channelRatePlanId`).The id (`booking:30000003`) is the value reservations carry in `financials.ratePlan.id`.Airbnb and Vrbo have no rate plans: `channel=airbnb` or `channel=vrbo` is `422 rate_plans_not_supported`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RatePlansRequestBuilderGetQueryParameters 
