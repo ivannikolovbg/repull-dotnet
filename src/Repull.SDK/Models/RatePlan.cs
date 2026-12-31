@@ -186,6 +186,28 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("name", value); }
         }
 #endif
+        /// <summary>Expedia, only on the answer to a PATCH with `occupancyRules`: what the plan now holds.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.RatePlan_occupancyRules? OccupancyRules
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlan_occupancyRules?>("occupancyRules"); }
+            set { BackingStore?.Set("occupancyRules", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.RatePlan_occupancyRules OccupancyRules
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlan_occupancyRules>("occupancyRules"); }
+            set { BackingStore?.Set("occupancyRules", value); }
+        }
+#endif
+        /// <summary>Expedia: how the property prices — `per_day` (one rate per night for the guests the plan includes) or `occupancy_based` (a rate per guest count: `occupancyPrices` on `PUT /v1/availability/{propertyId}`). Set per property in Partner Central. Null when Partner Central did not say.</summary>
+        public global::Repull.SDK.Models.RatePlan_pricingModel? PricingModel
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlan_pricingModel?>("pricingModel"); }
+            set { BackingStore?.Set("pricingModel", value); }
+        }
         /// <summary>Booking.com: the pricing type of the plan&apos;s room-rates; `mixed` when its rooms differ, null when it is sold on none. Change it with PATCH `pricingType`.</summary>
         public global::Repull.SDK.Models.RatePlan_pricingType? PricingType
         {
@@ -308,6 +330,8 @@ namespace Repull.SDK.Models
                 { "managedBy", n => { ManagedBy = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_managedBy>(); } },
                 { "mealPlan", n => { MealPlan = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_mealPlan>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "occupancyRules", n => { OccupancyRules = n.GetObjectValue<global::Repull.SDK.Models.RatePlan_occupancyRules>(global::Repull.SDK.Models.RatePlan_occupancyRules.CreateFromDiscriminatorValue); } },
+                { "pricingModel", n => { PricingModel = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_pricingModel>(); } },
                 { "pricingType", n => { PricingType = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_pricingType>(); } },
                 { "pricingTypeChange", n => { PricingTypeChange = n.GetObjectValue<global::Repull.SDK.Models.RatePlan_pricingTypeChange>(global::Repull.SDK.Models.RatePlan_pricingTypeChange.CreateFromDiscriminatorValue); } },
                 { "propertyId", n => { PropertyId = n.GetStringValue(); } },
@@ -338,6 +362,8 @@ namespace Repull.SDK.Models
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_managedBy>("managedBy", ManagedBy);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_mealPlan>("mealPlan", MealPlan);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Repull.SDK.Models.RatePlan_occupancyRules>("occupancyRules", OccupancyRules);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_pricingModel>("pricingModel", PricingModel);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_pricingType>("pricingType", PricingType);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlan_pricingTypeChange>("pricingTypeChange", PricingTypeChange);
             writer.WriteStringValue("propertyId", PropertyId);

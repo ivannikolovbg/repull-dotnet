@@ -21,7 +21,7 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The items property</summary>
+        /// <summary>Booking.com rate plans only. An Expedia rate plan (`expedia:&lt;id&gt;`) is written one listing at a time with `PUT /v1/availability/{propertyId}`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.Models.RatePlanAvailabilityBatchWriteRequest_items>? Items
