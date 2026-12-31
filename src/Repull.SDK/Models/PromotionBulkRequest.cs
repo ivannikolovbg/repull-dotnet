@@ -59,7 +59,7 @@ namespace Repull.SDK.Models
             set { BackingStore?.Set("changes", value); }
         }
 #endif
-        /// <summary>Repull listing ids. The ids as reads return them (strings such as `&quot;4118&quot;`) are accepted too.</summary>
+        /// <summary>Repull listing ids. The ids as reads return them (strings such as `&quot;12345&quot;`) are accepted too.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? ListingIds
