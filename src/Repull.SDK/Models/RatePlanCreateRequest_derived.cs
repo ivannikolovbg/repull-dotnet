@@ -19,7 +19,7 @@ namespace Repull.SDK.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>Price change against the parent in percent, not 0.</summary>
+        /// <summary>Price change against the parent in percent, not 0. Expedia: a discount only (below 0), within the limits Partner Central sets for the property.</summary>
         public double? AdjustPercent
         {
             get { return BackingStore?.Get<double?>("adjustPercent"); }
@@ -27,25 +27,31 @@ namespace Repull.SDK.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Default: true without `cancellationPolicy`, false with one.</summary>
+        /// <summary>Default: true without `cancellationPolicy`, false with one. Expedia: false for `non_refundable`, true for `package`.</summary>
         public bool? FollowsCancellationPolicy
         {
             get { return BackingStore?.Get<bool?>("followsCancellationPolicy"); }
             set { BackingStore?.Set("followsCancellationPolicy", value); }
         }
-        /// <summary>The followsClosed property</summary>
+        /// <summary>Expedia: always true.</summary>
         public bool? FollowsClosed
         {
             get { return BackingStore?.Get<bool?>("followsClosed"); }
             set { BackingStore?.Set("followsClosed", value); }
         }
-        /// <summary>The followsRestrictions property</summary>
+        /// <summary>Expedia: always true.</summary>
         public bool? FollowsRestrictions
         {
             get { return BackingStore?.Get<bool?>("followsRestrictions"); }
             set { BackingStore?.Set("followsRestrictions", value); }
         }
-        /// <summary>An active standalone plan of the same property.</summary>
+        /// <summary>Expedia, required there: `non_refundable` (sold to every traveler, non-refundable) or `package` (sold only in Expedia packages, under the parent&apos;s policy). `cancellationPolicy: &quot;non_refundable&quot;` alone means `non_refundable`.</summary>
+        public global::Repull.SDK.Models.RatePlanCreateRequest_derived_kind? Kind
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanCreateRequest_derived_kind?>("kind"); }
+            set { BackingStore?.Set("kind", value); }
+        }
+        /// <summary>An active standalone plan of the same property (Booking.com) or of the listing&apos;s room type (Expedia, `expedia:&lt;id&gt;`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ParentRatePlanId
@@ -93,6 +99,7 @@ namespace Repull.SDK.Models
                 { "followsCancellationPolicy", n => { FollowsCancellationPolicy = n.GetBoolValue(); } },
                 { "followsClosed", n => { FollowsClosed = n.GetBoolValue(); } },
                 { "followsRestrictions", n => { FollowsRestrictions = n.GetBoolValue(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Repull.SDK.Models.RatePlanCreateRequest_derived_kind>(); } },
                 { "parentRatePlanId", n => { ParentRatePlanId = n.GetStringValue(); } },
             };
         }
@@ -107,6 +114,7 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("followsCancellationPolicy", FollowsCancellationPolicy);
             writer.WriteBoolValue("followsClosed", FollowsClosed);
             writer.WriteBoolValue("followsRestrictions", FollowsRestrictions);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanCreateRequest_derived_kind>("kind", Kind);
             writer.WriteStringValue("parentRatePlanId", ParentRatePlanId);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Repull.SDK.Models
 {
+    /// <summary>
+    /// Expedia: `{ adjustPercent }` on a derived plan, sent on its own (with `confirm` at most). Its parent and kind can&apos;t change.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RatePlanUpdateRequest_derived : IAdditionalDataHolder, IBackedModel, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
@@ -44,6 +45,12 @@ namespace Repull.SDK.Models
         {
             get { return BackingStore?.Get<bool?>("followsRestrictions"); }
             set { BackingStore?.Set("followsRestrictions", value); }
+        }
+        /// <summary>The kind property</summary>
+        public global::Repull.SDK.Models.RatePlanUpdateRequest_derived_kind? Kind
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanUpdateRequest_derived_kind?>("kind"); }
+            set { BackingStore?.Set("kind", value); }
         }
         /// <summary>The parentRatePlanId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -91,6 +98,7 @@ namespace Repull.SDK.Models
                 { "followsCancellationPolicy", n => { FollowsCancellationPolicy = n.GetBoolValue(); } },
                 { "followsClosed", n => { FollowsClosed = n.GetBoolValue(); } },
                 { "followsRestrictions", n => { FollowsRestrictions = n.GetBoolValue(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_derived_kind>(); } },
                 { "parentRatePlanId", n => { ParentRatePlanId = n.GetStringValue(); } },
             };
         }
@@ -105,6 +113,7 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("followsCancellationPolicy", FollowsCancellationPolicy);
             writer.WriteBoolValue("followsClosed", FollowsClosed);
             writer.WriteBoolValue("followsRestrictions", FollowsRestrictions);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanUpdateRequest_derived_kind>("kind", Kind);
             writer.WriteStringValue("parentRatePlanId", ParentRatePlanId);
             writer.WriteAdditionalData(AdditionalData);
         }

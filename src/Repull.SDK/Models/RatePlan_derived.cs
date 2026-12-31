@@ -45,6 +45,12 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<bool?>("followsRestrictions"); }
             set { BackingStore?.Set("followsRestrictions", value); }
         }
+        /// <summary>Expedia: which kind of derived plan Partner Central made — `non_refundable` (sold to every traveler, non-refundable) or `package` (sold only in Expedia packages). Null on Booking.com.</summary>
+        public global::Repull.SDK.Models.RatePlan_derived_kind? Kind
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlan_derived_kind?>("kind"); }
+            set { BackingStore?.Set("kind", value); }
+        }
         /// <summary>The parentRatePlanId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -91,6 +97,7 @@ namespace Repull.SDK.Models
                 { "followsCancellationPolicy", n => { FollowsCancellationPolicy = n.GetBoolValue(); } },
                 { "followsClosed", n => { FollowsClosed = n.GetBoolValue(); } },
                 { "followsRestrictions", n => { FollowsRestrictions = n.GetBoolValue(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Repull.SDK.Models.RatePlan_derived_kind>(); } },
                 { "parentRatePlanId", n => { ParentRatePlanId = n.GetStringValue(); } },
             };
         }
@@ -105,6 +112,7 @@ namespace Repull.SDK.Models
             writer.WriteBoolValue("followsCancellationPolicy", FollowsCancellationPolicy);
             writer.WriteBoolValue("followsClosed", FollowsClosed);
             writer.WriteBoolValue("followsRestrictions", FollowsRestrictions);
+            writer.WriteEnumValue<global::Repull.SDK.Models.RatePlan_derived_kind>("kind", Kind);
             writer.WriteStringValue("parentRatePlanId", ParentRatePlanId);
             writer.WriteAdditionalData(AdditionalData);
         }

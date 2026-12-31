@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.Models
 {
-    /// <summary>Booking.com. Default: `derived` when `derived` is sent, else `standalone`.</summary>
+    /// <summary>Default: `derived` when `derived` is sent, else `standalone`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum RatePlanCreateRequest_type
     {

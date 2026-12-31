@@ -75,6 +75,22 @@ namespace Repull.SDK.Models
             get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
+        /// <summary>Expedia: how its derived plans work.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived? Derived
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived?>("derived"); }
+            set { BackingStore?.Set("derived", value); }
+        }
+#nullable restore
+#else
+        public global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived Derived
+        {
+            get { return BackingStore?.Get<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived>("derived"); }
+            set { BackingStore?.Set("derived", value); }
+        }
+#endif
         /// <summary>Expedia: the plan fields a create / update takes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -185,6 +201,7 @@ namespace Repull.SDK.Models
                 { "cancellationPolicies", n => { CancellationPolicies = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_cancellationPolicies>(global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_cancellationPolicies.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_capabilities>(global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_capabilities.CreateFromDiscriminatorValue); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_channel>(); } },
+                { "derived", n => { Derived = n.GetObjectValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived>(global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived.CreateFromDiscriminatorValue); } },
                 { "fields", n => { Fields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "limits", n => { Limits = n.GetObjectValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_limits>(global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_limits.CreateFromDiscriminatorValue); } },
                 { "mealPlans", n => { MealPlans = n.GetCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_mealPlans>(global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_mealPlans.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -203,6 +220,7 @@ namespace Repull.SDK.Models
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_cancellationPolicies>("cancellationPolicies", CancellationPolicies);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_capabilities>("capabilities", Capabilities);
             writer.WriteEnumValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_channel>("channel", Channel);
+            writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_derived>("derived", Derived);
             writer.WriteCollectionOfPrimitiveValues<string>("fields", Fields);
             writer.WriteObjectValue<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_limits>("limits", Limits);
             writer.WriteCollectionOfObjectValues<global::Repull.SDK.Models.RatePlanCatalogResponse_data_channels_mealPlans>("mealPlans", MealPlans);
