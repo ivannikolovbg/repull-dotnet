@@ -27,7 +27,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             get { return BackingStore?.Get<int?>("discountPercent"); }
             set { BackingStore?.Set("discountPercent", value); }
         }
-        /// <summary>The enabled property</summary>
+        /// <summary>Whether Airbnb offers the non-refundable rate on this listing (its CANCEL_TIERED_PRICING_NON_REFUNDABLE option), as Airbnb reports it after a write or a pull.</summary>
         public bool? Enabled
         {
             get { return BackingStore?.Get<bool?>("enabled"); }

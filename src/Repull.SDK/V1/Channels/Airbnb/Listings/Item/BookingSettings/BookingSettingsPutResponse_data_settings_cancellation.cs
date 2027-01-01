@@ -21,7 +21,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with `422`. `null` until the listing is next synced after this field shipped (Dec 2026); the write still checks with Airbnb live.</summary>
+        /// <summary>The policies Airbnb lets this listing use, as Airbnb reports them. A write of any other is refused with `422`. The non-refundable option is not listed: Airbnb offers it on top of the short-stay policy, so it is set and read with `nonRefundable`. `null` until the listing is next synced after this field shipped (Dec 2026); the write still checks with Airbnb live.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutResponse_data_settings_cancellation_eligiblePolicies>? EligiblePolicies

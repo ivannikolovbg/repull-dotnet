@@ -129,7 +129,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.Rooms
             set { BackingStore?.Set("roomId", value); }
         }
 #endif
-        /// <summary>The roomNumber property</summary>
+        /// <summary>The room&apos;s position among the listing&apos;s rooms of the same type, from 1, in Airbnb&apos;s order — what Airbnb shows as &quot;Bedroom 2&quot;. Airbnb does not return the number a room was created with, so this is worked out from Airbnb&apos;s order on every read.</summary>
         public int? RoomNumber
         {
             get { return BackingStore?.Get<int?>("roomNumber"); }
