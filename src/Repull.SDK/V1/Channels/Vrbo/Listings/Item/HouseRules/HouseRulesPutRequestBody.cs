@@ -63,7 +63,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Listings.Item.HouseRules
             set { BackingStore?.Set("children", value); }
         }
 #endif
-        /// <summary>The customRules property</summary>
+        /// <summary>Up to 3 rules of your own, at most 150 characters each. Replaces the current list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? CustomRules
@@ -107,7 +107,7 @@ namespace Repull.SDK.V1.Channels.Vrbo.Listings.Item.HouseRules
             get { return BackingStore?.Get<int?>("maxGuests"); }
             set { BackingStore?.Set("maxGuests", value); }
         }
-        /// <summary>The minimumAge property</summary>
+        /// <summary>`null` or `0` removes the minimum age.</summary>
         public int? MinimumAge
         {
             get { return BackingStore?.Get<int?>("minimumAge"); }
