@@ -54,7 +54,7 @@ namespace Repull.SDK.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Vrbo&apos;s own house rules (at most 3, shown in Vrbo&apos;s house rules). The listing&apos;s full `policies.houseRules` text follows the Vrbo description under HOUSE RULES (Vrbo has no other free-text place for it), unless the description already contains it.</summary>
+        /// <summary>Vrbo&apos;s own house rules (at most 3, up to 150 characters each, shown in Vrbo&apos;s house rules). The listing&apos;s full `policies.houseRules` text follows the Vrbo description under HOUSE RULES (Vrbo has no other free-text place for it), unless the description already contains it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? CustomRules
