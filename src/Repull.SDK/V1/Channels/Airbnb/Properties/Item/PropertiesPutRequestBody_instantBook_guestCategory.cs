@@ -3,14 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
 {
+    /// <summary>Airbnb&apos;s values: `everyone`, `well_reviewed_guests`, `off`. `experienced_guests_only` and `recommended_guests_only` are older names for `well_reviewed_guests`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum PropertiesPutRequestBody_instantBook_guestCategory
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "everyone")]
         #pragma warning disable CS1591
         Everyone,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "well_reviewed_guests")]
+        #pragma warning disable CS1591
+        Well_reviewed_guests,
         #pragma warning restore CS1591
         [EnumMember(Value = "experienced_guests_only")]
         #pragma warning disable CS1591

@@ -28,13 +28,13 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             get { return BackingStore?.Get<bool?>("enabled"); }
             set { BackingStore?.Set("enabled", value); }
         }
-        /// <summary>Which guests may Instant Book.</summary>
+        /// <summary>Which guests may Instant Book: `everyone`, `well_reviewed_guests` (only guests with a good track record on Airbnb) or `off` (request-to-book). These are Airbnb&apos;s own values.</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_instantBook_guestCategory? GuestCategory
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsGetResponse_data_instantBook_guestCategory?>("guestCategory"); }
             set { BackingStore?.Set("guestCategory", value); }
         }
-        /// <summary>`true` for `experienced_guests_only` / `recommended_guests_only` — Airbnb calls this a good track record.</summary>
+        /// <summary>`true` for `well_reviewed_guests` — Airbnb calls this a good track record.</summary>
         public bool? RequiresGoodTrackRecord
         {
             get { return BackingStore?.Get<bool?>("requiresGoodTrackRecord"); }

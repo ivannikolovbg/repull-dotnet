@@ -22,7 +22,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
             get { return BackingStore?.Get<bool?>("enabled"); }
             set { BackingStore?.Set("enabled", value); }
         }
-        /// <summary>The guestCategory property</summary>
+        /// <summary>Which guests may Instant Book: `everyone`, `well_reviewed_guests` (only guests with a good track record on Airbnb) or `off` (request-to-book). `experienced_guests_only` and `recommended_guests_only` are older names, still accepted, for `well_reviewed_guests`; a read returns `well_reviewed_guests`.</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutRequestBody_instantBook_guestCategory? GuestCategory
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings.BookingSettingsPutRequestBody_instantBook_guestCategory?>("guestCategory"); }

@@ -3,14 +3,21 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
 {
+    /// <summary>Which guests may Instant Book: `everyone`, `well_reviewed_guests` (only guests with a good track record on Airbnb) or `off` (request-to-book). `experienced_guests_only` and `recommended_guests_only` are older names, still accepted, for `well_reviewed_guests`; a read returns `well_reviewed_guests`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum BookingSettingsPutRequestBody_instantBook_guestCategory
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "everyone")]
         #pragma warning disable CS1591
         Everyone,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "well_reviewed_guests")]
+        #pragma warning disable CS1591
+        Well_reviewed_guests,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "off")]
+        #pragma warning disable CS1591
+        Off,
         #pragma warning restore CS1591
         [EnumMember(Value = "experienced_guests_only")]
         #pragma warning disable CS1591
@@ -19,10 +26,6 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
         [EnumMember(Value = "recommended_guests_only")]
         #pragma warning disable CS1591
         Recommended_guests_only,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "off")]
-        #pragma warning disable CS1591
-        Off,
         #pragma warning restore CS1591
     }
 }

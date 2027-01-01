@@ -27,7 +27,7 @@ namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
             get { return BackingStore?.Get<bool?>("enabled"); }
             set { BackingStore?.Set("enabled", value); }
         }
-        /// <summary>The guestCategory property</summary>
+        /// <summary>Airbnb&apos;s values: `everyone`, `well_reviewed_guests`, `off`. `experienced_guests_only` and `recommended_guests_only` are older names for `well_reviewed_guests`.</summary>
         public global::Repull.SDK.V1.Channels.Airbnb.Properties.Item.PropertiesPutRequestBody_instantBook_guestCategory? GuestCategory
         {
             get { return BackingStore?.Get<global::Repull.SDK.V1.Channels.Airbnb.Properties.Item.PropertiesPutRequestBody_instantBook_guestCategory?>("guestCategory"); }

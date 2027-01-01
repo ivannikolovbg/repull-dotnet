@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
 {
-    /// <summary>Which guests may Instant Book.</summary>
+    /// <summary>Which guests may Instant Book: `everyone`, `well_reviewed_guests` (only guests with a good track record on Airbnb) or `off` (request-to-book). These are Airbnb&apos;s own values.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum BookingSettingsPutResponse_data_settings_instantBook_guestCategory
     {
@@ -11,13 +11,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Listings.Item.BookingSettings
         #pragma warning disable CS1591
         Everyone,
         #pragma warning restore CS1591
-        [EnumMember(Value = "experienced_guests_only")]
+        [EnumMember(Value = "well_reviewed_guests")]
         #pragma warning disable CS1591
-        Experienced_guests_only,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "recommended_guests_only")]
-        #pragma warning disable CS1591
-        Recommended_guests_only,
+        Well_reviewed_guests,
         #pragma warning restore CS1591
         [EnumMember(Value = "off")]
         #pragma warning disable CS1591

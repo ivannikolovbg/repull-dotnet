@@ -12,13 +12,9 @@ namespace Repull.SDK.V1.Channels.Airbnb.Properties.Item
         #pragma warning disable CS1591
         Everyone,
         #pragma warning restore CS1591
-        [EnumMember(Value = "experienced_guests_only")]
+        [EnumMember(Value = "well_reviewed_guests")]
         #pragma warning disable CS1591
-        Experienced_guests_only,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "recommended_guests_only")]
-        #pragma warning disable CS1591
-        Recommended_guests_only,
+        Well_reviewed_guests,
         #pragma warning restore CS1591
         [EnumMember(Value = "off")]
         #pragma warning disable CS1591
